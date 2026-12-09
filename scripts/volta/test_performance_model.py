@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 import performance_model as pm
+from benchmarks.update_model import check_baseline
 
 
 class PerformanceModelTests(unittest.TestCase):
@@ -97,6 +98,72 @@ class PerformanceModelTests(unittest.TestCase):
     def test_fractional_checkpoint_size(self):
         self.raw["model"]["dit_weights_gib"]["value"] = 20.5
         pm.calculate(self.raw)
+
+    def test_measured_shape_overrides_are_exact_and_do_not_change_identity(self):
+        point = lambda value: dict(value=value, kind="measured", source="sweet_inventory")
+        workload = self.raw["workloads"]["daily"]
+        before = pm.calculate(self.raw)["results"][0]
+        workload["measurements"] = {
+            "attention": [{key: point(value) for key, value in dict(q=31222, k=31222, heads=56, dim=128, seconds=1.25).items()}],
+            "gemm": [{key: point(value) for key, value in dict(m=31222, n=21504, k=5376, seconds=.3).items()}],
+        }
+        after = pm.calculate(self.raw)["results"][0]
+        self.assertEqual(after["signature"], before["signature"])
+        self.assertEqual(after["stages"]["attention_s"], 500)
+        self.assertNotEqual(after["stages"]["gemm_s"], before["stages"]["gemm_s"])
+        workload["measurements"]["attention"][0]["q"]["value"] = 31221
+        unmatched = pm.calculate(self.raw)["results"][0]
+        self.assertEqual(unmatched["stages"]["attention_s"], before["stages"]["attention_s"])
+        workload["measurements"]["attention"] *= 2
+        with self.assertRaisesRegex(ValueError, "duplicate measurement"):
+            pm.calculate(self.raw)
+
+    def test_measured_sensitivity_replaces_measurement_with_efficiency_sweep(self):
+        point = lambda value: dict(value=value, kind="measured", source="sweet_inventory")
+        self.raw["workloads"]["daily"]["measurements"] = {
+            "attention": [{key: point(value) for key, value in dict(q=31222, k=31222, heads=56, dim=128, seconds=1.25).items()}]}
+        points = [p for p in pm.sensitivity(self.raw) if p["workload"] == "daily" and p["parameter"] == "attention_eff"]
+        self.assertEqual(len(points), 3)
+        self.assertGreater(points[0]["total_s"], points[-1]["total_s"])
+
+    def test_conversion_measurements_include_every_matrix_once(self):
+        point = lambda value: dict(value=value, kind="estimate", source="assumptions")
+        model = pm.validate(self.raw)["model"]
+        self.raw["workloads"]["daily"]["measurements"] = {"conversion": [
+            {key: point(value) for key, value in dict(m=31222, n=n, k=k, seconds=2).items()}
+            for n, k in pm.matrices(model)]}
+        results = pm.calculate(self.raw)["results"]
+        self.assertEqual(results[0]["stages"]["conversion_s"], 400 * 4 * 2)
+        fused = next(r for r in results if r["workload"] == "daily" and r["backend"] == "optimized")
+        self.assertEqual(fused["stages"]["conversion_s"], 0)
+
+    def test_baseline_adoption_rejects_different_compute_and_incomplete_runs(self):
+        path = Path(__file__).resolve().parents[2] / "docs/volta/benchmarks/comfy-daily141-manifest.json"
+        baseline = json.loads(path.read_text())
+        check_baseline(baseline)
+        for change in [
+            lambda d: d["graph"]["7"]["inputs"].update(sampler_name="euler"),
+            lambda d: d["graph"]["1"]["inputs"].update(unet_name="standard-H3.safetensors"),
+            lambda d: d["graph"]["7"]["inputs"].update(cfg=2),
+            lambda d: d["forwards"].pop(),
+            lambda d: next(e for e in d["forwards"] if e["event"] == "forward_end").update(finite=False),
+        ]:
+            candidate = copy.deepcopy(baseline)
+            change(candidate)
+            with self.assertRaises(ValueError):
+                check_baseline(candidate)
+
+    def test_fp32_attention_cannot_be_adopted_as_fp16(self):
+        row = dict(length=31222, heads=56, dim=128, passed=True, dtype="torch.float32 Q/K/V/output", reference_peak_tflops=14,
+                   kernels=[], forward_with_layout=dict(kernels=[]))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "attention.json"
+            path.write_text(json.dumps(dict(results=[row])))
+            result = subprocess.run([sys.executable, str(Path(__file__).parent / "benchmarks/update_model.py"),
+                "--attention", str(path), "--snapshot", str(Path(directory) / "snapshot.json"),
+                "--output", str(Path(directory) / "output.json")], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("must be FP16", result.stderr)
 
     def test_matrix_traffic_and_cast_oracle(self):
         hardware = {"hbm_gbs": 1, "tensor_tflops": 1e6, "fp32_tflops": 1}

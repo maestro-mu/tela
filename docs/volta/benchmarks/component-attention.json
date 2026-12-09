@@ -1,0 +1,306 @@
+{
+  "environment": {
+    "utc": "2026-12-09T18:09:52.241554+00:00",
+    "tela_sha": "c8dc9680558a89e22b56c7f571126ab09a4942d1",
+    "torch": "2.10.0+cu126",
+    "torch_git": "449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",
+    "torch_cuda": "12.6",
+    "gpu": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1092 MiB, 0 %, 62, 43.21 W, 1230 MHz, 877 MHz, Enabled",
+    "device": "_CudaDeviceProperties(name='Tesla V100-PCIE-32GB', major=7, minor=0, total_memory=32494MB, multi_processor_count=80, uuid=f9f671dc-0e33-eb48-8ac2-e0152b3106ae, pci_bus_id=129, pci_device_id=0, pci_domain_id=0, L2_cache_size=6MB)",
+    "script_sha256": {
+      "attention.py": "6a0ee8b79f65b72e567f22a112b15dc52977ed691d4dd13ba7cd182a88abd78e",
+      "build.sh": "80c7ac0b16e82ef0e2a0e28fbfe21ab221aa00d0fe4bede21456a022be8e33e4",
+      "collect_comfy.py": "464dd4da5dd7ac82b6919058ec5561bc4cf394a585c7ca64325cb8a717b555e3",
+      "comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+      "comfy_metrics/__init__.py": "e2bc17be4586c9701ea200135f651c6ccfc3ed7b98d2abd176e54343f6a79ef2",
+      "common.py": "038ebcde31db389ee05c5dbfa0913fa92293158f18e3f5b6f593a4f8eb567a38",
+      "component_attention.py": "4bb363705f0e3d47ef49d53847b248303f9f04eb7b27c44d52d1142cd3a88b08",
+      "gemm.py": "93d5ab3acec559d628343ea0f4da09621d3a695c4c5e3ed7a9074f9142e086e2",
+      "memory.py": "3ed3ca0cf0d93d474c7357529d29c898939132642c2eb585b4a46ff06a99ecd5",
+      "native.py": "2e11388a635e80afd91faf2040625eaf03859be0f72ac4a6d8a06e965c4bd771",
+      "probe.cu": "21bc69e890ee00056fbaa6d87976da484d89051b2bfeef4e92eb39927b746df6",
+      "run_native.sh": "d7ffffe70e93be84b5f5f069012db19b64c88b52d320efd771b6523e8e4e7b3b",
+      "sanitize.sh": "1ea3ba16f98285e9d17bce59d245e4da753370895e3ac56efb763306d98b0032",
+      "start_comfy.sh": "e17d2b04a7fb64e47a712f5bc874996414c711d9444f357a5ed15e01483b5838"
+    }
+  },
+  "shape_source": "Qwen config native/src/models/qwen3vl/qwen3vl.h; prompt91 observed; vision1024-square has4096 patches and is an analytic fixture; Comfy video VAE block5/window16/register5 at latent72x40",
+  "results": [
+    {
+      "event_ms": {
+        "median": 0.0897119976580143,
+        "min": 0.08835200220346451,
+        "max": 0.10198400169610977,
+        "p10": 0.08866879716515541,
+        "p90": 0.09558400139212608,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.10884051152970642,
+        "min": 0.10727599146775901,
+        "max": 0.14526699669659138,
+        "p10": 0.10760310688056052,
+        "p90": 0.11830999283120036,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 14856192,
+      "peak_reserved_bytes": 44040192,
+      "host_rss_max_kib": 1111864,
+      "minor_faults": 180648,
+      "major_faults": 55,
+      "name": "qwen_prefill_observed",
+      "q": 91,
+      "k": 91,
+      "heads": 64,
+      "kv_heads": 8,
+      "dim": 128,
+      "causal": true,
+      "direct_gqa_supported": false,
+      "direct_gqa_reason": "No available kernel. Aborting execution.",
+      "gqa_strategy": "explicit repeat_interleave K/V included in measured time",
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "error": {
+        "finite": true,
+        "max_abs": 0.00032907803641213373,
+        "relative_l2": 7.198183324687921e-05
+      },
+      "passed": true
+    },
+    {
+      "event_ms": {
+        "median": 0.2898560017347336,
+        "min": 0.2842560112476349,
+        "max": 0.2943040132522583,
+        "p10": 0.28612799644470216,
+        "p90": 0.29234561026096345,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.31021999893710017,
+        "min": 0.3038250142708421,
+        "max": 0.32084601116366684,
+        "p10": 0.3052090236451477,
+        "p90": 0.31278499227482826,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 44171264,
+      "peak_reserved_bytes": 134217728,
+      "host_rss_max_kib": 1118060,
+      "minor_faults": 182116,
+      "major_faults": 55,
+      "name": "qwen_prefill_512",
+      "q": 512,
+      "k": 512,
+      "heads": 64,
+      "kv_heads": 8,
+      "dim": 128,
+      "causal": true,
+      "direct_gqa_supported": false,
+      "direct_gqa_reason": "No available kernel. Aborting execution.",
+      "gqa_strategy": "explicit repeat_interleave K/V included in measured time",
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "error": {
+        "finite": true,
+        "max_abs": 0.0001526196921252665,
+        "relative_l2": 3.302896884394796e-05
+      },
+      "passed": true
+    },
+    {
+      "event_ms": {
+        "median": 3.843183994293213,
+        "min": 3.8129920959472656,
+        "max": 3.8769919872283936,
+        "p10": 3.830406379699707,
+        "p90": 3.859676718711853,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 3.8630140043096617,
+        "min": 3.8325870118569583,
+        "max": 3.897779999533668,
+        "p10": 3.8499880000017583,
+        "p90": 3.8813030056189746,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 46268416,
+      "peak_reserved_bytes": 209715200,
+      "host_rss_max_kib": 1122284,
+      "minor_faults": 183204,
+      "major_faults": 56,
+      "name": "qwen_vision_1024_square",
+      "q": 4096,
+      "k": 4096,
+      "heads": 16,
+      "kv_heads": 16,
+      "dim": 72,
+      "causal": false,
+      "direct_gqa_supported": true,
+      "direct_gqa_reason": null,
+      "gqa_strategy": "MHA",
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "error": {
+        "finite": true,
+        "max_abs": 3.763992147021167e-05,
+        "relative_l2": 0.00028792157236783635
+      },
+      "passed": true
+    },
+    {
+      "event_ms": {
+        "median": 0.5565920174121857,
+        "min": 0.551360011100769,
+        "max": 0.5673279762268066,
+        "p10": 0.553494393825531,
+        "p90": 0.5612608015537262,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.5753930017817765,
+        "min": 0.5696279986295849,
+        "max": 0.6037190032657236,
+        "p10": 0.5724059912608936,
+        "p90": 0.5807419016491622,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 29532160,
+      "peak_reserved_bytes": 209715200,
+      "host_rss_max_kib": 1126508,
+      "minor_faults": 184279,
+      "major_faults": 56,
+      "name": "video_vae_window_upper",
+      "q": 1280,
+      "k": 1285,
+      "heads": 32,
+      "kv_heads": 32,
+      "dim": 64,
+      "causal": false,
+      "direct_gqa_supported": true,
+      "direct_gqa_reason": null,
+      "gqa_strategy": "MHA",
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_64x64_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 64, 64, 64, true, true>::Params)"
+      ],
+      "error": {
+        "finite": true,
+        "max_abs": 7.239700925737447e-05,
+        "relative_l2": 0.0002784039455997679
+      },
+      "passed": true
+    },
+    {
+      "event_ms": {
+        "median": 0.5558879971504211,
+        "min": 0.551584005355835,
+        "max": 0.563040018081665,
+        "p10": 0.5533919751644134,
+        "p90": 0.5604095757007599,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.5744480004068464,
+        "min": 0.5701079790014774,
+        "max": 0.5950299964752048,
+        "p10": 0.5715519131626934,
+        "p90": 0.5791279952973127,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 29573120,
+      "peak_reserved_bytes": 209715200,
+      "host_rss_max_kib": 1130732,
+      "minor_faults": 185343,
+      "major_faults": 56,
+      "name": "video_vae_shifted_window",
+      "q": 1280,
+      "k": 1290,
+      "heads": 32,
+      "kv_heads": 32,
+      "dim": 64,
+      "causal": false,
+      "direct_gqa_supported": true,
+      "direct_gqa_reason": null,
+      "gqa_strategy": "MHA",
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_64x64_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 64, 64, 64, true, true>::Params)"
+      ],
+      "error": {
+        "finite": true,
+        "max_abs": 5.370489941580736e-05,
+        "relative_l2": 0.00027348815863364475
+      },
+      "passed": true
+    },
+    {
+      "event_ms": {
+        "median": 1.5276319980621338,
+        "min": 1.5229439735412598,
+        "max": 1.53603196144104,
+        "p10": 1.5249568343162536,
+        "p90": 1.5309823870658874,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.5469104837393388,
+        "min": 1.542284997412935,
+        "max": 1.5638759941793978,
+        "p10": 1.544324995484203,
+        "p90": 1.5517440129769966,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 126566400,
+      "peak_reserved_bytes": 866123776,
+      "host_rss_max_kib": 1135340,
+      "minor_faults": 186425,
+      "major_faults": 56,
+      "name": "video_vae_global",
+      "q": 5,
+      "k": 14405,
+      "heads": 32,
+      "kv_heads": 32,
+      "dim": 64,
+      "causal": false,
+      "direct_gqa_supported": true,
+      "direct_gqa_reason": null,
+      "gqa_strategy": "MHA",
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_64x64_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 64, 64, 64, true, true>::Params)"
+      ],
+      "error": {
+        "finite": true,
+        "max_abs": 2.1260944967321782e-05,
+        "relative_l2": 0.00028822984257477924
+      },
+      "passed": true
+    }
+  ]
+}

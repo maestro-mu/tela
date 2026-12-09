@@ -1,0 +1,60 @@
+{
+  "tela_start_sha": "c8dc9680558a89e22b56c7f571126ab09a4942d1",
+  "attention": {
+    "small_oracles": 4,
+    "full_head_shapes": 12,
+    "passed": true
+  },
+  "gemm": {
+    "raw_shapes": 32,
+    "split1024_shapes": 20,
+    "fp16_sample_oracles_pass": true,
+    "integer_code_split_cases": 36,
+    "integer_code_split_max_abs": 0,
+    "raw_integer_code_gate": "FAIL: max11216, excluded from main final input"
+  },
+  "components": {
+    "cases": 6,
+    "passed": true,
+    "direct_gqa": "unsupported; explicit expansion timed"
+  },
+  "memory": {
+    "records": 67,
+    "cast_scale_bias_checks": true,
+    "bf16_bridge": "not validated; overflow/underflow observed"
+  },
+  "sanitizer": {
+    "memcheck": [
+      "========= ERROR SUMMARY: 0 errors"
+    ],
+    "racecheck": [
+      "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+    ],
+    "synccheck": [
+      "========= ERROR SUMMARY: 0 errors"
+    ]
+  },
+  "profile_mem": {
+    "passed": true,
+    "repeats": 2,
+    "vram_leak_mb": 0,
+    "warm_write_mb": 0.03
+  },
+  "cpu": {
+    "passed": 53,
+    "skipped": 0,
+    "command": "COMFYUI_MODELS=off ctest --test-dir build --output-on-failure -L cpu"
+  },
+  "performance_model": {
+    "tests": 19,
+    "legacy_json_exact": true,
+    "mutation_rejected": true
+  },
+  "main_estimate": "no measured tela speedup or quality equivalence",
+  "deferred": [
+    "production sm70 build/dispatch",
+    "full model BF16/ConvRot/numerical/quality gates",
+    "full graph/race/spill/modern GPU canonical regression",
+    "NVMe and DP4A benchmark"
+  ]
+}

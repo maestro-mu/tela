@@ -1,0 +1,128 @@
+{
+  "note": "First provisional update: common representative efficiency from L31222 packed timing; before explicit shape lookups and packed-path oracle.",
+  "representative_attention_eff": 0.23761588906197725,
+  "results": [
+    {
+      "workload": "daily",
+      "scenario": "standard",
+      "backend": "initial",
+      "total_s": 819.4307369590359,
+      "stages": {
+        "load_configure_s": 26.783604980869566,
+        "text_encode_s": 45.0,
+        "input_encode_s": 0,
+        "refiner_s": 0.024313340674188035,
+        "gemm_s": 196.70466123093334,
+        "attention_s": 420.093603515625,
+        "conversion_s": 15.229411117948718,
+        "other_s": 12.32707203907204,
+        "uncovered_transfer_s": 0.2680707339130437,
+        "video_vae_s": 90.0,
+        "audio_vae_s": 8.0,
+        "output_s": 5.0
+      }
+    },
+    {
+      "workload": "daily",
+      "scenario": "standard",
+      "backend": "optimized",
+      "total_s": 674.4725379015566,
+      "stages": {
+        "load_configure_s": 26.783604980869566,
+        "text_encode_s": 45.0,
+        "input_encode_s": 0,
+        "refiner_s": 0.024313340674188035,
+        "gemm_s": 163.9205510257778,
+        "attention_s": 323.14892578124994,
+        "conversion_s": 0,
+        "other_s": 12.32707203907204,
+        "uncovered_transfer_s": 0.2680707339130437,
+        "video_vae_s": 90.0,
+        "audio_vae_s": 8.0,
+        "output_s": 5.0
+      }
+    },
+    {
+      "workload": "high",
+      "scenario": "standard",
+      "backend": "initial",
+      "total_s": 3326.667287184121,
+      "stages": {
+        "load_configure_s": 26.783604980869566,
+        "text_encode_s": 45.0,
+        "input_encode_s": 0,
+        "refiner_s": 0.024313340674188035,
+        "gemm_s": 476.4584815274667,
+        "attention_s": 2464.716036580477,
+        "conversion_s": 35.28271294358974,
+        "other_s": 29.67662026862027,
+        "uncovered_transfer_s": 0.2680707339130437,
+        "video_vae_s": 222.31914893617022,
+        "audio_vae_s": 13.787234042553191,
+        "output_s": 12.351063829787234
+      }
+    },
+    {
+      "workload": "high",
+      "scenario": "standard",
+      "backend": "optimized",
+      "total_s": 2643.194203493023,
+      "stages": {
+        "load_configure_s": 26.783604980869566,
+        "text_encode_s": 45.0,
+        "input_encode_s": 0,
+        "refiner_s": 0.024313340674188035,
+        "gemm_s": 397.04873460622224,
+        "attention_s": 1895.9354127542128,
+        "conversion_s": 0,
+        "other_s": 29.67662026862027,
+        "uncovered_transfer_s": 0.2680707339130437,
+        "video_vae_s": 222.31914893617022,
+        "audio_vae_s": 13.787234042553191,
+        "output_s": 12.351063829787234
+      }
+    },
+    {
+      "workload": "daily-158",
+      "scenario": "standard",
+      "backend": "initial",
+      "total_s": 962.1057730551977,
+      "stages": {
+        "load_configure_s": 26.783604980869566,
+        "text_encode_s": 45.0,
+        "input_encode_s": 0,
+        "refiner_s": 0.024313340674188035,
+        "gemm_s": 219.73817098240002,
+        "attention_s": 524.2371292980984,
+        "conversion_s": 16.880498215384616,
+        "other_s": 13.755545787545786,
+        "uncovered_transfer_s": 0.2680707339130437,
+        "video_vae_s": 100.85106382978724,
+        "audio_vae_s": 8.964539007092199,
+        "output_s": 5.602836879432624
+      }
+    },
+    {
+      "workload": "daily-158",
+      "scenario": "standard",
+      "backend": "optimized",
+      "total_s": 787.6244472739544,
+      "stages": {
+        "load_configure_s": 26.783604980869566,
+        "text_encode_s": 45.0,
+        "input_encode_s": 0,
+        "refiner_s": 0.024313340674188035,
+        "gemm_s": 183.1151424853333,
+        "attention_s": 403.2593302293064,
+        "conversion_s": 0,
+        "other_s": 13.755545787545786,
+        "uncovered_transfer_s": 0.2680707339130437,
+        "video_vae_s": 100.85106382978724,
+        "audio_vae_s": 8.964539007092199,
+        "output_s": 5.602836879432624
+      }
+    }
+  ],
+  "input_sha256": "3bd743b4814bd4c7f564f9230d1702d0f0d5f15da8d22dded7a6bc86323b044b",
+  "input_file": "inputs/update-01.json"
+}

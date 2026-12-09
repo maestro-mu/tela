@@ -1,0 +1,2191 @@
+{
+  "environment": {
+    "utc": "2026-12-09T17:37:04.361138+00:00",
+    "tela_sha": "c8dc9680558a89e22b56c7f571126ab09a4942d1",
+    "torch": "2.10.0+cu126",
+    "torch_git": "449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",
+    "torch_cuda": "12.6",
+    "gpu": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1092 MiB, 0 %, 67, 53.14 W, 1380 MHz, 877 MHz, Enabled",
+    "device": "_CudaDeviceProperties(name='Tesla V100-PCIE-32GB', major=7, minor=0, total_memory=32494MB, multi_processor_count=80, uuid=f9f671dc-0e33-eb48-8ac2-e0152b3106ae, pci_bus_id=129, pci_device_id=0, pci_domain_id=0, L2_cache_size=6MB)",
+    "script_sha256": {
+      "attention.py": "6a0ee8b79f65b72e567f22a112b15dc52977ed691d4dd13ba7cd182a88abd78e",
+      "build.sh": "80c7ac0b16e82ef0e2a0e28fbfe21ab221aa00d0fe4bede21456a022be8e33e4",
+      "collect_comfy.py": "0b1837a54199b9bf56c9736bb7f92b05a80ef3c35a9810729b07ffbba543e847",
+      "comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+      "comfy_metrics/__init__.py": "e2bc17be4586c9701ea200135f651c6ccfc3ed7b98d2abd176e54343f6a79ef2",
+      "common.py": "038ebcde31db389ee05c5dbfa0913fa92293158f18e3f5b6f593a4f8eb567a38",
+      "component_attention.py": "4bb363705f0e3d47ef49d53847b248303f9f04eb7b27c44d52d1142cd3a88b08",
+      "gemm.py": "65ddf61f58e31b8613def618139fa9599544c3992e7f4fd241b6aff806ee073f",
+      "memory.py": "3ed3ca0cf0d93d474c7357529d29c898939132642c2eb585b4a46ff06a99ecd5",
+      "native.py": "2e11388a635e80afd91faf2040625eaf03859be0f72ac4a6d8a06e965c4bd771",
+      "probe.cu": "21bc69e890ee00056fbaa6d87976da484d89051b2bfeef4e92eb39927b746df6",
+      "run_native.sh": "d7ffffe70e93be84b5f5f069012db19b64c88b52d320efd771b6523e8e4e7b3b",
+      "start_comfy.sh": "e17d2b04a7fb64e47a712f5bc874996414c711d9444f357a5ed15e01483b5838"
+    }
+  },
+  "range_oracle": {
+    "input": "0,tiny,\u00b165504,\u00b165520,\u00b1200000,+Inf,NaN; BF16 rounding first",
+    "bf16_finite_count": 11,
+    "direct_fp16_overflow_count": 6,
+    "direct_is_compatible": false,
+    "scale": 6.096726894378662,
+    "scaled_restore_finite": true,
+    "scaled_restore_max_abs": 16.0078125,
+    "scaled_restore_relative_l2": 0.00010283623123541474,
+    "tiny_nonzero_lost": 4,
+    "cancellation_fp32": 1.0,
+    "cancellation_scaled": 1.0,
+    "nonfinite_policy": "detect and reject/retain FP32; never clamp",
+    "production_bridge_validated": false
+  },
+  "results": [
+    {
+      "event_ms": {
+        "median": 0.3317759931087494,
+        "min": 0.32870399951934814,
+        "max": 0.3389439880847931,
+        "p10": 0.32962560653686523,
+        "p90": 0.3350527882575989,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.3475459961919114,
+        "min": 0.344996020430699,
+        "max": 0.38036800106056035,
+        "p10": 0.34564199740998447,
+        "p90": 0.3518948971759528,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 536873984,
+      "peak_reserved_bytes": 538968064,
+      "host_rss_max_kib": 894536,
+      "minor_faults": 139694,
+      "major_faults": 10,
+      "name": "hbm_read_sum",
+      "traffic_bytes": 268435456,
+      "gbs": 809.0864365584532,
+      "buffer_bytes": 268435456,
+      "traffic_definition": "input reads; reduction intermediates excluded"
+    },
+    {
+      "event_ms": {
+        "median": 0.30720001459121704,
+        "min": 0.30617600679397583,
+        "max": 0.3184640109539032,
+        "p10": 0.3070976138114929,
+        "p90": 0.30822399258613586,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.3231750015402213,
+        "min": 0.32205501338467,
+        "max": 0.3339049872010946,
+        "p10": 0.3225539985578507,
+        "p90": 0.32644499151501805,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 536870912,
+      "peak_reserved_bytes": 538968064,
+      "host_rss_max_kib": 894536,
+      "minor_faults": 139704,
+      "major_faults": 10,
+      "name": "hbm_write_fill",
+      "traffic_bytes": 268435456,
+      "gbs": 873.813291829429,
+      "buffer_bytes": 268435456
+    },
+    {
+      "event_ms": {
+        "median": 0.66457599401474,
+        "min": 0.6625279784202576,
+        "max": 0.6707199811935425,
+        "p10": 0.6635519862174988,
+        "p90": 0.6658048033714294,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.6811869970988482,
+        "min": 0.6791219930164516,
+        "max": 0.691031978931278,
+        "p10": 0.6796210916945711,
+        "p90": 0.6836390093667433,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 536870912,
+      "peak_reserved_bytes": 538968064,
+      "host_rss_max_kib": 894536,
+      "minor_faults": 139715,
+      "major_faults": 10,
+      "name": "hbm_copy",
+      "traffic_bytes": 536870912,
+      "gbs": 807.8397607423847,
+      "buffer_bytes": 268435456,
+      "traffic_definition": "source read plus destination write"
+    },
+    {
+      "event_ms": {
+        "median": 1.2513279914855957,
+        "min": 1.2462079524993896,
+        "max": 1.2554240226745605,
+        "p10": 1.248255968093872,
+        "p90": 1.2533760070800781,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.2681639927905053,
+        "min": 1.2636590108741075,
+        "max": 1.2750300229527056,
+        "p10": 1.2650659977225587,
+        "p90": 1.2710641080047935,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 2147492864,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 894536,
+      "minor_faults": 139726,
+      "major_faults": 10,
+      "name": "hbm_read_sum",
+      "traffic_bytes": 1073741824,
+      "gbs": 858.0818388991981,
+      "buffer_bytes": 1073741824,
+      "traffic_definition": "input reads; reduction intermediates excluded"
+    },
+    {
+      "event_ms": {
+        "median": 1.2031999826431274,
+        "min": 1.2021759748458862,
+        "max": 1.2052479982376099,
+        "p10": 1.2031999826431274,
+        "p90": 1.2042239904403687,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.219981990288943,
+        "min": 1.2194969749543816,
+        "max": 1.2285980046726763,
+        "p10": 1.2196049909107387,
+        "p90": 1.2217729934491217,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 2147483648,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 894536,
+      "minor_faults": 139740,
+      "major_faults": 10,
+      "name": "hbm_write_fill",
+      "traffic_bytes": 1073741824,
+      "gbs": 892.405119256451,
+      "buffer_bytes": 1073741824
+    },
+    {
+      "event_ms": {
+        "median": 2.632704019546509,
+        "min": 2.6306560039520264,
+        "max": 2.6368000507354736,
+        "p10": 2.6316800117492676,
+        "p90": 2.63372802734375,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 2.6496529899304733,
+        "min": 2.6473439938854426,
+        "max": 2.6587750180624425,
+        "p10": 2.6479020103579387,
+        "p90": 2.650285992422141,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 2147483648,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 894536,
+      "minor_faults": 139751,
+      "major_faults": 10,
+      "name": "hbm_copy",
+      "traffic_bytes": 2147483648,
+      "gbs": 815.6950542316984,
+      "buffer_bytes": 1073741824,
+      "traffic_definition": "source read plus destination write"
+    },
+    {
+      "event_ms": {
+        "median": 5.362704038619995,
+        "min": 5.359871864318848,
+        "max": 5.518752098083496,
+        "p10": 5.361420965194702,
+        "p90": 5.372518396377563,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 5.382041999837384,
+        "min": 5.379391019232571,
+        "max": 5.541938997339457,
+        "p10": 5.380356017849408,
+        "p90": 5.398886118200608,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 67108864,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 959432,
+      "minor_faults": 156411,
+      "major_faults": 10,
+      "name": "h2d",
+      "traffic_bytes": 67108864,
+      "gbs": 12.51399732610815,
+      "buffer_bytes": 67108864,
+      "pinned": false
+    },
+    {
+      "event_ms": {
+        "median": 5.829391956329346,
+        "min": 5.798912048339844,
+        "max": 5.90553617477417,
+        "p10": 5.811177539825439,
+        "p90": 5.859231996536255,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 5.846582993399352,
+        "min": 5.814550997456536,
+        "max": 5.921117000980303,
+        "p10": 5.826883096597157,
+        "p90": 5.875257091247477,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 67108864,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 959432,
+      "minor_faults": 156428,
+      "major_faults": 10,
+      "name": "d2h",
+      "traffic_bytes": 67108864,
+      "gbs": 11.512155041682451,
+      "buffer_bytes": 67108864,
+      "pinned": false
+    },
+    {
+      "event_ms": {
+        "median": 5.130928039550781,
+        "min": 5.1287360191345215,
+        "max": 5.150752067565918,
+        "p10": 5.129049587249756,
+        "p90": 5.142393589019775,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 5.148344993358478,
+        "min": 5.144921015016735,
+        "max": 5.204743996728212,
+        "p10": 5.145683002774604,
+        "p90": 5.161480003152974,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 67108864,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 959432,
+      "minor_faults": 172825,
+      "major_faults": 10,
+      "name": "h2d",
+      "traffic_bytes": 67108864,
+      "gbs": 13.079283802599473,
+      "buffer_bytes": 67108864,
+      "pinned": true
+    },
+    {
+      "event_ms": {
+        "median": 4.954912185668945,
+        "min": 4.954048156738281,
+        "max": 4.963103771209717,
+        "p10": 4.954553413391113,
+        "p90": 4.955513763427734,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 4.971282003680244,
+        "min": 4.970312002114952,
+        "max": 4.994743998395279,
+        "p10": 4.970825984491967,
+        "p90": 4.973622021498159,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 67108864,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 959684,
+      "minor_faults": 172838,
+      "major_faults": 10,
+      "name": "d2h",
+      "traffic_bytes": 67108864,
+      "gbs": 13.543905822205781,
+      "buffer_bytes": 67108864,
+      "pinned": true
+    },
+    {
+      "event_ms": {
+        "median": 21.178208351135254,
+        "min": 21.173919677734375,
+        "max": 21.329471588134766,
+        "p10": 21.174499320983887,
+        "p90": 21.23370246887207,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 21.197475492954254,
+        "min": 21.193280001170933,
+        "max": 21.378478995757177,
+        "p10": 21.193899985519238,
+        "p90": 21.253309087478556,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 268435456,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 1218116,
+      "minor_faults": 238387,
+      "major_faults": 10,
+      "name": "h2d",
+      "traffic_bytes": 268435456,
+      "gbs": 12.675078625601046,
+      "buffer_bytes": 268435456,
+      "pinned": false
+    },
+    {
+      "event_ms": {
+        "median": 22.98468780517578,
+        "min": 22.919776916503906,
+        "max": 23.32383918762207,
+        "p10": 22.945653915405273,
+        "p90": 23.104025077819824,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 23.00056497915648,
+        "min": 22.935612010769546,
+        "max": 23.33947000443004,
+        "p10": 22.96275009866804,
+        "p90": 23.120347992517054,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 268435456,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 1218116,
+      "minor_faults": 238399,
+      "major_faults": 10,
+      "name": "d2h",
+      "traffic_bytes": 268435456,
+      "gbs": 11.67888197026338,
+      "buffer_bytes": 268435456,
+      "pinned": false
+    },
+    {
+      "event_ms": {
+        "median": 20.499072074890137,
+        "min": 20.489599227905273,
+        "max": 20.534944534301758,
+        "p10": 20.490393829345702,
+        "p90": 20.515418243408202,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 20.516508506261744,
+        "min": 20.50685801077634,
+        "max": 20.581171003868803,
+        "p10": 20.508143992628902,
+        "p90": 20.53284909343347,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 268435456,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 1218608,
+      "minor_faults": 303945,
+      "major_faults": 10,
+      "name": "h2d",
+      "traffic_bytes": 268435456,
+      "gbs": 13.095005228495868,
+      "buffer_bytes": 268435456,
+      "pinned": true
+    },
+    {
+      "event_ms": {
+        "median": 19.79905605316162,
+        "min": 19.79871940612793,
+        "max": 19.8035831451416,
+        "p10": 19.79881343841553,
+        "p90": 19.80008888244629,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 19.816896005067974,
+        "min": 19.81576599064283,
+        "max": 19.827885989798233,
+        "p10": 19.81579399725888,
+        "p90": 19.819428990012966,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 268435456,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 1218608,
+      "minor_faults": 303958,
+      "major_faults": 10,
+      "name": "d2h",
+      "traffic_bytes": 268435456,
+      "gbs": 13.55799262748866,
+      "buffer_bytes": 268435456,
+      "pinned": true
+    },
+    {
+      "event_ms": {
+        "median": 84.46150207519531,
+        "min": 84.42819213867188,
+        "max": 84.7775650024414,
+        "p10": 84.42926712036133,
+        "p90": 84.54242706298828,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 84.48439701169264,
+        "min": 84.44732599309646,
+        "max": 84.79696098947898,
+        "p10": 84.44848591752816,
+        "p90": 84.56231960153673,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1073741824,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2268848,
+      "minor_faults": 566114,
+      "major_faults": 10,
+      "name": "h2d",
+      "traffic_bytes": 1073741824,
+      "gbs": 12.712795742657494,
+      "buffer_bytes": 1073741824,
+      "pinned": false
+    },
+    {
+      "event_ms": {
+        "median": 91.45555114746094,
+        "min": 91.24249267578125,
+        "max": 93.29325103759766,
+        "p10": 91.28766784667968,
+        "p90": 92.5558349609375,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 91.47146901523229,
+        "min": 91.25829301774502,
+        "max": 93.30973998294212,
+        "p10": 91.30366597673856,
+        "p90": 92.57424219686072,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1073741824,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2268848,
+      "minor_faults": 566125,
+      "major_faults": 10,
+      "name": "d2h",
+      "traffic_bytes": 1073741824,
+      "gbs": 11.740586662352753,
+      "buffer_bytes": 1073741824,
+      "pinned": false
+    },
+    {
+      "event_ms": {
+        "median": 81.92594909667969,
+        "min": 81.87897491455078,
+        "max": 81.9678726196289,
+        "p10": 81.92031326293946,
+        "p90": 81.94338760375976,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 81.95286948466673,
+        "min": 81.90948798437603,
+        "max": 82.01454300433397,
+        "p10": 81.94307589437813,
+        "p90": 81.96671300102025,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1073741824,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2268848,
+      "minor_faults": 828285,
+      "major_faults": 10,
+      "name": "h2d",
+      "traffic_bytes": 1073741824,
+      "gbs": 13.106248213650744,
+      "buffer_bytes": 1073741824,
+      "pinned": true
+    },
+    {
+      "event_ms": {
+        "median": 79.16758346557617,
+        "min": 79.16595458984375,
+        "max": 79.2234878540039,
+        "p10": 79.16689910888672,
+        "p90": 79.17431411743163,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 79.1875850118231,
+        "min": 79.18459997745231,
+        "max": 79.32812700164504,
+        "p10": 79.18577898235526,
+        "p90": 79.20759401458781,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1073741824,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2269216,
+      "minor_faults": 828296,
+      "major_faults": 10,
+      "name": "d2h",
+      "traffic_bytes": 1073741824,
+      "gbs": 13.562897552214496,
+      "buffer_bytes": 1073741824,
+      "pinned": true
+    },
+    {
+      "event_ms": {
+        "median": 22.75327968597412,
+        "min": 22.629375457763672,
+        "max": 56.39372634887695,
+        "p10": 22.63654327392578,
+        "p90": 53.66978492736817,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 22.770904004573822,
+        "min": 22.6464580046013,
+        "max": 56.41268700128421,
+        "p10": 22.654486904502846,
+        "p90": 53.688405122375116,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 536870912,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2532640,
+      "minor_faults": 894176,
+      "major_faults": 10,
+      "name": "pcie_duplex",
+      "traffic_bytes": 536870912,
+      "gbs": 23.59531985760036,
+      "buffer_bytes_per_direction": 268435456,
+      "pinned": true,
+      "traffic_definition": "H2D+D2H aggregate; separate buffers and two streams, both joined before end event",
+      "correctness": true
+    },
+    {
+      "event_ms": {
+        "median": 0.8253440260887146,
+        "min": 0.8191999793052673,
+        "max": 0.8355839848518372,
+        "p10": 0.8202239871025085,
+        "p90": 0.8295423984527588,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.8419889927608892,
+        "min": 0.8351689903065562,
+        "max": 0.8741010096855462,
+        "p10": 0.8371840114705265,
+        "p90": 0.846964999800548,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1040449536,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959778,
+      "major_faults": 11,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 346816512,
+      "gbs": 420.2084234419858,
+      "shape": [
+        21504,
+        5376
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 0.8447999954223633,
+        "min": 0.8427519798278809,
+        "max": 0.8488960266113281,
+        "p10": 0.8437759876251221,
+        "p90": 0.8458240032196045,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.8612805104348809,
+        "min": 0.8596800034865737,
+        "max": 0.9216629841830581,
+        "p10": 0.8604889939306304,
+        "p90": 0.8651769923744723,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1040449536,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959800,
+      "major_faults": 11,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 693633024,
+      "gbs": 821.0618226308271,
+      "shape": [
+        21504,
+        5376
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 1.001471996307373,
+        "min": 0.997376024723053,
+        "max": 1.0076160430908203,
+        "p10": 0.9994239807128906,
+        "p90": 1.0035200119018555,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.0181524994550273,
+        "min": 1.0134869953617454,
+        "max": 1.0290179925505072,
+        "p10": 1.0160048987017944,
+        "p90": 1.020117916050367,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1040449536,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959811,
+      "major_faults": 11,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 693633024,
+      "gbs": 692.6134994863195,
+      "shape": [
+        21504,
+        5376
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 3.4744319915771484,
+        "min": 3.4703359603881836,
+        "max": 3.4795520305633545,
+        "p10": 3.473305583000183,
+        "p90": 3.476582407951355,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 3.49144299980253,
+        "min": 3.487913025310263,
+        "max": 3.5020840005017817,
+        "p10": 3.490191895980388,
+        "p90": 3.4947939246194437,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1040578560,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959833,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 2774532096,
+      "gbs": 798.5570311136114,
+      "shape": [
+        21504,
+        5376
+      ],
+      "role": "weight",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.08806400001049042,
+        "min": 0.08601599931716919,
+        "max": 0.09011200070381165,
+        "p10": 0.08693759962916374,
+        "p90": 0.09011200070381165,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.10302499867975712,
+        "min": 0.1007450046017766,
+        "max": 0.11128501500934362,
+        "p10": 0.10162188846152276,
+        "p90": 0.10538999631535262,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959857,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 33030144,
+      "gbs": 375.0697673971811,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.08908800035715103,
+        "min": 0.08806400001049042,
+        "max": 0.09318400174379349,
+        "p10": 0.08908800035715103,
+        "p90": 0.09011200070381165,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.10470500274095684,
+        "min": 0.1038439804688096,
+        "max": 0.1152150216512382,
+        "p10": 0.10413288837298751,
+        "p90": 0.10627299488987774,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959868,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 66060288,
+      "gbs": 741.5172384065906,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.10547199845314026,
+        "min": 0.10342399775981903,
+        "max": 0.10751999914646149,
+        "p10": 0.10444799810647964,
+        "p90": 0.10649599879980087,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.12098050501663238,
+        "min": 0.11900498066097498,
+        "max": 0.12861602590419352,
+        "p10": 0.11951809283345938,
+        "p90": 0.12249799037817866,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959879,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 66060288,
+      "gbs": 626.3301062731799,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.3481599986553192,
+        "min": 0.347135990858078,
+        "max": 0.35123199224472046,
+        "p10": 0.347135990858078,
+        "p90": 0.35020801424980164,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.3641619987320155,
+        "min": 0.36273698788136244,
+        "max": 0.37324699223972857,
+        "p10": 0.3630329912994057,
+        "p90": 0.3659280017018318,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99141632,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959889,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 264241152,
+      "gbs": 758.9647088136641,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "input",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.32051199674606323,
+        "min": 0.3164159953594208,
+        "max": 0.3235839903354645,
+        "p10": 0.317440003156662,
+        "p90": 0.32256001234054565,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.3358510002726689,
+        "min": 0.33219598117284477,
+        "max": 0.3439769789110869,
+        "p10": 0.33339701767545193,
+        "p90": 0.33826499711722136,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 396361728,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959899,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 132120576,
+      "gbs": 412.21725658112297,
+      "shape": [
+        2048,
+        21504
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.32870399951934814,
+        "min": 0.3266560137271881,
+        "max": 0.3317759931087494,
+        "p10": 0.32767999172210693,
+        "p90": 0.32972800731658936,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.3438214916968718,
+        "min": 0.34254600177519023,
+        "max": 0.35357699380256236,
+        "p10": 0.34319600090384483,
+        "p90": 0.3458060120465234,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 396361728,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959910,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 264241152,
+      "gbs": 803.8878516427856,
+      "shape": [
+        2048,
+        21504
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.38860800862312317,
+        "min": 0.3850240111351013,
+        "max": 0.39321601390838623,
+        "p10": 0.38604798913002014,
+        "p90": 0.3902463912963867,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.40423400059808046,
+        "min": 0.400368997361511,
+        "max": 0.4151600005570799,
+        "p10": 0.40182008233387023,
+        "p90": 0.4063340078573674,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 396361728,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959924,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 264241152,
+      "gbs": 679.9683643582969,
+      "shape": [
+        2048,
+        21504
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 1.334272027015686,
+        "min": 1.3322240114212036,
+        "max": 1.3363200426101685,
+        "p10": 1.3322240114212036,
+        "p90": 1.3343744277954102,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.3503030058927834,
+        "min": 1.3489429838955402,
+        "max": 1.358523004455492,
+        "p10": 1.3493369886418805,
+        "p90": 1.3515768892830238,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 396541952,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959935,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 1056964608,
+      "gbs": 792.1657552576227,
+      "shape": [
+        2048,
+        21504
+      ],
+      "role": "output",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.2815999984741211,
+        "min": 0.27750399708747864,
+        "max": 0.28672000765800476,
+        "p10": 0.27955201268196106,
+        "p90": 0.28477439284324646,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.2976340183522552,
+        "min": 0.2933229843620211,
+        "max": 0.3175349847879261,
+        "p10": 0.2945390122476965,
+        "p90": 0.30054998642299324,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 346816512,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959947,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 115605504,
+      "gbs": 410.53091131541356,
+      "shape": [
+        5376,
+        7168
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 0.2887679934501648,
+        "min": 0.2877439856529236,
+        "max": 0.2908160090446472,
+        "p10": 0.2877439856529236,
+        "p90": 0.2887679934501648,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.3038294962607324,
+        "min": 0.3027039929293096,
+        "max": 0.3121439949609339,
+        "p10": 0.30296097975224257,
+        "p90": 0.30544699111487716,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 346816512,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959960,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 231211008,
+      "gbs": 800.6808692248717,
+      "shape": [
+        5376,
+        7168
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 0.3409920036792755,
+        "min": 0.33792001008987427,
+        "max": 0.3491840064525604,
+        "p10": 0.3389439880847931,
+        "p90": 0.34406399726867676,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.356596487108618,
+        "min": 0.35325600765645504,
+        "max": 0.37069799145683646,
+        "p10": 0.35454999888315797,
+        "p90": 0.3598790121031925,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 346816512,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959971,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 231211008,
+      "gbs": 678.0540467379069,
+      "shape": [
+        5376,
+        7168
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 1.1694079637527466,
+        "min": 1.1683839559555054,
+        "max": 1.1745280027389526,
+        "p10": 1.1694079637527466,
+        "p90": 1.171455979347229,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.1861799866892397,
+        "min": 1.1850650189444423,
+        "max": 1.1973259970545769,
+        "p10": 1.1853130185045302,
+        "p90": 1.187450106954202,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 346895360,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959982,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 924844032,
+      "gbs": 790.8651733754946,
+      "shape": [
+        5376,
+        7168
+      ],
+      "role": "weight",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.11366400122642517,
+        "min": 0.11059200018644333,
+        "max": 0.11673600226640701,
+        "p10": 0.11161600053310394,
+        "p90": 0.11479040160775185,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.12868098565377295,
+        "min": 0.12595599400810897,
+        "max": 0.13812602264806628,
+        "p10": 0.12696398771367967,
+        "p90": 0.13003001222386956,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 132120576,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 959994,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 44040192,
+      "gbs": 387.45945527880394,
+      "shape": [
+        2048,
+        7168
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.11673600226640701,
+        "min": 0.1157120019197464,
+        "max": 0.11980800330638885,
+        "p10": 0.1157120019197464,
+        "p90": 0.11673600226640701,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.13172101171221584,
+        "min": 0.1306160120293498,
+        "max": 0.14121699496172369,
+        "p10": 0.13117299822624773,
+        "p90": 0.13411299441941082,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 132120576,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960006,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 88080384,
+      "gbs": 754.5263011404905,
+      "shape": [
+        2048,
+        7168
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.1372160017490387,
+        "min": 0.13414399325847626,
+        "max": 0.13926400244235992,
+        "p10": 0.13516800105571747,
+        "p90": 0.1382399946451187,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.1521769881946966,
+        "min": 0.14925698633305728,
+        "max": 0.16124799731187522,
+        "p10": 0.1506430096924305,
+        "p90": 0.15366000006906688,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 132120576,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960016,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 88080384,
+      "gbs": 641.9104395790127,
+      "shape": [
+        2048,
+        7168
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.45772799849510193,
+        "min": 0.4556800127029419,
+        "max": 0.45875200629234314,
+        "p10": 0.4567039906978607,
+        "p90": 0.45875200629234314,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.4735770053230226,
+        "min": 0.472262006951496,
+        "max": 0.4808229859918356,
+        "p10": 0.4723579972051084,
+        "p90": 0.4751789878355339,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 132186112,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960029,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 352321536,
+      "gbs": 769.7181233360146,
+      "shape": [
+        2048,
+        7168
+      ],
+      "role": "input",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.08806400001049042,
+        "min": 0.08601599931716919,
+        "max": 0.09011200070381165,
+        "p10": 0.08601599931716919,
+        "p90": 0.08908800035715103,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.10320500587113202,
+        "min": 0.10118400678038597,
+        "max": 0.11126499157398939,
+        "p10": 0.10186608415096998,
+        "p90": 0.10470898705534637,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960042,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 33030144,
+      "gbs": 375.0697673971811,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.09011200070381165,
+        "min": 0.08806400001049042,
+        "max": 0.09216000139713287,
+        "p10": 0.08908800035715103,
+        "p90": 0.09021440073847771,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.10468001710250974,
+        "min": 0.10428499081172049,
+        "max": 0.11396600166335702,
+        "p10": 0.10435999720357358,
+        "p90": 0.10636397928465158,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960053,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 66060288,
+      "gbs": 733.0909033651687,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.10547199845314026,
+        "min": 0.10444799810647964,
+        "max": 0.11264000087976456,
+        "p10": 0.10444799810647964,
+        "p90": 0.10649599879980087,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.12052599049638957,
+        "min": 0.11876600910909474,
+        "max": 0.12858599075116217,
+        "p10": 0.11963798897340894,
+        "p90": 0.12150808761361986,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960065,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 66060288,
+      "gbs": 626.3301062731799,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.3481599986553192,
+        "min": 0.347135990858078,
+        "max": 0.35020801424980164,
+        "p10": 0.3480575978755951,
+        "p90": 0.35020801424980164,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.3647169942269102,
+        "min": 0.3629369894042611,
+        "max": 0.372458016499877,
+        "p10": 0.3632960026152432,
+        "p90": 0.36627199151553214,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99141632,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960076,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 264241152,
+      "gbs": 758.9647088136641,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "output",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 1.0977280139923096,
+        "min": 1.0936319828033447,
+        "max": 1.1059199571609497,
+        "p10": 1.094655990600586,
+        "p90": 1.1010048389434814,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.1138169938931242,
+        "min": 1.1100420088041574,
+        "max": 1.1222629982512444,
+        "p10": 1.1114389839349315,
+        "p90": 1.1189700046088547,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1387266048,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960089,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 462422016,
+      "gbs": 421.25372597372706,
+      "shape": [
+        28672,
+        5376
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 1.1223039627075195,
+        "min": 1.1212799549102783,
+        "max": 1.1253759860992432,
+        "p10": 1.1222015619277954,
+        "p90": 1.1234303712844849,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.1386630067136139,
+        "min": 1.1376930051483214,
+        "max": 1.1486639850772917,
+        "p10": 1.1378440161934122,
+        "p90": 1.1394549917895347,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1387266048,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960100,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 924844032,
+      "gbs": 824.0584215428108,
+      "shape": [
+        28672,
+        5376
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 1.3312000036239624,
+        "min": 1.3260799646377563,
+        "max": 1.3363200426101685,
+        "p10": 1.3281279802322388,
+        "p90": 1.3343744277954102,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.347772980807349,
+        "min": 1.342383009614423,
+        "max": 1.3568239810410887,
+        "p10": 1.3445119868265465,
+        "p90": 1.3499580061761662,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1387266048,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960111,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 924844032,
+      "gbs": 694.744613493293,
+      "shape": [
+        28672,
+        5376
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 4.625408172607422,
+        "min": 4.622335910797119,
+        "max": 4.633600234985352,
+        "p10": 4.623257732391357,
+        "p90": 4.626636743545532,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 4.643102001864463,
+        "min": 4.6393969969358295,
+        "max": 4.668977984692901,
+        "p10": 4.641628023819067,
+        "p90": 4.645086996606551,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 1387423744,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960122,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 3699376128,
+      "gbs": 799.7945240613433,
+      "shape": [
+        28672,
+        5376
+      ],
+      "role": "weight",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.08755199983716011,
+        "min": 0.08499199897050858,
+        "max": 0.09113600105047226,
+        "p10": 0.08601599931716919,
+        "p90": 0.08908800035715103,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.10277000546921045,
+        "min": 0.10058502084575593,
+        "max": 0.11303499923087656,
+        "p10": 0.10141989914700389,
+        "p90": 0.10414600546937436,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960132,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 33030144,
+      "gbs": 377.2631585964169,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.08908800035715103,
+        "min": 0.08908800035715103,
+        "max": 0.09216000139713287,
+        "p10": 0.08908800035715103,
+        "p90": 0.09011200070381165,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.10493501031305641,
+        "min": 0.10406499495729804,
+        "max": 0.11487500160001218,
+        "p10": 0.10420501348562539,
+        "p90": 0.1066450058715418,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960142,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 66060288,
+      "gbs": 741.5172384065906,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.10547199845314026,
+        "min": 0.10342399775981903,
+        "max": 0.10751999914646149,
+        "p10": 0.10444799810647964,
+        "p90": 0.10649599879980087,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.12069600052200258,
+        "min": 0.11894601630046964,
+        "max": 0.12771598994731903,
+        "p10": 0.11921500554308295,
+        "p90": 0.12214812450110912,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960154,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 66060288,
+      "gbs": 626.3301062731799,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.3481599986553192,
+        "min": 0.347135990858078,
+        "max": 0.35123199224472046,
+        "p10": 0.347135990858078,
+        "p90": 0.34928640723228455,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.3646969998953864,
+        "min": 0.362707010935992,
+        "max": 0.37291698390617967,
+        "p10": 0.3634110005805269,
+        "p90": 0.3660360031062737,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99141632,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960166,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 264241152,
+      "gbs": 758.9647088136641,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "input",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.42393600940704346,
+        "min": 0.419840008020401,
+        "max": 0.4270080029964447,
+        "p10": 0.4208639860153198,
+        "p90": 0.4259839951992035,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.4398754972498864,
+        "min": 0.4353300028014928,
+        "max": 0.4491010040510446,
+        "p10": 0.43724811112042516,
+        "p90": 0.4418980155605823,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 528482304,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960176,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 176160768,
+      "gbs": 415.53622266340363,
+      "shape": [
+        2048,
+        28672
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.4341759979724884,
+        "min": 0.4331519901752472,
+        "max": 0.43724799156188965,
+        "p10": 0.4340735971927643,
+        "p90": 0.43530240654945374,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.44979598897043616,
+        "min": 0.44863097718916833,
+        "max": 0.5000439996365458,
+        "p10": 0.4488889768254012,
+        "p90": 0.45163100585341454,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 528482304,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960187,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 352321536,
+      "gbs": 811.4717019026116,
+      "shape": [
+        2048,
+        28672
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.5140479803085327,
+        "min": 0.5099520087242126,
+        "max": 0.5222399830818176,
+        "p10": 0.5120000243186951,
+        "p90": 0.5161983966827393,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.5303950019879267,
+        "min": 0.5255150026641786,
+        "max": 0.5381149821914732,
+        "p10": 0.5279739882098511,
+        "p90": 0.5336600006558001,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 528482304,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960197,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 352321536,
+      "gbs": 685.3864804381409,
+      "shape": [
+        2048,
+        28672
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 1.7715200185775757,
+        "min": 1.7704960107803345,
+        "max": 1.7776639461517334,
+        "p10": 1.7704960107803345,
+        "p90": 1.772646427154541,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.7876230122055858,
+        "min": 1.786443986929953,
+        "max": 1.7950139881577343,
+        "p10": 1.78670090099331,
+        "p90": 1.7908810841618106,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 528719872,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960207,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 1409286144,
+      "gbs": 795.5236910794677,
+      "shape": [
+        2048,
+        28672
+      ],
+      "role": "output",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.5560320019721985,
+        "min": 0.5519359707832336,
+        "max": 0.5836799740791321,
+        "p10": 0.5539839863777161,
+        "p90": 0.5603327751159668,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.5721720081055537,
+        "min": 0.5685469950549304,
+        "max": 0.640739977825433,
+        "p10": 0.5694469989975914,
+        "p90": 0.5802909901831299,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 693633024,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960218,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 231211008,
+      "gbs": 415.82320294499976,
+      "shape": [
+        5376,
+        14336
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 0.567296028137207,
+        "min": 0.5652480125427246,
+        "max": 0.5693439841270447,
+        "p10": 0.5662720203399658,
+        "p90": 0.567296028137207,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.582977503654547,
+        "min": 0.5816270131617785,
+        "max": 0.5928580067120492,
+        "p10": 0.5818480014568195,
+        "p90": 0.5840399826411158,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 693633024,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960228,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 462422016,
+      "gbs": 815.1335335775663,
+      "shape": [
+        5376,
+        14336
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 0.6717439889907837,
+        "min": 0.6686720252037048,
+        "max": 0.6748160123825073,
+        "p10": 0.6695935785770416,
+        "p90": 0.6737920045852661,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.6879970023874193,
+        "min": 0.6843720038887113,
+        "max": 0.6952030234970152,
+        "p10": 0.6855690066004172,
+        "p90": 0.6903540139319375,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 693633024,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960238,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 462422016,
+      "gbs": 688.3902551844708,
+      "shape": [
+        5376,
+        14336
+      ],
+      "role": "weight"
+    },
+    {
+      "event_ms": {
+        "median": 2.3193600177764893,
+        "min": 2.317312002182007,
+        "max": 2.3244800567626953,
+        "p10": 2.317312002182007,
+        "p90": 2.3194624185562134,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 2.3361140047200024,
+        "min": 2.3341590131167322,
+        "max": 2.349649992538616,
+        "p10": 2.3348839953541756,
+        "p90": 2.337624895153567,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 693769216,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960249,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 1849688064,
+      "gbs": 797.4993316359951,
+      "shape": [
+        5376,
+        14336
+      ],
+      "role": "weight",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.2170879989862442,
+        "min": 0.21401600539684296,
+        "max": 0.22015999257564545,
+        "p10": 0.21503999829292297,
+        "p90": 0.21821440607309342,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.23285549832507968,
+        "min": 0.22953099687583745,
+        "max": 0.24108201614581048,
+        "p10": 0.2306840819073841,
+        "p90": 0.2351260103750974,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 264241152,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960261,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 88080384,
+      "gbs": 405.7358509513058,
+      "shape": [
+        2048,
+        14336
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.22220799326896667,
+        "min": 0.22118400037288666,
+        "max": 0.22630399465560913,
+        "p10": 0.22118400037288666,
+        "p90": 0.22323200106620789,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.23813098960090429,
+        "min": 0.23700098972767591,
+        "max": 0.24775101337581873,
+        "p10": 0.2372819813899696,
+        "p90": 0.23918299411889166,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 264241152,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960273,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 176160768,
+      "gbs": 792.7742175627776,
+      "shape": [
+        2048,
+        14336
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.26265600323677063,
+        "min": 0.26009601354599,
+        "max": 0.2662400007247925,
+        "p10": 0.26009601354599,
+        "p90": 0.26521599292755127,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.2788230049191043,
+        "min": 0.2762829826679081,
+        "max": 0.2918739919550717,
+        "p10": 0.2766799967503175,
+        "p90": 0.28164301184006035,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 264241152,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960284,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 176160768,
+      "gbs": 670.6900502144637,
+      "shape": [
+        2048,
+        14336
+      ],
+      "role": "input"
+    },
+    {
+      "event_ms": {
+        "median": 0.894976019859314,
+        "min": 0.8939520120620728,
+        "max": 0.8970239758491516,
+        "p10": 0.8939520120620728,
+        "p90": 0.8961024224758148,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.9118774905800819,
+        "min": 0.9105030039791018,
+        "max": 0.9197730105370283,
+        "p10": 0.9108971105888486,
+        "p90": 0.9129989892244339,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 264364032,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960295,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 704643072,
+      "gbs": 787.331790309607,
+      "shape": [
+        2048,
+        14336
+      ],
+      "role": "input",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    },
+    {
+      "event_ms": {
+        "median": 0.08806400001049042,
+        "min": 0.08499199897050858,
+        "max": 0.09523200243711472,
+        "p10": 0.08601599931716919,
+        "p90": 0.0891904003918171,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.10380400635767728,
+        "min": 0.10137501521967351,
+        "max": 0.11092500062659383,
+        "p10": 0.1015970017760992,
+        "p90": 0.1061890070559457,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960306,
+      "major_faults": 12,
+      "name": "int8_to_fp16",
+      "traffic_bytes": 33030144,
+      "gbs": 375.0697673971811,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.09011200070381165,
+        "min": 0.08908800035715103,
+        "max": 0.09625600278377533,
+        "p10": 0.08908800035715103,
+        "p90": 0.09113600105047226,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.10567951539997011,
+        "min": 0.10467498213984072,
+        "max": 0.11464502313174307,
+        "p10": 0.10490088898222893,
+        "p90": 0.10721100843511522,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960317,
+      "major_faults": 12,
+      "name": "fp32_to_bf16",
+      "traffic_bytes": 66060288,
+      "gbs": 733.0909033651687,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.10649599879980087,
+        "min": 0.10444799810647964,
+        "max": 0.10751999914646149,
+        "p10": 0.10444799810647964,
+        "p90": 0.10659839883446694,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.12166050146333873,
+        "min": 0.11995597742497921,
+        "max": 0.12816599337384105,
+        "p10": 0.12054991093464196,
+        "p90": 0.12363599962554872,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99090432,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960326,
+      "major_faults": 12,
+      "name": "bf16_to_fp32",
+      "traffic_bytes": 66060288,
+      "gbs": 620.3076992984971,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "output"
+    },
+    {
+      "event_ms": {
+        "median": 0.3491840064525604,
+        "min": 0.347135990858078,
+        "max": 0.35123199224472046,
+        "p10": 0.3481599986553192,
+        "p90": 0.35020801424980164,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.36514199746306986,
+        "min": 0.3637970075942576,
+        "max": 0.3729570016730577,
+        "p10": 0.36419398384168744,
+        "p90": 0.36634100251831114,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 99141632,
+      "peak_reserved_bytes": 2686451712,
+      "host_rss_max_kib": 2791108,
+      "minor_faults": 960337,
+      "major_faults": 12,
+      "name": "row_column_scale_bias_unfused",
+      "traffic_bytes": 264241152,
+      "gbs": 756.7389889487947,
+      "shape": [
+        2048,
+        5376
+      ],
+      "role": "output",
+      "traffic_definition": "three FP32 read/write passes, scales/bias cache traffic excluded",
+      "correctness": {
+        "conversion_ones": true,
+        "scale_bias_exact": true
+      }
+    }
+  ],
+  "gpu_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 4044 MiB, 95 %, 62, 60.66 W, 1380 MHz, 877 MHz, Enabled"
+}

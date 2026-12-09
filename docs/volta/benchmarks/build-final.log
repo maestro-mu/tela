@@ -1,0 +1,6 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN40_GLOBAL__N__b379e102_8_probe_cu_84572d6412shared_probeEPii' for 'sm_70'
+ptxas info    : Function properties for _ZN40_GLOBAL__N__b379e102_8_probe_cu_84572d6412shared_probeEPii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 8 registers, used 1 barriers, 364 bytes cmem[0]
+ptxas info    : Compile time = 1.984 ms

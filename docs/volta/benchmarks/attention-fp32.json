@@ -1,0 +1,167 @@
+{
+  "environment": {
+    "utc": "2026-12-09T18:10:43.096613+00:00",
+    "tela_sha": "c8dc9680558a89e22b56c7f571126ab09a4942d1",
+    "torch": "2.10.0+cu126",
+    "torch_git": "449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",
+    "torch_cuda": "12.6",
+    "gpu": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1092 MiB, 0 %, 63, 49.85 W, 1350 MHz, 877 MHz, Enabled",
+    "device": "_CudaDeviceProperties(name='Tesla V100-PCIE-32GB', major=7, minor=0, total_memory=32494MB, multi_processor_count=80, uuid=f9f671dc-0e33-eb48-8ac2-e0152b3106ae, pci_bus_id=129, pci_device_id=0, pci_domain_id=0, L2_cache_size=6MB)",
+    "script_sha256": {
+      "attention.py": "6a0ee8b79f65b72e567f22a112b15dc52977ed691d4dd13ba7cd182a88abd78e",
+      "build.sh": "80c7ac0b16e82ef0e2a0e28fbfe21ab221aa00d0fe4bede21456a022be8e33e4",
+      "collect_comfy.py": "464dd4da5dd7ac82b6919058ec5561bc4cf394a585c7ca64325cb8a717b555e3",
+      "comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+      "comfy_metrics/__init__.py": "e2bc17be4586c9701ea200135f651c6ccfc3ed7b98d2abd176e54343f6a79ef2",
+      "common.py": "038ebcde31db389ee05c5dbfa0913fa92293158f18e3f5b6f593a4f8eb567a38",
+      "component_attention.py": "4bb363705f0e3d47ef49d53847b248303f9f04eb7b27c44d52d1142cd3a88b08",
+      "gemm.py": "93d5ab3acec559d628343ea0f4da09621d3a695c4c5e3ed7a9074f9142e086e2",
+      "memory.py": "3ed3ca0cf0d93d474c7357529d29c898939132642c2eb585b4a46ff06a99ecd5",
+      "native.py": "2e11388a635e80afd91faf2040625eaf03859be0f72ac4a6d8a06e965c4bd771",
+      "probe.cu": "21bc69e890ee00056fbaa6d87976da484d89051b2bfeef4e92eb39927b746df6",
+      "run_native.sh": "d7ffffe70e93be84b5f5f069012db19b64c88b52d320efd771b6523e8e4e7b3b",
+      "sanitize.sh": "1ea3ba16f98285e9d17bce59d245e4da753370895e3ac56efb763306d98b0032",
+      "start_comfy.sh": "e17d2b04a7fb64e47a712f5bc874996414c711d9444f357a5ed15e01483b5838"
+    }
+  },
+  "tolerance": {
+    "relative_l2": 0.002,
+    "max_abs": 0.003
+  },
+  "oracle": [
+    {
+      "q": 17,
+      "k": 31,
+      "causal": false,
+      "mask": "none",
+      "error": {
+        "finite": true,
+        "max_abs": 0.0003798139574624493,
+        "relative_l2": 0.00024616898323171155
+      },
+      "passed": true,
+      "dtype": "torch.float16"
+    },
+    {
+      "q": 129,
+      "k": 131,
+      "causal": false,
+      "mask": "padding",
+      "error": {
+        "finite": true,
+        "max_abs": 0.00025069640443775576,
+        "relative_l2": 0.00026725302602044595
+      },
+      "passed": true,
+      "dtype": "torch.float16"
+    },
+    {
+      "q": 17,
+      "k": 31,
+      "causal": true,
+      "mask": "none",
+      "error": {
+        "finite": true,
+        "max_abs": 0.0006731542975684235,
+        "relative_l2": 0.00020789594818926667
+      },
+      "passed": true,
+      "dtype": "torch.float16"
+    },
+    {
+      "q": 17,
+      "k": 31,
+      "causal": false,
+      "mask": "all_masked",
+      "error": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "passed": true,
+      "dtype": "torch.float16"
+    }
+  ],
+  "results": [
+    {
+      "event_ms": {
+        "median": 2945.893310546875,
+        "min": 2943.63427734375,
+        "max": 2969.067138671875,
+        "p10": 2944.46796875,
+        "p90": 2960.438330078125,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 2945.9358540188987,
+        "min": 2943.69870700757,
+        "max": 2969.117147003999,
+        "p10": 2944.5247846015263,
+        "p90": 2960.4863002023194,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 3541197312,
+      "peak_reserved_bytes": 5375000576,
+      "host_rss_max_kib": 1138904,
+      "minor_faults": 187841,
+      "major_faults": 0,
+      "length": 30801,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 9.233590438080862,
+      "peak_fraction": 0.659542174148633,
+      "error": {
+        "finite": true,
+        "max_abs": 2.4805649031373056e-07,
+        "relative_l2": 3.19235564707742e-06
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f32_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 3083.798828125,
+          "min": 3080.94189453125,
+          "max": 3085.9248046875,
+          "p10": 3081.10009765625,
+          "p90": 3085.5404296875,
+          "count": 5
+        },
+        "wall_ms": {
+          "median": 3083.8553460198455,
+          "min": 3080.9955520089716,
+          "max": 3085.9770360111725,
+          "p10": 3081.1623892048374,
+          "p90": 3085.595707601169,
+          "count": 5
+        },
+        "warmup": 3,
+        "peak_allocated_bytes": 6190404096,
+        "peak_reserved_bytes": 6259998720,
+        "host_rss_max_kib": 1143128,
+        "minor_faults": 188888,
+        "major_faults": 0,
+        "error": {
+          "finite": true,
+          "max_abs": 2.4805649031373056e-07,
+          "relative_l2": 3.19235564707742e-06
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward",
+          "fmha_cutlassF_f32_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+        ]
+      },
+      "qkv_bytes": 2649378816,
+      "dtype": "torch.float32 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 14,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 7450 MiB, 100 %, 75, 66.32 W, 1230 MHz, 877 MHz, Enabled"
+    }
+  ]
+}

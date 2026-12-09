@@ -1,0 +1,603 @@
+{
+  "environment": {
+    "utc": "2026-12-09T18:11:47.748785+00:00",
+    "tela_sha": "c8dc9680558a89e22b56c7f571126ab09a4942d1",
+    "torch": "2.10.0+cu126",
+    "torch_git": "449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",
+    "torch_cuda": "12.6",
+    "gpu": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1514 MiB, 0 %, 65, 49.58 W, 1327 MHz, 877 MHz, Enabled",
+    "device": "_CudaDeviceProperties(name='Tesla V100-PCIE-32GB', major=7, minor=0, total_memory=32494MB, multi_processor_count=80, uuid=f9f671dc-0e33-eb48-8ac2-e0152b3106ae, pci_bus_id=129, pci_device_id=0, pci_domain_id=0, L2_cache_size=6MB)",
+    "script_sha256": {
+      "attention.py": "6a0ee8b79f65b72e567f22a112b15dc52977ed691d4dd13ba7cd182a88abd78e",
+      "build.sh": "80c7ac0b16e82ef0e2a0e28fbfe21ab221aa00d0fe4bede21456a022be8e33e4",
+      "collect_comfy.py": "464dd4da5dd7ac82b6919058ec5561bc4cf394a585c7ca64325cb8a717b555e3",
+      "comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+      "comfy_metrics/__init__.py": "e2bc17be4586c9701ea200135f651c6ccfc3ed7b98d2abd176e54343f6a79ef2",
+      "common.py": "038ebcde31db389ee05c5dbfa0913fa92293158f18e3f5b6f593a4f8eb567a38",
+      "component_attention.py": "4bb363705f0e3d47ef49d53847b248303f9f04eb7b27c44d52d1142cd3a88b08",
+      "gemm.py": "93d5ab3acec559d628343ea0f4da09621d3a695c4c5e3ed7a9074f9142e086e2",
+      "memory.py": "3ed3ca0cf0d93d474c7357529d29c898939132642c2eb585b4a46ff06a99ecd5",
+      "native.py": "2e11388a635e80afd91faf2040625eaf03859be0f72ac4a6d8a06e965c4bd771",
+      "probe.cu": "21bc69e890ee00056fbaa6d87976da484d89051b2bfeef4e92eb39927b746df6",
+      "run_native.sh": "d7ffffe70e93be84b5f5f069012db19b64c88b52d320efd771b6523e8e4e7b3b",
+      "sanitize.sh": "1ea3ba16f98285e9d17bce59d245e4da753370895e3ac56efb763306d98b0032",
+      "start_comfy.sh": "e17d2b04a7fb64e47a712f5bc874996414c711d9444f357a5ed15e01483b5838"
+    }
+  },
+  "library_sha256": "c9a769dd75f65ad196405ff17bb3216822b2b5228493fe2c5e891c85395bbd41",
+  "foundation": {
+    "vmm": 1,
+    "smem_default_bytes": 49152,
+    "smem_optin_bytes": 98304,
+    "vmm_granularity_bytes": 2097152,
+    "cublaslt_version": 120902,
+    "runtime_version": 12090,
+    "compiled_cudart_version": 12090,
+    "driver_api_version": 13000
+  },
+  "tolerance": {
+    "random_fp16_max_abs": 0.003,
+    "random_fp16_relative_l2": 0.002,
+    "int8_max_abs": 64,
+    "int8_relative_l2": 2e-06,
+    "compatibility_bit_exact": "separate stricter gate; probe tolerance does not establish code-dot compatibility"
+  },
+  "layout": "X row-major MxK, W row-major NxK, C row-major MxN; transA=N transB=T; FP16 X/W FP32 accumulate/output; beta=0",
+  "workspace_bytes": 33554432,
+  "oracle": [
+    {
+      "m": 17,
+      "n": 31,
+      "k": 127,
+      "kind": "random_codes",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 127,
+      "kind": "extreme",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 127,
+      "kind": "zero",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 127,
+      "kind": "cancellation",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 1024,
+      "kind": "random_codes",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 1024,
+      "kind": "extreme",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 1024,
+      "kind": "zero",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 1024,
+      "kind": "cancellation",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 5376,
+      "kind": "random_codes",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 5376,
+      "kind": "extreme",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 64.0,
+        "relative_l2": 7.380967142886667e-07
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 5376,
+      "kind": "zero",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 5376,
+      "kind": "cancellation",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 7168,
+      "kind": "random_codes",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 7168,
+      "kind": "extreme",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 112.0,
+        "relative_l2": 9.687519375038749e-07
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": false
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 7168,
+      "kind": "zero",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 7168,
+      "kind": "cancellation",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 14336,
+      "kind": "random_codes",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 14336,
+      "kind": "extreme",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 224.0,
+        "relative_l2": 9.687519375038749e-07
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": false
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 14336,
+      "kind": "zero",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 14336,
+      "kind": "cancellation",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    }
+  ],
+  "results": [
+    {
+      "event_ms": {
+        "median": 15.05843210220337,
+        "min": 14.095359802246094,
+        "max": 15.643648147583008,
+        "p10": 14.331801986694336,
+        "p90": 15.179570865631103,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 15.085630002431571,
+        "min": 14.137149002635852,
+        "max": 15.672584006097168,
+        "p10": 14.357965090312064,
+        "p90": 15.20580128999427,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 33570304,
+      "peak_reserved_bytes": 58720256,
+      "host_rss_max_kib": 2002696,
+      "minor_faults": 428995,
+      "major_faults": 3,
+      "m": 17,
+      "n": 31,
+      "k": 128,
+      "chunk_rows": 17,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(17, 128)": 24
+      },
+      "tflops": 8.959232879249062e-06,
+      "peak_fraction": 7.999315070758092e-08,
+      "error": {
+        "finite": true,
+        "max_abs": 6.654590833932161e-08,
+        "relative_l2": 2.7222580746358397e-07
+      },
+      "passed": true,
+      "kernels": [],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 6.654590833932161e-08,
+          "relative_l2": 2.7222580746358397e-07
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1562 MiB, 8 %, 61, 50.44 W, 1380 MHz, 877 MHz, Enabled",
+      "matrix": "smoke"
+    }
+  ]
+}

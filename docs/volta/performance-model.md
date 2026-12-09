@@ -2,6 +2,8 @@
 
 作成日: **2026-12-09 JST**。解析対象: **`58278c2`**（完全SHAは[入力JSON](../../scripts/volta/example-input.json)）。推論ソースはPhase 1の基準 `32bdd249` と同じ。依頼範囲は[作業依頼書](phase-1.5-task.md)を参照。
 
+**現在の判断**は末尾の[Phase 2A更新](#phase-2a実測による更新2026-12-10-jst)と[実測報告](phase-2a-report.md)を参照。以下のPhase 1.5入力・結果は履歴として保持する。
+
 ## 判断
 
 **Phase 2Aの測定まで進めることを推奨する。Phase 2B以降の全面実装へ進む判断は保留する。** 日常条件の初期互換案は約442〜1888秒、標準仮定で約799秒。最適化案の標準仮定も約658秒で、500〜600秒の達成はまだ保証できない。楽観仮定なら目標に入る余地がある。
@@ -357,3 +359,84 @@ NaN/Infinity、bool-as-number、負値/0 rate、非整数寸法、未知field、
 ## 更新履歴
 
 - 2026-12-09: Phase 1.5初版。source・公開metadata・環境情報を再確認。既存ログの同条件baselineは欠測。机上モデルと3シナリオ、Phase 2A測定仕様を追加。新規render/microbenchmark、推論ソース・build設定・driver/Toolkit/モデル変更は行っていない。
+
+## Phase 2A実測による更新（2026-12-10 JST）
+
+
+**条件付きGo。** ComfyUIはEros141 frameで1569.344秒、158で1939.469秒（server時刻、各1回）。同条件telaは未実装のため、以下は実測kernelで校正したコスト推定であり、品質同等の実測speedupではない。標準H3/Euler/text512とEros/LCM/text91を別系列にした。
+
+### 更新履歴と再現性
+
+| 更新 | 日常141 初期/最適化・標準 s | 変更 |
+|---|---:|---|
+| Phase 1.5 | 798.6 / 658.5 | 未測定仮定、Comfy1200秒は仮予算 |
+| 01 | 819.4 / 674.5 | 最初のL31222 packed時間から代表効率へ暫定校正 |
+| 02 | 819.4 / 674.5 | shape別へ。158は982.3秒、high4288.7秒に変更 |
+| 03 | — | 有効なComfy141 baseline1569.344秒。2倍の予算784.672秒を確定 |
+| 04（raw上限参考） | 742.8 / 614.2 | raw GEMMとHBM/PCIe。Eros141系列は692.7 / 567.1秒 |
+| 05（raw上限参考） | 695.9 / 544.3 | 別pass変換/epilogue、Comfy非DiTをproxy校正。Eros141は656.0 / 507.8秒 |
+| 最終（整数対策込み） | 793.5 / 625.6 | K≤1024部分和＋FP32合算の実時間へ置換。Eros141は751.9 / 587.7秒 |
+
+[01](benchmarks/inputs/update-01.json)、[02](benchmarks/inputs/update-02.json)、[04](benchmarks/inputs/update-04.json)、[05](benchmarks/inputs/update-05.json)の入力を保存した。同じ計算ツールで各段階の数値を再現できる。01/02は旧harness・packed oracle前の暫定結果で、最終判断には用いない。Phase 1.5の`example-input.json`と旧結果は変更せず、旧CLI JSON出力の完全一致を確認した。
+
+raw GEMMは長K極端値で最大11216の整数誤差を示したため、最終主入力には採用しない。raw上限参考入力と最終入力を分ける。`workloads.*.measurements`は一致するM/N/KまたはQ/K/H/dの秒数だけを置換し、不一致には既存解析式を使う。identity hashから計測表を除き、測定を追加しても比較条件を変えない。19テストと秒数を2倍に壊すmutationで検証した。
+
+### 最終時間（warm OS pagecache、新規requestの予算）
+
+| 系列 | 初期 楽観 / 標準 / 悲観 s | 最適化 楽観 / 標準 / 悲観 s | 標準 peak GiB |
+|---|---:|---:|---:|
+| daily-141 | 752.1 / 793.5 / 908.7 | 584.3 / 625.6 / 740.9 | 26.00 |
+| daily-158 | 926.4 / 969.6 / 1090.4 | 718.3 / 761.5 / 882.2 | 26.00 |
+| high | 4216.0 / 4279.7 / 4462.2 | 3247.5 / 3311.3 / 3493.8 | 28.26 |
+| practical-141 | 719.4 / 751.9 / 840.7 | 555.2 / 587.7 / 676.5 | 26.00 |
+| practical-158 | 879.8 / 914.2 / 1008.5 | 678.5 / 712.8 / 807.1 | 26.00 |
+
+楽観/標準/悲観は残る仮定の幅で、baselineの実行間信頼区間ではない。20本のGEMMと全head Attentionを実測しても、modelの数値/品質/常駐量まで測れたことにはならない。メモリ値は解析計画で、Comfy全GPU実測peak32090/32108 MiBとは別。K分割用に追加224 MiBを予算へ入れた。
+
+### 標準推定の内訳
+
+| 系列/案 | GEMM s | Attention s | 変換/epilogue s | その他・load・TE・VAE・出力 s | Total s |
+|---|---:|---:|---:|---:|---:|
+| daily-141/initial | 227.8 | 419.3 | 33.1 | 113.3 | 793.5 |
+| daily-141/optimized | 189.8 | 322.5 | 0.0 | 113.3 | 625.6 |
+| daily-158/initial | 255.1 | 557.7 | 36.9 | 119.8 | 969.6 |
+| daily-158/optimized | 212.6 | 429.0 | 0.0 | 119.8 | 761.5 |
+| high/initial | 551.5 | 3457.3 | 78.7 | 192.2 | 4279.7 |
+| high/optimized | 459.6 | 2659.5 | 0.0 | 192.2 | 3311.3 |
+| practical-141/initial | 225.6 | 406.9 | 32.7 | 86.7 | 751.9 |
+| practical-141/optimized | 188.0 | 313.0 | 0.0 | 86.7 | 587.7 |
+| practical-158/initial | 251.6 | 533.0 | 36.5 | 93.2 | 914.2 |
+| practical-158/optimized | 209.7 | 410.0 | 0.0 | 93.2 | 712.8 |
+
+GEMMはFP16 X/Wを準備済みの部分和時間（43.1–44.0 TFLOP/s）。Attentionはpacked入力と出力layoutを含む。QKV GEMM、norm/RoPEをその時間へもう一度加えない。kernel単独は約30 TFLOP/s、high約28.3 TFLOP/sで、112仕様比約25–27%。packed実効率は日常約22–24%、high約17%。Phase 1.5の25%仮定はkernel単独には近いが、50%仮定を裏付ける結果ではない。
+
+変換はWを一度castして保持し、実測chunk2048の入力cast・3pass row/column scale+bias・FP32→BF16をM/2048倍した**推定**。tailの比例と未融合の依存コストは未測定。三pass traffic24 bytes/outputを含め、旧一律cast予算へ追加せず置換した。その他のConvRot/norm/SwiGLU/BF16 bridgeは従来の別予算を残す。
+
+非DiTはComfy141のTE3.819秒、Video VAE27.825秒、Audio VAE0.288秒、出力2.522秒を基準に1/1.5/3倍（楽観/標準/悲観）のtela仮説を置く。textは91→基準512へ線形正規化する未校正近似、VAE/outputはpixel-frameに比例。158の実測Video VAE31.480秒に対し141からの単純比例は31.180秒だが、全shapeへの保証ではない。load/configureはstage内の遅延loadを分離できず、旧別予算のまま。これらをtela実測値と表記しない。
+
+最適化案のGEMM1.2倍・Attention1.3倍とfusionによる別pass削除は**追加実装に対する未測定の期待値**。現行probeの達成値と混ぜない。GPU FP32へ広く退避すれば、L30801 Attentionだけで2.946秒（9.23 TFLOP/s）となり、FP16の0.899秒より約3.28倍遅い。値域問題を全体FP32化で解くとこのモデルを使えない。
+
+### 2倍・500–600秒の条件
+
+| 系列/案 | 条件付きコスト比 | 2倍に必要なbaseline s | 600秒に必要なAttention効率 /112 | 500秒に必要な効率 |
+|---|---:|---:|---:|---:|
+| daily-141/initial | 欠測 | 1586.9 | 44.2% | 79.4% |
+| daily-141/optimized | 欠測 | 1251.2 | 33.6% | 50.7% |
+| daily-158/initial | 欠測 | 1939.1 | 66.2% | 141.3% |
+| daily-158/optimized | 欠測 | 1522.9 | 46.6% | 74.3% |
+| high/initial | 欠測 | 8559.4 | 不可能（他stageだけで超過） | 不可能（他stageだけで超過） |
+| high/optimized | 欠測 | 6622.5 | 不可能（他stageだけで超過） | 不可能（他stageだけで超過） |
+| practical-141/initial | 2.09（品質未検証） | 1503.9 | 38.1% | 62.7% |
+| practical-141/optimized | 2.67（品質未検証） | 1175.4 | 29.9% | 43.1% |
+| practical-158/initial | 2.12（品質未検証） | 1828.3 | 55.6% | 102.4% |
+| practical-158/optimized | 2.72（品質未検証） | 1425.6 | 40.9% | 61.7% |
+
+必要効率は他stageを固定したcompute-onlyの必要条件。帯域制約を加えた十分条件ではない。100%を超える値は当該条件で不可能。Eros初期案は2倍予算に対する余裕4.2/5.7%で、未知コストに弱い。141最適化標準588秒は600秒を狙えるが、158最適化713秒は追加約113秒の削減が必要。tela側の品質一致が未確認なので、計算ツールのmatched speedup欄は空のまま。別ファイルの`conditional_cost_ratio`だけを示す。
+
+### 支配要因・Sparse・次の投資先
+
+Eros141/158初期案ではAttentionが約54%/58%、highでは約81%。GEMMだけを先行最適化するよりDenseのlayoutと値域bridgeを先に評価する。bridge/ConvRot等の未測定追加時間、Attention layout、最適化仮説、非DiT proxy倍率が支配的な未知値である。PCIe/HBMは校正済みで、PCIe帯域だけを倍にして全体が倍になる構造ではない。
+
+[Spark分析](spark-feasibility.md)は2/8 Dense warmup、相対効率0.8、全render追加10/30/100秒と実仕事率100/75/50/25%を掃引した。追加30秒・仕事率25%ならEros141/158は約572/669秒、high約2527秒。仕事率75%のbreak-evenはEros141で約19秒なので、追加30秒なら損になる。保持率25%の実仕事率上限は約31%であり、この25%掃引とは別。Sparseの品質・時系列・音声は未検証。Denseで目標へ届くならSparkを必須にしない。
+
+再計算は[benchmark手順](benchmarks/README.md)。集計は[summary.md](benchmarks/summary.md)、最終入力は[phase-2a-input.json](../../scripts/volta/phase-2a-input.json)、stage snapshotは[update-final.json](benchmarks/update-final.json)、条件/感度は[decision.json](benchmarks/decision.json)と[spark-sensitivity.json](benchmarks/spark-sensitivity.json)。Phase 2B以降の実装は今回行っていない。

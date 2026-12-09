@@ -2,6 +2,14 @@
 
 対象コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。Phase2以降の計画であり、以下のGPU試験をPhase1で実施したという意味ではない。開発用ツールチェーンは **CUDA12.9 + GCC14**。同日後続の環境構築時に実施した検証は末尾に記録する。実機はsweetのV100、既存GPU回帰は別途sm86/sm89を使う。
 
+## Phase 2Aで追加した検証
+
+[実測報告](phase-2a-report.md)と[manifest/再現手順](benchmarks/README.md)を参照。小shape→production shape、固定許容差、FP64/INT32 reference、mask/all-masked/tail、抽出query×全K、CUDA event/wallの双方を独立probeで記録する。ComfyUIは新規の公開可能なboat fixtureと別instanceのみ。私的workflow、履歴、出力は使わない。
+
+性能計算のoptional `workloads.*.measurements`にshapeが一致する実測を直接反映する一般試験を追加した。旧Phase 1.5入力のJSON出力完全一致、19 unit tests、測定Attention秒数を2倍に壊すmutationでの失敗を確認した。既存CPU suiteは53/53、0 skip。
+
+standalone合格はT01の全体合格、productionの精度合格、品質同等の確認を意味しない。INT8長Kの一括dot、FP16値域、GQA/prefix/segments/weighted keys、graph/eager parity、全allocator、sanitizer/racecheck、sm86/89 canonical A/Bは後続の必須gate。今回実行した項目と未実行を報告書のgate表で分ける。
+
 ## Phase 1.5の計算検証と性能モデル更新
 
 [初期性能モデル](performance-model.md)は `58278c2` を解析し、推論ソース変更・新規render・microbenchmarkなしで作成した。[計算tool](../../scripts/volta/performance_model.py)と[入力例](../../scripts/volta/example-input.json)は標準ライブラリのみを使い、[計算テスト](../../scripts/volta/test_performance_model.py)で非正方GEMM、Q/K独立Attention、frame/token、CFG/refiner、cast/chunk traffic、overlap、単位、VRAM、baseline/provenance、不正入力を確認する。この合格はT01〜等のsm70 hardware gateと分ける。

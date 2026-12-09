@@ -1,0 +1,2942 @@
+{
+  "environment": {
+    "utc": "2026-12-09T17:28:54.752725+00:00",
+    "tela_sha": "c8dc9680558a89e22b56c7f571126ab09a4942d1",
+    "torch": "2.10.0+cu126",
+    "torch_git": "449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",
+    "torch_cuda": "12.6",
+    "gpu": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1434 MiB, 2 %, 61, 42.84 W, 1230 MHz, 877 MHz, Enabled",
+    "device": "_CudaDeviceProperties(name='Tesla V100-PCIE-32GB', major=7, minor=0, total_memory=32494MB, multi_processor_count=80, uuid=f9f671dc-0e33-eb48-8ac2-e0152b3106ae, pci_bus_id=129, pci_device_id=0, pci_domain_id=0, L2_cache_size=6MB)",
+    "script_sha256": {
+      "attention.py": "6a0ee8b79f65b72e567f22a112b15dc52977ed691d4dd13ba7cd182a88abd78e",
+      "build.sh": "80c7ac0b16e82ef0e2a0e28fbfe21ab221aa00d0fe4bede21456a022be8e33e4",
+      "collect_comfy.py": "f56a6f9dab8b62aa3a2e40ff7ca39bf61338fbc60de02476ee45e2da23d1514a",
+      "comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+      "comfy_metrics/__init__.py": "e2bc17be4586c9701ea200135f651c6ccfc3ed7b98d2abd176e54343f6a79ef2",
+      "common.py": "038ebcde31db389ee05c5dbfa0913fa92293158f18e3f5b6f593a4f8eb567a38",
+      "component_attention.py": "4bb363705f0e3d47ef49d53847b248303f9f04eb7b27c44d52d1142cd3a88b08",
+      "gemm.py": "65ddf61f58e31b8613def618139fa9599544c3992e7f4fd241b6aff806ee073f",
+      "memory.py": "3ed3ca0cf0d93d474c7357529d29c898939132642c2eb585b4a46ff06a99ecd5",
+      "native.py": "2e11388a635e80afd91faf2040625eaf03859be0f72ac4a6d8a06e965c4bd771",
+      "probe.cu": "21bc69e890ee00056fbaa6d87976da484d89051b2bfeef4e92eb39927b746df6",
+      "run_native.sh": "d7ffffe70e93be84b5f5f069012db19b64c88b52d320efd771b6523e8e4e7b3b",
+      "start_comfy.sh": "e17d2b04a7fb64e47a712f5bc874996414c711d9444f357a5ed15e01483b5838"
+    }
+  },
+  "library_sha256": "c9a769dd75f65ad196405ff17bb3216822b2b5228493fe2c5e891c85395bbd41",
+  "foundation": {
+    "vmm": 1,
+    "smem_default_bytes": 49152,
+    "smem_optin_bytes": 98304,
+    "vmm_granularity_bytes": 2097152,
+    "cublaslt_version": 120902,
+    "runtime_version": 12090,
+    "compiled_cudart_version": 12090,
+    "driver_api_version": 13000
+  },
+  "tolerance": {
+    "random_fp16_max_abs": 0.003,
+    "random_fp16_relative_l2": 0.002,
+    "int8_max_abs": 64,
+    "int8_relative_l2": 2e-06,
+    "compatibility_bit_exact": "separate stricter gate; probe tolerance does not establish code-dot compatibility"
+  },
+  "layout": "X row-major MxK, W row-major NxK, C row-major MxN; transA=N transB=T; FP16 X/W FP32 accumulate/output; beta=0",
+  "workspace_bytes": 33554432,
+  "oracle": [
+    {
+      "m": 17,
+      "n": 31,
+      "k": 127,
+      "kind": "random_codes",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 127,
+      "kind": "extreme",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 127,
+      "kind": "zero",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 127,
+      "kind": "cancellation",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 1024,
+      "kind": "random_codes",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 1024,
+      "kind": "extreme",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 1024,
+      "kind": "zero",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 1024,
+      "kind": "cancellation",
+      "algorithm": 24,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 5376,
+      "kind": "random_codes",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 5376,
+      "kind": "extreme",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 64.0,
+        "relative_l2": 7.380967142886667e-07
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 5376,
+      "kind": "zero",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 5376,
+      "kind": "cancellation",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 7168,
+      "kind": "random_codes",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 7168,
+      "kind": "extreme",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 112.0,
+        "relative_l2": 9.687519375038749e-07
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": false
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 7168,
+      "kind": "zero",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 7168,
+      "kind": "cancellation",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 14336,
+      "kind": "random_codes",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 14336,
+      "kind": "extreme",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 224.0,
+        "relative_l2": 9.687519375038749e-07
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": false
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 14336,
+      "kind": "zero",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 17,
+      "n": 31,
+      "k": 14336,
+      "kind": "cancellation",
+      "algorithm": 1,
+      "sampled": false,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 21504,
+      "k": 5376,
+      "kind": "random_codes",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 21504,
+      "k": 5376,
+      "kind": "extreme",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 3288.0,
+        "relative_l2": 3.791971869658025e-05
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": false
+    },
+    {
+      "m": 128,
+      "n": 21504,
+      "k": 5376,
+      "kind": "zero",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 21504,
+      "k": 5376,
+      "kind": "cancellation",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 5376,
+      "k": 7168,
+      "kind": "random_codes",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 5376,
+      "k": 7168,
+      "kind": "extreme",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 4032.0,
+        "relative_l2": 3.48750697501395e-05
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": false
+    },
+    {
+      "m": 128,
+      "n": 5376,
+      "k": 7168,
+      "kind": "zero",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 5376,
+      "k": 7168,
+      "kind": "cancellation",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 28672,
+      "k": 5376,
+      "kind": "random_codes",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 28672,
+      "k": 5376,
+      "kind": "extreme",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 4336.0,
+        "relative_l2": 5.0006052393057166e-05
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": false
+    },
+    {
+      "m": 128,
+      "n": 28672,
+      "k": 5376,
+      "kind": "zero",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 28672,
+      "k": 5376,
+      "kind": "cancellation",
+      "algorithm": 3,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 5376,
+      "k": 14336,
+      "kind": "random_codes",
+      "algorithm": 21,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 5376,
+      "k": 14336,
+      "kind": "extreme",
+      "algorithm": 21,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 11216.0,
+        "relative_l2": 4.8506793442158316e-05
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": false,
+      "full_probe_tolerance_pass": false
+    },
+    {
+      "m": 128,
+      "n": 5376,
+      "k": 14336,
+      "kind": "zero",
+      "algorithm": 21,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    },
+    {
+      "m": 128,
+      "n": 5376,
+      "k": 14336,
+      "kind": "cancellation",
+      "algorithm": 21,
+      "sampled": true,
+      "full": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp64_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "split1024_fp32_sum": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "full_bit_exact": true,
+      "full_probe_tolerance_pass": true
+    }
+  ],
+  "results": [
+    {
+      "event_ms": {
+        "median": 0.38654400408267975,
+        "min": 0.3819200098514557,
+        "max": 0.3962880074977875,
+        "p10": 0.38297279477119445,
+        "p90": 0.3901439905166626,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.40294900827575475,
+        "min": 0.3979479952249676,
+        "max": 0.43297000229358673,
+        "p10": 0.3994348953710869,
+        "p90": 0.4064609092893079,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 264862720,
+      "peak_reserved_bytes": 2915041280,
+      "host_rss_max_kib": 964716,
+      "minor_faults": 157565,
+      "major_faults": 196,
+      "m": 1,
+      "n": 21504,
+      "k": 5376,
+      "chunk_rows": 1,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(1, 5376)": 21
+      },
+      "tflops": 0.5981492548272594,
+      "peak_fraction": 0.0053406183466719595,
+      "error": {
+        "finite": true,
+        "max_abs": 1.6821941244415939e-06,
+        "relative_l2": 2.5433969578806144e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_16x16_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_16x16_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 1.6821941244415939e-06,
+          "relative_l2": 2.5433969578806144e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 4260 MiB, 1 %, 61, 48.72 W, 1357 MHz, 877 MHz, Enabled",
+      "matrix": "qkv"
+    },
+    {
+      "event_ms": {
+        "median": 1.193392038345337,
+        "min": 1.176576018333435,
+        "max": 1.2133439779281616,
+        "p10": 1.1810368180274964,
+        "p90": 1.2011296153068542,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.2130754912504926,
+        "min": 1.1957840179093182,
+        "max": 1.2330460012890399,
+        "p10": 1.2006269971607253,
+        "p90": 1.2215708789881319,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 285671936,
+      "peak_reserved_bytes": 522190848,
+      "host_rss_max_kib": 1097728,
+      "minor_faults": 180592,
+      "major_faults": 255,
+      "m": 128,
+      "n": 21504,
+      "k": 5376,
+      "chunk_rows": 128,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(128, 5376)": 3
+      },
+      "tflops": 24.79906692274745,
+      "peak_fraction": 0.22142024038167366,
+      "error": {
+        "finite": true,
+        "max_abs": 2.265563580294838e-06,
+        "relative_l2": 1.2014211339637606e-06
+      },
+      "passed": true,
+      "kernels": [
+        "volta_s884gemm_fp16_128x64_ldg8_tn"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 2.265563580294838e-06,
+          "relative_l2": 1.2014211339637606e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1978 MiB, 46 %, 61, 51.14 W, 1380 MHz, 877 MHz, Enabled",
+      "matrix": "qkv"
+    },
+    {
+      "event_ms": {
+        "median": 6.122031927108765,
+        "min": 5.984767913818359,
+        "max": 6.383327960968018,
+        "p10": 6.064307022094726,
+        "p90": 6.356278419494629,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 6.142087499029003,
+        "min": 6.00710601429455,
+        "max": 6.418275006581098,
+        "p10": 6.083808088442311,
+        "p90": 6.377024101675488,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 472515072,
+      "peak_reserved_bytes": 568328192,
+      "host_rss_max_kib": 1106576,
+      "minor_faults": 182782,
+      "major_faults": 266,
+      "m": 2048,
+      "n": 21504,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21
+      },
+      "tflops": 77.34689234259321,
+      "peak_fraction": 0.6905972530588679,
+      "error": {
+        "finite": true,
+        "max_abs": 4.516556373346248e-06,
+        "relative_l2": 2.456668312069009e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 4.516556373346248e-06,
+          "relative_l2": 2.456668312069009e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2022 MiB, 99 %, 64, 44.09 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "qkv"
+    },
+    {
+      "event_ms": {
+        "median": 93.03724670410156,
+        "min": 92.58963012695312,
+        "max": 93.14777374267578,
+        "p10": 92.67313842773437,
+        "p90": 93.1447036743164,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 93.0706060025841,
+        "min": 92.61419498943724,
+        "max": 93.17212097812444,
+        "p10": 92.69691059016623,
+        "p90": 93.16868458408862,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 785145344,
+      "peak_reserved_bytes": 964689920,
+      "host_rss_max_kib": 1110800,
+      "minor_faults": 183851,
+      "major_faults": 266,
+      "m": 31222,
+      "n": 21504,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 502,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(502, 5376)": 21
+      },
+      "tflops": 77.59118361203348,
+      "peak_fraction": 0.6927784251074417,
+      "error": {
+        "finite": true,
+        "max_abs": 2.5407480279682204e-06,
+        "relative_l2": 2.121967339419038e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 2.1355874650907936e-06,
+          "relative_l2": 2.121967339419038e-06
+        },
+        {
+          "offset": 14336,
+          "finite": true,
+          "max_abs": 2.5407480279682204e-06,
+          "relative_l2": 1.500086935344268e-06
+        },
+        {
+          "offset": 30720,
+          "finite": true,
+          "max_abs": 2.492914973117877e-06,
+          "relative_l2": 1.8422908166312753e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2400 MiB, 82 %, 67, 48.34 W, 1305 MHz, 877 MHz, Enabled",
+      "matrix": "qkv"
+    },
+    {
+      "event_ms": {
+        "median": 104.31388854980469,
+        "min": 104.27081298828125,
+        "max": 104.4137954711914,
+        "p10": 104.27498779296874,
+        "p90": 104.39560394287109,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 104.33793399715796,
+        "min": 104.31109301862307,
+        "max": 104.4379879895132,
+        "p10": 104.31321700452827,
+        "p90": 104.41937118885107,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 824836608,
+      "peak_reserved_bytes": 1040187392,
+      "host_rss_max_kib": 1115408,
+      "minor_faults": 185016,
+      "major_faults": 267,
+      "m": 34878,
+      "n": 21504,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 62,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(62, 5376)": 21
+      },
+      "tflops": 77.30684426718267,
+      "peak_fraction": 0.6902396809569881,
+      "error": {
+        "finite": true,
+        "max_abs": 2.9733628252870403e-06,
+        "relative_l2": 2.576927246517144e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)",
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 2.9733628252870403e-06,
+          "relative_l2": 2.576927246517144e-06
+        },
+        {
+          "offset": 16384,
+          "finite": true,
+          "max_abs": 9.944235443981597e-07,
+          "relative_l2": 1.943302017254432e-06
+        },
+        {
+          "offset": 34816,
+          "finite": true,
+          "max_abs": 1.2651434815325047e-06,
+          "relative_l2": 9.919602319357084e-07
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2472 MiB, 98 %, 67, 45.44 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "qkv"
+    },
+    {
+      "event_ms": {
+        "median": 225.77133178710938,
+        "min": 225.7327423095703,
+        "max": 225.81141662597656,
+        "p10": 225.73827209472657,
+        "p90": 225.8013458251953,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 225.79705499811098,
+        "min": 225.7590730150696,
+        "max": 225.84840701892972,
+        "p10": 225.76553780236281,
+        "p90": 225.83398220594972,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1263141376,
+      "peak_reserved_bytes": 1684013056,
+      "host_rss_max_kib": 1120016,
+      "minor_faults": 186201,
+      "major_faults": 267,
+      "m": 75626,
+      "n": 21504,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 1898,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(1898, 5376)": 21
+      },
+      "tflops": 77.44811333042044,
+      "peak_fraction": 0.6915010118787539,
+      "error": {
+        "finite": true,
+        "max_abs": 3.74200135411229e-06,
+        "relative_l2": 2.9100354248457423e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 2.885606306790578e-06,
+          "relative_l2": 2.9100354248457423e-06
+        },
+        {
+          "offset": 36864,
+          "finite": true,
+          "max_abs": 1.5396647086163284e-06,
+          "relative_l2": 1.901002828410847e-06
+        },
+        {
+          "offset": 73728,
+          "finite": true,
+          "max_abs": 3.74200135411229e-06,
+          "relative_l2": 2.555163036567166e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 3086 MiB, 100 %, 68, 46.21 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "qkv"
+    },
+    {
+      "event_ms": {
+        "median": 92.73983764648438,
+        "min": 92.60364532470703,
+        "max": 92.93571472167969,
+        "p10": 92.64317169189454,
+        "p90": 92.90843811035157,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 92.76720200432464,
+        "min": 92.64110701042227,
+        "max": 92.96411200193688,
+        "p10": 92.67484020092525,
+        "p90": 92.94094280339777,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 780796416,
+      "peak_reserved_bytes": 952107008,
+      "host_rss_max_kib": 1125008,
+      "minor_faults": 187529,
+      "major_faults": 267,
+      "m": 30801,
+      "n": 21504,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 81,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(81, 5376)": 21
+      },
+      "tflops": 76.7904110912358,
+      "peak_fraction": 0.6856286704574625,
+      "error": {
+        "finite": true,
+        "max_abs": 1.6137614693434443e-06,
+        "relative_l2": 1.393079135276915e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)",
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 1.6137614693434443e-06,
+          "relative_l2": 1.3276679542663902e-06
+        },
+        {
+          "offset": 14336,
+          "finite": true,
+          "max_abs": 9.078187304112362e-07,
+          "relative_l2": 1.393079135276915e-06
+        },
+        {
+          "offset": 30720,
+          "finite": true,
+          "max_abs": 1.402069756295532e-06,
+          "relative_l2": 1.0175319213956422e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2388 MiB, 98 %, 69, 45.92 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "qkv"
+    },
+    {
+      "event_ms": {
+        "median": 103.144287109375,
+        "min": 103.1349105834961,
+        "max": 103.25830078125,
+        "p10": 103.13826446533203,
+        "p90": 103.21610107421876,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 103.18127099890262,
+        "min": 103.17048197612166,
+        "max": 103.3246680162847,
+        "p10": 103.17120958352461,
+        "p90": 103.26998160453513,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 820642304,
+      "peak_reserved_bytes": 1031798784,
+      "host_rss_max_kib": 1128848,
+      "minor_faults": 188682,
+      "major_faults": 267,
+      "m": 34457,
+      "n": 21504,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 1689,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(1689, 5376)": 21
+      },
+      "tflops": 77.23973790431945,
+      "peak_fraction": 0.6896405170028522,
+      "error": {
+        "finite": true,
+        "max_abs": 4.717438230272819e-06,
+        "relative_l2": 2.408286654971367e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 2.776474502752535e-06,
+          "relative_l2": 2.408286654971367e-06
+        },
+        {
+          "offset": 16384,
+          "finite": true,
+          "max_abs": 4.717438230272819e-06,
+          "relative_l2": 2.2424277709887518e-06
+        },
+        {
+          "offset": 32768,
+          "finite": true,
+          "max_abs": 1.982800313271582e-06,
+          "relative_l2": 1.5553771798725656e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2464 MiB, 64 %, 68, 51.23 W, 1342 MHz, 877 MHz, Enabled",
+      "matrix": "qkv"
+    },
+    {
+      "event_ms": {
+        "median": 0.17763199657201767,
+        "min": 0.17478400468826294,
+        "max": 0.18214400112628937,
+        "p10": 0.17549120187759398,
+        "p90": 0.18092800676822662,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.1953489991137758,
+        "min": 0.19220900139771402,
+        "max": 0.21448999177664518,
+        "p10": 0.1932980929268524,
+        "p90": 0.1990860007936135,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 119705088,
+      "peak_reserved_bytes": 211812352,
+      "host_rss_max_kib": 1132688,
+      "minor_faults": 192233,
+      "major_faults": 280,
+      "m": 1,
+      "n": 5376,
+      "k": 7168,
+      "chunk_rows": 1,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(1, 7168)": 13
+      },
+      "tflops": 0.4338764270363489,
+      "peak_fraction": 0.0038738966699674005,
+      "error": {
+        "finite": true,
+        "max_abs": 6.593199941562489e-08,
+        "relative_l2": 1.0095512017850062e-07
+      },
+      "passed": true,
+      "kernels": [],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 6.593199941562489e-08,
+          "relative_l2": 1.0095512017850062e-07
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1682 MiB, 16 %, 67, 50.56 W, 1342 MHz, 877 MHz, Enabled",
+      "matrix": "out"
+    },
+    {
+      "event_ms": {
+        "median": 0.38072000443935394,
+        "min": 0.37088000774383545,
+        "max": 0.3917439877986908,
+        "p10": 0.37527039647102356,
+        "p90": 0.38651839196681975,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.4041585198137909,
+        "min": 0.39332802407443523,
+        "max": 0.42832898907363415,
+        "p10": 0.3988608921645209,
+        "p90": 0.4102870007045567,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 124256768,
+      "peak_reserved_bytes": 211812352,
+      "host_rss_max_kib": 1132688,
+      "minor_faults": 193301,
+      "major_faults": 280,
+      "m": 128,
+      "n": 5376,
+      "k": 7168,
+      "chunk_rows": 128,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(128, 7168)": 3
+      },
+      "tflops": 25.911438571574784,
+      "peak_fraction": 0.2313521301033463,
+      "error": {
+        "finite": true,
+        "max_abs": 1.3726930774282664e-06,
+        "relative_l2": 6.559258997828947e-07
+      },
+      "passed": true,
+      "kernels": [
+        "volta_s884gemm_fp16_128x64_ldg8_tn"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 1.3726930774282664e-06,
+          "relative_l2": 6.559258997828947e-07
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1682 MiB, 16 %, 66, 50.27 W, 1342 MHz, 877 MHz, Enabled",
+      "matrix": "out"
+    },
+    {
+      "event_ms": {
+        "median": 2.083375930786133,
+        "min": 1.9923839569091797,
+        "max": 2.2558720111846924,
+        "p10": 1.9980992555618287,
+        "p90": 2.197769570350647,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 2.1111419919179752,
+        "min": 2.028312999755144,
+        "max": 2.276704995892942,
+        "p10": 2.0365069998661056,
+        "p90": 2.2190570074599236,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 193069568,
+      "peak_reserved_bytes": 270532608,
+      "host_rss_max_kib": 1132688,
+      "minor_faults": 194333,
+      "major_faults": 280,
+      "m": 2048,
+      "n": 5376,
+      "k": 7168,
+      "chunk_rows": 2048,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 7168)": 21
+      },
+      "tflops": 75.76167401936014,
+      "peak_fraction": 0.6764435180300012,
+      "error": {
+        "finite": true,
+        "max_abs": 4.129702574573457e-06,
+        "relative_l2": 2.052743517902769e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 4.129702574573457e-06,
+          "relative_l2": 2.052743517902769e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1738 MiB, 52 %, 67, 47.66 W, 1290 MHz, 877 MHz, Enabled",
+      "matrix": "out"
+    },
+    {
+      "event_ms": {
+        "median": 33.467681884765625,
+        "min": 33.441184997558594,
+        "max": 33.69232177734375,
+        "p10": 33.45057983398438,
+        "p90": 33.61938629150391,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 33.490328991319984,
+        "min": 33.46280800178647,
+        "max": 33.73019001446664,
+        "p10": 33.47367240348831,
+        "p90": 33.650962403044105,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 610783744,
+      "peak_reserved_bytes": 954204160,
+      "host_rss_max_kib": 1132688,
+      "minor_faults": 195368,
+      "major_faults": 280,
+      "m": 31222,
+      "n": 5376,
+      "k": 7168,
+      "chunk_rows": 2048,
+      "tail_rows": 502,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 7168)": 21,
+        "(502, 7168)": 21
+      },
+      "tflops": 71.89891546349779,
+      "peak_fraction": 0.6419546023526588,
+      "error": {
+        "finite": true,
+        "max_abs": 3.7561683257081313e-06,
+        "relative_l2": 2.959699392216411e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 3.3587609777896432e-06,
+          "relative_l2": 1.8980080823972809e-06
+        },
+        {
+          "offset": 14336,
+          "finite": true,
+          "max_abs": 3.7561683257081313e-06,
+          "relative_l2": 2.959699392216411e-06
+        },
+        {
+          "offset": 30720,
+          "finite": true,
+          "max_abs": 1.6722674445190933e-06,
+          "relative_l2": 1.1960617067507487e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2390 MiB, 100 %, 67, 45.25 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "out"
+    },
+    {
+      "event_ms": {
+        "median": 37.44707107543945,
+        "min": 37.43510437011719,
+        "max": 37.899776458740234,
+        "p10": 37.438534545898435,
+        "p90": 37.75262680053711,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 37.482471991097555,
+        "min": 37.45737101417035,
+        "max": 37.93523402418941,
+        "p10": 37.461815401911736,
+        "p90": 37.78317081741989,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 663196160,
+      "peak_reserved_bytes": 1059061760,
+      "host_rss_max_kib": 1135156,
+      "minor_faults": 196487,
+      "major_faults": 280,
+      "m": 34878,
+      "n": 5376,
+      "k": 7168,
+      "chunk_rows": 2048,
+      "tail_rows": 62,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 7168)": 21,
+        "(62, 7168)": 21
+      },
+      "tflops": 71.78289521209116,
+      "peak_fraction": 0.6409187072508139,
+      "error": {
+        "finite": true,
+        "max_abs": 4.746810247979738e-06,
+        "relative_l2": 2.381057029273065e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)",
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 4.746810247979738e-06,
+          "relative_l2": 2.381057029273065e-06
+        },
+        {
+          "offset": 16384,
+          "finite": true,
+          "max_abs": 2.0710039052573848e-06,
+          "relative_l2": 1.7631277096502726e-06
+        },
+        {
+          "offset": 34816,
+          "finite": true,
+          "max_abs": 1.1776354540415923e-06,
+          "relative_l2": 7.863124992120738e-07
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2490 MiB, 98 %, 68, 45.44 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "out"
+    },
+    {
+      "event_ms": {
+        "median": 80.63712310791016,
+        "min": 80.49565124511719,
+        "max": 80.93177795410156,
+        "p10": 80.5091796875,
+        "p90": 80.86177368164063,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 80.67396702244878,
+        "min": 80.520070012426,
+        "max": 80.95577999483794,
+        "p10": 80.53366679814644,
+        "p90": 80.88541319593787,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1247412736,
+      "peak_reserved_bytes": 2225078272,
+      "host_rss_max_kib": 1139380,
+      "minor_faults": 197548,
+      "major_faults": 280,
+      "m": 75626,
+      "n": 5376,
+      "k": 7168,
+      "chunk_rows": 2048,
+      "tail_rows": 1898,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 7168)": 21,
+        "(1898, 7168)": 21
+      },
+      "tflops": 72.28086774048425,
+      "peak_fraction": 0.645364890540038,
+      "error": {
+        "finite": true,
+        "max_abs": 4.03643457502767e-06,
+        "relative_l2": 3.013478242760587e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 3.6934229683538433e-06,
+          "relative_l2": 2.079969981212514e-06
+        },
+        {
+          "offset": 36864,
+          "finite": true,
+          "max_abs": 2.5162357815133873e-06,
+          "relative_l2": 2.19834177980543e-06
+        },
+        {
+          "offset": 73728,
+          "finite": true,
+          "max_abs": 4.03643457502767e-06,
+          "relative_l2": 3.013478242760587e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 3602 MiB, 48 %, 68, 50.75 W, 1365 MHz, 877 MHz, Enabled",
+      "matrix": "out"
+    },
+    {
+      "event_ms": {
+        "median": 33.24006271362305,
+        "min": 32.85734558105469,
+        "max": 33.48393630981445,
+        "p10": 32.96011657714844,
+        "p90": 33.392940521240234,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 33.27534900745377,
+        "min": 32.87949101650156,
+        "max": 33.52368000196293,
+        "p10": 32.981955813011155,
+        "p90": 33.42539960285649,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 605684224,
+      "peak_reserved_bytes": 941621248,
+      "host_rss_max_kib": 1140148,
+      "minor_faults": 197723,
+      "major_faults": 280,
+      "m": 30801,
+      "n": 5376,
+      "k": 7168,
+      "chunk_rows": 2048,
+      "tail_rows": 81,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 7168)": 21,
+        "(81, 7168)": 21
+      },
+      "tflops": 71.41513057865286,
+      "peak_fraction": 0.6376350944522577,
+      "error": {
+        "finite": true,
+        "max_abs": 5.02324064655113e-06,
+        "relative_l2": 2.581270422135966e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)",
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 4.747387265524594e-06,
+          "relative_l2": 2.530920577058434e-06
+        },
+        {
+          "offset": 14336,
+          "finite": true,
+          "max_abs": 5.02324064655113e-06,
+          "relative_l2": 2.581270422135966e-06
+        },
+        {
+          "offset": 30720,
+          "finite": true,
+          "max_abs": 1.4382676454260945e-06,
+          "relative_l2": 8.886091704399311e-07
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2378 MiB, 98 %, 68, 45.63 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "out"
+    },
+    {
+      "event_ms": {
+        "median": 36.92918395996094,
+        "min": 36.914527893066406,
+        "max": 37.23740768432617,
+        "p10": 36.918392944335935,
+        "p90": 37.12648239135742,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 36.95724901626818,
+        "min": 36.94835799979046,
+        "max": 37.274473026627675,
+        "p10": 36.94943400332704,
+        "p90": 37.15905981953256,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 658113024,
+      "peak_reserved_bytes": 1046478848,
+      "host_rss_max_kib": 1140916,
+      "minor_faults": 197932,
+      "major_faults": 280,
+      "m": 34457,
+      "n": 5376,
+      "k": 7168,
+      "chunk_rows": 2048,
+      "tail_rows": 1689,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 7168)": 21,
+        "(1689, 7168)": 21
+      },
+      "tflops": 71.91094637864857,
+      "peak_fraction": 0.6420620212379337,
+      "error": {
+        "finite": true,
+        "max_abs": 6.676906195934862e-06,
+        "relative_l2": 2.8502793117704723e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 1.7841480257629883e-06,
+          "relative_l2": 1.1773891103034786e-06
+        },
+        {
+          "offset": 16384,
+          "finite": true,
+          "max_abs": 2.889308689191239e-06,
+          "relative_l2": 2.8175594434144476e-06
+        },
+        {
+          "offset": 32768,
+          "finite": true,
+          "max_abs": 6.676906195934862e-06,
+          "relative_l2": 2.8502793117704723e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2478 MiB, 98 %, 68, 45.63 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "out"
+    },
+    {
+      "event_ms": {
+        "median": 0.6640959978103638,
+        "min": 0.642687976360321,
+        "max": 0.6940479874610901,
+        "p10": 0.6514879763126373,
+        "p90": 0.6917536199092865,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.6851465004729107,
+        "min": 0.6610099808312953,
+        "max": 0.7134320039767772,
+        "p10": 0.6704980973154306,
+        "p90": 0.7109489029971883,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 350481408,
+      "peak_reserved_bytes": 673185792,
+      "host_rss_max_kib": 1141300,
+      "minor_faults": 198085,
+      "major_faults": 280,
+      "m": 1,
+      "n": 28672,
+      "k": 5376,
+      "chunk_rows": 1,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(1, 5376)": 21
+      },
+      "tflops": 0.4642120190702179,
+      "peak_fraction": 0.004144750170269803,
+      "error": {
+        "finite": true,
+        "max_abs": 5.650631464959588e-07,
+        "relative_l2": 1.036599076155639e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_16x16_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_16x16_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 5.650631464959588e-07,
+          "relative_l2": 1.036599076155639e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2122 MiB, 18 %, 66, 45.06 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc1"
+    },
+    {
+      "event_ms": {
+        "median": 1.1205759644508362,
+        "min": 1.1039040088653564,
+        "max": 1.4791680574417114,
+        "p10": 1.110579240322113,
+        "p90": 1.1343103766441345,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 1.1451824830146506,
+        "min": 1.1289920075796545,
+        "max": 1.5178000030573457,
+        "p10": 1.1352529865689576,
+        "p90": 1.1583740037167445,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 366412288,
+      "peak_reserved_bytes": 673185792,
+      "host_rss_max_kib": 1145524,
+      "minor_faults": 199123,
+      "major_faults": 280,
+      "m": 128,
+      "n": 28672,
+      "k": 5376,
+      "chunk_rows": 128,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(128, 5376)": 3
+      },
+      "tflops": 35.21404463760587,
+      "peak_fraction": 0.3144111128357667,
+      "error": {
+        "finite": true,
+        "max_abs": 2.519429926906014e-06,
+        "relative_l2": 2.209807839647307e-06
+      },
+      "passed": true,
+      "kernels": [
+        "volta_s884gemm_fp16_128x64_ldg8_tn"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 2.519429926906014e-06,
+          "relative_l2": 2.209807839647307e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2122 MiB, 21 %, 65, 44.76 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc1"
+    },
+    {
+      "event_ms": {
+        "median": 8.22982406616211,
+        "min": 8.189279556274414,
+        "max": 8.379936218261719,
+        "p10": 8.196988773345947,
+        "p90": 8.332950401306153,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 8.249984501162544,
+        "min": 8.209047984564677,
+        "max": 8.400896011153236,
+        "p10": 8.21734500641469,
+        "p90": 8.357541999430396,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 608305664,
+      "peak_reserved_bytes": 719323136,
+      "host_rss_max_kib": 1145524,
+      "minor_faults": 199126,
+      "major_faults": 280,
+      "m": 2048,
+      "n": 28672,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21
+      },
+      "tflops": 76.71612265782349,
+      "peak_fraction": 0.6849653808734241,
+      "error": {
+        "finite": true,
+        "max_abs": 3.645412562036654e-06,
+        "relative_l2": 2.130638193381838e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 3.645412562036654e-06,
+          "relative_l2": 2.130638193381838e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2166 MiB, 98 %, 67, 45.54 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc1"
+    },
+    {
+      "event_ms": {
+        "median": 125.33609771728516,
+        "min": 125.29167938232422,
+        "max": 125.73299407958984,
+        "p10": 125.30888214111329,
+        "p90": 125.68304901123047,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 125.37088300450705,
+        "min": 125.32691098749638,
+        "max": 125.75989100150764,
+        "p10": 125.34050339600071,
+        "p90": 125.70986859500408,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 920935936,
+      "peak_reserved_bytes": 1040187392,
+      "host_rss_max_kib": 1145524,
+      "minor_faults": 199127,
+      "major_faults": 280,
+      "m": 31222,
+      "n": 28672,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 502,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(502, 5376)": 21
+      },
+      "tflops": 76.79479653243258,
+      "peak_fraction": 0.6856678261824338,
+      "error": {
+        "finite": true,
+        "max_abs": 5.439807068796654e-06,
+        "relative_l2": 2.554935530564544e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 5.439807068796654e-06,
+          "relative_l2": 2.554935530564544e-06
+        },
+        {
+          "offset": 14336,
+          "finite": true,
+          "max_abs": 4.771000021719374e-06,
+          "relative_l2": 2.2488036875847038e-06
+        },
+        {
+          "offset": 30720,
+          "finite": true,
+          "max_abs": 2.5767521947273053e-06,
+          "relative_l2": 2.3906484252538336e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2472 MiB, 62 %, 68, 49.98 W, 1327 MHz, 877 MHz, Enabled",
+      "matrix": "fc1"
+    },
+    {
+      "event_ms": {
+        "median": 140.95001220703125,
+        "min": 140.35401916503906,
+        "max": 140.97164916992188,
+        "p10": 140.46993713378907,
+        "p90": 140.96859130859374,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 140.98825099063106,
+        "min": 140.4579670052044,
+        "max": 141.0230819892604,
+        "p10": 140.5477230087854,
+        "p90": 141.0166340006981,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 960627200,
+      "peak_reserved_bytes": 1115684864,
+      "host_rss_max_kib": 1149364,
+      "minor_faults": 200171,
+      "major_faults": 280,
+      "m": 34878,
+      "n": 28672,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 62,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(62, 5376)": 21
+      },
+      "tflops": 76.28404246066202,
+      "peak_fraction": 0.6811075219701966,
+      "error": {
+        "finite": true,
+        "max_abs": 3.644581511252909e-06,
+        "relative_l2": 2.2363315646515405e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)",
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 3.644581511252909e-06,
+          "relative_l2": 2.088035732124315e-06
+        },
+        {
+          "offset": 16384,
+          "finite": true,
+          "max_abs": 2.7378896447771695e-06,
+          "relative_l2": 2.2363315646515405e-06
+        },
+        {
+          "offset": 34816,
+          "finite": true,
+          "max_abs": 1.2636564861168154e-06,
+          "relative_l2": 8.989030555697931e-07
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2544 MiB, 92 %, 69, 46.41 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc1"
+    },
+    {
+      "event_ms": {
+        "median": 304.66632080078125,
+        "min": 303.8831787109375,
+        "max": 304.9054870605469,
+        "p10": 304.06519775390626,
+        "p90": 304.84551391601565,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 304.69075799919665,
+        "min": 303.9209519920405,
+        "max": 304.93014998501167,
+        "p10": 304.0991047921125,
+        "p90": 304.8699391889386,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1398931968,
+      "peak_reserved_bytes": 1684013056,
+      "host_rss_max_kib": 1153588,
+      "minor_faults": 201233,
+      "major_faults": 280,
+      "m": 75626,
+      "n": 28672,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 1898,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(1898, 5376)": 21
+      },
+      "tflops": 76.52334153662125,
+      "peak_fraction": 0.6832441208626897,
+      "error": {
+        "finite": true,
+        "max_abs": 5.941963081568247e-06,
+        "relative_l2": 4.1459348773187645e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 2.5773242668947205e-06,
+          "relative_l2": 1.6928527587014886e-06
+        },
+        {
+          "offset": 36864,
+          "finite": true,
+          "max_abs": 3.8472944652312435e-06,
+          "relative_l2": 3.519636300932549e-06
+        },
+        {
+          "offset": 73728,
+          "finite": true,
+          "max_abs": 5.941963081568247e-06,
+          "relative_l2": 4.1459348773187645e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 3086 MiB, 90 %, 69, 47.47 W, 1245 MHz, 877 MHz, Enabled",
+      "matrix": "fc1"
+    },
+    {
+      "event_ms": {
+        "median": 125.00332641601562,
+        "min": 124.68428802490234,
+        "max": 125.2004165649414,
+        "p10": 124.78624114990234,
+        "p90": 125.14742584228516,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 125.04432999412529,
+        "min": 124.74196500261314,
+        "max": 125.2302679931745,
+        "p10": 124.83375740121119,
+        "p90": 125.18030959181488,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 916587008,
+      "peak_reserved_bytes": 1027604480,
+      "host_rss_max_kib": 1154356,
+      "minor_faults": 201383,
+      "major_faults": 280,
+      "m": 30801,
+      "n": 28672,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 81,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(81, 5376)": 21
+      },
+      "tflops": 75.9609679901081,
+      "peak_fraction": 0.6782229284831081,
+      "error": {
+        "finite": true,
+        "max_abs": 4.481341875361977e-06,
+        "relative_l2": 3.229280185427272e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)",
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 4.239535883243661e-06,
+          "relative_l2": 3.229280185427272e-06
+        },
+        {
+          "offset": 14336,
+          "finite": true,
+          "max_abs": 1.9967424123024102e-06,
+          "relative_l2": 1.7553026289204433e-06
+        },
+        {
+          "offset": 30720,
+          "finite": true,
+          "max_abs": 4.481341875361977e-06,
+          "relative_l2": 2.712218861358565e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2460 MiB, 67 %, 70, 51.91 W, 1342 MHz, 877 MHz, Enabled",
+      "matrix": "fc1"
+    },
+    {
+      "event_ms": {
+        "median": 139.1658172607422,
+        "min": 138.84693908691406,
+        "max": 139.4206085205078,
+        "p10": 138.9598358154297,
+        "p90": 139.32658996582032,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 139.19225099380128,
+        "min": 138.88388601480983,
+        "max": 139.4491019891575,
+        "p10": 138.99166720802896,
+        "p90": 139.3600060022436,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 956432896,
+      "peak_reserved_bytes": 1107296256,
+      "host_rss_max_kib": 1154740,
+      "minor_faults": 201425,
+      "major_faults": 280,
+      "m": 34457,
+      "n": 28672,
+      "k": 5376,
+      "chunk_rows": 2048,
+      "tail_rows": 1689,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 5376)": 21,
+        "(1689, 5376)": 21
+      },
+      "tflops": 76.32944985553236,
+      "peak_fraction": 0.6815129451386818,
+      "error": {
+        "finite": true,
+        "max_abs": 6.555833579113823e-06,
+        "relative_l2": 3.0160736641803363e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 6.555833579113823e-06,
+          "relative_l2": 3.0160736641803363e-06
+        },
+        {
+          "offset": 16384,
+          "finite": true,
+          "max_abs": 2.2404219635063782e-06,
+          "relative_l2": 2.1361736807050997e-06
+        },
+        {
+          "offset": 32768,
+          "finite": true,
+          "max_abs": 1.890566636575386e-06,
+          "relative_l2": 1.7351161018523334e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2536 MiB, 93 %, 70, 46.79 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc1"
+    },
+    {
+      "event_ms": {
+        "median": 0.3200319856405258,
+        "min": 0.31622400879859924,
+        "max": 0.3479039967060089,
+        "p10": 0.3174048036336899,
+        "p90": 0.3253439962863922,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.33875100780278444,
+        "min": 0.3344959986861795,
+        "max": 0.3660469956230372,
+        "p10": 0.33520698198117316,
+        "p90": 0.34557199105620384,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 197314048,
+      "peak_reserved_bytes": 367001600,
+      "host_rss_max_kib": 1155124,
+      "minor_faults": 201529,
+      "major_faults": 280,
+      "m": 1,
+      "n": 5376,
+      "k": 14336,
+      "chunk_rows": 1,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(1, 14336)": 13
+      },
+      "tflops": 0.4816414574671223,
+      "peak_fraction": 0.004300370155956449,
+      "error": {
+        "finite": true,
+        "max_abs": 5.802894520456903e-08,
+        "relative_l2": 4.110782807664041e-08
+      },
+      "passed": true,
+      "kernels": [],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 5.802894520456903e-08,
+          "relative_l2": 4.110782807664041e-08
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1830 MiB, 23 %, 68, 45.54 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc2"
+    },
+    {
+      "event_ms": {
+        "median": 0.5734879970550537,
+        "min": 0.5665919780731201,
+        "max": 0.7486400008201599,
+        "p10": 0.5693696141242981,
+        "p90": 0.5770720064640045,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.596932484768331,
+        "min": 0.5894970090594143,
+        "max": 0.7857759774196893,
+        "p10": 0.5922969925450161,
+        "p90": 0.600293095340021,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 204603904,
+      "peak_reserved_bytes": 367001600,
+      "host_rss_max_kib": 1158964,
+      "minor_faults": 202563,
+      "major_faults": 280,
+      "m": 128,
+      "n": 5376,
+      "k": 14336,
+      "chunk_rows": 128,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(128, 14336)": 21
+      },
+      "tflops": 34.403520417718454,
+      "peak_fraction": 0.3071742894439148,
+      "error": {
+        "finite": true,
+        "max_abs": 5.3789844969287515e-06,
+        "relative_l2": 3.162192788994146e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 5.3789844969287515e-06,
+          "relative_l2": 3.162192788994146e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1830 MiB, 15 %, 67, 45.35 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc2"
+    },
+    {
+      "event_ms": {
+        "median": 4.2429280281066895,
+        "min": 4.071968078613281,
+        "max": 4.2612481117248535,
+        "p10": 4.0764447212219235,
+        "p90": 4.247529649734497,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 4.262850983650424,
+        "min": 4.097778000868857,
+        "max": 4.280847002519295,
+        "p10": 4.103375994600356,
+        "p90": 4.267756096669473,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 300024320,
+      "peak_reserved_bytes": 484442112,
+      "host_rss_max_kib": 1164004,
+      "minor_faults": 203796,
+      "major_faults": 286,
+      "m": 2048,
+      "n": 5376,
+      "k": 14336,
+      "chunk_rows": 2048,
+      "tail_rows": 0,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 14336)": 21
+      },
+      "tflops": 74.40147326676788,
+      "peak_fraction": 0.6642988684532847,
+      "error": {
+        "finite": true,
+        "max_abs": 1.0437530363560654e-05,
+        "relative_l2": 4.639404222886588e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 1.0437530363560654e-05,
+          "relative_l2": 4.639404222886588e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1942 MiB, 83 %, 68, 45.63 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc2"
+    },
+    {
+      "event_ms": {
+        "median": 64.24694061279297,
+        "min": 64.23308563232422,
+        "max": 64.27168273925781,
+        "p10": 64.2366958618164,
+        "p90": 64.2637451171875,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 64.27352598984726,
+        "min": 64.25537497852929,
+        "max": 64.30882797576487,
+        "p10": 64.25994738820009,
+        "p90": 64.29600719129667,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1135739392,
+      "peak_reserved_bytes": 1847590912,
+      "host_rss_max_kib": 1164004,
+      "minor_faults": 203802,
+      "major_faults": 286,
+      "m": 31222,
+      "n": 5376,
+      "k": 14336,
+      "chunk_rows": 2048,
+      "tail_rows": 502,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 14336)": 21,
+        "(502, 14336)": 21
+      },
+      "tflops": 74.90753669017057,
+      "peak_fraction": 0.668817291876523,
+      "error": {
+        "finite": true,
+        "max_abs": 1.418983788425976e-05,
+        "relative_l2": 3.67186515070902e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 5.556642804549483e-06,
+          "relative_l2": 3.67186515070902e-06
+        },
+        {
+          "offset": 14336,
+          "finite": true,
+          "max_abs": 1.418983788425976e-05,
+          "relative_l2": 2.296162906815746e-06
+        },
+        {
+          "offset": 30720,
+          "finite": true,
+          "max_abs": 5.532079399017675e-06,
+          "relative_l2": 2.1865204696028153e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 3242 MiB, 98 %, 69, 46.12 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc2"
+    },
+    {
+      "event_ms": {
+        "median": 72.07933044433594,
+        "min": 72.04988861083984,
+        "max": 72.19337463378906,
+        "p10": 72.06020660400391,
+        "p90": 72.15311889648437,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 72.10448602563702,
+        "min": 72.08991498919204,
+        "max": 72.22916101454757,
+        "p10": 72.09297140361741,
+        "p90": 72.1840154088568,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1240596992,
+      "peak_reserved_bytes": 2057306112,
+      "host_rss_max_kib": 1164388,
+      "minor_faults": 203811,
+      "major_faults": 286,
+      "m": 34878,
+      "n": 5376,
+      "k": 14336,
+      "chunk_rows": 2048,
+      "tail_rows": 62,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 14336)": 21,
+        "(62, 14336)": 21
+      },
+      "tflops": 74.58613065458158,
+      "peak_fraction": 0.6659475951301926,
+      "error": {
+        "finite": true,
+        "max_abs": 7.000582627370022e-06,
+        "relative_l2": 2.5917063434453233e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)",
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 7.000582627370022e-06,
+          "relative_l2": 2.5917063434453233e-06
+        },
+        {
+          "offset": 16384,
+          "finite": true,
+          "max_abs": 3.328497086840798e-06,
+          "relative_l2": 2.026987355870252e-06
+        },
+        {
+          "offset": 34816,
+          "finite": true,
+          "max_abs": 2.3312300072575454e-06,
+          "relative_l2": 1.6721552295294222e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 3442 MiB, 78 %, 69, 50.56 W, 1312 MHz, 877 MHz, Enabled",
+      "matrix": "fc2"
+    },
+    {
+      "event_ms": {
+        "median": 155.11424255371094,
+        "min": 154.9722900390625,
+        "max": 155.8785858154297,
+        "p10": 154.9747314453125,
+        "p90": 155.5991668701172,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 155.138984991936,
+        "min": 154.99614799045958,
+        "max": 155.9070599905681,
+        "p10": 154.9984843994025,
+        "p90": 155.63022359856404,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 2408710656,
+      "peak_reserved_bytes": 4393533440,
+      "host_rss_max_kib": 1164388,
+      "minor_faults": 203911,
+      "major_faults": 286,
+      "m": 75626,
+      "n": 5376,
+      "k": 14336,
+      "chunk_rows": 2048,
+      "tail_rows": 1898,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 14336)": 21,
+        "(1898, 14336)": 21
+      },
+      "tflops": 75.15133535616854,
+      "peak_fraction": 0.6709940656800762,
+      "error": {
+        "finite": true,
+        "max_abs": 6.66319283482153e-06,
+        "relative_l2": 2.167904063051414e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 5.309899336225499e-06,
+          "relative_l2": 2.167904063051414e-06
+        },
+        {
+          "offset": 36864,
+          "finite": true,
+          "max_abs": 6.001977908454137e-06,
+          "relative_l2": 1.986364953025229e-06
+        },
+        {
+          "offset": 73728,
+          "finite": true,
+          "max_abs": 6.66319283482153e-06,
+          "relative_l2": 2.058624064782728e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 5670 MiB, 98 %, 69, 46.31 W, 1230 MHz, 877 MHz, Enabled",
+      "matrix": "fc2"
+    },
+    {
+      "event_ms": {
+        "median": 63.910400390625,
+        "min": 63.89545440673828,
+        "max": 64.09744262695312,
+        "p10": 63.899052429199216,
+        "p90": 64.02309875488281,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 63.93331100116484,
+        "min": 63.919320004060864,
+        "max": 64.13352000527084,
+        "p10": 63.922899996396154,
+        "p90": 64.05432840110734,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1123381760,
+      "peak_reserved_bytes": 1826619392,
+      "host_rss_max_kib": 1165156,
+      "minor_faults": 204181,
+      "major_faults": 286,
+      "m": 30801,
+      "n": 5376,
+      "k": 14336,
+      "chunk_rows": 2048,
+      "tail_rows": 81,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 14336)": 21,
+        "(81, 14336)": 21
+      },
+      "tflops": 74.28660764529394,
+      "peak_fraction": 0.6632732825472674,
+      "error": {
+        "finite": true,
+        "max_abs": 7.57255918415467e-06,
+        "relative_l2": 3.502392996707654e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)",
+        "void cutlass::Kernel2<cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8>(cutlass_70_wmma_tensorop_s161616gemm_f16_32x32_64x2_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 7.537316378147807e-06,
+          "relative_l2": 3.1010282524230502e-06
+        },
+        {
+          "offset": 14336,
+          "finite": true,
+          "max_abs": 7.57255918415467e-06,
+          "relative_l2": 3.502392996707654e-06
+        },
+        {
+          "offset": 30720,
+          "finite": true,
+          "max_abs": 1.9500839698594064e-06,
+          "relative_l2": 9.510515457983617e-07
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 3222 MiB, 72 %, 70, 51.99 W, 1335 MHz, 877 MHz, Enabled",
+      "matrix": "fc2"
+    },
+    {
+      "event_ms": {
+        "median": 71.0006103515625,
+        "min": 70.98457336425781,
+        "max": 71.02243041992188,
+        "p10": 70.98499755859375,
+        "p90": 71.02186889648438,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 71.02373699308373,
+        "min": 71.00845599779859,
+        "max": 71.05512800626457,
+        "p10": 71.00881600053981,
+        "p90": 71.05096799787134,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1228206592,
+      "peak_reserved_bytes": 2036334592,
+      "host_rss_max_kib": 1169764,
+      "minor_faults": 205317,
+      "major_faults": 286,
+      "m": 34457,
+      "n": 5376,
+      "k": 14336,
+      "chunk_rows": 2048,
+      "tail_rows": 1689,
+      "k_chunk": 0,
+      "algorithms": {
+        "(2048, 14336)": 21,
+        "(1689, 14336)": 21
+      },
+      "tflops": 74.80534475415418,
+      "peak_fraction": 0.6679048638763766,
+      "error": {
+        "finite": true,
+        "max_abs": 5.725206221995904e-06,
+        "relative_l2": 2.677638894007395e-06
+      },
+      "passed": true,
+      "kernels": [
+        "void cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>(cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8::Params)"
+      ],
+      "sampled_chunks": [
+        {
+          "offset": 0,
+          "finite": true,
+          "max_abs": 5.725206221995904e-06,
+          "relative_l2": 2.677638894007395e-06
+        },
+        {
+          "offset": 16384,
+          "finite": true,
+          "max_abs": 3.540192267337261e-06,
+          "relative_l2": 1.831515935576031e-06
+        },
+        {
+          "offset": 32768,
+          "finite": true,
+          "max_abs": 3.4103243251593085e-06,
+          "relative_l2": 1.1694423357651822e-06
+        }
+      ],
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 3422 MiB, 52 %, 70, 50.27 W, 1357 MHz, 877 MHz, Enabled",
+      "matrix": "fc2"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "kind": "estimate",
+  "input": "scripts/volta/phase-2a-input.json",
+  "results": [
+    {
+      "workload": "daily-141",
+      "backend": "initial",
+      "total_s": 793.4559999117499,
+      "non_attention_s": 374.2058045992499,
+      "attention_s": 419.2501953125,
+      "baseline_s": null,
+      "conditional_cost_ratio": null,
+      "baseline_for_2x_s": 1586.9119998234999,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 0.7935253289199447,
+          "required_effective_sparse_work_fraction": -0.022944716774740425,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.4420878938204467,
+          "required_effective_sparse_work_fraction": 0.2314777447035653,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    },
+    {
+      "workload": "daily-141",
+      "backend": "optimized",
+      "total_s": 625.6113121322263,
+      "non_attention_s": 303.1111618918417,
+      "attention_s": 322.50015024038464,
+      "baseline_s": null,
+      "conditional_cost_ratio": null,
+      "baseline_for_2x_s": 1251.2226242644526,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 0.5069910576990896,
+          "required_effective_sparse_work_fraction": 0.2853168301348507,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.3362230824091631,
+          "required_effective_sparse_work_fraction": 0.6160660300566481,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    },
+    {
+      "workload": "daily-158",
+      "backend": "initial",
+      "total_s": 969.5700256428568,
+      "non_attention_s": 411.8289611897318,
+      "attention_s": 557.741064453125,
+      "baseline_s": null,
+      "conditional_cost_ratio": null,
+      "baseline_for_2x_s": 1939.1400512857135,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 1.4127884825044523,
+          "required_effective_sparse_work_fraction": -0.15541592323229833,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.6619883107899522,
+          "required_effective_sparse_work_fraction": 0.03583172458301043,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    },
+    {
+      "workload": "daily-158",
+      "backend": "optimized",
+      "total_s": 761.452761337667,
+      "non_attention_s": 332.42117329680156,
+      "attention_s": 429.0315880408654,
+      "baseline_s": null,
+      "conditional_cost_ratio": null,
+      "baseline_for_2x_s": 1522.905522675334,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 0.7433339316918759,
+          "required_effective_sparse_work_fraction": 0.0753844842836303,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.4655339499629812,
+          "required_effective_sparse_work_fraction": 0.3240064264435316,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    },
+    {
+      "workload": "high",
+      "backend": "initial",
+      "total_s": 4279.7101073983085,
+      "non_attention_s": 822.3968261483087,
+      "attention_s": 3457.31328125,
+      "baseline_s": null,
+      "conditional_cost_ratio": null,
+      "baseline_for_2x_s": 8559.420214796617,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": null,
+          "required_effective_sparse_work_fraction": -0.37538980434993313,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": null,
+          "required_effective_sparse_work_fraction": -0.3445373307701882,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    },
+    {
+      "workload": "high",
+      "backend": "optimized",
+      "total_s": 3311.2579139517875,
+      "non_attention_s": 651.7861591440951,
+      "attention_s": 2659.4717548076924,
+      "baseline_s": null,
+      "conditional_cost_ratio": null,
+      "baseline_for_2x_s": 6622.515827903575,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": null,
+          "required_effective_sparse_work_fraction": -0.33957785140470104,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": null,
+          "required_effective_sparse_work_fraction": -0.29946963575103275,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    },
+    {
+      "workload": "practical-141",
+      "backend": "initial",
+      "total_s": 751.9266659651731,
+      "non_attention_s": 345.0031308089231,
+      "attention_s": 406.92353515625,
+      "baseline_s": 1569.344,
+      "conditional_cost_ratio": 2.0870971479453915,
+      "baseline_for_2x_s": 1503.8533319303463,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 0.626767782145581,
+          "required_effective_sparse_work_fraction": 0.06098701341015526,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.3809734772453413,
+          "required_effective_sparse_work_fraction": 0.32311652289087117,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    },
+    {
+      "workload": "practical-141",
+      "backend": "optimized",
+      "total_s": 587.7156666821903,
+      "non_attention_s": 274.6975627158442,
+      "attention_s": 313.01810396634613,
+      "baseline_s": 1569.344,
+      "conditional_cost_ratio": 2.6702436041212922,
+      "baseline_for_2x_s": 1175.4313333643806,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 0.43118505557876524,
+          "required_effective_sparse_work_fraction": 0.39886225044722595,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.2986360777172439,
+          "required_effective_sparse_work_fraction": 0.7396306127721567,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    },
+    {
+      "workload": "practical-158",
+      "backend": "initial",
+      "total_s": 914.1735402833162,
+      "non_attention_s": 381.21958520519115,
+      "attention_s": 532.9539550781251,
+      "baseline_s": 1939.469,
+      "conditional_cost_ratio": 2.121554512941743,
+      "baseline_for_2x_s": 1828.3470805666325,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 1.0235523149807473,
+          "required_effective_sparse_work_fraction": -0.08897944207222504,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.5557077339469637,
+          "required_effective_sparse_work_fraction": 0.11116292604479276,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    },
+    {
+      "workload": "practical-158",
+      "backend": "optimized",
+      "total_s": 712.7999031216194,
+      "non_attention_s": 302.83532229229246,
+      "attention_s": 409.96458082932696,
+      "baseline_s": 1939.469,
+      "conditional_cost_ratio": 2.7209164753058106,
+      "baseline_for_2x_s": 1425.5998062432388,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 0.6166315891421321,
+          "required_effective_sparse_work_fraction": 0.16827088133853565,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.40912658084210335,
+          "required_effective_sparse_work_fraction": 0.42845595989065877,
+          "note": "Necessary compute-only efficiency, ignores new bandwidth/other bottlenecks. Sparse assumes eta=.8,2/8 dense warmup,30s total overhead; f is executed work, not top-k."
+        }
+      ],
+      "quality": "unverified; cost ratio only, not measured or quality-matched speedup"
+    }
+  ]
+}

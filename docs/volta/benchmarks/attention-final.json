@@ -1,0 +1,1037 @@
+{
+  "environment": {
+    "utc": "2026-12-09T17:29:22.859734+00:00",
+    "tela_sha": "c8dc9680558a89e22b56c7f571126ab09a4942d1",
+    "torch": "2.10.0+cu126",
+    "torch_git": "449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",
+    "torch_cuda": "12.6",
+    "gpu": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1092 MiB, 0 %, 63, 49.68 W, 1357 MHz, 877 MHz, Enabled",
+    "device": "_CudaDeviceProperties(name='Tesla V100-PCIE-32GB', major=7, minor=0, total_memory=32494MB, multi_processor_count=80, uuid=f9f671dc-0e33-eb48-8ac2-e0152b3106ae, pci_bus_id=129, pci_device_id=0, pci_domain_id=0, L2_cache_size=6MB)",
+    "script_sha256": {
+      "attention.py": "6a0ee8b79f65b72e567f22a112b15dc52977ed691d4dd13ba7cd182a88abd78e",
+      "build.sh": "80c7ac0b16e82ef0e2a0e28fbfe21ab221aa00d0fe4bede21456a022be8e33e4",
+      "collect_comfy.py": "f56a6f9dab8b62aa3a2e40ff7ca39bf61338fbc60de02476ee45e2da23d1514a",
+      "comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+      "comfy_metrics/__init__.py": "e2bc17be4586c9701ea200135f651c6ccfc3ed7b98d2abd176e54343f6a79ef2",
+      "common.py": "038ebcde31db389ee05c5dbfa0913fa92293158f18e3f5b6f593a4f8eb567a38",
+      "component_attention.py": "4bb363705f0e3d47ef49d53847b248303f9f04eb7b27c44d52d1142cd3a88b08",
+      "gemm.py": "65ddf61f58e31b8613def618139fa9599544c3992e7f4fd241b6aff806ee073f",
+      "memory.py": "3ed3ca0cf0d93d474c7357529d29c898939132642c2eb585b4a46ff06a99ecd5",
+      "native.py": "2e11388a635e80afd91faf2040625eaf03859be0f72ac4a6d8a06e965c4bd771",
+      "probe.cu": "21bc69e890ee00056fbaa6d87976da484d89051b2bfeef4e92eb39927b746df6",
+      "run_native.sh": "d7ffffe70e93be84b5f5f069012db19b64c88b52d320efd771b6523e8e4e7b3b",
+      "start_comfy.sh": "e17d2b04a7fb64e47a712f5bc874996414c711d9444f357a5ed15e01483b5838"
+    }
+  },
+  "tolerance": {
+    "relative_l2": 0.002,
+    "max_abs": 0.003
+  },
+  "oracle": [
+    {
+      "q": 17,
+      "k": 31,
+      "causal": false,
+      "mask": "none",
+      "error": {
+        "finite": true,
+        "max_abs": 0.0003798139574624493,
+        "relative_l2": 0.00024616898323171155
+      },
+      "passed": true,
+      "dtype": "torch.float16"
+    },
+    {
+      "q": 129,
+      "k": 131,
+      "causal": false,
+      "mask": "padding",
+      "error": {
+        "finite": true,
+        "max_abs": 0.00025069640443775576,
+        "relative_l2": 0.00026725302602044595
+      },
+      "passed": true,
+      "dtype": "torch.float16"
+    },
+    {
+      "q": 17,
+      "k": 31,
+      "causal": true,
+      "mask": "none",
+      "error": {
+        "finite": true,
+        "max_abs": 0.0006731542975684235,
+        "relative_l2": 0.00020789594818926667
+      },
+      "passed": true,
+      "dtype": "torch.float16"
+    },
+    {
+      "q": 17,
+      "k": 31,
+      "causal": false,
+      "mask": "all_masked",
+      "error": {
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "passed": true,
+      "dtype": "torch.float16"
+    }
+  ],
+  "results": [
+    {
+      "event_ms": {
+        "median": 0.9169920086860657,
+        "min": 0.9111679792404175,
+        "max": 0.9238399863243103,
+        "p10": 0.9130592226982117,
+        "p90": 0.9210336208343506,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 0.9360779949929565,
+        "min": 0.9295229974668473,
+        "max": 0.9723749826662242,
+        "p10": 0.9317900083260611,
+        "p90": 0.9403910080436617,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 67412480,
+      "peak_reserved_bytes": 142606336,
+      "host_rss_max_kib": 1136592,
+      "minor_faults": 187468,
+      "major_faults": 12,
+      "length": 1024,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 32.78629561350162,
+      "peak_fraction": 0.2927347822634073,
+      "error": {
+        "finite": true,
+        "max_abs": 7.902853046379277e-05,
+        "relative_l2": 0.0002793297060977326
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 0.9762400090694427,
+          "min": 0.9717119932174683,
+          "max": 0.98089599609375,
+          "p10": 0.9736415982246399,
+          "p90": 0.9798399806022644,
+          "count": 30
+        },
+        "wall_ms": {
+          "median": 0.995376001810655,
+          "min": 0.9913659887388349,
+          "max": 1.0074960009660572,
+          "p10": 0.9930059808539227,
+          "p90": 0.9989899932406843,
+          "count": 30
+        },
+        "warmup": 10,
+        "peak_allocated_bytes": 111280640,
+        "peak_reserved_bytes": 142606336,
+        "host_rss_max_kib": 1140816,
+        "minor_faults": 188516,
+        "major_faults": 12,
+        "error": {
+          "finite": true,
+          "max_abs": 7.902853046379277e-05,
+          "relative_l2": 0.0002793297060977326
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward",
+          "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+        ]
+      },
+      "qkv_bytes": 44040192,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1616 MiB, 0 %, 67, 76.82 W, 1357 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 14.1113600730896,
+        "min": 14.072832107543945,
+        "max": 14.254143714904785,
+        "p10": 14.083468627929687,
+        "p90": 14.19525785446167,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 14.131119998637587,
+        "min": 14.092568017076701,
+        "max": 14.29473701864481,
+        "p10": 14.104393002344295,
+        "p90": 14.215302295633592,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 243573248,
+      "peak_reserved_bytes": 492830720,
+      "host_rss_max_kib": 1144656,
+      "minor_faults": 189560,
+      "major_faults": 13,
+      "length": 4096,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 34.088587822894375,
+      "peak_fraction": 0.30436239127584264,
+      "error": {
+        "finite": true,
+        "max_abs": 3.833026269565998e-05,
+        "relative_l2": 0.0002855242321894872
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 14.639872074127197,
+          "min": 14.59830379486084,
+          "max": 14.723872184753418,
+          "p10": 14.610127925872803,
+          "p90": 14.690474033355713,
+          "count": 30
+        },
+        "wall_ms": {
+          "median": 14.665950016933493,
+          "min": 14.618952991440892,
+          "max": 14.74368799244985,
+          "p10": 14.63046400458552,
+          "p90": 14.711962995352224,
+          "count": 30
+        },
+        "warmup": 10,
+        "peak_allocated_bytes": 419561984,
+        "peak_reserved_bytes": 492830720,
+        "host_rss_max_kib": 1148880,
+        "minor_faults": 190610,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 3.833026269565998e-05,
+          "relative_l2": 0.0002855242321894872
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward",
+          "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+        ]
+      },
+      "qkv_bytes": 176160768,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1950 MiB, 100 %, 72, 76.25 W, 1282 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 58.366655349731445,
+        "min": 58.26416015625,
+        "max": 58.79536056518555,
+        "p10": 58.28977470397949,
+        "p90": 58.705026626586914,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 58.38798648619559,
+        "min": 58.28525198739953,
+        "max": 58.81695600692183,
+        "p10": 58.313151015318,
+        "p90": 58.72645418567117,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 478454272,
+      "peak_reserved_bytes": 962592768,
+      "host_rss_max_kib": 1152720,
+      "minor_faults": 191656,
+      "major_faults": 13,
+      "length": 8192,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 32.96651721909662,
+      "peak_fraction": 0.29434390374193414,
+      "error": {
+        "finite": true,
+        "max_abs": 3.303452837731535e-05,
+        "relative_l2": 0.0002869784152882293
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 60.834815979003906,
+          "min": 60.679359436035156,
+          "max": 60.989376068115234,
+          "p10": 60.706674575805664,
+          "p90": 60.95632476806641,
+          "count": 30
+        },
+        "wall_ms": {
+          "median": 60.859136006911285,
+          "min": 60.70169399026781,
+          "max": 61.01324700284749,
+          "p10": 60.73036809684709,
+          "p90": 60.980749104055576,
+          "count": 30
+        },
+        "warmup": 10,
+        "peak_allocated_bytes": 830603776,
+        "peak_reserved_bytes": 962592768,
+        "host_rss_max_kib": 1156560,
+        "minor_faults": 192723,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 3.303452837731535e-05,
+          "relative_l2": 0.0002869784152882293
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward",
+          "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+        ]
+      },
+      "qkv_bytes": 352321536,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 2398 MiB, 100 %, 72, 77.68 W, 1260 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 243.2454605102539,
+        "min": 242.83871459960938,
+        "max": 243.40943908691406,
+        "p10": 243.0755126953125,
+        "p90": 243.35694885253906,
+        "count": 30
+      },
+      "wall_ms": {
+        "median": 243.27801348408684,
+        "min": 242.86285799462348,
+        "max": 243.4335770085454,
+        "p10": 243.09923800465185,
+        "p90": 243.38255889888387,
+        "count": 30
+      },
+      "warmup": 10,
+      "peak_allocated_bytes": 948216320,
+      "peak_reserved_bytes": 1925185536,
+      "host_rss_max_kib": 1160784,
+      "minor_faults": 193806,
+      "major_faults": 13,
+      "length": 16384,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 31.64121286492643,
+      "peak_fraction": 0.28251082915112885,
+      "error": {
+        "finite": true,
+        "max_abs": 2.113987088412511e-05,
+        "relative_l2": 0.0002871938844449006
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 257.60240173339844,
+          "min": 256.6470642089844,
+          "max": 258.6095886230469,
+          "p10": 257.04197082519534,
+          "p90": 258.2869812011719,
+          "count": 30
+        },
+        "wall_ms": {
+          "median": 257.6279904897092,
+          "min": 256.6706099896692,
+          "max": 258.6462349863723,
+          "p10": 257.07968789793085,
+          "p90": 258.31120590737555,
+          "count": 30
+        },
+        "warmup": 10,
+        "peak_allocated_bytes": 1652687360,
+        "peak_reserved_bytes": 1925185536,
+        "host_rss_max_kib": 1165008,
+        "minor_faults": 194871,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 2.113987088412511e-05,
+          "relative_l2": 0.0002871938844449006
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward"
+        ]
+      },
+      "qkv_bytes": 704643072,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 3316 MiB, 100 %, 76, 77.49 W, 1252 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 922.5347290039062,
+        "min": 922.1710205078125,
+        "max": 923.4635009765625,
+        "p10": 922.2515380859375,
+        "p90": 923.1415283203125,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 922.5747550080996,
+        "min": 922.2064489731565,
+        "max": 923.496270988835,
+        "p10": 922.3137965775095,
+        "p90": 923.1865658017341,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1799086592,
+      "peak_reserved_bytes": 3653238784,
+      "host_rss_max_kib": 1165008,
+      "minor_faults": 195896,
+      "major_faults": 13,
+      "length": 31222,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 30.296795990570946,
+      "peak_fraction": 0.27050710705866915,
+      "error": {
+        "finite": true,
+        "max_abs": 1.4785932142630243e-05,
+        "relative_l2": 0.00029124651846668836
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 1048.12548828125,
+          "min": 1045.0556640625,
+          "max": 1051.3914794921875,
+          "p10": 1045.640087890625,
+          "p90": 1050.2006591796876,
+          "count": 5
+        },
+        "wall_ms": {
+          "median": 1048.1735409994144,
+          "min": 1045.1387779903598,
+          "max": 1051.4251299900934,
+          "p10": 1045.7039619912393,
+          "p90": 1050.23864118848,
+          "count": 5
+        },
+        "warmup": 3,
+        "peak_allocated_bytes": 3141710336,
+        "peak_reserved_bytes": 3653238784,
+        "host_rss_max_kib": 1165008,
+        "minor_faults": 196921,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 1.4785932142630243e-05,
+          "relative_l2": 0.00029124651846668836
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward"
+        ]
+      },
+      "qkv_bytes": 1342795776,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 4964 MiB, 95 %, 76, 77.59 W, 1275 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 1157.1295166015625,
+        "min": 1157.0174560546875,
+        "max": 1158.2801513671875,
+        "p10": 1157.0266357421874,
+        "p90": 1158.0736083984375,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 1157.1659409964923,
+        "min": 1157.0496479980648,
+        "max": 1158.3075709932018,
+        "p10": 1157.0596455945633,
+        "p90": 1158.1076157919597,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 2008736256,
+      "peak_reserved_bytes": 4076863488,
+      "host_rss_max_kib": 1165008,
+      "minor_faults": 197945,
+      "major_faults": 13,
+      "length": 34878,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 30.142492585000664,
+      "peak_fraction": 0.26912939808036307,
+      "error": {
+        "finite": true,
+        "max_abs": 1.6592269014847894e-05,
+        "relative_l2": 0.0002894842156899934
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 1394.3526611328125,
+          "min": 1389.359619140625,
+          "max": 1396.227294921875,
+          "p10": 1390.781884765625,
+          "p90": 1395.99189453125,
+          "count": 5
+        },
+        "wall_ms": {
+          "median": 1394.43519100314,
+          "min": 1389.3966170144267,
+          "max": 1396.2813290127087,
+          "p10": 1390.8444670028985,
+          "p90": 1396.0384025995154,
+          "count": 5
+        },
+        "warmup": 3,
+        "peak_allocated_bytes": 3508597248,
+        "peak_reserved_bytes": 4076863488,
+        "host_rss_max_kib": 1165008,
+        "minor_faults": 198973,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 1.6592269014847894e-05,
+          "relative_l2": 0.0002894842156899934
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward",
+          "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+        ]
+      },
+      "qkv_bytes": 1500033024,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 5368 MiB, 100 %, 76, 78.17 W, 1305 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 967.8158569335938,
+        "min": 967.5172729492188,
+        "max": 968.2130737304688,
+        "p10": 967.5881713867187,
+        "p90": 968.1107055664063,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 967.8477470006328,
+        "min": 967.5492020032834,
+        "max": 968.2830999954604,
+        "p10": 967.6223243994173,
+        "p90": 968.1674032006413,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1840374272,
+      "peak_reserved_bytes": 3737124864,
+      "host_rss_max_kib": 1165008,
+      "minor_faults": 200002,
+      "major_faults": 13,
+      "length": 31942,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 30.22661158011512,
+      "peak_fraction": 0.26988046053674214,
+      "error": {
+        "finite": true,
+        "max_abs": 2.0268051696060996e-05,
+        "relative_l2": 0.00029135205449010864
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 1104.6435546875,
+          "min": 1103.560791015625,
+          "max": 1105.9766845703125,
+          "p10": 1103.720751953125,
+          "p90": 1105.6146240234375,
+          "count": 5
+        },
+        "wall_ms": {
+          "median": 1104.7277329780627,
+          "min": 1103.6951819842216,
+          "max": 1106.094774993835,
+          "p10": 1103.8510963961016,
+          "p90": 1105.733739392599,
+          "count": 5
+        },
+        "warmup": 3,
+        "peak_allocated_bytes": 3213963776,
+        "peak_reserved_bytes": 3737124864,
+        "host_rss_max_kib": 1165008,
+        "minor_faults": 201048,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 2.0268051696060996e-05,
+          "relative_l2": 0.00029135205449010864
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward"
+        ]
+      },
+      "qkv_bytes": 1373761536,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 5044 MiB, 100 %, 76, 76.91 W, 1275 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 1208.397216796875,
+        "min": 1207.6048583984375,
+        "max": 1209.815185546875,
+        "p10": 1207.7488525390625,
+        "p90": 1209.36953125,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 1208.4436420118436,
+        "min": 1207.637324987445,
+        "max": 1209.8504020250402,
+        "p10": 1207.7813705895096,
+        "p90": 1209.4055564142764,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 2050023936,
+      "peak_reserved_bytes": 4160749568,
+      "host_rss_max_kib": 1165008,
+      "minor_faults": 201052,
+      "major_faults": 13,
+      "length": 35598,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 30.067648813523782,
+      "peak_fraction": 0.26846115012074806,
+      "error": {
+        "finite": true,
+        "max_abs": 1.3093125477356415e-05,
+        "relative_l2": 0.0002900486636166978
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 1470.033447265625,
+          "min": 1465.7537841796875,
+          "max": 1478.5531005859375,
+          "p10": 1466.3559326171876,
+          "p90": 1475.2836181640625,
+          "count": 5
+        },
+        "wall_ms": {
+          "median": 1470.0731439806987,
+          "min": 1465.7870609953534,
+          "max": 1478.5907570039853,
+          "p10": 1466.391272196779,
+          "p90": 1475.323777005542,
+          "count": 5
+        },
+        "warmup": 3,
+        "peak_allocated_bytes": 3580850688,
+        "peak_reserved_bytes": 4160749568,
+        "host_rss_max_kib": 1165008,
+        "minor_faults": 201053,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 1.3093125477356415e-05,
+          "relative_l2": 0.00029004866361669783
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward",
+          "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+        ]
+      },
+      "qkv_bytes": 1530998784,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 5448 MiB, 100 %, 76, 76.43 W, 1305 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 5796.48291015625,
+        "min": 5763.60546875,
+        "max": 5822.72509765625,
+        "p10": 5772.5998046875,
+        "p90": 5821.46806640625,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 5796.536079986254,
+        "min": 5763.646977982717,
+        "max": 5822.791451006196,
+        "p10": 5772.661783982767,
+        "p90": 5821.549262199551,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 4345602560,
+      "peak_reserved_bytes": 8799649792,
+      "host_rss_max_kib": 1165008,
+      "minor_faults": 201053,
+      "major_faults": 13,
+      "length": 75626,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 28.290178580764874,
+      "peak_fraction": 0.25259088018540066,
+      "error": {
+        "finite": true,
+        "max_abs": 8.782550508887321e-06,
+        "relative_l2": 0.00029359511532494877
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 8643.283203125,
+          "min": 8622.345703125,
+          "max": 8661.861328125,
+          "p10": 8626.89765625,
+          "p90": 8658.50390625,
+          "count": 5
+        },
+        "wall_ms": {
+          "median": 8643.340523994993,
+          "min": 8622.383789974265,
+          "max": 8661.918629979482,
+          "p10": 8626.935412781313,
+          "p90": 8658.571385982214,
+          "count": 5
+        },
+        "warmup": 3,
+        "peak_allocated_bytes": 7597953536,
+        "peak_reserved_bytes": 8799649792,
+        "host_rss_max_kib": 1165008,
+        "minor_faults": 201053,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 8.782550508887321e-06,
+          "relative_l2": 0.00029359511532494877
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward",
+          "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+        ]
+      },
+      "qkv_bytes": 3252523008,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 9872 MiB, 100 %, 75, 77.88 W, 1380 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 5956.27099609375,
+        "min": 5893.58740234375,
+        "max": 5992.05615234375,
+        "p10": 5907.80966796875,
+        "p90": 5984.42080078125,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 5956.306213018252,
+        "min": 5893.64116100478,
+        "max": 5992.096213012701,
+        "p10": 5907.878271403024,
+        "p90": 5984.470708208391,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 4404568576,
+      "peak_reserved_bytes": 8929673216,
+      "host_rss_max_kib": 1165008,
+      "minor_faults": 201057,
+      "major_faults": 13,
+      "length": 76658,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 28.287756686407832,
+      "peak_fraction": 0.25256925612864134,
+      "error": {
+        "finite": true,
+        "max_abs": 1.050663154630524e-05,
+        "relative_l2": 0.00029082838702755337
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 8958.7275390625,
+          "min": 8951.384765625,
+          "max": 8979.8271484375,
+          "p10": 8952.2890625,
+          "p90": 8976.6720703125,
+          "count": 5
+        },
+        "wall_ms": {
+          "median": 8958.765923976898,
+          "min": 8951.431866007624,
+          "max": 8979.86934200162,
+          "p10": 8952.337605209323,
+          "p90": 8976.715563610196,
+          "count": 5
+        },
+        "warmup": 3,
+        "peak_allocated_bytes": 7701303808,
+        "peak_reserved_bytes": 8929673216,
+        "host_rss_max_kib": 1165008,
+        "minor_faults": 202087,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 1.050663154630524e-05,
+          "relative_l2": 0.00029082838702755337
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward",
+          "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+        ]
+      },
+      "qkv_bytes": 3296907264,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 9996 MiB, 100 %, 75, 77.97 W, 1380 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 899.1314697265625,
+        "min": 898.2029418945312,
+        "max": 899.8375854492188,
+        "p10": 898.4381469726562,
+        "p90": 899.7309692382812,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 899.1690179973375,
+        "min": 898.2766949920915,
+        "max": 899.8770019970834,
+        "p10": 898.5047817928717,
+        "p90": 899.7655767947435,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1778688512,
+      "peak_reserved_bytes": 3602907136,
+      "host_rss_max_kib": 1165008,
+      "minor_faults": 202087,
+      "major_faults": 13,
+      "length": 30801,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 30.252719674180938,
+      "peak_fraction": 0.27011356851947266,
+      "error": {
+        "finite": true,
+        "max_abs": 1.4629272423710704e-05,
+        "relative_l2": 0.0002913741977113878
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward",
+        "fmha_cutlassF_f16_aligned_32x128_rf_sm70(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm70, true, 32, 128, 128, true, true>::Params)"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 1017.308837890625,
+          "min": 1013.7514038085938,
+          "max": 1020.9580078125,
+          "p10": 1014.9516235351563,
+          "p90": 1019.9685791015625,
+          "count": 5
+        },
+        "wall_ms": {
+          "median": 1017.3449950234499,
+          "min": 1013.7815799971577,
+          "max": 1020.9962240187451,
+          "p10": 1014.9861423939001,
+          "p90": 1020.0066216173582,
+          "count": 5
+        },
+        "warmup": 3,
+        "peak_allocated_bytes": 3103205888,
+        "peak_reserved_bytes": 3602907136,
+        "host_rss_max_kib": 1165008,
+        "minor_faults": 202088,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 1.4629272423710704e-05,
+          "relative_l2": 0.0002913741977113878
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward"
+        ]
+      },
+      "qkv_bytes": 1324689408,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 4916 MiB, 97 %, 75, 75.37 W, 1282 MHz, 877 MHz, Enabled"
+    },
+    {
+      "event_ms": {
+        "median": 1132.069091796875,
+        "min": 1131.68896484375,
+        "max": 1132.9217529296875,
+        "p10": 1131.83486328125,
+        "p90": 1132.8935302734376,
+        "count": 5
+      },
+      "wall_ms": {
+        "median": 1132.1078430046327,
+        "min": 1131.7263380042277,
+        "max": 1132.9729220014997,
+        "p10": 1131.872001197189,
+        "p90": 1132.9398615984246,
+        "count": 5
+      },
+      "warmup": 3,
+      "peak_allocated_bytes": 1988403712,
+      "peak_reserved_bytes": 4028628992,
+      "host_rss_max_kib": 1165008,
+      "minor_faults": 202088,
+      "major_faults": 13,
+      "length": 34457,
+      "heads": 56,
+      "dim": 128,
+      "tflops": 30.07045368272987,
+      "peak_fraction": 0.2684861935958024,
+      "error": {
+        "finite": true,
+        "max_abs": 1.740059332939331e-05,
+        "relative_l2": 0.00029166969765846007
+      },
+      "passed": true,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward"
+      ],
+      "forward_with_layout": {
+        "event_ms": {
+          "median": 1332.3848876953125,
+          "min": 1328.6068115234375,
+          "max": 1338.343017578125,
+          "p10": 1329.6674072265625,
+          "p90": 1336.529345703125,
+          "count": 5
+        },
+        "wall_ms": {
+          "median": 1332.4355320073664,
+          "min": 1328.6658709985204,
+          "max": 1338.3819430018775,
+          "p10": 1329.718023003079,
+          "p90": 1336.595364601817,
+          "count": 5
+        },
+        "warmup": 3,
+        "peak_allocated_bytes": 3470158336,
+        "peak_reserved_bytes": 4028628992,
+        "host_rss_max_kib": 1165008,
+        "minor_faults": 202089,
+        "major_faults": 13,
+        "error": {
+          "finite": true,
+          "max_abs": 1.740059332939331e-05,
+          "relative_l2": 0.00029166969765846007
+        },
+        "kernels": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::_efficient_attention_forward"
+        ]
+      },
+      "qkv_bytes": 1481926656,
+      "dtype": "torch.float16 Q/K/V/output; CUTLASS FP32 accumulators and softmax",
+      "reference_peak_tflops": 112,
+      "telemetry_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 5322 MiB, 100 %, 75, 74.41 W, 1290 MHz, 877 MHz, Enabled"
+    }
+  ]
+}

@@ -1,5 +1,15 @@
 # Phase 2以降の実装計画
 
+## Phase 2Aによる更新（2026-12-10 JST）
+
+[実測報告](phase-2a-report.md)、[実行手順とmanifest](benchmarks/README.md)、[Spark分析](spark-feasibility.md)を追加した。P2-01は独立probeの項目別gateとして評価し、P2-02のproduction target分離やpolicy追加は実施していない。下記の旧工数と全体gateは保持する。
+
+次の承認単位は、メモリ効率Dense AttentionのSm70 leaf/layout境界と、BF16値域・INT8 code-dotの数値境界を先に固める案。GEMM単独TFLOP/sだけで全面移植へ進まない。長K一括FP16/FP32 GEMMの整数誤差、部分和による追加時間、全体500–600秒の条件は実測報告で判断する。SparkはDenseの結果と追加開発費用を踏まえて再審査し、自動的な必須条件にしない。
+
+production `.cu`/CMake/dispatch/推論パイプラインへの接続、sm86/89回帰、全契約・品質検証は次Phaseの承認後。今回のstandalone sourceをproduction backend完成として取り込まない。
+
+P2-02の必要箇所も開始SHAで再確認した。`native/CMakeLists.txt:14`の既定archは86/89/120、`:137`付近の`_h3_kernel_sources`はkernels配下を再帰収集し、別途family内kernelと`tela_w4a4`も構築する。将来のsm70 targetは許可したsourceを明示列挙し、modern-only ISAのTUをcompile対象へ混ぜない。`gpu/profile.h::Facts`と`profile.cpp::read`は既にCC/SM/L2/SMEM/VRAMを持つが、`supported(attn::Path)`はINT8経路をsm70で拒否しない。中央policyで合法なlinear/attentionの組合せと未対応機能のload前拒否を決める必要がある。各callerへ`if(sm70)`を散在させない。これらは設計確認で、CMake/policy自体の変更・sm70本体ビルドは未実施。
+
 基準コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。本書は調査に基づく提案であり、実装を開始・承認済みとする仕様ではない。Phase1では推論コードを変更していない。工数はCUDA/C++に習熟した1名の実働人日、実機予約/権利確認待ちは含まない。
 
 環境構築の追記（2026-12-09）: mandarin/sweetに **CUDA 12.9 + GCC 14** を導入済み。sm86向けCLI/CPU testsと各実GPUの小CUDA probeを確認した。以降はこのツールチェーンを基準とし、Volta backendの実装・実機gateは下記計画に従う。[導入結果](README.md)、[検証範囲](test-plan.md)

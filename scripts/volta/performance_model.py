@@ -112,7 +112,23 @@ def validate(raw):
         for k in BACKEND[1:]:
             number(backend[k], minimum=1e-12 if k.endswith("scale") else 0)
     for workload in data["workloads"].values():
-        keys(workload, WORKLOAD)
+        keys(workload, WORKLOAD, ("measurements",))
+        measurements = workload.get("measurements", {})
+        keys(measurements, (), ("attention", "gemm", "conversion"))
+        for kind, dimensions in {"attention": ("q", "k", "heads", "dim"), "gemm": ("m", "n", "k"), "conversion": ("m", "n", "k")}.items():
+            seen = set()
+            rows = measurements.get(kind, [])
+            if not isinstance(rows, list):
+                raise ValueError("measurements must be lists")
+            for row in rows:
+                keys(row, (*dimensions, "seconds"))
+                for key in dimensions:
+                    number(row[key], minimum=1, integer=True)
+                number(row["seconds"], minimum=1e-12)
+                key = tuple(row[d] for d in dimensions)
+                if key in seen:
+                    raise ValueError("duplicate measurement shape")
+                seen.add(key)
         for k in ("width", "height", "frames"):
             number(workload[k], minimum=1, integer=True)
         if workload["width"] % model["pixel_stride"] or workload["height"] % model["pixel_stride"]:
@@ -263,11 +279,20 @@ def estimate(workload, model, hardware, scenario, backend, reference_pixel_frame
     a = model["heads"] * model["head_dim"]
     bw = hardware["hbm_gbs"] * scenario["hbm_eff"]
     scalar_rate = hardware["fp32_tflops"] * scenario["fp32_eff"]
+    measured = workload.get("measurements", {})
     for forward, dimensions in zip(workload["forwards"], shapes):
         count = forward["count"] * model["blocks"]
         q, k = dimensions["q"], dimensions["k"]
         for n, inner in matrices(model):
             time, cast = matrix_time(q, n, inner, hardware, scenario, backend)
+            if backend["mode"] in {"materialized", "fused", "weight_only"}:
+                for point in measured.get("gemm", []):
+                    if (point["m"], point["n"], point["k"]) == (q, n, inner):
+                        time = point["seconds"] / backend["gemm_scale"]
+            if backend["mode"] == "materialized":
+                for point in measured.get("conversion", []):
+                    if (point["m"], point["n"], point["k"]) == (q, n, inner):
+                        cast = point["seconds"]
             gemm += count * time * (1 + model["projection_fraction"])
             convert += count * cast
             gemm_ops += count * gemm_flops(q, n, inner)
@@ -275,7 +300,11 @@ def estimate(workload, model, hardware, scenario, backend, reference_pixel_frame
         kv_reads = math.ceil(q / scenario["query_tile"])
         traffic = 4 * a * q + 4 * a * k * kv_reads
         rate = hardware["tensor_tflops"] * min(1, scenario["attention_eff"] * backend["attention_scale"])
-        attention += count * roofline(ops, traffic, rate, bw)
+        attention_time = roofline(ops, traffic, rate, bw)
+        for point in measured.get("attention", []):
+            if (point["q"], point["k"], point["heads"], point["dim"]) == (q, k, model["heads"], model["head_dim"]):
+                attention_time = point["seconds"] / backend["attention_scale"]
+        attention += count * attention_time
         attention_ops += count * ops
         auxiliary += count * roofline(q * model["aux_ops_per_row"], q * model["aux_bytes_per_row"], scalar_rate, bw * scenario["cast_eff"])
         launches += count * scenario["launches_per_block"] * scenario["launch_us"] / 10**6
@@ -313,7 +342,7 @@ def estimate(workload, model, hardware, scenario, backend, reference_pixel_frame
 
 
 def signature(workload, model, hardware):
-    identity = {k: v for k, v in workload.items() if k not in {"comfy_total_s", "comfy_scope"}}
+    identity = {k: v for k, v in workload.items() if k not in {"comfy_total_s", "comfy_scope", "measurements"}}
     identity.update(model={k: model[k] for k in ["name", *MODEL_COUNTS]}, hardware=hardware["name"])
     return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
 
@@ -364,6 +393,11 @@ def sensitivity(raw):
                     pass
                 else:
                     s[parameter] = value
+                if parameter in {"attention_eff", "gemm_eff"}:
+                    w.get("measurements", {}).pop(parameter.removesuffix("_eff"), None)
+                if parameter == "cast_eff":
+                    for point in w.get("measurements", {}).get("conversion", []):
+                        point["seconds"] *= data["scenarios"][scenario_name]["cast_eff"] / value
                 if s["pcie_gbs"] > data["hardware"]["pcie_gbs"]:
                     continue
                 try:

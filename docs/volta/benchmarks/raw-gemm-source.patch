@@ -1,0 +1,31 @@
+--- scripts/volta/benchmarks/gemm.py
++++ scripts/volta/benchmarks/gemm.py
+@@ -18 +18 @@
+-def oracle(lib, workspace, include_production=True):
++def oracle(lib, workspace):
+@@ -21,2 +21 @@
+-    if include_production:
+-        shapes += [(128, n, k) for n, k in MATRICES.values()]
++    shapes += [(128, n, k) for n, k in MATRICES.values()]
+@@ -61 +60 @@
+-def benchmark(lib, workspace, rows, n, k, k_chunk=0, profile=True):
++def benchmark(lib, workspace, rows, n, k, k_chunk=0):
+@@ -90,7 +89,5 @@
+-        kernels = []
+-        if profile:
+-            with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,
+-                                                   torch.profiler.ProfilerActivity.CUDA]) as prof:
+-                run()
+-                torch.cuda.synchronize()
+-            kernels = [e.key for e in prof.key_averages() if "gemm" in e.key.lower()]
++        with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,
++                                               torch.profiler.ProfilerActivity.CUDA]) as prof:
++            run()
++            torch.cuda.synchronize()
++        kernels = [e.key for e in prof.key_averages() if "gemm" in e.key.lower()]
+@@ -146 +143 @@
+-                  workspace_bytes=workspace.numel(), oracle=oracle(lib, workspace, not args.smoke), results=[])
++                  workspace_bytes=workspace.numel(), oracle=oracle(lib, workspace), results=[])
+@@ -151 +148 @@
+-            row = benchmark(lib, workspace, rows, n, k, args.k_chunk, not args.smoke)
++            row = benchmark(lib, workspace, rows, n, k, args.k_chunk)

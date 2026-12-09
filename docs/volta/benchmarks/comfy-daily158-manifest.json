@@ -1,0 +1,682 @@
+{
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "text": "subject_definitions: A blue wooden toy boat on clear water in a white basin.\nsummary: The boat drifts slowly across the basin.\nretention_analysis: Keep the same boat and basin throughout the shot.\ndetailed_description: A fixed camera shows the whole basin in flat overcast daylight with deep focus. Small ripples move around the boat.\noverall_soundscape: Gentle water ripples. No speech or singing.\nnon_diegetic_music: None."
+      }
+    },
+    "4": {
+      "class_type": "ConditioningZeroOut",
+      "inputs": {
+        "conditioning": [
+          "3",
+          0
+        ]
+      }
+    },
+    "5": {
+      "class_type": "EmptyMiniMaxH3LatentAV",
+      "inputs": {
+        "width": 640,
+        "height": 1152,
+        "length": 158
+      }
+    },
+    "6": {
+      "class_type": "MiniMaxH3SigmaShift",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "shift_video": 12.0,
+        "shift_audio": 3.0
+      }
+    },
+    "7": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "positive": [
+          "3",
+          0
+        ],
+        "negative": [
+          "4",
+          0
+        ],
+        "latent_image": [
+          "5",
+          0
+        ],
+        "seed": 702026,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "lcm",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "8": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      }
+    },
+    "9": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "vae": [
+          "8",
+          0
+        ],
+        "samples": [
+          "7",
+          0
+        ]
+      }
+    },
+    "10": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "11": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "vae": [
+          "10",
+          0
+        ],
+        "samples": [
+          "7",
+          0
+        ]
+      }
+    },
+    "12": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "9",
+          0
+        ],
+        "audio": [
+          "11",
+          0
+        ],
+        "fps": 24.0
+      }
+    },
+    "13": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "12",
+          0
+        ],
+        "filename_prefix": "phase2a/boat",
+        "format": "mp4",
+        "format.codec": "h264"
+      }
+    }
+  },
+  "prompt_sha256": "c199f6442aec8387cd62021c5f047a191a933d00e3eb61637c7417a781aef1b5",
+  "reference_sha256": "none",
+  "negative_prompt": "zeroed positive conditioning; CFG1 skips negative forward",
+  "seed": 702026,
+  "fixture_license": "CC0-1.0 (new synthetic text, no input media)",
+  "gpu_before": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1092 MiB, 0 %, 58, 48.63 W, 1380 MHz, 877 MHz, Enabled",
+  "status": "success",
+  "requested_frames": 158,
+  "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+  "wall_s": 1941.3973957069975,
+  "gpu_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 1092 MiB, 0 %, 63, 51.02 W, 1380 MHz, 877 MHz, Enabled",
+  "server_execution_s": 1939.469,
+  "request_start_timestamp_ms": 1796837849256,
+  "request_end_timestamp_ms": 1796839788725,
+  "cache_hit_nodes": [],
+  "nodes": [
+    {
+      "event": "node_end",
+      "monotonic": 223682.172843266,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "5",
+      "name": "EmptyMiniMaxH3LatentAV",
+      "seconds": 0.0008092780190054327,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 223682.754310711,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "2",
+      "name": "CLIPLoader",
+      "seconds": 0.580695268989075,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 223685.678774524,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "3",
+      "name": "CLIPTextEncode",
+      "seconds": 2.9237895920232404,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 223685.709943231,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "4",
+      "name": "ConditioningZeroOut",
+      "seconds": 0.0005033630004618317,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 223685.80022225,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "1",
+      "name": "UNETLoader",
+      "seconds": 0.08940756798256189,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 223685.808303538,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "6",
+      "name": "MiniMaxH3SigmaShift",
+      "seconds": 0.007251748989801854,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 225584.139330217,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "7",
+      "name": "KSampler",
+      "seconds": 1898.330442551989,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 225584.391519375,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "10",
+      "name": "VAELoader",
+      "seconds": 0.07654526198166423,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 225584.703834901,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "11",
+      "name": "VAEDecodeAudio",
+      "seconds": 0.3109469189948868,
+      "quality": [
+        {
+          "shape": [
+            1,
+            2,
+            210400
+          ],
+          "finite": true,
+          "min": -0.018103033304214478,
+          "max": 0.019326303154230118,
+          "rms": 0.0044271815568208694
+        }
+      ],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 225584.839272071,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "8",
+      "name": "VAELoader",
+      "seconds": 0.13395202800165862,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 225617.523544657,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "9",
+      "name": "VAEDecode",
+      "seconds": 31.479598461010028,
+      "quality": [
+        {
+          "shape": [
+            158,
+            1152,
+            640,
+            3
+          ],
+          "finite": true,
+          "min": 0.0,
+          "max": 1.0,
+          "rms": 0.4934239685535431,
+          "mean_frame_delta": 0.016422675922513008
+        }
+      ],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 225617.675826975,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "12",
+      "name": "CreateVideo",
+      "seconds": 0.0003249360015615821,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    },
+    {
+      "event": "node_end",
+      "monotonic": 225621.476986959,
+      "prompt_id": "cfa0df7e-f180-48d4-8205-da57385be65a",
+      "node": "13",
+      "name": "SaveVideo",
+      "seconds": 3.8002370390167926,
+      "quality": [],
+      "peak_allocated_bytes": 1074872416,
+      "peak_reserved_bytes": 1677721600
+    }
+  ],
+  "forwards": [
+    {
+      "event": "sampler",
+      "monotonic": 223685.823404674,
+      "sigmas": [
+        1.0,
+        0.9882352948188782,
+        0.9729729890823364,
+        0.9523809552192688,
+        0.9230769276618958,
+        0.8780487775802612,
+        0.800000011920929,
+        0.6315789222717285,
+        0.0
+      ],
+      "sampler": "lcm",
+      "scheduler": "simple"
+    },
+    {
+      "event": "forward_start",
+      "monotonic": 223686.16822016,
+      "x_shapes": [
+        [
+          1,
+          24,
+          47,
+          72,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          263
+        ]
+      ],
+      "context_shape": [
+        1,
+        91,
+        5376
+      ],
+      "timestep": [
+        1000.0
+      ]
+    },
+    {
+      "event": "forward_end",
+      "monotonic": 223925.278507815,
+      "seconds": 239.1100820649881,
+      "finite": true
+    },
+    {
+      "event": "forward_start",
+      "monotonic": 223925.280365812,
+      "x_shapes": [
+        [
+          1,
+          24,
+          47,
+          72,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          263
+        ]
+      ],
+      "context_shape": [
+        1,
+        91,
+        5376
+      ],
+      "timestep": [
+        988.2352905273438
+      ]
+    },
+    {
+      "event": "forward_end",
+      "monotonic": 224162.260807787,
+      "seconds": 236.97996068600332,
+      "finite": true
+    },
+    {
+      "event": "forward_start",
+      "monotonic": 224162.262949909,
+      "x_shapes": [
+        [
+          1,
+          24,
+          47,
+          72,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          263
+        ]
+      ],
+      "context_shape": [
+        1,
+        91,
+        5376
+      ],
+      "timestep": [
+        972.9729614257812
+      ]
+    },
+    {
+      "event": "forward_end",
+      "monotonic": 224399.227681962,
+      "seconds": 236.96433705100208,
+      "finite": true
+    },
+    {
+      "event": "forward_start",
+      "monotonic": 224399.233292075,
+      "x_shapes": [
+        [
+          1,
+          24,
+          47,
+          72,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          263
+        ]
+      ],
+      "context_shape": [
+        1,
+        91,
+        5376
+      ],
+      "timestep": [
+        952.3809814453125
+      ]
+    },
+    {
+      "event": "forward_end",
+      "monotonic": 224636.228964513,
+      "seconds": 236.99525359700783,
+      "finite": true
+    },
+    {
+      "event": "forward_start",
+      "monotonic": 224636.230888393,
+      "x_shapes": [
+        [
+          1,
+          24,
+          47,
+          72,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          263
+        ]
+      ],
+      "context_shape": [
+        1,
+        91,
+        5376
+      ],
+      "timestep": [
+        923.076904296875
+      ]
+    },
+    {
+      "event": "forward_end",
+      "monotonic": 224873.21942031,
+      "seconds": 236.9828733409813,
+      "finite": true
+    },
+    {
+      "event": "forward_start",
+      "monotonic": 224873.221465123,
+      "x_shapes": [
+        [
+          1,
+          24,
+          47,
+          72,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          263
+        ]
+      ],
+      "context_shape": [
+        1,
+        91,
+        5376
+      ],
+      "timestep": [
+        878.0487670898438
+      ]
+    },
+    {
+      "event": "forward_end",
+      "monotonic": 225110.200990188,
+      "seconds": 236.9791263449879,
+      "finite": true
+    },
+    {
+      "event": "forward_start",
+      "monotonic": 225110.202910033,
+      "x_shapes": [
+        [
+          1,
+          24,
+          47,
+          72,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          263
+        ]
+      ],
+      "context_shape": [
+        1,
+        91,
+        5376
+      ],
+      "timestep": [
+        800.0
+      ]
+    },
+    {
+      "event": "forward_end",
+      "monotonic": 225347.177195762,
+      "seconds": 236.9706761620182,
+      "finite": true
+    },
+    {
+      "event": "forward_start",
+      "monotonic": 225347.179212532,
+      "x_shapes": [
+        [
+          1,
+          24,
+          47,
+          72,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          263
+        ]
+      ],
+      "context_shape": [
+        1,
+        91,
+        5376
+      ],
+      "timestep": [
+        631.5789184570312
+      ]
+    },
+    {
+      "event": "forward_end",
+      "monotonic": 225584.136462697,
+      "seconds": 236.95675280099385,
+      "finite": true
+    }
+  ],
+  "outputs": {
+    "13": {
+      "images": [
+        {
+          "filename": "boat_00003_.mp4",
+          "subfolder": "phase2a",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 640,
+            "height": 1152,
+            "duration": 6.583333333333333,
+            "fps": 24.0,
+            "frame_count": 158
+          }
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "comfy_sha": "9e7bef501473f86a55fa6a2a6b8eb651e0f1ceac",
+  "source_hashes": {
+    "collect_comfy.py": "464dd4da5dd7ac82b6919058ec5561bc4cf394a585c7ca64325cb8a717b555e3",
+    "comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+    "__init__.py": "e2bc17be4586c9701ea200135f651c6ccfc3ed7b98d2abd176e54343f6a79ef2"
+  },
+  "timing_scope": "Instrumented per-node/forward stream synchronization; node time excludes quality-stat readback; request wall includes polling (<=2s) and quality checks; server_execution_s uses own request timestamps.",
+  "cache": "--cache-none, no skipped inference nodes; OS pagecache uncontrolled/warm after smoke; new loader nodes, dynamic VRAM cache may retain pages",
+  "quality_scope": "Comfy-only finite/range/motion/audio checks; tela quality equivalence unverified",
+  "gpu_telemetry": {
+    "samples": 1929,
+    "scope": "1Hz total GPU including unchanged idle services; nvidia-smi host timestamps JST",
+    "utilization.gpu [%]": {
+      "min": 0.0,
+      "median": 100.0,
+      "max": 100.0
+    },
+    "memory.used [MiB]": {
+      "min": 1092.0,
+      "median": 32108.0,
+      "max": 32108.0
+    },
+    "clocks.current.sm [MHz]": {
+      "min": 1207.0,
+      "median": 1245.0,
+      "max": 1380.0
+    },
+    "clocks.current.memory [MHz]": {
+      "min": 877.0,
+      "median": 877.0,
+      "max": 877.0
+    },
+    "power.draw [W]": {
+      "min": 43.9,
+      "median": 245.9,
+      "max": 276.13
+    },
+    "temperature.gpu": {
+      "min": 58.0,
+      "median": 77.0,
+      "max": 78.0
+    }
+  }
+}

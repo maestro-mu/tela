@@ -1,0 +1,10 @@
+{
+  "stage": "03-first-valid-Comfy-baseline",
+  "kind": "measured_baseline_over_previous_estimates_not_matched_speedup",
+  "baseline_server_s": 1569.344,
+  "baseline_api_wall_s": 1571.0770769359951,
+  "baseline_for_2x_threshold_s": 784.672,
+  "prior_standard_daily141_initial_s": 819.4307369590359,
+  "prior_standard_daily141_optimized_s": 674.4725379015566,
+  "scope": "Eros orthfix INT8 LCM/simple CFG1 8 forwards text91 versus prior standard-H3 Euler text512; practical series requires L30801 recalculation."
+}
