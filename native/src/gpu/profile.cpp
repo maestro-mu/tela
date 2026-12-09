@@ -1,4 +1,5 @@
 #include "gpu/profile.h"
+#include "gpu/capability.h"
 
 #include "core/check.h"
 #include "core/parse.h"
@@ -82,7 +83,8 @@ double dram_peak_gbps(int mem_clock_khz, int bus_bits, bool is_integrated) noexc
 
 attn::Device device(const Facts& facts) { return {.sms = facts.sms, .smem_per_sm = facts.smem_per_sm, .l2 = facts.l2}; }
 
-Profile pick(const Facts& facts, const Overrides& overrides) {
+Profile pick(const Facts& facts, const Overrides& overrides, Build build) {
+  require_model(facts, build);
   const bool tested = facts.cc == 86 || facts.cc == 89 || facts.has_fp4;
   Profile profile{.facts = facts, .support = tested ? Support::tested : Support::untested};
   Precision& p = profile.precision;
@@ -103,16 +105,23 @@ Profile pick(const Facts& facts, const Overrides& overrides) {
   return profile;
 }
 
+Profile pick(const Facts& facts, const Overrides& overrides) {
+  return pick(facts, overrides, compiled_backends());
+}
+
 bool supported(linear::Format format, const Facts& facts) {
+  if (facts.cc < 80) return false;
   return format != linear::Format::nvfp4 || facts.has_fp4;
 }
-bool supported(linear::Path, const Facts&) { return true; }
+bool supported(linear::Path, const Facts& facts) { return facts.cc >= 80; }
 bool supported(linear::Format format, linear::Path path, const Facts& facts) {
+  if (facts.cc < 80) return false;
   if (format == linear::Format::nvfp4)
     return (path == linear::Path::base || path == linear::Path::w4a8) && facts.has_fp4;
   return !(format == linear::Format::int4 && path == linear::Path::base && facts.cc >= 90);
 }
 bool supported(attn::Path path, const Facts& facts) {
+  if (facts.cc < 80) return false;
   if (path == attn::Path::mma_fp8) return facts.has_fp8;
   if (path == attn::Path::mma_fp4) return facts.has_fp4;
   return true;

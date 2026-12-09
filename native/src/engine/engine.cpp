@@ -8,6 +8,7 @@
 #include "core/perf.h"
 #include "engine/media.h"
 #include "gpu/profile.h"
+#include "gpu/capability.h"
 
 #include <cuda_runtime.h>
 
@@ -366,6 +367,7 @@ void quantize_checkpoint(const char* const* options, int count, const char* out_
 
   require_free_vram(opts.device);
   select_device(opts.device);
+  gpu::require_model(gpu::read(opts.device), gpu::compiled_backends());
   gpu::Stream stream = gpu::Stream::create(false);
 
   if (try_quantize_encoder(opts, fs::path(out_path), stream, fn, ctx)) {
