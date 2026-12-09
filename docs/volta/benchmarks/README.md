@@ -1,5 +1,7 @@
 # Phase 2A測定データと再現手順
 
+Phase 2Bは[報告](../phase-2b-report.md)、[leaf manifest](phase-2b-leaf.json)、[build/test結果](phase-2b-build.json)、[更新モデル](phase-2b-model.json)を参照。以下は保持したPhase 2Aの手順。Phase 2Bのnative testは `build-volta/test_volta_leaf --production [rows]`、model再計算は `python3 scripts/volta/phase2b_model.py`。Phase 2A入力・結果を上書きしない。
+
 測定はsweetのV100 PCIe 32GBのみ。開始SHAは`c8dc9680558a89e22b56c7f571126ab09a4942d1`。最終結果と欠測は[報告](../phase-2a-report.md)、予測更新は[性能モデル](../performance-model.md)、Sparkは[移植可能性](../spark-feasibility.md)へ集約する。
 
 ## 環境と隔離

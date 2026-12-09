@@ -1,0 +1,156 @@
+{
+  "kind": "estimate calibrated by sm70 leaf measurements; optimized backend remains hypothetical",
+  "bf16_fp32_fraction": 1,
+  "bf16_fraction_scope": "new BF16 leaf only; model projection share still assumed 3%",
+  "results": [
+    {
+      "workload": "practical-141",
+      "backend": "initial",
+      "phase2a_reference_s": 751.9266659651731,
+      "total_s": 784.6496023935099,
+      "delta_s": 32.722936428336766,
+      "baseline_s": 1569.344,
+      "conditional_cost_ratio": 2.0000570894483904,
+      "stages": {
+        "load_configure_s": 26.56635731884744,
+        "text_encode_s": 5.728864990524016,
+        "input_encode_s": 0,
+        "refiner_s": 0.008117911744242123,
+        "gemm_s": 277.0016173070889,
+        "attention_s": 406.92353515625,
+        "conversion_s": 14.039588604911113,
+        "other_s": 8.194160037312038,
+        "uncovered_transfer_s": 0.23541903086006666,
+        "video_vae_s": 41.737337771992316,
+        "audio_vae_s": 0.4317666074784938,
+        "output_s": 3.782837656501215
+      },
+      "peak_gib": 26,
+      "unknown_integration_extra_s": null,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 0.7945033070205058
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.4370599950021886
+        }
+      ],
+      "quality": "unverified; no measured model speedup"
+    },
+    {
+      "workload": "practical-141",
+      "backend": "optimized",
+      "phase2a_reference_s": 587.7156666821903,
+      "total_s": 634.0580109128467,
+      "delta_s": 46.34234423065641,
+      "baseline_s": 1569.344,
+      "conditional_cost_ratio": 2.475079524254621,
+      "stages": {
+        "load_configure_s": 26.56635731884744,
+        "text_encode_s": 5.728864990524016,
+        "input_encode_s": 0,
+        "refiner_s": 0.008117911744242123,
+        "gemm_s": 234.35504562124072,
+        "attention_s": 313.01810396634613,
+        "conversion_s": 0,
+        "other_s": 8.194160037312038,
+        "uncovered_transfer_s": 0.23541903086006666,
+        "video_vae_s": 41.737337771992316,
+        "audio_vae_s": 0.4317666074784938,
+        "output_s": 3.782837656501215
+      },
+      "peak_gib": 26,
+      "unknown_integration_extra_s": null,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 0.542841939143149
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.34824710186689317
+        }
+      ],
+      "quality": "unverified; no measured model speedup"
+    },
+    {
+      "workload": "practical-158",
+      "backend": "initial",
+      "phase2a_reference_s": 914.1735402833162,
+      "total_s": 951.0481338940397,
+      "delta_s": 36.87459361072342,
+      "baseline_s": 1939.469,
+      "conditional_cost_ratio": 2.039296362486827,
+      "stages": {
+        "load_configure_s": 26.56635731884744,
+        "text_encode_s": 5.728864990524016,
+        "input_encode_s": 0,
+        "refiner_s": 0.008117911744242123,
+        "gemm_s": 309.3127625865577,
+        "attention_s": 532.9539550781251,
+        "conversion_s": 15.598817249442288,
+        "other_s": 9.151592623799907,
+        "uncovered_transfer_s": 0.23541903086006666,
+        "video_vae_s": 46.76949906365097,
+        "audio_vae_s": 0.48382357433760304,
+        "output_s": 4.238924466150298
+      },
+      "peak_gib": 26,
+      "unknown_integration_extra_s": null,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 1.484362976647904
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.6683566680066014
+        }
+      ],
+      "quality": "unverified; no measured model speedup"
+    },
+    {
+      "workload": "practical-158",
+      "backend": "optimized",
+      "phase2a_reference_s": 712.7999031216194,
+      "total_s": 764.8599207040396,
+      "delta_s": 52.06001758242019,
+      "baseline_s": 1939.469,
+      "conditional_cost_ratio": 2.5357179105616545,
+      "stages": {
+        "load_configure_s": 26.56635731884744,
+        "text_encode_s": 5.728864990524016,
+        "input_encode_s": 0,
+        "refiner_s": 0.008117911744242123,
+        "gemm_s": 261.7127408947981,
+        "attention_s": 409.96458082932696,
+        "conversion_s": 0,
+        "other_s": 9.151592623799907,
+        "uncovered_transfer_s": 0.23541903086006666,
+        "video_vae_s": 46.76949906365097,
+        "audio_vae_s": 0.48382357433760304,
+        "output_s": 4.238924466150298
+      },
+      "peak_gib": 26,
+      "unknown_integration_extra_s": null,
+      "targets": [
+        {
+          "target_s": 500,
+          "required_attention_peak_fraction": 0.8378639833663939
+        },
+        {
+          "target_s": 600,
+          "required_attention_peak_fraction": 0.4960247123635037
+        }
+      ],
+      "quality": "unverified; no measured model speedup"
+    }
+  ],
+  "unmatched_shapes": "daily/high retain Phase 2A calibration; no extrapolation from representative M",
+  "limitations": "phase split uses one warm trace normalized to median; graph/fusion/norm/RoPE/LoRA are unmeasured",
+  "raw_int8_policy": "71-78 TFLOP/s experiment only; Phase2A split43-44 retained as historical FP32-sum baseline",
+  "phase2a_input_sha256": "4081255626a383d1b1648304f7dcd987e778cf56ba5b4c1bcf5a0c063d30f0dd",
+  "leaf_sha256": "558a6269d64d82978f66c3176d4aaed250b0a582746b620a301da63051405a43"
+}

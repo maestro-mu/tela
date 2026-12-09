@@ -1,0 +1,2219 @@
+{
+  "schema_version": 1,
+  "source_sha": "5422ee62f47704f5a5909b3d0160e9fd9527d640",
+  "sources": {
+    "tela": "native/src/models/h3/config.h and dit.cpp at source_sha; source-derived counts, not timing measurements",
+    "geometry": "native/src/models/h3/geometry.cpp fit_mp(9,16,.7/1,32), frames=17n+5; analytical shapes, not executed fixtures",
+    "vram": "native/src/models/common/vram.h: 450 MiB context and 512 MiB safety heuristics, not measured allocation",
+    "sweet_inventory": "2026-12-09 read-only nvidia-smi: 32768 MiB V100 PCIe, ECC on, 250 W, PCIe3 x16; prior free -h 123 GiB",
+    "nvidia": "https://images.nvidia.com/content/technologies/deep-learning/pdf/NVIDIA-Tesla-V100-JPN.pdf (PCIe 112/14 TFLOP/s, 900 GB/s)",
+    "pcisig": "https://pcisig.com/sites/default/files/files/PCI-SIG-Seamless_Transition_to_PCIe_5.0_in_System_Implementations_FINAL.pdf (8 GT/s,128b/130b,x16 per direction)",
+    "assumptions": "Phase 1.5 unmeasured engineering hypotheses; parameter ranges and scope in docs/volta/performance-model.md",
+    "comparison_budget": "Illustrative decision budgets: daily 2*600 s, high 1 hour. Neither is a measured or predicted ComfyUI runtime; ratios are conditional only.",
+    "attention_2a": "docs/volta/benchmarks/attention-final.json; full H56 FP16 packed layout forward event median, includes layout losses, excludes norm/RoPE/QKV GEMM",
+    "baseline_141": "docs/volta/benchmarks/comfy-daily141-manifest.json; Eros LCM/simple; NOT matched standard-H3 Euler or quality-validated tela baseline",
+    "baseline_158": "docs/volta/benchmarks/comfy-daily158-manifest.json; Eros LCM/simple; NOT matched standard-H3 Euler or quality-validated tela baseline",
+    "gemm_2a": "docs/volta/benchmarks/gemm-split1024.json; CUDA12.9 cuBLASLt FP16/FP32 beta0, sequential chunks2048; FP16 random oracle pass required, INT8 exactness is separate; extra FP32 chunk accumulator budget included in other_vram_gib",
+    "memory_2a": "docs/volta/benchmarks/memory.json; measured HBM copy and pinned H2D; conversion estimates use W cast once plus M/2048 times measured input cast, three-pass row/column scale+bias, output BF16 packing. Chunk-tail scaling is estimated; no fused epilogue measurement",
+    "non_dit_proxy": "Comfy daily141 measured stages, multiplied by 1/1.5/3 for optimistic/standard/pessimistic tela hypotheses; text normalized from observed rows to reference512. Not measured tela times. Load/configure is still separate unmeasured budget.",
+    "phase2b_leaf": "docs/volta/benchmarks/phase-2b-leaf.json; full M30801/34457 N/K matched, warmup3/repeat5, event median total; stage proportions from one instrumented warm call. All outputs finite, 3x3 sampled full-K oracle.",
+    "phase2b_projection": "3% projection work remains an assumption; measured BF16 FP32 total at matching M/N/K times .03. Not a measured model BF16 share. INT8 optimization never discounts FP32 projection. INT64 replaces the old FP32 sum reserve: add (8-4)*chunk_rows*2*ffn bytes; fusion/lifetimes still unintegrated."
+  },
+  "model": {
+    "name": "standard-H3-50block-INT8-ConvRot",
+    "blocks": {
+      "value": 50,
+      "kind": "source",
+      "source": "tela"
+    },
+    "hidden": {
+      "value": 5376,
+      "kind": "source",
+      "source": "tela"
+    },
+    "heads": {
+      "value": 56,
+      "kind": "source",
+      "source": "tela"
+    },
+    "head_dim": {
+      "value": 128,
+      "kind": "source",
+      "source": "tela"
+    },
+    "ffn": {
+      "value": 14336,
+      "kind": "source",
+      "source": "tela"
+    },
+    "text_dim": {
+      "value": 5120,
+      "kind": "source",
+      "source": "tela"
+    },
+    "refiner_blocks": {
+      "value": 2,
+      "kind": "source",
+      "source": "tela"
+    },
+    "fps": {
+      "value": 24,
+      "kind": "source",
+      "source": "tela"
+    },
+    "audio_hz": {
+      "value": 40,
+      "kind": "source",
+      "source": "tela"
+    },
+    "audio_streams": {
+      "value": 2,
+      "kind": "source",
+      "source": "tela"
+    },
+    "pixel_stride": {
+      "value": 32,
+      "kind": "source",
+      "source": "tela"
+    },
+    "latent_stride": {
+      "value": 16,
+      "kind": "source",
+      "source": "tela"
+    },
+    "latent_channels": {
+      "value": 24,
+      "kind": "source",
+      "source": "tela"
+    },
+    "frame_period": {
+      "value": 17,
+      "kind": "source",
+      "source": "tela"
+    },
+    "frame_base": {
+      "value": 5,
+      "kind": "source",
+      "source": "tela"
+    },
+    "latent_period": {
+      "value": 5,
+      "kind": "source",
+      "source": "tela"
+    },
+    "latent_base": {
+      "value": 2,
+      "kind": "source",
+      "source": "tela"
+    },
+    "rope_freqs": {
+      "value": 16,
+      "kind": "source",
+      "source": "tela"
+    },
+    "dit_weights_gib": {
+      "value": 20,
+      "kind": "estimate",
+      "source": "assumptions"
+    },
+    "checkpoint_gib": {
+      "value": 60,
+      "kind": "estimate",
+      "source": "assumptions"
+    },
+    "aux_bytes_per_row": {
+      "value": 400000,
+      "kind": "estimate",
+      "source": "assumptions"
+    },
+    "aux_ops_per_row": {
+      "value": 2750000,
+      "kind": "estimate",
+      "source": "assumptions"
+    },
+    "projection_fraction": {
+      "value": 0.03,
+      "kind": "estimate",
+      "source": "assumptions"
+    }
+  },
+  "hardware": {
+    "name": "Tesla-V100-PCIE-32GB",
+    "tensor_tflops": {
+      "value": 112,
+      "kind": "specification",
+      "source": "nvidia"
+    },
+    "fp32_tflops": {
+      "value": 14,
+      "kind": "specification",
+      "source": "nvidia"
+    },
+    "hbm_gbs": {
+      "value": 900,
+      "kind": "specification",
+      "source": "nvidia"
+    },
+    "pcie_gbs": {
+      "value": 15.753846153846153,
+      "kind": "specification",
+      "source": "pcisig"
+    },
+    "vram_gib": {
+      "value": 32,
+      "kind": "measured",
+      "source": "sweet_inventory"
+    },
+    "context_gib": {
+      "value": 0.439453125,
+      "kind": "source",
+      "source": "vram"
+    },
+    "safety_gib": {
+      "value": 0.5,
+      "kind": "source",
+      "source": "vram"
+    },
+    "host_gib": {
+      "value": 123,
+      "kind": "measured",
+      "source": "sweet_inventory"
+    }
+  },
+  "reference_pixel_frames": {
+    "value": 103956480,
+    "kind": "source",
+    "source": "geometry"
+  },
+  "reference_frames": {
+    "value": 141,
+    "kind": "source",
+    "source": "geometry"
+  },
+  "reference_text_rows": {
+    "value": 512,
+    "kind": "estimate",
+    "source": "assumptions"
+  },
+  "scenarios": {
+    "optimistic": {
+      "gemm_eff": {
+        "value": 0.65,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "attention_eff": {
+        "value": 0.45,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "hbm_eff": {
+        "value": 0.9019637860967128,
+        "kind": "measured",
+        "source": "memory_2a"
+      },
+      "cast_eff": {
+        "value": 0.752638369025739,
+        "kind": "estimate",
+        "source": "memory_2a"
+      },
+      "fp32_eff": {
+        "value": 0.7,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "dp4a_tops": {
+        "value": 12,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "pcie_gbs": {
+        "value": 13.095005228495868,
+        "kind": "measured",
+        "source": "memory_2a"
+      },
+      "nvme_gbs": {
+        "value": 3.0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "resident_fraction": {
+        "value": 1,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "overlap": {
+        "value": 0.9,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "query_tile": {
+        "value": 128,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "chunk_rows": {
+        "value": 2048,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "other_vram_gib": {
+        "value": 0.9375,
+        "kind": "estimate",
+        "source": "phase2b_projection"
+      },
+      "attention_workspace_gib": {
+        "value": 0.5,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "text_peak_gib": {
+        "value": 20,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "vae_peak_gib": {
+        "value": 8,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "host_peak_gib": {
+        "value": 75,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "load_fixed_s": {
+        "value": 10,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "text_s": {
+        "value": 21.488489927826347,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "input_s": {
+        "value": 2,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "video_vae_s": {
+        "value": 27.824891847994877,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "audio_vae_s": {
+        "value": 0.28784440498566255,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "output_s": {
+        "value": 2.52189177100081,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "launch_us": {
+        "value": 4,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "launches_per_block": {
+        "value": 25,
+        "kind": "estimate",
+        "source": "assumptions"
+      }
+    },
+    "standard": {
+      "gemm_eff": {
+        "value": 0.45,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "attention_eff": {
+        "value": 0.25,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "hbm_eff": {
+        "value": 0.9019637860967128,
+        "kind": "measured",
+        "source": "memory_2a"
+      },
+      "cast_eff": {
+        "value": 0.752638369025739,
+        "kind": "estimate",
+        "source": "memory_2a"
+      },
+      "fp32_eff": {
+        "value": 0.5,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "dp4a_tops": {
+        "value": 6,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "pcie_gbs": {
+        "value": 13.095005228495868,
+        "kind": "measured",
+        "source": "memory_2a"
+      },
+      "nvme_gbs": {
+        "value": 2.0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "resident_fraction": {
+        "value": 0.95,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "overlap": {
+        "value": 0.6,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "query_tile": {
+        "value": 128,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "chunk_rows": {
+        "value": 2048,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "other_vram_gib": {
+        "value": 1.4375,
+        "kind": "estimate",
+        "source": "phase2b_projection"
+      },
+      "attention_workspace_gib": {
+        "value": 1,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "text_peak_gib": {
+        "value": 26,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "vae_peak_gib": {
+        "value": 12,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "host_peak_gib": {
+        "value": 90,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "load_fixed_s": {
+        "value": 25,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "text_s": {
+        "value": 32.23273489173952,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "input_s": {
+        "value": 5,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "video_vae_s": {
+        "value": 41.737337771992316,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "audio_vae_s": {
+        "value": 0.4317666074784938,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "output_s": {
+        "value": 3.782837656501215,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "launch_us": {
+        "value": 8,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "launches_per_block": {
+        "value": 40,
+        "kind": "estimate",
+        "source": "assumptions"
+      }
+    },
+    "pessimistic": {
+      "gemm_eff": {
+        "value": 0.25,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "attention_eff": {
+        "value": 0.1,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "hbm_eff": {
+        "value": 0.9019637860967128,
+        "kind": "measured",
+        "source": "memory_2a"
+      },
+      "cast_eff": {
+        "value": 0.752638369025739,
+        "kind": "estimate",
+        "source": "memory_2a"
+      },
+      "fp32_eff": {
+        "value": 0.3,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "dp4a_tops": {
+        "value": 3,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "pcie_gbs": {
+        "value": 13.095005228495868,
+        "kind": "measured",
+        "source": "memory_2a"
+      },
+      "nvme_gbs": {
+        "value": 1.0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "resident_fraction": {
+        "value": 0.75,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "overlap": {
+        "value": 0.2,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "query_tile": {
+        "value": 64,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "chunk_rows": {
+        "value": 2048,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "other_vram_gib": {
+        "value": 2.4375,
+        "kind": "estimate",
+        "source": "phase2b_projection"
+      },
+      "attention_workspace_gib": {
+        "value": 2,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "text_peak_gib": {
+        "value": 30,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "vae_peak_gib": {
+        "value": 20,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "host_peak_gib": {
+        "value": 115,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "load_fixed_s": {
+        "value": 60,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "text_s": {
+        "value": 64.46546978347904,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "input_s": {
+        "value": 15,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "video_vae_s": {
+        "value": 83.47467554398463,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "audio_vae_s": {
+        "value": 0.8635332149569876,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "output_s": {
+        "value": 7.56567531300243,
+        "kind": "estimate",
+        "source": "non_dit_proxy"
+      },
+      "launch_us": {
+        "value": 15,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "launches_per_block": {
+        "value": 60,
+        "kind": "estimate",
+        "source": "assumptions"
+      }
+    }
+  },
+  "backends": {
+    "initial": {
+      "mode": "materialized",
+      "gemm_scale": {
+        "value": 1,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "attention_scale": {
+        "value": 1,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "weight_decode_bytes": {
+        "value": 0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "weight_decode_ops": {
+        "value": 0,
+        "kind": "estimate",
+        "source": "assumptions"
+      }
+    },
+    "optimized": {
+      "mode": "fused",
+      "gemm_scale": {
+        "value": 1.2,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "attention_scale": {
+        "value": 1.3,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "weight_decode_bytes": {
+        "value": 0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "weight_decode_ops": {
+        "value": 0,
+        "kind": "estimate",
+        "source": "assumptions"
+      }
+    }
+  },
+  "workloads": {
+    "daily-141": {
+      "width": {
+        "value": 640,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "height": {
+        "value": 1152,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "frames": {
+        "value": 141,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "input_encode_scale": {
+        "value": 0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "refiner_text_rows": [
+        {
+          "value": 512,
+          "kind": "estimate",
+          "source": "assumptions"
+        }
+      ],
+      "forwards": [
+        {
+          "branch": "conditional",
+          "count": {
+            "value": 8,
+            "kind": "estimate",
+            "source": "assumptions"
+          },
+          "text_rows": {
+            "value": 512,
+            "kind": "estimate",
+            "source": "assumptions"
+          },
+          "reference_rows": {
+            "value": 0,
+            "kind": "estimate",
+            "source": "assumptions"
+          }
+        }
+      ],
+      "identity": {
+        "model": "standard-H3 INT8 ConvRot (Eros not validated)",
+        "sampler": "euler",
+        "sigma_schedule": "8-step shifted linear, video 12 / audio 3; explicit knots in report",
+        "cfg": "1.0",
+        "lora": "none",
+        "quant": "DiT int8 ConvRot code-dot; text int8",
+        "attention": "Dense exact MHA noncausal; Spark off",
+        "cache": "warm OS pagecache; prompt/ref/step caches off; sequential TE/DiT/VAE offload",
+        "audio": "generated stereo",
+        "offload": "sequential TE/DiT/VAE, no concurrent full component residency",
+        "quality": "unverified"
+      },
+      "fixture_id": null,
+      "comfy_total_s": {
+        "value": null,
+        "kind": "missing",
+        "source": "comparison_budget"
+      },
+      "comfy_scope": null,
+      "measurements": {
+        "attention": [
+          {
+            "q": {
+              "value": 31222,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "k": {
+              "value": 31222,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "heads": {
+              "value": 56,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "dim": {
+              "value": 128,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "seconds": {
+              "value": 1.04812548828125,
+              "kind": "measured",
+              "source": "attention_2a"
+            }
+          }
+        ],
+        "gemm": [
+          {
+            "m": {
+              "value": 31222,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.16534732055664061,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 31222,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.05532364654541016,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 31222,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.2221669158935547,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 31222,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.10997344207763672,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          }
+        ],
+        "conversion": [
+          {
+            "m": {
+              "value": 31222,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.027516251679457124,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 31222,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.008703734566835921,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 31222,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.03606246551513868,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 31222,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.010554877536182174,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          }
+        ]
+      }
+    },
+    "daily-158": {
+      "width": {
+        "value": 640,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "height": {
+        "value": 1152,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "frames": {
+        "value": 158,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "input_encode_scale": {
+        "value": 0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "refiner_text_rows": [
+        {
+          "value": 512,
+          "kind": "estimate",
+          "source": "assumptions"
+        }
+      ],
+      "forwards": [
+        {
+          "branch": "conditional",
+          "count": {
+            "value": 8,
+            "kind": "estimate",
+            "source": "assumptions"
+          },
+          "text_rows": {
+            "value": 512,
+            "kind": "estimate",
+            "source": "assumptions"
+          },
+          "reference_rows": {
+            "value": 0,
+            "kind": "estimate",
+            "source": "assumptions"
+          }
+        }
+      ],
+      "identity": {
+        "model": "standard-H3 INT8 ConvRot (Eros not validated)",
+        "sampler": "euler",
+        "sigma_schedule": "8-step shifted linear, video 12 / audio 3; explicit knots in report",
+        "cfg": "1.0",
+        "lora": "none",
+        "quant": "DiT int8 ConvRot code-dot; text int8",
+        "attention": "Dense exact MHA noncausal; Spark off",
+        "cache": "warm OS pagecache; prompt/ref/step caches off; sequential TE/DiT/VAE offload",
+        "audio": "generated stereo",
+        "offload": "sequential TE/DiT/VAE, no concurrent full component residency",
+        "quality": "unverified"
+      },
+      "fixture_id": null,
+      "comfy_total_s": {
+        "value": null,
+        "kind": "missing",
+        "source": "comparison_budget"
+      },
+      "comfy_scope": null,
+      "measurements": {
+        "attention": [
+          {
+            "q": {
+              "value": 34878,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "k": {
+              "value": 34878,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "heads": {
+              "value": 56,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "dim": {
+              "value": 128,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "seconds": {
+              "value": 1.3943526611328125,
+              "kind": "measured",
+              "source": "attention_2a"
+            }
+          }
+        ],
+        "gemm": [
+          {
+            "m": {
+              "value": 34878,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.18521337890625,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 34878,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.06184003067016602,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 34878,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.248953369140625,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 34878,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.12324806213378907,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          }
+        ],
+        "conversion": [
+          {
+            "m": {
+              "value": 34878,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.030641674726690323,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 34878,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.009689940574840877,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 34878,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.040156728544547146,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 34878,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.011725711540188057,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          }
+        ]
+      }
+    },
+    "high": {
+      "width": {
+        "value": 768,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "height": {
+        "value": 1376,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "frames": {
+        "value": 243,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "input_encode_scale": {
+        "value": 0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "refiner_text_rows": [
+        {
+          "value": 512,
+          "kind": "estimate",
+          "source": "assumptions"
+        }
+      ],
+      "forwards": [
+        {
+          "branch": "conditional",
+          "count": {
+            "value": 8,
+            "kind": "estimate",
+            "source": "assumptions"
+          },
+          "text_rows": {
+            "value": 512,
+            "kind": "estimate",
+            "source": "assumptions"
+          },
+          "reference_rows": {
+            "value": 0,
+            "kind": "estimate",
+            "source": "assumptions"
+          }
+        }
+      ],
+      "identity": {
+        "model": "standard-H3 INT8 ConvRot (Eros not validated)",
+        "sampler": "euler",
+        "sigma_schedule": "8-step shifted linear, video 12 / audio 3; explicit knots in report",
+        "cfg": "1.0",
+        "lora": "none",
+        "quant": "DiT int8 ConvRot code-dot; text int8",
+        "attention": "Dense exact MHA noncausal; Spark off",
+        "cache": "warm OS pagecache; prompt/ref/step caches off; sequential TE/DiT/VAE offload",
+        "audio": "generated stereo",
+        "offload": "sequential TE/DiT/VAE, no concurrent full component residency",
+        "quality": "unverified"
+      },
+      "fixture_id": null,
+      "comfy_total_s": {
+        "value": null,
+        "kind": "missing",
+        "source": "comparison_budget"
+      },
+      "comfy_scope": null,
+      "measurements": {
+        "attention": [
+          {
+            "q": {
+              "value": 75626,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "k": {
+              "value": 75626,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "heads": {
+              "value": 56,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "dim": {
+              "value": 128,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "seconds": {
+              "value": 8.643283203125,
+              "kind": "measured",
+              "source": "attention_2a"
+            }
+          }
+        ],
+        "gemm": [
+          {
+            "m": {
+              "value": 75626,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.40181805419921873,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 75626,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.13354591369628907,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 75626,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.5384990844726563,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 75626,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "measured",
+              "source": "gemm_2a"
+            },
+            "seconds": {
+              "value": 0.26480206298828124,
+              "kind": "measured",
+              "source": "gemm_2a"
+            }
+          }
+        ],
+        "conversion": [
+          {
+            "m": {
+              "value": 75626,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.06547612175312861,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 75626,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.020681713664060228,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 75626,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.08578939537231962,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          },
+          {
+            "m": {
+              "value": 75626,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "estimate",
+              "source": "memory_2a"
+            },
+            "seconds": {
+              "value": 0.02477525858483568,
+              "kind": "estimate",
+              "source": "memory_2a"
+            }
+          }
+        ]
+      }
+    },
+    "practical-141": {
+      "width": {
+        "value": 640,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "height": {
+        "value": 1152,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "frames": {
+        "value": 141,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "input_encode_scale": {
+        "value": 0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "refiner_text_rows": [
+        {
+          "value": 91,
+          "kind": "measured",
+          "source": "baseline_141"
+        }
+      ],
+      "forwards": [
+        {
+          "branch": "conditional",
+          "count": {
+            "value": 8,
+            "kind": "estimate",
+            "source": "assumptions"
+          },
+          "text_rows": {
+            "value": 91,
+            "kind": "measured",
+            "source": "baseline_141"
+          },
+          "reference_rows": {
+            "value": 0,
+            "kind": "estimate",
+            "source": "assumptions"
+          }
+        }
+      ],
+      "identity": {
+        "model": "Eros-Max-v1.0-ref2va-orthfix-INT8",
+        "sampler": "lcm",
+        "sigma_schedule": "exact nine sigmas in baseline manifest; shifts video12/audio3",
+        "cfg": "1.0",
+        "lora": "none",
+        "quant": "DiT int8 ConvRot code-dot; text int8",
+        "attention": "Dense exact MHA noncausal; Spark off",
+        "cache": "warm OS pagecache; prompt/ref/step caches off; sequential TE/DiT/VAE offload",
+        "audio": "generated stereo",
+        "offload": "sequential TE/DiT/VAE, no concurrent full component residency",
+        "quality": "unverified",
+        "prompt_sha256": "c199f6442aec8387cd62021c5f047a191a933d00e3eb61637c7417a781aef1b5",
+        "reference_sha256": "none",
+        "negative_prompt_sha256": "none",
+        "seed": "702026"
+      },
+      "fixture_id": "phase2a-public-toy-boat-141",
+      "comfy_total_s": {
+        "value": 1569.344,
+        "kind": "measured",
+        "source": "baseline_141"
+      },
+      "comfy_scope": null,
+      "measurements": {
+        "attention": [
+          {
+            "q": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "k": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "heads": {
+              "value": 56,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "dim": {
+              "value": 128,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "seconds": {
+              "value": 1.017308837890625,
+              "kind": "measured",
+              "source": "attention_2a"
+            }
+          }
+        ],
+        "gemm": [
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.19262572631592392,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.0628173426171758,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.2577882920323206,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.12646721432230182,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          }
+        ],
+        "conversion": [
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.011135931684076075,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.004041666182824195,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.014661231967679352,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.005260141677698161,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          }
+        ],
+        "projection": [
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.01575404481,
+              "kind": "estimate",
+              "source": "phase2b_projection"
+            }
+          },
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.00541510665,
+              "kind": "estimate",
+              "source": "phase2b_projection"
+            }
+          },
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.0208658844,
+              "kind": "estimate",
+              "source": "phase2b_projection"
+            }
+          },
+          {
+            "m": {
+              "value": 30801,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.01077043212,
+              "kind": "estimate",
+              "source": "phase2b_projection"
+            }
+          }
+        ]
+      }
+    },
+    "practical-158": {
+      "width": {
+        "value": 640,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "height": {
+        "value": 1152,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "frames": {
+        "value": 158,
+        "kind": "source",
+        "source": "geometry"
+      },
+      "input_encode_scale": {
+        "value": 0,
+        "kind": "estimate",
+        "source": "assumptions"
+      },
+      "refiner_text_rows": [
+        {
+          "value": 91,
+          "kind": "measured",
+          "source": "baseline_158"
+        }
+      ],
+      "forwards": [
+        {
+          "branch": "conditional",
+          "count": {
+            "value": 8,
+            "kind": "estimate",
+            "source": "assumptions"
+          },
+          "text_rows": {
+            "value": 91,
+            "kind": "measured",
+            "source": "baseline_158"
+          },
+          "reference_rows": {
+            "value": 0,
+            "kind": "estimate",
+            "source": "assumptions"
+          }
+        }
+      ],
+      "identity": {
+        "model": "Eros-Max-v1.0-ref2va-orthfix-INT8",
+        "sampler": "lcm",
+        "sigma_schedule": "exact nine sigmas in baseline manifest; shifts video12/audio3",
+        "cfg": "1.0",
+        "lora": "none",
+        "quant": "DiT int8 ConvRot code-dot; text int8",
+        "attention": "Dense exact MHA noncausal; Spark off",
+        "cache": "warm OS pagecache; prompt/ref/step caches off; sequential TE/DiT/VAE offload",
+        "audio": "generated stereo",
+        "offload": "sequential TE/DiT/VAE, no concurrent full component residency",
+        "quality": "unverified",
+        "prompt_sha256": "c199f6442aec8387cd62021c5f047a191a933d00e3eb61637c7417a781aef1b5",
+        "reference_sha256": "none",
+        "negative_prompt_sha256": "none",
+        "seed": "702026"
+      },
+      "fixture_id": "phase2a-public-toy-boat-158",
+      "comfy_total_s": {
+        "value": 1939.469,
+        "kind": "measured",
+        "source": "baseline_158"
+      },
+      "comfy_scope": null,
+      "measurements": {
+        "attention": [
+          {
+            "q": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "k": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "heads": {
+              "value": 56,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "dim": {
+              "value": 128,
+              "kind": "measured",
+              "source": "attention_2a"
+            },
+            "seconds": {
+              "value": 1.3323848876953126,
+              "kind": "measured",
+              "source": "attention_2a"
+            }
+          }
+        ],
+        "gemm": [
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.21493012620646532,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.06963012755185918,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.28818210587777776,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.14125796574029204,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          }
+        ],
+        "conversion": [
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.01239479479353469,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.004466513948140821,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.016279717122222256,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          },
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.005856017259707953,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            }
+          }
+        ],
+        "projection": [
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 21504,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.01766412231,
+              "kind": "estimate",
+              "source": "phase2b_projection"
+            }
+          },
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 7168,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.00606741486,
+              "kind": "estimate",
+              "source": "phase2b_projection"
+            }
+          },
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 28672,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.02346028014,
+              "kind": "estimate",
+              "source": "phase2b_projection"
+            }
+          },
+          {
+            "m": {
+              "value": 34457,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "n": {
+              "value": 5376,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "k": {
+              "value": 14336,
+              "kind": "measured",
+              "source": "phase2b_leaf"
+            },
+            "seconds": {
+              "value": 0.01208976378,
+              "kind": "estimate",
+              "source": "phase2b_projection"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

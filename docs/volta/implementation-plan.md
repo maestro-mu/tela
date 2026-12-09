@@ -1,5 +1,11 @@
 # Phase 2以降の実装計画
 
+## Phase 2Bの達成範囲（2026-12-10 JST）
+
+[報告](phase-2b-report.md)を追加。優先順はsm70 foundation build/capability、BF16 storage→明示FP32演算、Attention境界、暫定INT8 leaf。P2-02は明示source集合のfoundation targetとして成立し、full engine/CLI buildは未合格。P2-03はstandalone probeからproduction leafへ進め、実機oracle・同形状測定・sanitizerを通した。BF16の極端な相殺は未解決、generic multiply/fusion/LoRA/direct caller統合も未実施。
+
+次の推奨作業は、別途承認後のP2-04 Dense Attention。設計は[dense-attention-interface.md](dense-attention-interface.md)へ固定した。INT8の追加K探索や独自融合は今回行わず、精度と性能の最終方式、実activation分布、品質伝播を別議論のbacklogにした。Phase 2D/3への自動続行はしない。新しい条件付き見積もりは[Phase 2Bモデル](benchmarks/phase-2b-model.json)を参照。
+
 ## Phase 2Aによる更新（2026-12-10 JST）
 
 [実測報告](phase-2a-report.md)、[実行手順とmanifest](benchmarks/README.md)、[Spark分析](spark-feasibility.md)を追加した。P2-01は独立probeの項目別gateとして評価し、P2-02のproduction target分離やpolicy追加は実施していない。下記の旧工数と全体gateは保持する。

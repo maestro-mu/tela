@@ -158,3 +158,8 @@ sweetの初回CPU suiteは `regressions_v0518` のみ失敗した。既存ComfyU
 両台の `~/.local/state/tela-toolchain/` に `tela-configure.log`、`tela-build.log`、`tela-cpu-tests.log`、`smoke-test.log`、`smoke-memcheck.log` を保存した。sweetの修正条件でのCPU suiteは `tela-cpu-tests.isolated.log` に記録している。
 
 以上はツールチェーンの確認であり、**tela本体のsm70対応、FP16 TC/cuBLASLt GEMM、VMM/SMEM probe、production形状の数値oracle、racecheck/synccheck、spills、profile_mem、canonical render、Comfy比較は未実施**。T01全体やPhase2→3のgateを通過したとは扱わない。
+## Phase 2B実施結果の追記（2026-12-10 JST）
+
+[Phase 2B報告](phase-2b-report.md)、[leaf manifest](benchmarks/phase-2b-leaf.json)、[数値契約](bf16-bridge.md)を追加した。sm70 foundationのCPU/GPU tests、V100全BF16 encodingの変換・identity、RNE境界、通常/広値域GEMM、INT8 K=1/127/1024/1025/6144/25600と主要production N/K・M30801/34457、tail、alias、短scratchを検証した。productionは全出力finite＋抽出3行×3列の全K oracleであり、全行列FP64 oracleではない。極端な相殺のabsolute差は報告に残す。
+
+memcheck/racecheck/synccheck、sm70/89/120 spill検査、2回のメモリprofile、展開/RNE/整数合算のmutation proofを実施。modern CPU suiteとsm86 CLIを再buildした。full model、CUDA Graph CFG1/2、sm86/89実機canonical品質/性能、Windowsは今回未実施。foundation成功でこれらの後続gateを免除しない。Phase 1/2Aの旧試験記録・未合格gateは以下に保持する。

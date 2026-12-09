@@ -1,5 +1,7 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
+**現在（Phase 2B、2026-12-10 JST）:** [Phase 2B報告](phase-2b-report.md)、[BF16契約・実測](bf16-bridge.md)、[Dense Attention境界](dense-attention-interface.md)、[更新モデル](benchmarks/phase-2b-model.json)。sm70 foundationのcompile/linkとV100 leaf oracleを実証した。full engine/CLIは未対応で、Phase 2C以降の実装は開始していない。以下のPhase 1/1.5/2Aの判断は履歴として保持する。
+
 調査日・環境構築日: **2026-12-09 JST**。ソース調査対象は upstream / fork 共通の **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**（`fix(cli): use UTF-8 path probing ... (#216)`）。本書群のソース参照はこのコミットに固定する。その後の環境構築・ビルド検証は **`e3be1f60a0b2f0a281239a9def8def998f2d838f`** で実施した。ソース調査と導入後の実測を区別する。
 
 **Phase 2A（2026-12-10 JST）の実測と継続判断:** [最終報告](phase-2a-report.md)、[測定manifest・再現手順](benchmarks/README.md)、[更新性能モデル](performance-model.md)、[Spark移植可能性](spark-feasibility.md)。開始SHAは`c8dc9680558a89e22b56c7f571126ab09a4942d1`。以下のPhase 1/1.5時点の結論と未測定記述は履歴として保持する。Phase 2B以降のproduction実装には着手しない。

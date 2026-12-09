@@ -2,7 +2,7 @@
 
 作成日: **2026-12-09 JST**。解析対象: **`58278c2`**（完全SHAは[入力JSON](../../scripts/volta/example-input.json)）。推論ソースはPhase 1の基準 `32bdd249` と同じ。依頼範囲は[作業依頼書](phase-1.5-task.md)を参照。
 
-**現在の判断**は末尾の[Phase 2A更新](#phase-2a実測による更新2026-12-10-jst)と[実測報告](phase-2a-report.md)を参照。以下のPhase 1.5入力・結果は履歴として保持する。
+**現在の判断**は末尾のPhase 2B更新と[Phase 2B報告](phase-2b-report.md)を参照。[Phase 2A更新](#phase-2a実測による更新2026-12-10-jst)と以下のPhase 1.5入力・結果は履歴として保持する。
 
 ## 判断
 
@@ -440,3 +440,20 @@ Eros141/158初期案ではAttentionが約54%/58%、highでは約81%。GEMMだけ
 [Spark分析](spark-feasibility.md)は2/8 Dense warmup、相対効率0.8、全render追加10/30/100秒と実仕事率100/75/50/25%を掃引した。追加30秒・仕事率25%ならEros141/158は約572/669秒、high約2527秒。仕事率75%のbreak-evenはEros141で約19秒なので、追加30秒なら損になる。保持率25%の実仕事率上限は約31%であり、この25%掃引とは別。Sparseの品質・時系列・音声は未検証。Denseで目標へ届くならSparkを必須にしない。
 
 再計算は[benchmark手順](benchmarks/README.md)。集計は[summary.md](benchmarks/summary.md)、最終入力は[phase-2a-input.json](../../scripts/volta/phase-2a-input.json)、stage snapshotは[update-final.json](benchmarks/update-final.json)、条件/感度は[decision.json](benchmarks/decision.json)と[spark-sensitivity.json](benchmarks/spark-sensitivity.json)。Phase 2B以降の実装は今回行っていない。
+
+## Phase 2B実測による更新（2026-12-10 JST）
+
+[最終報告](phase-2b-report.md)、[leaf manifest](benchmarks/phase-2b-leaf.json)、[新入力](../../scripts/volta/phase-2b-input.json)、[再計算結果](benchmarks/phase-2b-model.json)を追加した。sm70 foundationとBF16/暫定INT8 leafを実コードで測定し、実ワークロードと一致するM30801/34457・4主要N/Kだけを更新した。全モデル・Attentionは未実装で、品質同等のspeedupではない。
+
+| Eros系列 | 初期 標準 s | 最適化仮説 標準 s | Phase 2Aとの差 s | Comfy実測 / 推定 初期・最適化 |
+|---|---:|---:|---:|---:|
+| 141 | 784.650 | 634.058 | +32.723 / +46.342 | 2.0001 / 2.4751 |
+| 158 | 951.048 | 764.860 | +36.875 / +52.060 | 2.0393 / 2.5357 |
+
+新INT8 leafはK≤1024部分積をINT64へ合算し、変換/scale/bias/BF16を含めて測定した。旧43–44 TFLOP/sはFP32合算のPhase 2A履歴として残す。一括71–78 TFLOP/sは実験参考で、既定経路にも品質合格にも使わない。K sweepや融合kernelの追加最適化は実施していない。
+
+BF16 leafは正確なFP32展開とpedantic FP32 GEMMを選んだ。従来projection3%という仮定をその実測コストで再評価し、INT8の最適化係数から独立させた。**3%は測定したモデル比率ではなく、実モデルのBF16投影shape/量は未校正。** stage内訳は1回のwarm trace比率をtotal中央値で正規化しており、個別stageの中央値ではない。追加INT64 scratchは旧FP32 sumとの差224MiBだけをreserveへ計上した。peak26GiBは引き続きTE等の仮定を含む推定で、full-model peakの実測ではない。
+
+600秒に必要なAttention peak効率は141初期43.71%・最適化仮説34.82%、158初期66.84%・最適化仮説49.60%。500秒は順に79.45%/54.28%と148.44%/83.79%。他stage固定・帯域無視の必要条件で、未知のnorm/RoPE/fusion/graph/LoRA/TE/VAE統合費を0と測定した意味ではない。141初期は2倍予算に約0.02秒しか余裕がなく、達成保証はしない。
+
+Phase 2A入力・manifestを変更せず、Phase 1.5/2A/raw入力の旧計算出力は開始SHAと完全一致を確認した。`python3 scripts/volta/phase2b_model.py`で再計算する。Phase 2C以降には未着手。次は別途承認後のDense Attentionを推奨し、整数厳密性・実activation・品質/速度の最終判断はbacklogとする。

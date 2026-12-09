@@ -1,0 +1,100 @@
+{
+  "start_sha": "5422ee62f47704f5a5909b3d0160e9fd9527d640",
+  "upstream_head_observed": "080be7e550db5153d0600aa87cbd686491402f99",
+  "foundation": {
+    "status": "passed",
+    "arch": 70,
+    "targets": [
+      "h3_volta",
+      "tela-volta",
+      "test_volta_contract",
+      "test_volta_leaf"
+    ],
+    "sass": "sm_70",
+    "kernel_entries": 6,
+    "hot_spills": 0
+  },
+  "full_sm70_engine_cli": {
+    "status": "blocked",
+    "failed_tu": "native/src/kernels/attn/dense.cu",
+    "isa": [
+      "ldmatrix needs sm75",
+      "mma.m16n8k32 and cp.async need sm80"
+    ],
+    "unresolved_symbols": "not reached; failed before link"
+  },
+  "modern_compile": {
+    "sm86": "CLI, engine/static dependencies and all CPU test targets rebuilt with CUDA12.9",
+    "sm89": "compat.cu compile only; 6 kernels, zero spills",
+    "sm120": "compat.cu compile only; 6 kernels, zero spills",
+    "arch_policy": [
+      "sm89 numeric",
+      "sm120a exact CMake metadata/object",
+      "sm120f family"
+    ],
+    "actual_modern_gpu": "not run"
+  },
+  "tests": {
+    "modern_cpu": {
+      "passed": 54,
+      "skipped": 0,
+      "failed": 0
+    },
+    "foundation": {
+      "cpu_passed": 1,
+      "gpu_passed": 1,
+      "skipped": 0,
+      "failed": 0
+    },
+    "asan_ubsan_lsan_contract": {
+      "passed": 1,
+      "skipped": 0,
+      "failed": 0
+    },
+    "python": {
+      "passed": 23,
+      "failed": 0
+    },
+    "mutations": [
+      "CPU wrong capability detected",
+      "GPU widen detected",
+      "GPU RNE detected",
+      "GPU K-sum detected"
+    ],
+    "sanitizers": {
+      "memcheck_errors": 0,
+      "racecheck_hazards": 0,
+      "synccheck_errors": 0
+    }
+  },
+  "limits": {
+    "full_model_graph_cfg1_cfg2": "not run",
+    "modern_canonical_psnr_ssim": "not run",
+    "windows": "not run",
+    "tsan": "not run; no new shared mutable state"
+  },
+  "checks": {
+    "style_strict": "passed",
+    "perf_strict": "passed",
+    "old_model_outputs": "exact equality for Phase1.5, Phase2A, Phase2A raw vs5422ee6"
+  },
+  "memory_command": "flock /tmp/tela-volta-phase2a.lock python3 scripts/profile_mem.py --repeat 2 --json build-volta/results/profile-mem.json --forbid-nonzero --forbid-oom --forbid-orphans --warm-max-write-mb 1 --max-vram-leak-mb 0 --max-rss-mb 8192 -- ./build-volta/test_volta_leaf --production",
+  "final_source_sha256": {
+    "native/CMakeLists.txt": "d536283e1e01ad5fc4a1d462192f5bc4fde5da7db0134bdd1476c6e0c8236cdf",
+    "native/src/gpu/capability.cpp": "4bdfdae2d3c5a316c39e8f911fee3ee1d127d1c1d8f2193d8b45d280554e26e8",
+    "native/src/gpu/capability.h": "84df9dd02e6fda21e818dc593e17ecd35a8c786069bfbbe83958047804b9fa0e",
+    "native/src/gpu/profile.cpp": "884e46f6e9639b567a894371b362b17fa31df6219b79198884660e6fc22f3ef9",
+    "native/src/kernels/linear/compat.cpp": "7a811fe0c726e7c6e750ed14de6a0e1a221b63b383994305cbfa018ea4e6c02e",
+    "native/src/kernels/linear/compat.cu": "d3b5dbf11cbfa24ae097a0815f10eb690b400c24a43099386a45e4114dc2e6c0",
+    "native/src/kernels/linear/compat.h": "dbf354a0195f2861b045f336f4e915bd1710580c2959d51300b746a51e416ad8",
+    "native/src/kernels/linear/compat/layout.h": "d3b491daf34cb348f10d4031ed8be821ff139a001e20f0b6389526bf0d798a64",
+    "native/tests/volta/contract.cpp": "9d65a7deb9b5a3f71b4960133549e1d25418130f791955509cdeabcc5187fbd2",
+    "native/tests/volta/leaf.cpp": "9c69a42e4b7f9572876ff34725ed1fe37d85076fe4279eed3018793a09d6f38e"
+  },
+  "implementation_sha": "8882fe91935c2fa548e11975a3f87b82f20a266f",
+  "house_audits": {
+    "simplicity_unslop": "approve; all files covered; zero blockers",
+    "maintainability_test_rigor": "approve 9.2/10; zero blockers",
+    "extensibility": "pass; zero blockers"
+  }
+}

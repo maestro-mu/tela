@@ -114,8 +114,9 @@ def validate(raw):
     for workload in data["workloads"].values():
         keys(workload, WORKLOAD, ("measurements",))
         measurements = workload.get("measurements", {})
-        keys(measurements, (), ("attention", "gemm", "conversion"))
-        for kind, dimensions in {"attention": ("q", "k", "heads", "dim"), "gemm": ("m", "n", "k"), "conversion": ("m", "n", "k")}.items():
+        keys(measurements, (), ("attention", "gemm", "conversion", "projection"))
+        for kind, dimensions in {"attention": ("q", "k", "heads", "dim"), "gemm": ("m", "n", "k"),
+                                 "conversion": ("m", "n", "k"), "projection": ("m", "n", "k")}.items():
             seen = set()
             rows = measurements.get(kind, [])
             if not isinstance(rows, list):
@@ -293,7 +294,11 @@ def estimate(workload, model, hardware, scenario, backend, reference_pixel_frame
                 for point in measured.get("conversion", []):
                     if (point["m"], point["n"], point["k"]) == (q, n, inner):
                         cast = point["seconds"]
-            gemm += count * time * (1 + model["projection_fraction"])
+            gemm_time = count * time * (1 + model["projection_fraction"])
+            for point in measured.get("projection", []):
+                if (point["m"], point["n"], point["k"]) == (q, n, inner):
+                    gemm_time = count * (time + point["seconds"])
+            gemm += gemm_time
             convert += count * cast
             gemm_ops += count * gemm_flops(q, n, inner)
         ops = attention_flops(q, k, model["heads"], model["head_dim"])

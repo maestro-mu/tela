@@ -17,6 +17,18 @@ class PerformanceModelTests(unittest.TestCase):
     def setUp(self):
         self.raw = json.loads(Path(__file__).with_name("example-input.json").read_text())
 
+    def test_projection_cost_is_not_discounted_by_int8_optimization(self):
+        point = lambda value: dict(value=value, kind="estimate", source="sweet_inventory")
+        self.raw["model"]["projection_fraction"]["value"] = 0
+        before = pm.calculate(self.raw)
+        self.raw["workloads"]["daily"]["measurements"] = {
+            "projection": [{key: point(value) for key, value in dict(m=31222, n=21504, k=5376, seconds=.25).items()}]}
+        after = pm.calculate(self.raw)
+        for old, new in zip(before["results"], after["results"]):
+            if old["workload"] == "daily":
+                self.assertAlmostEqual(new["stages"]["gemm_s"] - old["stages"]["gemm_s"], 100)
+                self.assertEqual(new["stages"]["conversion_s"], old["stages"]["conversion_s"])
+
     def test_non_square_operations_and_units(self):
         self.assertEqual(pm.gemm_flops(3, 5, 7), 210)
         self.assertEqual(pm.attention_flops(3, 5, 2, 4), 480)

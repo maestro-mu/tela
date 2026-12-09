@@ -1,0 +1,44 @@
+{
+  "kind": "CPU numeric analysis; no V100 execution or timing",
+  "source": "Phase 2A memory.py::range_probe",
+  "fixture_bf16": [
+    0.0,
+    9.183549615799121e-41,
+    -9.183549615799121e-41,
+    1.0011717677116394e-08,
+    -1.0011717677116394e-08,
+    65536.0,
+    -65536.0,
+    65536.0,
+    -65536.0,
+    199680.0,
+    -199680.0
+  ],
+  "raw_half": {
+    "exponent": 0,
+    "overflow": 6,
+    "nonzero_lost": 4,
+    "max_abs": null,
+    "relative_l2": null,
+    "exact": false
+  },
+  "power_of_two": {
+    "exponent": 3,
+    "overflow": 0,
+    "nonzero_lost": 4,
+    "max_abs": 1.0011717677116394e-08,
+    "relative_l2": 4.547867067662311e-14,
+    "exact": false
+  },
+  "broad_power_of_two": {
+    "exponent": 113,
+    "overflow": 0,
+    "nonzero_lost": 2,
+    "max_abs": 9.183549615799121e-41,
+    "relative_l2": 2.709386213362963e-79,
+    "exact": false
+  },
+  "choice": "explicit FP32 GEMM; no unchecked FP16 cast or single-scale promise",
+  "gpu_identity_gate": "See phase-2b-leaf.json; this CPU analysis does not establish GPU correctness",
+  "fp32_limit": "FP32 arithmetic can overflow/underflow or lose cancellation terms; range preservation of storage is not exact GEMM"
+}
