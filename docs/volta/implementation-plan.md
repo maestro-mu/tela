@@ -4,6 +4,20 @@
 
 環境構築の追記（2026-12-09）: mandarin/sweetに **CUDA 12.9 + GCC 14** を導入済み。sm86向けCLI/CPU testsと各実GPUの小CUDA probeを確認した。以降はこのツールチェーンを基準とし、Volta backendの実装・実機gateは下記計画に従う。[導入結果](README.md)、[検証範囲](test-plan.md)
 
+Phase 1.5の[性能モデル](performance-model.md)は初期案のdaily標準約799秒を示すが、同条件ComfyUI baselineは欠測。Phase 2Aの測定までを推奨し、Phase 2B以降の実装開始は別途承認とする。以下の既存作業IDと工数・oracle gateを保持しつつ、性能モデルを更新する段階を細分化する。
+
+| 段階 | 既存ID | 性能モデル更新と判断gate |
+|---|---|---|
+| Phase 1.5 | 性能分析 | 式・仮定・3シナリオ・感度。測定値と推定値を入力でも区別 |
+| Phase 2A | P2-01、P2-02前半 | 同条件ComfyUI、TC GEMM、cast、HBM/PCIe、Volta Attention、VMM/SMEM。数値oracleと実測効率で継続・2B/2C順序を再判断 |
+| Phase 2B | P2-02残り、P2-03 | INT8互換GEMMのproduction shapeと誤差・scratch・時間 |
+| Phase 2C | P2-04 | Attentionのshape/segment/mask別の誤差・workspace・時間 |
+| Phase 2D | P2-05 | fusion/変換・ring・graph統合コストと実効overlap |
+| Phase 3A | P3-01、P3-04のDiT部分 | 固定conditioning/latentの全50block・全step、予測と実測の差 |
+| Phase 3B | P3-02、P3-03、P3-04残り | TE/VAE/LoRA/encode込み同等品質の全体時間、2倍と500〜600秒を判定 |
+
+Attentionが初期モデルの最大律速なので、独立Volta Attention probeをPhase 2Aへ前倒しする。P2-03の接続完了まで性能確認を待たない。全体速度比1.2倍未満は方針の再検討、1.5〜2倍は追加最適化余地の審査、2倍以上は品質・絶対時間目標も含めて継続を判断する。自動的な続行・中止とはしない。各段階のmanifestを入力provenanceへ反映して再計算する。
+
 ## 基本方針
 
 V100は新model familyではない。`gpu::Facts`を根拠に、保存形式と実行backend、Attention、fusion/feature可否を一つの明示policyから決定する。host各所へ`if(sm70)`を散在させず、device-only ISA guardとruntime dispatchを別々に成立させる。通常sm86/89/120経路の既定選択とhot kernelを維持し、互換kernelは独立したleaf/targetへ置く。
@@ -14,7 +28,8 @@ V100は新model familyではない。`gpu::Facts`を根拠に、保存形式と�
 
 ```mermaid
 flowchart TD
-    P1[Phase1 evidence / docs] --> T[CUDA 12.9 + GCC 14 / device probes]
+    P1[Phase1 evidence / docs] --> P15[Phase1.5 performance model / decision]
+    P15 --> T[Phase2A CUDA 12.9 + GCC 14 / baseline / device probes]
     T --> B[sm70 target + capability policy]
     B --> G[INT8 codes A16 GEMM + BF16 bridge]
     B --> A[bounded-memory Dense / causal Attention]

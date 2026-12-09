@@ -11,6 +11,7 @@
 - 標準50ブロックの主要4行列だけでFP16は **35.89 GiB**。全モデル一括展開はV100の32GiBに収まらない。既存の常駐INT8重み、行列単位ストリーミング、限定した展開バッファを組み合わせる。
 - FP16へ一律変換するとBF16の値域を失う。FP32 accumulationだけでは入力変換時のoverflowを防げない。BF16 storageを残し、FP32境界または明示的なscaleを用いる設計・数値試験が必要。
 - Phase 2は **導入済みCUDA 12.9 + GCC 14でのFP16 TC/VMM等の実機probe、`gpu::Facts`に基づく選択、sm70用ビルド対象の分離** から進める。小さなCUDA kernelとcuBLASLt初期化はsweetで確認済み。CUDA 13系はVolta向けoffline compilationとライブラリ対応を廃止している。[NVIDIA release notes](https://docs.nvidia.com/cuda/archive/13.0.2/cuda-toolkit-release-notes/index.html#deprecated-architectures)
+- Phase 1.5の[初期性能モデル](performance-model.md)を追加した。日常条件の初期互換案は約442/799/1888秒（楽観/標準/悲観）、Dense高負荷条件の主要演算だけの理論下限は約794秒。同条件ComfyUI baselineは欠測で、実測の高速化率はない。まずPhase 2Aのbaseline・Attention/GEMM等の測定を推奨し、全面実装の継続判断は測定後に行う。
 
 ## 文書案内
 
@@ -22,8 +23,11 @@
 | [quantization-and-gemm.md](quantization-and-gemm.md) | dtype/packing/scale/ConvRot/LoRA、V100計算方式比較、メモリ計算 |
 | [implementation-plan.md](implementation-plan.md) | Phase 2–5の依存関係、変更候補、工数、移行ゲート、未解決事項 |
 | [test-plan.md](test-plan.md) | 数値oracle、実機試験、canonical fixture、性能・品質の評価条件 |
+| [phase-1.5-task.md](phase-1.5-task.md) / [performance-model.md](performance-model.md) | 承認済み性能分析依頼、再計算可能な3シナリオ見積もり、感度・VRAM・Phase 2A測定仕様 |
 
 最初は本書→code-reading-guide→architecture→quantization-and-gemm→sm70-compatibilityの順を推奨する。計画と試験仕様はPhase 2開始前に併読する。
+
+初期性能モデルは `python3 scripts/volta/performance_model.py --format markdown`、感度は `--sensitivity` で再計算できる。入力は `scripts/volta/example-input.json`。分析用shapeをcanonical render fixtureとして使わず、後続の実測ごとに出典区分と予測誤差を更新する。
 
 ## 実環境の確認
 

@@ -2,6 +2,25 @@
 
 対象コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。Phase2以降の計画であり、以下のGPU試験をPhase1で実施したという意味ではない。開発用ツールチェーンは **CUDA12.9 + GCC14**。同日後続の環境構築時に実施した検証は末尾に記録する。実機はsweetのV100、既存GPU回帰は別途sm86/sm89を使う。
 
+## Phase 1.5の計算検証と性能モデル更新
+
+[初期性能モデル](performance-model.md)は `58278c2` を解析し、推論ソース変更・新規render・microbenchmarkなしで作成した。[計算tool](../../scripts/volta/performance_model.py)と[入力例](../../scripts/volta/example-input.json)は標準ライブラリのみを使い、[計算テスト](../../scripts/volta/test_performance_model.py)で非正方GEMM、Q/K独立Attention、frame/token、CFG/refiner、cast/chunk traffic、overlap、単位、VRAM、baseline/provenance、不正入力を確認する。この合格はT01〜等のsm70 hardware gateと分ける。
+
+```bash
+python3 scripts/volta/test_performance_model.py
+python3 scripts/volta/performance_model.py --sensitivity > /tmp/volta-model.json
+```
+
+| 更新段階 | 既存ID / 試験との対応 | 次に固定・測定するもの |
+|---|---|---|
+| Phase 2A | P2-01/02前半、T01 | 承認fixtureと同条件ComfyUI stage別baseline、FP16 TC/cast/HBM/PCIe、既存Volta Attention、VMM/SMEM。詳細shape・warmup・反復・精度判定は[測定仕様](performance-model.md#phase-2a測定仕様) |
+| Phase 2B /2C | P2-03/04、T02〜05 | production GEMM/Attentionの数値oracle・実効性能・workspace |
+| Phase 2D | P2-05、memory/graph gate | fusion、変換、ring、scratch、overlapの統合コスト |
+| Phase 3A | P3-01/04の一部、T06〜08 | 固定conditioning/latentでDiT単体・全step |
+| Phase 3B | P3-02/03/04残り、VAE/end-to-end gate | encode・TE・VAE・LoRA込み品質と全体時間 |
+
+各測定のsource/fixture hash・条件・誤差・時間を保存し、入力の`kind/source`と性能レポートの更新履歴に反映する。元予測と測定の差を記録し、全体2倍と500〜600秒を別軸で再判定する。日常640×1152/141fと高負荷768×1376/243fは分析用shapeであり、既存canonicalを改変したrenderは行わない。一致する実行fixtureの追加承認を得るまでは欠測として扱う。
+
 ## 再現manifestと数値判定
 
 各試験はsource SHA、build/compiler/Toolkit/library、driver、GPU名/CC/VRAM、clock/power/ECC、実行コマンド、モデル/LoRA/tokenizer/fixtureのrevisionとhash、dtype/backend/fusion、residency/ring、cache/graph状態を記録する。renderではpromptの**byte列**、ref/audio、seed、Sampler、sigma/knots、CFG、shift、解像度、frame数/fps、audio mode、decode/出力codecも固定する。model hashは既存ファイルをreadonlyで求め、元ファイルを書き換えない。
@@ -14,7 +33,7 @@
 
 ## 段階別の検証
 
-「既存」は現在のCMake登録名、「提案」は新backend実装時に追加するtest名。今回testソースは追加していない。
+「既存」は現在のCMake登録名、「提案」は新backend実装時に追加するtest名。Phase 1ではnative testソースを追加していない。Phase 1.5の独立計算テストは上節を参照。
 
 | Gate | 実コードと既存test | 追加する一般試験・合格証拠 |
 |---|---|---|
