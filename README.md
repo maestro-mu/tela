@@ -523,12 +523,16 @@ tela doctor
 <details>
 <summary><strong>Build from source (Linux, Windows &amp; ARM64 / DGX Spark)</strong></summary>
 
-Requires CUDA Toolkit 12.8+, CMake 3.28+, Ninja, and `g++-13`/`g++-15` on Linux or MSVC 2022 on Windows:
+For Linux source builds, use **CUDA Toolkit 12.9 + `g++-14`**, CMake 3.28+, and Ninja. On Windows, use CUDA Toolkit 12.9 with MSVC 2022:
 
 ```bash
 git clone https://github.com/sfumato-ai/tela.git && cd tela
 
-# Local GPU build (on Ubuntu 22.04 add -DCMAKE_CXX_COMPILER=g++-13 -DCMAKE_CUDA_HOST_COMPILER=g++-13)
+# Linux: select CUDA 12.9 and GCC 14 before configuring a new build directory
+export CUDACXX=/usr/local/cuda-12.9/bin/nvcc
+export CC=gcc-14 CXX=g++-14 CUDAHOSTCXX=g++-14
+
+# Local GPU build (RTX 30 / 40 / 50 series)
 cmake -S native -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=native
 cmake --build build --parallel && cmake --install build --prefix ~/.local
 
@@ -536,7 +540,7 @@ cmake --build build --parallel && cmake --install build --prefix ~/.local
 ctest --test-dir build -L cpu --output-on-failure
 ```
 
-For portable release fatbins, replace `-DCMAKE_CUDA_ARCHITECTURES=native` with `-DCMAKE_CUDA_ARCHITECTURES="86;89;120"`. On Windows, run the same commands from an **x64 Native Tools Command Prompt for VS 2022**.
+For portable release fatbins, replace `-DCMAKE_CUDA_ARCHITECTURES=native` with `-DCMAKE_CUDA_ARCHITECTURES="86;89;120"`. On Windows, run the CMake/CTest commands from an **x64 Native Tools Command Prompt for VS 2022**. The [mandarin/sweet setup record](docs/volta/README.md) covers the installed toolchain, Ubuntu 26.04 compatibility fix, and the remaining Volta work.
 
 </details>
 

@@ -1,6 +1,6 @@
 # テスト・性能・品質評価計画
 
-対象コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。Phase2以降の計画であり、以下のGPU試験をPhase1で実施したという意味ではない。実機はsweetのV100、既存GPU回帰は別途sm86/sm89を使う。
+対象コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。Phase2以降の計画であり、以下のGPU試験をPhase1で実施したという意味ではない。開発用ツールチェーンは **CUDA12.9 + GCC14**。同日後続の環境構築時に実施した検証は末尾に記録する。実機はsweetのV100、既存GPU回帰は別途sm86/sm89を使う。
 
 ## 再現manifestと数値判定
 
@@ -66,11 +66,12 @@ Phase1では重み・canonical画像/動画・promptファイルの新規ダウ�
 repo-localの基礎gate（buildはsweet。以下は**後続フェーズのコマンド例**）:
 
 ```bash
+source ~/.config/tela/env.sh
 python3 scripts/style_scan.py . --include-tests --strict
 python3 scripts/perf_lint.py --strict
 python3 scripts/check_spills.py build-volta --strict-hot
 bash scripts/racecheck.sh build-volta
-ctest --test-dir build-volta --output-on-failure -L cpu
+COMFYUI_MODELS=off ctest --test-dir build-volta --output-on-failure -L cpu
 ctest --test-dir build-volta --output-on-failure -L l0
 ctest --test-dir build-volta --output-on-failure -R 'model_sampler|model_cuda_graph|kernels_attn_oracle|kernels_attn_dense|kernels_attn_spark|kernels_conv_convolve'
 ```
@@ -112,4 +113,21 @@ sweetのV100上でComfyUIとtelaを**同じtask・同じモデル・同じ入力
 - 現在のloader→dispatch→kernel、Qwen/VAE、memory/Sampler境界をソースで追跡。公開Issue/PR/commit、NVIDIA仕様、既存fork/ライセンス、Hubメタデータを調査した。
 - `python3 scripts/style_scan.py . --include-tests --strict`は終了コード0。今回production変更はなくrule scanの対象は限定的で、既存duplicate helpers/copy-pasteの参考表示を修正したという意味ではない。`python3 scripts/perf_lint.py --strict`も終了コード0、0 violations。
 - 7成果物、Markdown local link/anchor、固定SHAソース参照のファイルと行番号、balanced fences、差分範囲を検証した。Simplicity / Maintainability / ExtensibilityとTest Rigorの独立した読取り監査を行い、I2V conditioning、出力view寿命、参照行、ISA追加、host契約試験の指摘を修正した。これらは文書・計画の確認である。
-- CUDA Toolkit/nvcc未発見のためsm70 compile/GPU tests、ctest、spills、racecheck、profile_mem、canonical render、Comfy比較は**未実施**。Phase1の文書検証をこれらの合格と置き換えない。
+- Phase1の調査時点ではCUDA Toolkit/nvcc未発見のためsm70 compile/GPU tests、ctest、spills、racecheck、profile_mem、canonical render、Comfy比較は**未実施**。その後の環境構築時に実施した範囲は次節の通り。Phase1の文書検証を実機gateの合格と置き換えない。
+
+## 環境構築後の検証（2026-12-09）
+
+環境構築時のsource SHAは両台とも **`e3be1f60a0b2f0a281239a9def8def998f2d838f`**。CUDA12.9（nvcc 12.9.86）、GCC/G++14.3.0、CMake4.2.3、Ninja1.13.2、ccache4.12.3を使用した。Ubuntu26.04/glibc2.43向けCUDAヘッダー互換修正と環境変数は[README](README.md)を参照。
+
+| 確認対象 | mandarin | sweet |
+|---|---|---|
+| tela CLI / CPU test targets | `build/`、Release、sm86向けビルド成功 | `build/`、Release、sm86向けビルド成功 |
+| CPU suite | 53/53成功、0 skips（通常環境） | 53/53成功、0 skips（`COMFYUI_MODELS=off`） |
+| C++20 CUDA kernel + cuBLASLt初期化probe | GTX 1050 Ti / sm61で成功 | V100 / sm70で成功 |
+| probeのCompute Sanitizer memcheck | WSL/WDDM debugger interfaceに接続できず未完了 | 0 errors |
+
+sweetの初回CPU suiteは `regressions_v0518` のみ失敗した。既存ComfyUIモデルの探索ログがdry-run subprocessのJSON出力に混ざるためで、テストコマンドにだけ `COMFYUI_MODELS=off` を指定して53件すべての成功を確認した。通常のモデル探索設定は維持する。
+
+両台の `~/.local/state/tela-toolchain/` に `tela-configure.log`、`tela-build.log`、`tela-cpu-tests.log`、`smoke-test.log`、`smoke-memcheck.log` を保存した。sweetの修正条件でのCPU suiteは `tela-cpu-tests.isolated.log` に記録している。
+
+以上はツールチェーンの確認であり、**tela本体のsm70対応、FP16 TC/cuBLASLt GEMM、VMM/SMEM probe、production形状の数値oracle、racecheck/synccheck、spills、profile_mem、canonical render、Comfy比較は未実施**。T01全体やPhase2→3のgateを通過したとは扱わない。

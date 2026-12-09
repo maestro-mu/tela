@@ -1,24 +1,24 @@
 # sm70互換性調査
 
-対象コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。環境・証拠区分は[README](README.md)。以下は実行経路を追跡した静的解析であり、sm70ビルド結果ではない。
+対象コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。環境・証拠区分は[README](README.md)。ソースの互換性判定はこのSHAの静的解析であり、sm70ビルド結果ではない。開発環境の記述には同日後続のCUDA12.9/GCC14導入結果を反映する。
 
 ## ビルドシステムとツールチェーン
 
 | 論点 | 確認したコード・設定 | sm70に必要な対応 |
 |---|---|---|
 | 入口 | [native/CMakeLists.txt:1](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L1)、`cmake -S native -B ...` | CMake 3.28以上。repo rootにCMakeListsはない |
-| C++ / CUDA dialect | [native/CMakeLists.txt:23](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L23) | 両方C++20。READMEはCUDA Toolkit 12.8以上を要求するが、`find_package(CUDAToolkit REQUIRED)`自体に下限version指定はない（[同:38](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L38)） |
-| compiler自動選択 | [native/CMakeLists.txt:3](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L3) | g++-15→14→13→g++の順。sweetでCUDA 12.8を使うならCXXとCUDA host compilerを明示的にg++-13へ指定する |
+| C++ / CUDA dialect | [native/CMakeLists.txt:23](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L23) | 両方C++20。現在の開発手順はCUDA Toolkit 12.9 + GCC14。`find_package(CUDAToolkit REQUIRED)`自体に下限version指定はない（[同:38](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L38)） |
+| compiler自動選択 | [native/CMakeLists.txt:3](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L3) | 自動探索はg++-15→14→13→g++の順。mandarin/sweetのCUDA12.9用設定ではCXXとCUDA host compilerを明示的にg++-14へ指定する |
 | 通常fatbin | [native/CMakeLists.txt:14](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L14) | 既定`86;89;120`。数値指定はCMakeにSASSとPTX生成を委ねる。`70-real`はsm70 SASSのみ、`70`はsm70 SASS+compute70 PTX候補。最終`-gencode`はverbose build/compile_commandsで確認する |
 | Blackwell専用object | [native/CMakeLists.txt:137](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L137) / [同:148](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L148) / [同:154](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L154) | 通常targetから`_120a.cu`を除き、条件付きobject targetへ分離。CUDA/CMake版で120f-real、120a-real、明示gencodeを使い分ける。Volta互換backendにも同じ「専用実装を分離」の考え方を適用可能 |
 | 通常kernel収集 | [native/CMakeLists.txt:137](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L137) | kernels以下のほぼ全.cuをGLOB収集。`CMAKE_CUDA_ARCHITECTURES=70`だけでは非互換kernelまでcompileされる。`tela_w4a4`も別の共有targetとしてINT4/W4A8をcompileする（[同:356](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L356)） |
 | 外部依存 | [native/CMakeLists.txt:38](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L38) / [同:133](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L133) / [同:146](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L146) / [同:417](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L417) | cudart、cuBLASLt、Threads、任意NVML。CUTLASS、JSON、httplibはvendored。標準推論はPyTorch/cuDNN/FlashAttention Python packageをlinkしない。ffmpeg/ffprobeは外部実行。任意codec_gazerだけFFmpeg libraryへ直接link（[同:285](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L285)以降） |
-| CI | [.github/workflows/ci.yml:61](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/.github/workflows/ci.yml#L61) | Linux CUDA12.8 + GCC13、Windows CUDA12.8/MSVC、compile arch86。CPU sanitizer等はあるがVolta実機ゲートなし |
+| 基準SHAのCI | [.github/workflows/ci.yml:61](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/.github/workflows/ci.yml#L61) | Linux CUDA12.8 + GCC13、Windows CUDA12.8/MSVC、compile arch86。CIの設定を記録した行であり、mandarin/sweetの開発環境指定とは別。CPU sanitizer等はあるがVolta実機ゲートなし |
 | Release | [.github/workflows/release.yml:18](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/.github/workflows/release.yml#L18) / [同:163](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/.github/workflows/release.yml#L163) | Linux/Windowsにcu134とcu128、arch`86;89;120`。cu128 archiveもsm70 SASSを含まない。cu134はToolkit自身がVolta非対応 |
 
-PTXは下位GPU向けの逆互換コードではない。compute86 PTXをV100へJITできない。Voltaで実行するにはsm70に合法なソースから生成したsm70コードが必要である。[NVIDIA CUDA binary compatibility](https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html#binary-compatibility)
+PTXは下位GPU向けの逆互換コードではない。compute86 PTXをV100へJITできない。Voltaで実行するにはsm70に合法なソースから生成したsm70コードが必要である。[NVIDIA CUDA binary compatibility](https://docs.nvidia.com/cuda/archive/12.9.1/cuda-c-programming-guide/index.html#binary-compatibility)
 
-CUDA13.0以降はVoltaのoffline compilerとlibrary supportを廃止した。Phase 2の候補は**CUDA12.8系 + GCC13**。既存580 driverはCUDA12.8 runtimeの利用条件を満たす世代だが、実際のライブラリ解決とV100 kernel実行は隔離環境で確認する。Ubuntu26.04/glibc2.43はCUDA12.8の公式組合せ外のため、g++指定だけで解決済みとはしない。native userlandで小probeが通るかを確認し、必要ならUbuntu24.04 userland等の隔離環境を用意する。Docker/Podmanは今回PATH上に見つからず、導入を前提にしない。Toolkit/環境の導入は今回実施していない。[CUDA12.8 guide](https://docs.nvidia.com/cuda/archive/12.8.0/cuda-installation-guide-linux/index.html)、[CUDA13 release notes](https://docs.nvidia.com/cuda/archive/13.0.2/cuda-toolkit-release-notes/index.html#deprecated-architectures)
+CUDA13.0以降はVoltaのoffline compilerとlibrary supportを廃止した。Phase 2の基準は導入済みの **CUDA12.9 + GCC14** とする。sweetの既存580 driverでCUDA12.9 runtime、sm70向け小kernel、cuBLASLt初期化の実行を確認した。Ubuntu26.04/glibc2.43はCUDA12.9の公式組合せ外で、数学関数6宣言の例外指定にCUDAヘッダー互換修正を適用している。配置・環境変数・バックアップ・ログは[環境構築記録](README.md)を参照。tela本体のsm70ビルド、FP16 TC GEMM、VMM、SMEM等は引き続き未検証である。[CUDA12.9 guide](https://docs.nvidia.com/cuda/archive/12.9.1/cuda-installation-guide-linux/index.html)、[CUDA13 release notes](https://docs.nvidia.com/cuda/archive/13.0.2/cuda-toolkit-release-notes/index.html#deprecated-architectures)
 
 ## ハードウェア機能と型の区別
 
@@ -33,7 +33,7 @@ CUDA13.0以降はVoltaのoffline compilerとlibrary supportを廃止した。Pha
 | TF32 / FP8 / NVFP4 TC | V100にはない | 保存形式のdecodeとnative計算可否を分ける。FP8/NVFP4 software decodeは理論上可能でも初期対象にしない |
 | PDL / 新memory転送 | PDLはsm90以上、TMA等も対象外 | 現在の自前live pathでTMA/wgmma/tcgen/mbarrier命令は確認できず、vendored headerの存在だけで停止要因にしない |
 
-命令ごとのtarget条件は[NVIDIA PTX ISA 8.7](https://docs.nvidia.com/cuda/archive/12.8.0/parallel-thread-execution/index.html)を参照。機能名だけで判断せずdtype/shape/qualifierを照合する。
+命令ごとのtarget条件は[NVIDIA PTX ISA 8.8（CUDA12.9）](https://docs.nvidia.com/cuda/archive/12.9.1/parallel-thread-execution/index.html)を参照。機能名だけで判断せずdtype/shape/qualifierを照合する。
 
 ## A–E分類と非互換箇所
 

@@ -1,6 +1,6 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
-調査日: **2026-12-09 JST**。調査対象は upstream / fork 共通の **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**（`fix(cli): use UTF-8 path probing ... (#216)`）。本書群のソース参照はこのコミットに固定する。調査文書のコミットはこのコードコミットの後続であり、両者を区別する。
+調査日・環境構築日: **2026-12-09 JST**。ソース調査対象は upstream / fork 共通の **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**（`fix(cli): use UTF-8 path probing ... (#216)`）。本書群のソース参照はこのコミットに固定する。その後の環境構築・ビルド検証は **`e3be1f60a0b2f0a281239a9def8def998f2d838f`** で実施した。ソース調査と導入後の実測を区別する。
 
 ## 結論
 
@@ -10,7 +10,7 @@
 - 公開INT8 ConvRot checkpointは**ファイルを変換せず使用できる見込みが高い**。ただし、量子化コードとscaleだけでなくConvRotの数学的意味を保って、実行時に必要な行列だけFP16等へ展開する新しい計算経路が必要。実機での全体推論は未検証。
 - 標準50ブロックの主要4行列だけでFP16は **35.89 GiB**。全モデル一括展開はV100の32GiBに収まらない。既存の常駐INT8重み、行列単位ストリーミング、限定した展開バッファを組み合わせる。
 - FP16へ一律変換するとBF16の値域を失う。FP32 accumulationだけでは入力変換時のoverflowを防げない。BF16 storageを残し、FP32境界または明示的なscaleを用いる設計・数値試験が必要。
-- Phase 2の最初の作業は **隔離したCUDA 12.8系 + GCC 13のツールチェーン確認、`gpu::Facts`に基づく選択、sm70用ビルド対象の分離**。CUDA 13系はVolta向けoffline compilationとライブラリ対応を廃止している。[NVIDIA release notes](https://docs.nvidia.com/cuda/archive/13.0.2/cuda-toolkit-release-notes/index.html#deprecated-architectures)
+- Phase 2は **導入済みCUDA 12.9 + GCC 14でのFP16 TC/VMM等の実機probe、`gpu::Facts`に基づく選択、sm70用ビルド対象の分離** から進める。小さなCUDA kernelとcuBLASLt初期化はsweetで確認済み。CUDA 13系はVolta向けoffline compilationとライブラリ対応を廃止している。[NVIDIA release notes](https://docs.nvidia.com/cuda/archive/13.0.2/cuda-toolkit-release-notes/index.html#deprecated-architectures)
 
 ## 文書案内
 
@@ -27,9 +27,9 @@
 
 ## 実環境の確認
 
-mandarinから既存SSH設定の `sweet` を使い、構成確認コマンドだけを実行した。**調査・編集はmandarinの `/home/mune/tela`、今後のビルド・GPU実行はsweetの `/home/mune/tela`**。両cloneとも上記SHA、`feature/volta-sm70`、origin=`maestro-mu/tela`、upstream=`sfumato-ai/tela` を確認した。mandarinの既存未追跡 `.vscode/` は調査対象・コミット対象から除外。
+Phase 1の調査ではmandarinから既存SSH設定の `sweet` を使い、構成確認コマンドだけを実行した。両cloneとも調査対象SHA、`feature/volta-sm70`、origin=`maestro-mu/tela`、upstream=`sfumato-ai/tela` を確認した。mandarinの当時の未追跡 `.vscode/` は調査対象・コミット対象から除外。その後、ユーザーの依頼で両台に開発環境を導入し、両台の `/home/mune/tela/build` でsm86向けCLIとCPU testsをビルドした。**調査・編集はmandarin、今後のVolta向けGPU実行はsweetの `/home/mune/tela`** で行う。
 
-調査中にmandarin側へ設定のみの既存コミット `f6486868589ec46414e0b62113bbdc53c0e4cede` が追加された。推論ソースとの差分がないことを確認し、その履歴を保って文書を後続コミットにする。ソース参照の基準SHAは上記 `32bdd249...` のままである。
+調査中にmandarin側へ設定のみの既存コミット `f6486868589ec46414e0b62113bbdc53c0e4cede` が追加された。推論ソースとの差分がないことを確認し、その履歴を保って調査文書を後続コミットにした。ソース参照の基準SHAは上記 `32bdd249...` のままである。下表はPhase 1の観測値に導入後のツールチェーンを反映しており、RAM空き容量は当初の観測値である。
 
 | 項目 | sweetで観測した値 |
 |---|---|
@@ -40,22 +40,43 @@ mandarinから既存SSH設定の `sweet` を使い、構成確認コマンドだ
 | CPU | AMD EPYC **7402** 24-Core Processor、48 logical CPUs。依頼書の7402Pとは表示が異なる |
 | RAM | `free -h`: total 123 GiB、available 約119 GiB（確認時点） |
 | NVMe | KIOXIA-EXCERIA PLUS G3 SSD、931.5 GiB |
-| CUDA Toolkit / nvcc | `command -v nvcc`で発見せず。`/usr/local/cuda*`、`/opt/cuda*`、`~/cuda*`および代表的Toolkitパッケージにも該当なし。任意の非標準配置まで不存在を証明したものではない |
-| Host compiler | default GCC/G++ 15.2.0、**G++ 13.4.0**と11も既存 |
+| CUDA Toolkit / nvcc | **CUDA 12.9 / nvcc 12.9.86**、`/usr/local/cuda-12.9`。開発用パッケージ導入済み |
+| Host compiler | **GCC/G++ 14.3.0**をビルドに明示選択。OS既定のGCC/G++ 15.2.0は維持 |
 | CMake / Ninja | 4.2.3 / 1.13.2 |
+| ccache / cuBLAS | 4.12.3 / 12.9.2.10（cuBLASLt開発用ライブラリを含む） |
 | glibc | 2.43 |
 | メディアツール | ffmpeg / ffprobe がPATH上に存在 |
 | ComfyUI用既存venv | `~/venvs/comfy-v100`、PyTorch `2.10.0+cu126`、`torch.version.cuda=12.6`、arch listにsm_70 |
 | ComfyUI source SHA | `9e7bef501473f86a55fa6a2a6b8eb651e0f1ceac` |
 
-PyTorchのCUDA 12.6はそのwheelのビルド/runtime情報であり、開発用nvccの存在証明ではない。`nvidia-smi`のCUDA表示もToolkitのインストール版を表さない。CUDA 12.8の公式OS検証対象にUbuntu 26.04はなく、GCC 15はhost compilerの範囲外。一方、既存GCC 13は範囲内である。Ubuntu 24.04 userland等を隔離して使う方法をPhase 2で評価する。[CUDA 12.8 installation guide](https://docs.nvidia.com/cuda/archive/12.8.0/cuda-installation-guide-linux/index.html#host-compiler-support-policy)
+PyTorchのCUDA 12.6はそのwheelのビルド/runtime情報であり、開発用nvccの版とは別である。`nvidia-smi`のCUDA表示もToolkitのインストール版を表さない。CUDA 12.9の公式OS検証対象にUbuntu 26.04はなく、GCC 15はhost compilerの範囲外、GCC 14は範囲内である。今回の導入ではnative userlandに以下の互換修正を適用してビルド・実行を確認した。[CUDA 12.9 installation guide](https://docs.nvidia.com/cuda/archive/12.9.1/cuda-installation-guide-linux/index.html#host-compiler-support-policy)
+
+### 開発用ツールチェーン
+
+mandarin/sweetとも `~/.config/tela/env.sh` で `CC=gcc-14`、`CXX=g++-14`、`CUDAHOSTCXX=g++-14`、`NVCC_CCBIN=g++-14` とCUDA 12.9のパスを選択する（compiler変数の実値は `/usr/bin/` 以下の絶対パス）。新しいBash/SSHセッションでは `.bashrc` から自動読込みし、既存シェルでは `source ~/.config/tela/env.sh` を実行する。CUDA開発用パッケージはNVIDIAのUbuntu 24.04 repositoryから12.9系を選択するAPT pin付きで導入した。driver/kernelと既存ComfyUI venvは変更していない。
+
+glibc 2.43との例外指定の衝突に対応するため、`/usr/local/cuda-12.9/targets/x86_64-linux/include/crt/math_functions.h` 内の `sinpi` / `sinpif` / `cospi` / `cospif` / `rsqrt` / `rsqrtf` の6宣言に `noexcept (true)` を付けた。元ヘッダー、差分、導入・検証ログは両台の `~/.local/state/tela-toolchain/` に保存した。CUDAパッケージの再インストール後は必要に応じ `python3 ~/.config/tela/cuda-glibc-compat.py` で再適用する。[NVIDIA forumの互換修正例](https://forums.developer.nvidia.com/t/error-exception-specification-is-incompatible-for-cospi-sinpi-cospif-sinpif-with-glibc-2-41/323591)
+
+両台でsm86向けtela CLIとCPU testsをビルドし、CPU **53/53、0 skips** を確認した。sweetでは `COMFYUI_MODELS=off` をテスト実行時だけ指定した。各実GPU（mandarin: sm61、sweet: sm70）では、別のC++20 CUDA kernelとcuBLASLt初期化probeが成功した。**この結果はtela本体のsm70ビルドやV100での推論成功を意味しない。** FP16 TC GEMM、VMM、SMEM等の残りのgateは[test-plan](test-plan.md)を参照。
+
+構築済み環境でのビルド・CPU test再実行例（sm86向け。Volta用の `build-volta` と分ける）:
+
+```bash
+cd ~/tela
+source ~/.config/tela/env.sh
+cmake -S native -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES=86 \
+  -DCMAKE_CXX_COMPILER="$CXX" -DCMAKE_CUDA_HOST_COMPILER="$CUDAHOSTCXX"
+cmake --build build --parallel 2
+COMFYUI_MODELS=off ctest --test-dir build -L cpu --output-on-failure
+```
 
 再確認に使う主なコマンド（ビルド・インストールは行わない）:
 
 ```bash
 ssh sweet 'hostname; cat /etc/os-release; uname -r'
 ssh sweet 'nvidia-smi --query-gpu=name,driver_version,memory.total,compute_cap --format=csv'
-ssh sweet 'command -v nvcc; g++ --version; g++-13 --version; cmake --version; ninja --version'
+ssh sweet 'command -v nvcc; nvcc --version; g++-14 --version; cmake --version; ninja --version'
 ssh sweet 'git -C ~/tela rev-parse HEAD; git -C ~/tela status --short --branch; git -C ~/tela remote -v'
 ssh sweet '~/venvs/comfy-v100/bin/python -c "import torch; print(torch.__version__, torch.version.cuda); print(torch.cuda.get_arch_list())"'
 ```
@@ -66,6 +87,6 @@ ssh sweet '~/venvs/comfy-v100/bin/python -c "import torch; print(torch.__version
 
 upstream HEADは `git ls-remote upstream HEAD` でも対象SHAと一致した。公開Issue/PR/commit検索は2026-12-09時点。`Volta OR V100 OR sm_70 OR sm70 OR Turing OR sm_75` でIssue #71が見つかり、同条件のPR検索は0件だった。「別表記や未公開の移植が存在しない」という意味ではない。既存forkの基盤実装とTuring移植は[互換性文書](sm70-compatibility.md#既存事例と取り込み条件)に固定SHA付きで整理した。
 
-Phase 1では推論ソース変更、Toolkit/driver/package更新、生成、モデル本体のダウンロード、私的な生成物へのアクセス、RunPod起動、Issue/PR投稿は行っていない。公開Hubのメタデータだけを `hf` で確認した。数値性能・2倍高速化・500–600秒の目標達成は未評価。実施した文書検証と実施できない実機ゲートは[test-plan](test-plan.md#phase-1で実施した検証)に記録する。
+Phase 1の調査時点では推論ソース変更、Toolkit/driver/package更新、生成、モデル本体のダウンロード、私的な生成物へのアクセス、RunPod起動、Issue/PR投稿は行っていない。公開Hubのメタデータだけを `hf` で確認した。同日後続の環境構築・CPU/CUDA probe検証は上記の通り別途実施した。数値性能・2倍高速化・500–600秒の目標達成は未評価。調査時点と導入後の検証範囲は[test-plan](test-plan.md)に記録する。
 
 本書群はfork内の調査成果物。将来のupstream PRは対象演算・試験ごとの変更を選び、`docs/volta/`を無条件に含めない。

@@ -2,6 +2,8 @@
 
 基準コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。本書は調査に基づく提案であり、実装を開始・承認済みとする仕様ではない。Phase1では推論コードを変更していない。工数はCUDA/C++に習熟した1名の実働人日、実機予約/権利確認待ちは含まない。
 
+環境構築の追記（2026-12-09）: mandarin/sweetに **CUDA 12.9 + GCC 14** を導入済み。sm86向けCLI/CPU testsと各実GPUの小CUDA probeを確認した。以降はこのツールチェーンを基準とし、Volta backendの実装・実機gateは下記計画に従う。[導入結果](README.md)、[検証範囲](test-plan.md)
+
 ## 基本方針
 
 V100は新model familyではない。`gpu::Facts`を根拠に、保存形式と実行backend、Attention、fusion/feature可否を一つの明示policyから決定する。host各所へ`if(sm70)`を散在させず、device-only ISA guardとruntime dispatchを別々に成立させる。通常sm86/89/120経路の既定選択とhot kernelを維持し、互換kernelは独立したleaf/targetへ置く。
@@ -12,7 +14,7 @@ V100は新model familyではない。`gpu::Facts`を根拠に、保存形式と�
 
 ```mermaid
 flowchart TD
-    P1[Phase1 evidence / docs] --> T[Toolchain isolation / device probes]
+    P1[Phase1 evidence / docs] --> T[CUDA 12.9 + GCC 14 / device probes]
     T --> B[sm70 target + capability policy]
     B --> G[INT8 codes A16 GEMM + BF16 bridge]
     B --> A[bounded-memory Dense / causal Attention]
@@ -32,7 +34,7 @@ GEMMとAttentionの調査・実装は独立作業に分けられるが、pipelin
 
 | ID / Phase | 内容・変更候補 | 依存 / リスク | 完了証拠 / 概算 |
 |---|---|---|---|
-| P2-01 | sweetの既存GCC13、CUDA12.8候補を隔離してC++20/nvcc/FP16 TC/cuBLASLt/VMM/SMEM probe。配置とlibrary pathを明示 | Toolkit未発見。Ubuntu26.04/glibc2.43は公式組合せ外。必要な導入は別途許可範囲を確認、Comfy venv/driverを変更しない | nvcc/version、compiler、sm70 SASS、small GEMMとVMM実行ログ。1–3日、環境調整で延長 |
+| P2-01 | 導入済みCUDA12.9/GCC14でsweetのFP16 TC/cuBLASLt GEMM/VMM/SMEM probe。配置とlibrary pathを記録 | nvcc/C++20、小CUDA kernel、cuBLASLt初期化、CPU53/53は確認済み。Ubuntu26.04/glibc2.43は公式組合せ外でCUDAヘッダー互換修正あり。GEMM/VMM等は未検証 | nvcc/version、compiler、sm70 SASS、small GEMMとVMM実行ログ。1–3日、環境調整で延長 |
 | P2-02 | `native/CMakeLists.txt`のsm70 object/ソース集合、既存unsupported targetsの扱い。`gpu/profile.{h,cpp}`とlinear/attn enum等の必要最小追加 | P2-01。CLIだけ通してkernelが抜ける構成を完成扱いしない。mixed fatbinは後段で検証 | native sm70 targets compile/link、doctor、合法/非合法policy CPU test、verbose gencode。2–5日 |
 | P2-03 | `kernels/linear/blas.*`再利用、専用compat .cuでINT8 code→half TC+F32 epilogue prototypeとBF16→FP32/range-aware半精度bridge | P2-02。INT32 dotとの差、ConvRot/scale/bias、非block BF16 projection、値域 | production shape・wide-range GEMM oracle、dequant比較、無alloc hot path。4–8日 |
 | P2-04 | full/causal/GQA/segments/prefixを扱うcompat Attention。候補は既存Sm70 CUTLASS FMHAまたはtile GEMM+online-softmax、専用prepare/norm/RoPE adapter | P2-02。license/header依存、mask、layout、N² workspace、fragment。候補比較後に一方を選ぶ | scalar FP64/FP32 oracle、長sequence memory上限、mask/prefix/head shape。6–12日 |
@@ -51,7 +53,7 @@ Phase2+3は概ね **31–63人日（約6–13週）** の幅で見込む。新�
 
 以下を**すべて**満たして初めてpipelineの正常動作確認へ進む。compileだけのPhase2で生成成功を宣言しない。
 
-1. sweetの隔離toolchainでsm70 C++20ビルドが再現可能。nvcc、host compiler、library version、gencode、source SHAを記録し、cuobjdumpでsm70 SASSを確認する。driver/ComfyUIに変更なし。
+1. sweetのCUDA12.9/GCC14 toolchainでtelaのsm70 C++20ビルドが再現可能。nvcc、host compiler、library version、gencode、source SHAを記録し、cuobjdumpでsm70 SASSを確認する。既存の小probe成功だけでこのgateを通過扱いにしない。driver/ComfyUIに変更なし。
 2. GPU認識・doctorとCPU policy testsがV100を正しく扱い、FP8/NVFP4/Spark/DWD等の未実装機能はmodel load前に明示拒否。sm86/89の既定選択は従来通り。
 3. VMMが利用可能で小map/read/write/unmap/releaseが成功。利用不可ならallocator代替の範囲を再見積りしてgateを止める。単にV100という名称で利用可を仮定しない。
 4. 必須GEMM（INT8 storage、BF16固定projectionのbridge）とbounded-memory Attentionが実機でoracle比較に合格。wide-range、tail/partial warp、不正shape、scale、mask/GQA/prefixを含める。許容差は[test-plan](test-plan.md)の事前oracle手順で固定。
@@ -74,7 +76,7 @@ LoRAは基準sceneに必要なため、Phase3の生成gate前に対応する。�
 | library実行可否 | cuBLASLt FP16→FP32の全production shape、strides、bias/workspaceを実測。unsupported shapeの別cuBLAS API導入要否を決める |
 | workspace・residency | INT8全常駐が見込めてもQwen/VAE/activation込みでfitするとは限らない。FC1/FC2同時寿命、conversion scratch、32GiB budget、pin不足を測定 |
 | external kernels | V100 forkはfoundation-onlyで旧base。現mainへ無条件cherry-pickしない。旧license/CLA権利未解決。PyTorch/CUTLASS候補も必要header集合とmask仕様未確定 |
-| toolchain | CUDA12.8/GCC13は候補。Ubuntu26.04 native userlandは未検証、Toolkit未発見。system更新なしで使う隔離方法が未確定 |
+| toolchain | CUDA12.9/GCC14導入済み。Ubuntu26.04 native userlandでヘッダー互換修正後のビルド・小CUDA probeを確認。公式OS検証対象外であり、FP16 TC/cuBLASLt production shape・VMM・SMEMのgateは未完了 |
 | performance | PCIe3実効帯域、dequant/cast/attention、cold/warm loadを未測定。Comfy比2倍の達成可否は未判断 |
 | canonical fixtures | 現registryに純T2V動画と約0.7MP/6秒の完全指定fixtureがない。勝手にScene3からrefを外す、frame数を変えることはしない。承認済みcanonical追加後にそのgateを実行 |
 | hardware regression | sm86+sm89の実機枠はsweetにはない。現時点で合格扱いせず、PR前に確保。RunPodを無断起動しない |
