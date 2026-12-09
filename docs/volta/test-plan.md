@@ -1,0 +1,115 @@
+# テスト・性能・品質評価計画
+
+対象コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。Phase2以降の計画であり、以下のGPU試験をPhase1で実施したという意味ではない。実機はsweetのV100、既存GPU回帰は別途sm86/sm89を使う。
+
+## 再現manifestと数値判定
+
+各試験はsource SHA、build/compiler/Toolkit/library、driver、GPU名/CC/VRAM、clock/power/ECC、実行コマンド、モデル/LoRA/tokenizer/fixtureのrevisionとhash、dtype/backend/fusion、residency/ring、cache/graph状態を記録する。renderではpromptの**byte列**、ref/audio、seed、Sampler、sigma/knots、CFG、shift、解像度、frame数/fps、audio mode、decode/出力codecも固定する。model hashは既存ファイルをreadonlyで求め、元ファイルを書き換えない。
+
+数値比較は本物のproduction entryを呼び、oracleは `native/tests/` に置く。CPU FP64 direct dot/softmax、GPU FP32 library baseline、現行quantized INT32 dotの意味を比較する。zeroに近い出力はabsolute error、それ以外はrel_l2/cosine/max/p99等で見る。全tensorでNaN/Inf数、min/max/RMS/amax/非零率を記録する。規定のないtoleranceを後から合格するまで広げない。
+
+**許容差の固定手順:** 最適化前に同じ入力のFP64/FP32基準と量子化・BF16丸めによる誤差を測り、production shapeごとの数値barをfixture/結果表へ固定する。その後compat backendを評価する。Phase1ではoracleを実測していないため、根拠のない`1e-2`等を最終合格値として宣言しない。bar未確定は未合格と扱う。ゼロ入力・完全表現可能な小整数の基礎例、algebraic/tiling同値変更、同一deviceのresident/streamed同一演算、eager/graphは該当範囲でbit-exactを要求する。異なるGPU/異なる精度の全推論へbit-exactを要求しない。
+
+新しい回帰testは修正を意図的に戻すmutationで一度失敗を確認する。CPUでGPU数式を再実装しただけのtestや、完走/exit0だけの判定を合格条件にしない。
+
+## 段階別の検証
+
+「既存」は現在のCMake登録名、「提案」は新backend実装時に追加するtest名。今回testソースは追加していない。
+
+| Gate | 実コードと既存test | 追加する一般試験・合格証拠 |
+|---|---|---|
+| T01 toolchain/build | [native/CMakeLists.txt:1](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L1)、[同:14](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L14)、`gpu_read`、`gpu_pick`、doctor | 提案`volta_device`。sm70 SASS、C++20、FP16 TC/FP32 acc、SMEM上限、VMM小map/read/write/release、device所有、合法backend選択。FP8/FP4/Spark未対応はload前エラー |
+| T02 INT8 schema/dequant | `core_safetensors`、`model_linears`、`kernels_linear_int8`、`native/tests/int8_oracle.h` | 提案`volta_convrot`。group256の基底vectors、複数group、q/scale→逆ConvRot、row scale極小/極大/zero、tail row、壊れたshape/metadata/truncated shard。回転を抜くmutationで失敗 |
+| T03 A16 GEMM | `kernels_linear_bf16`、`kernels_linear_int8`、`nn_primitives` | 提案`volta_gemm`。下表production shape、M小/大/tail、I8 code→half dot→F32 scale/bias→BF16、原基底復元案との区別、F32 baseline。fused/unfused/gate/SwiGLU/direct Qwen callも全入口。wrong dispatch mutation検出 |
+| T04 range bridge | `kernels_norm`、`kernels_linear_norm`、LoRA tests | 提案`volta_range`。0、subnormal付近、±65504、±65520、±200000、異符号相殺、wide-scale、非有限入力、underflow。scale復元、bias/gate/residual/LoRA後のfiniteとFP32基準。clampによる見かけの成功は禁止 |
+| T05 Attention | `kernels_flash`、`kernels_attn_oracle`、`kernels_attn_quad_overflow`、`vae_dec_attn` | 提案`volta_attention`。QK/PV/softmax FP64 oracle、full/causal/GQA、padding/segment/weighted keys/prefix/kv_out、all masked/empty/tail、不正dims。N² allocationがないこととpeak bounds。mask/normalization/scale mutation検出 |
+| T06 Qwen | `text_encoder_kernels`、`text_encoder_layer`、`text_encoder_bf16_parity`、`text_encoder_encode`、`text_encoder_vision`、`qwen3vl_prefix_hotswap` | uncached promptの各layerと最終states、tokenization/tags/keep、INT8/必要なBF16投影、prefix on/off/切替、vision full Attention。blob cache hitだけで検証しない |
+| T07 refiner/DiT step | `model_block`、`model_sampler`、`model_load`、`model_cuda_graph` | 提案`volta_model_step`。refiner→埋込み→全50blocks→head、block毎amax/NaN/Inf、CFG1/2。resident/streamed/linear2slot、初期sigma/末尾sigma、video/audio同時。単一blockだけで全DiT成功としない |
+| T08 denoise | `model_sampler`、`model_reuse`、`engine_render` | 全schedule、deterministic/stochastic履歴、step noise、negative CFG、mask、cancel/retry。step毎latent誤差と品質を追う。render直後だけのNaN検査では中間overflowを見逃す |
+| T09 VAE | `kernels_conv_prepare`、`kernels_conv_convolve`、`vae_encode`、`vae_decode`、`vae_image_decode`、`audio_vae_encode` / `audio_vae_decode` | Video encoder FP16 conv、decoder INT8互換、Audio FP32、Image attention。temporal padding、部分tile/境界seam、encode/decode shapes、RGB/PCM有限、DC/clip/RMS/silence、tile変更oracle |
+| T10 full pipeline | `engine_render`、`engine_media` | 下記canonicalのexact入力でT2V/I2V/Ref2VAを順次検証。RGBフレームの黒一色/飽和/フリーズ、音声の無音/clip/同期、ffprobeのfps/duration/streamを確認 |
+| T11 low memory/lifecycle | `core_heap*`、`core_ring`、`ring_dual_lease`、`heap_fold_spill_under_cgroup`、`model_weight_backing`、`branch_heap_lifecycle`、`concurrency` | roomy→tight→roomy、park→restore、pin失敗、read error/truncated cache、concurrent writers/reload、例外/cancel unwind、NVMe disk full。元checkpoint不変、FIFO lifetime、VRAM leak0、warm writesなし |
+| T12 modern regression | sm86+sm89の既存cpu/l0/l1/goldenとcanonical A/B | policy既定値・現行kernel選択・eager/graph bit-exact、PSNR/SSIM/visual、time/VRAM/RAM regression。Windows CPU/buildも維持。V100だけの成功でPR可としない |
+
+追加のhost契約試験として提案`volta_gemm_contract`を設ける。M=0と不正/負dims、nonempty null pointer、16B不整列、input/output/scratch overlap・alias、不正strideを実production入口で検査する。契約上のemptyは無アクセスno-op、それ以外はlaunch前に明示host errorとし、出力/周辺canaryが不変であることを確認する。vectorized loadや`__restrict__`の前提違反も数値試験とは別に検出する。
+
+### Production GEMM shapes
+
+DiT標準dimsは [native/src/models/h3/config.h:7](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/src/models/h3/config.h#L7)、[native/src/models/h3/dit.cpp:41](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/src/models/h3/dit.cpp#L41)から算出する。QKV `[N,K]=[21504,5376]`、out `[5376,7168]`、fc1 `[28672,5376]`、fc2 `[5376,14336]`。Mは小batch、quant group/tileの直前直後、canonical requestの**実際のrows**を測定して使う。Qwen/vision/VAEは各checkpointとconfig由来の実寸法を追加する。toy shapeだけでspills/perfを評価しない。
+
+INT8→FP16 code案では±127がhalfに収まる事実だけで数値同等としない。長いKでINT32 exact dotとFP32 accumulationの丸め差、scale/bias/output packing、zero/tail、gateと次層quantを確認する。raw BF16 bridgeには別途dynamic scaling/FP32 pathのoracleが必要。
+
+### Attentionのメモリgate
+
+概算N=16384、H=56、FP16 score全保存なら `H*N*N*2` = **28GiB**（1 sample、softmax/出力等を除く）。このNはメモリ説明用のtensor shapeであり、新しいrender fixtureではない。長sequenceはすぐ32GiBを超えるため、tile score/FP32 online m,l,outputでbounded workspaceを要求する。
+
+head_dim128に加えQwen GQA/vision/VAEの実shapeを網羅する。partial warp、非連続stride、prefix付きcausal、空segment、negative/zero key weightの契約を確認。Flash APIのnorm/RoPE/segments/prefix/key_bias/kv_outを省略して通る小testを完成扱いしない。unsupported contractは明示エラー、production callerを無言で違う計算へ落とさない。
+
+## Canonical fixtureと生成gate
+
+renderのprompt/ref/seed/解像度は **[docs/calibration/canonical_scenes.md:1](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/docs/calibration/canonical_scenes.md#L1)から完全一致で使用**する。ここでは新しいpromptや縮小解像度を発明しない。最小負荷の調査はkernel/layer/固定latentの試験で行い、renderは既存sceneのまま実施する。
+
+| 対象 | 既存canonical指定 | 実行時の注意 |
+|---|---|---|
+| Ref2VA / speech / quant | Scene4 Cara Bed Whisper、`cara-face.png`、`736x1312`、73frames、audio generate、seed42、`04_cara_bed_whisper_ugc.txt` | 六sectionと(S1)/`<d>[English] ...</d>`をそのまま。LoRA/knots/stepsは選んだcanonical variantを固定。flat/overcast daylightとdeep focusも保持 |
+| I2V | Scene3 La Dama Milan Café、`dama_4mp_milan_cafe.png:736x1024`、736×1024、73frames、audio generate、seed1494、`03_dama_milan_cafe_i2v.txt` | first-frame入力でI2V経路を確認。既存sceneのpromptを書き換えず、UGC speech専用のScene4と条件を混ぜない |
+| Ref2VA guide | Scene1 `2 · crush`、`dama_sheet_final.png:0.92mp`、`guide-crush-3s.mp4`、0.92mp、73frames、audio forced、seed1489、`01_dama_crush_ref2va.txt` | guide、Qwen vision、Video/Audio encoder、forced PCM、canonical Pika/knotsを確認。Spark onはVolta未対応ならcompute差を明示しDenseへ揃えて比較 |
+| 純T2V動画 | 現registryに完全指定の純T2V video fixtureを確認できない | **未準備gate**。I2Vからrefを外してT2V fixtureと称しない。承認済みcanonicalへ追加入力を固定してから実行 |
+| 約0.7MP / 6秒の最終目標 | 現registryにこの組合せの完全指定fixtureを確認できない | resolution/frame/seed/promptを勝手に作らず、fixture登録後に500–600秒目標を評価。73frameの数値を6秒へ外挿しない |
+
+モデル/LoRA/steps/knots/CFGはsceneの複数variantを混ぜず、選んだ一つをmanifestに全て展開する。既定showcase quantは `--quant dit=int8 --quant text=int8` を明示し、既存disk上のINT4自動選択を避ける。Volta互換backendの計算設定と、保存形式INT8は分けて記録する。Spark/graphs/cache offはcompute制御として明示し、Comfy比較でも同じDense意味に揃える。
+
+Phase1では重み・canonical画像/動画・promptファイルの新規ダウンロードも生成もしていない。後続は既存ローカルモデル/承認済みcanonical assetを使い、私的outputをfixture探索に利用しない。canonicalに明記がないSampler等の条件は将来の試験開始時に合意・固定し、既定値任せの結果を比較表へ混ぜない。
+
+## Sanitizer・memory・graphの実施方法
+
+repo-localの基礎gate（buildはsweet。以下は**後続フェーズのコマンド例**）:
+
+```bash
+python3 scripts/style_scan.py . --include-tests --strict
+python3 scripts/perf_lint.py --strict
+python3 scripts/check_spills.py build-volta --strict-hot
+bash scripts/racecheck.sh build-volta
+ctest --test-dir build-volta --output-on-failure -L cpu
+ctest --test-dir build-volta --output-on-failure -L l0
+ctest --test-dir build-volta --output-on-failure -R 'model_sampler|model_cuda_graph|kernels_attn_oracle|kernels_attn_dense|kernels_attn_spark|kernels_conv_convolve'
+```
+
+[native/CMakeLists.txt:481](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L481) `h3_add_test`は77をskipとして登録する。**0 failuresだけでは0 skipsを意味しない**。CTest出力/Testing XMLで実行数とskipを確認する。cpu suiteは0-skip、sm70必須testsも0-skip。modern-only GPU testsは事前support表で分離して対象外数を明記し、sm70の代替testを必ず実行する。
+
+重要な登録の罠として、`kernels_attn_dense` / `kernels_attn_spark` / `kernels_conv_convolve`はソースがtests/l0でも登録labelは**l1**、`kernels_attn_oracle`は**golden**（[native/CMakeLists.txt:575](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/CMakeLists.txt#L575)以降）。`-L l0`だけでAttention/conv検証済みとしない。上記regexのSparkはsm70で未対応なら明示対象外、Dense互換の追加testで実演算を検証する。
+
+[scripts/racecheck.sh:61](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/scripts/racecheck.sh#L61)以降も固定test集合を持ち、未実装modern kernelのskipを許す。新しいVolta multi-warp kernelsと必要testsを登録/選別し、各required kernelのmemcheck/racecheck/synccheckが実際に実行された証拠を残す。単にscript exit0を根拠にしない。production shapesで`check_spills.py --strict-hot`のhot spills0を確認する。
+
+CPUはASan/UBSan、streaming/cache/worker/shared policyを変更する場合は `native/tests/cpu/concurrency.cpp`へ8–16 threadsの実コードstressを追加し、`TSAN_OPTIONS=halt_on_error=1:second_deadlock_stack=1`で5回連続0 reports。同期にはbarrier/atomic/condition variableを使い、sleepでraceの有無を決めない。GPU resourceはteardown完了後に同一deviceのfree VRAM delta0を確認し、contextやlibrary初期化は測定前に揃える。
+
+`profile_mem.py`は承認済みcanonical commandを引数にして、`--repeat 2`、`--warm-max-write-mb`、`--ram-cap`を用いる。cap値と許容warm writesはfixtureの既知cold setup/出力書込みから事前固定する。host peak/page faults/pinned peak/NVMe read/write/VRAMを記録。低RAM cgroupではswapを無効化し、元checkpointのhashが変わらないことを確認する。warm outputの動画書込みと、予期しないweight/cache再生成を分ける。
+
+GEMM/SwiGLU/Attention/reduction変更は`test_model_cuda_graph`、CFG1/2、同deviceでeager/capturedの`max_abs_diff==0`。shape/backend/dtype/weights/LoRA/residency/pointer変更でcache無効化を確認する。初期eager検証に合格しても、最終kernel PRのgraph gateを省略しない。
+
+## 性能と品質の比較
+
+sweetのV100上でComfyUIとtelaを**同じtask・同じモデル・同じ入力・同じSampler schedule・同じ精度意味・同じcache状態**に揃える。V100と3090、DenseとSpark、INT8とINT4、new promptとcached promptを同じspeedup棒に混ぜない。現行ComfyUI SHAはREADMEの値を初期記録とし、実測時に再取得する。新しいPyTorchへの差替は行わず、必要なら別途隔離して比較する。
+
+| 計測項目 | 境界・方法 |
+|---|---|
+| load/configure | process開始→engine ready。cold file/pagecacheとwarmを別集計。cacheを捨てるためsystem全体drop_cachesは無断実行しない |
+| Text Encoder / input encode | uncached prompt、vision/Video/Audio encodeを区別。cached-hitも別行。persistent cacheを無効化/隔離して未対応pathを隠さない |
+| DiT | refiner、各step、total。LoRA/fusion/chunking/residency、DMA、cast/dequantの内訳 |
+| VAE | Video/Image decode、Audio decode、encodeを別。tiled shapeとseam設定も固定 |
+| output | RGB/PCM→ffmpeg encode/mux、wall total。GPU-only timeと混ぜない |
+| resource | peak VRAM/RSS/pinned、page faults、NVMe reads/writes、PCIe実効GB/s、power/clock/throttle |
+
+`[tela:perf]`と`native/src/core/perf.*`の既存stage情報、CUDA events（GPU）、host monotonic clock（wall）、`scripts/profile_nsys.sh`を併用する。warmup後の複数runで中央値と範囲/ばらつきを示し、coldは独立実行として記録する。profilerあり/なしの時間を混ぜない。長いprofile時も既存ComfyUIのservice停止やdriver変更をしない。
+
+品質は同一latentのcomponent誤差、各step latent、decoded RGBのPSNR/SSIM、visualとtemporal flicker/identity/lip-sync、音声のRMS/clip/同期・台詞の一致を併用する。出力codec差でPSNRを歪めないよう比較前RGB/PCMを使う。tensorの許容差を画像の見た目だけで緩めず、metricが良くても黒画像/無音/品質劣化を許さない。最終quality barは固定oracle/canonicalから事前登録する。
+
+全体目標はComfyUI比2倍以上、約0.7MP/6秒を500–600秒以内、重大な品質劣化なし。比較fixture未準備・未実測の現時点では**達成可否未判断**。kernel単独TFLOPSや外部RTX2060/SXM2の報告から換算しない。
+
+## Phase 1で実施した検証
+
+- mandarin/sweetの対象SHA、branch、remotes、未コミット状態、sweetのGPU/OS/compiler/Toolkit配置候補/PyTorch build情報をreadonly確認した。
+- 現在のloader→dispatch→kernel、Qwen/VAE、memory/Sampler境界をソースで追跡。公開Issue/PR/commit、NVIDIA仕様、既存fork/ライセンス、Hubメタデータを調査した。
+- `python3 scripts/style_scan.py . --include-tests --strict`は終了コード0。今回production変更はなくrule scanの対象は限定的で、既存duplicate helpers/copy-pasteの参考表示を修正したという意味ではない。`python3 scripts/perf_lint.py --strict`も終了コード0、0 violations。
+- 7成果物、Markdown local link/anchor、固定SHAソース参照のファイルと行番号、balanced fences、差分範囲を検証した。Simplicity / Maintainability / ExtensibilityとTest Rigorの独立した読取り監査を行い、I2V conditioning、出力view寿命、参照行、ISA追加、host契約試験の指摘を修正した。これらは文書・計画の確認である。
+- CUDA Toolkit/nvcc未発見のためsm70 compile/GPU tests、ctest、spills、racecheck、profile_mem、canonical render、Comfy比較は**未実施**。Phase1の文書検証をこれらの合格と置き換えない。

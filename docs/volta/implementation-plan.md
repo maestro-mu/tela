@@ -1,0 +1,87 @@
+# Phase 2以降の実装計画
+
+基準コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。本書は調査に基づく提案であり、実装を開始・承認済みとする仕様ではない。Phase1では推論コードを変更していない。工数はCUDA/C++に習熟した1名の実働人日、実機予約/権利確認待ちは含まない。
+
+## 基本方針
+
+V100は新model familyではない。`gpu::Facts`を根拠に、保存形式と実行backend、Attention、fusion/feature可否を一つの明示policyから決定する。host各所へ`if(sm70)`を散在させず、device-only ISA guardとruntime dispatchを別々に成立させる。通常sm86/89/120経路の既定選択とhot kernelを維持し、互換kernelは独立したleaf/targetへ置く。
+
+既存C ABIのbackend内部選択で足りる範囲はABI変更なし。storage Format::int8をFP16計算のためだけに別checkpoint形式へ変更しない。BF16 host/hidden storage、FP32 latent/residualを必要に応じ維持し、GEMM/Attention境界でrange-aware変換する。virtual backend frameworkや全モデルのtemplate化は不要。[docs/CODING_STYLE.md:147](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/docs/CODING_STYLE.md#L147)以降のRAII/measure/graph/determinismを採用条件とする。
+
+## 依存関係
+
+```mermaid
+flowchart TD
+    P1[Phase1 evidence / docs] --> T[Toolchain isolation / device probes]
+    T --> B[sm70 target + capability policy]
+    B --> G[INT8 codes A16 GEMM + BF16 bridge]
+    B --> A[bounded-memory Dense / causal Attention]
+    G --> F[fusion policy / Ctx / graph keys]
+    A --> F
+    F --> Q[Qwen LM + refiner + one DiT step]
+    Q --> V[Video decode + Audio FP32]
+    V --> E[full denoise + canonical render]
+    E --> I[Video encoder + Qwen vision + I2V / Ref2VA]
+    I --> O[Phase4 INT4 / tile dequant / optimizations]
+    O --> P5[Phase5 matched benchmark / modern GPU gates / upstream PR]
+```
+
+GEMMとAttentionの調査・実装は独立作業に分けられるが、pipeline integrationへ進む前に同じdtype/workspace契約へ揃える。未対応機能を一つずつ暗黙fallbackさせない。
+
+## 作業パッケージ
+
+| ID / Phase | 内容・変更候補 | 依存 / リスク | 完了証拠 / 概算 |
+|---|---|---|---|
+| P2-01 | sweetの既存GCC13、CUDA12.8候補を隔離してC++20/nvcc/FP16 TC/cuBLASLt/VMM/SMEM probe。配置とlibrary pathを明示 | Toolkit未発見。Ubuntu26.04/glibc2.43は公式組合せ外。必要な導入は別途許可範囲を確認、Comfy venv/driverを変更しない | nvcc/version、compiler、sm70 SASS、small GEMMとVMM実行ログ。1–3日、環境調整で延長 |
+| P2-02 | `native/CMakeLists.txt`のsm70 object/ソース集合、既存unsupported targetsの扱い。`gpu/profile.{h,cpp}`とlinear/attn enum等の必要最小追加 | P2-01。CLIだけ通してkernelが抜ける構成を完成扱いしない。mixed fatbinは後段で検証 | native sm70 targets compile/link、doctor、合法/非合法policy CPU test、verbose gencode。2–5日 |
+| P2-03 | `kernels/linear/blas.*`再利用、専用compat .cuでINT8 code→half TC+F32 epilogue prototypeとBF16→FP32/range-aware半精度bridge | P2-02。INT32 dotとの差、ConvRot/scale/bias、非block BF16 projection、値域 | production shape・wide-range GEMM oracle、dequant比較、無alloc hot path。4–8日 |
+| P2-04 | full/causal/GQA/segments/prefixを扱うcompat Attention。候補は既存Sm70 CUTLASS FMHAまたはtile GEMM+online-softmax、専用prepare/norm/RoPE adapter | P2-02。license/header依存、mask、layout、N² workspace、fragment。候補比較後に一方を選ぶ | scalar FP64/FP32 oracle、長sequence memory上限、mask/prefix/head shape。6–12日 |
+| P2-05 | `nn/linear.*`、`nn/mlp.*`、direct callerのfusion policy、Ctx計測、WarmShapeKey/GraphKey。initial feature表とfail-fast | P2-03/04。gate/qnorm/SwiGLUがgeneric dispatchを迂回。silent旧kernel選択、cache衝突 | call reachability表、CPU policy tests、scratch bounds、sanitizer。3–5日 |
+| P3-01 | `qwen3vl.cpp/weights`のINT8 GEMM direct callとBF16 path/Attention、Qwen vision FP32、H3 text refiner・投影を接続 | P2 gate。H3 profileとQwen WeightPrecisionは別、cached promptで未対応を隠せる | uncached LM出力、prefix on/off、refiner、全50block単step。4–8日 |
+| P3-02 | `video_vae.cpp` decoder INT8/Attention、`audio_vae.cpp/codecs.cpp` FP32 math、Image VAE Flash adapter | P3-01。出力dtype flagとcompute方式の違い、VAE tile seam | video/audio decode oracleとcanonical latent比較、finite RGB/PCM。4–8日 |
+| P3-03 | `video_vae_encode.cpp`→`conv/convolve.cu`のSm70 FP16 conv、Qwen vision input、I2V/Ref2VA layout | P3-01/02。FP16 encoderもSm80、conv padding/temporal/tile境界 | encode/decode roundtrip、first/last frame、static/video/audio refs。4–8日 |
+| P3-04 | 全denoise、必要LoRA、initial supported matrix、docs/doctor表示。既存`:fold` scalar fallback/非融合branchを検証 | 各component oracle。canonicalのLoRAを無断で外さない。実機負荷・fixture不足 | canonical end-to-end、CFG1/2、streamed/resident parity、eager/graph gate。3–6日 |
+| P4-01 | INT4 DiT/Qwen schema別decode→A16、SVD/Hadamard/smooth、tile dequant、scale-aware caching | Phase3完成。old-fork権利が未解決なら直接流用せず許可済み基盤を利用 | format別oracle、品質、traffic/VRAM実測。7–15日 |
+| P4-02 | measured bottleneck順にDMA overlap、tile/SMEM/register調整、chunking/head groups、必要ならSpark/reuse | P4-01とprofile。FP8/FP4 native不可、Sparse routing/exact双方の再設計 | hot spills0、nsys、同shape/同条件A/B。5–15日。Spark本格移植は別見積り |
+| P5-01 | Comfy matched benchmark、品質判定、sm86+89無劣化、Windows/modern build、upstream用最小PR分割とCLA/notices | 実機確保、canonical fixtures、third-party権利。PR投稿は今回行わない | 完全なmanifest/logs、lint/tests/hardware gates、review可能diff。5–10日 |
+
+Phase2+3は概ね **31–63人日（約6–13週）** の幅で見込む。新規kernelをscratchから最適化し、環境・license・数値問題を解く場合は上振れる。既存Sm70演算の安全な再利用が成立すれば短縮余地がある。Phase4/5は上表の別工数で、500–600秒や2倍性能をこの見積りから保証しない。
+
+## Phase 2 → Phase 3の判定基準
+
+以下を**すべて**満たして初めてpipelineの正常動作確認へ進む。compileだけのPhase2で生成成功を宣言しない。
+
+1. sweetの隔離toolchainでsm70 C++20ビルドが再現可能。nvcc、host compiler、library version、gencode、source SHAを記録し、cuobjdumpでsm70 SASSを確認する。driver/ComfyUIに変更なし。
+2. GPU認識・doctorとCPU policy testsがV100を正しく扱い、FP8/NVFP4/Spark/DWD等の未実装機能はmodel load前に明示拒否。sm86/89の既定選択は従来通り。
+3. VMMが利用可能で小map/read/write/unmap/releaseが成功。利用不可ならallocator代替の範囲を再見積りしてgateを止める。単にV100という名称で利用可を仮定しない。
+4. 必須GEMM（INT8 storage、BF16固定projectionのbridge）とbounded-memory Attentionが実機でoracle比較に合格。wide-range、tail/partial warp、不正shape、scale、mask/GQA/prefixを含める。許容差は[test-plan](test-plan.md)の事前oracle手順で固定。
+5. 実装対象のqnorm/gate/SwiGLU/direct dispatchが互換policyへ到達し、測定scratchと実使用scratchが一致。production shapeでspills0、memcheck/racecheck/synccheckに実質skipなし。
+6. CPU testsは0-skip。unsupported modern-only GPU testsは事前に対象外として分類し、必要なsm70 testsを`exit77`で通過扱いしない。modern build/既定policy比較も実施し、hardware無劣化gateはPR前に必須とする。
+
+## 初期support範囲と拡張順
+
+初期候補は標準H3、INT8 ConvRot storage、Dense exact互換計算、FP32 Audio VAE、通常Video VAE、eager。Qwen/refiner/必要projectionを含む。CUDA Graph、attention reuse/TeaCache、Spark、DWD、NVFP4/FP8、INT4、windowingの各機能は、同じpolicyで「対応済み」「明示的に非対応」を区別する。
+
+既定preset [native/presets/default.txt:1](https://github.com/sfumato-ai/tela/blob/32bdd2494f15a87f9dc4b0f4926055c8b72d3280/native/presets/default.txt#L1) はSparkをonにするため、V100で単に未指定のまま既存presetへ任せてはいけない。互換Denseを既定とする解決、または非対応設定の早期エラーを一箇所で行う。canonicalの入力prompt/ref/seed/解像度は維持し、compute設定の差はmanifestに記録する。canonical preset内のSparkやLoRAとの衝突も試験前に明示解決する。
+
+LoRAは基準sceneに必要なため、Phase3の生成gate前に対応する。初期LoRAなしcomponent試験だけで最終生成gateを置き換えない。graphsを初期offにする場合もPR前の`test_model_cuda_graph` bit-exact gateを免除しない。新backendのgraph対応またはtestの適切な対応範囲を実装し、sm86+89では既存gateを維持する。
+
+## リスクと未解決事項
+
+| 項目 | 判断・次の実証 |
+|---|---|
+| FP16 range / 数値精度 | quantized-domain A16で避けられる箇所とBF16 projection/Attentionを分ける。±200k、scale復元、残差相殺、LoRAをoracle検証。安易なclampは禁止 |
+| library実行可否 | cuBLASLt FP16→FP32の全production shape、strides、bias/workspaceを実測。unsupported shapeの別cuBLAS API導入要否を決める |
+| workspace・residency | INT8全常駐が見込めてもQwen/VAE/activation込みでfitするとは限らない。FC1/FC2同時寿命、conversion scratch、32GiB budget、pin不足を測定 |
+| external kernels | V100 forkはfoundation-onlyで旧base。現mainへ無条件cherry-pickしない。旧license/CLA権利未解決。PyTorch/CUTLASS候補も必要header集合とmask仕様未確定 |
+| toolchain | CUDA12.8/GCC13は候補。Ubuntu26.04 native userlandは未検証、Toolkit未発見。system更新なしで使う隔離方法が未確定 |
+| performance | PCIe3実効帯域、dequant/cast/attention、cold/warm loadを未測定。Comfy比2倍の達成可否は未判断 |
+| canonical fixtures | 現registryに純T2V動画と約0.7MP/6秒の完全指定fixtureがない。勝手にScene3からrefを外す、frame数を変えることはしない。承認済みcanonical追加後にそのgateを実行 |
+| hardware regression | sm86+sm89の実機枠はsweetにはない。現時点で合格扱いせず、PR前に確保。RunPodを無断起動しない |
+| 分散境界 | Request保存は不完全、audio latent公開なし。今回は位置の特定までで、通信/protocol/RunPod設計は追加しない |
+
+## upstreamへ向けた変更構成
+
+調査文書はforkの `feature/volta-sm70` に保持する。将来はtoolchain/feature policy、GEMM、Attention、component integration、streaming、最適化の順に、各PR単独でbuild/test可能な単位へ分ける。中間段階はfoundation-onlyと明記し、CLI全体対応と称しない。
+
+upstreamへ持ち込む前に最新mainへrebase/差分を再調査し、現代GPUの数値・性能回帰、Windows、House audits、third-party notices、CLA条件を満たす。調査docsを全てcherry-pickしない。Issue/PR投稿、第三者への連絡、費用の発生する実機利用は今回の作業範囲外である。
