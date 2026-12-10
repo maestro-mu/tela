@@ -68,13 +68,6 @@ void aliases(const Binding& b) {
   }
 }
 
-void pointer_device(const void* data, int device) {
-  cudaPointerAttributes attributes{};
-  CUDA_CHECK(cudaPointerGetAttributes(&attributes, data));
-  if (attributes.type != cudaMemoryTypeDevice || attributes.device != device)
-    throw std::runtime_error("Volta attention: binding must belong to the plan device");
-}
-
 void topology(Binding& b) {
   const auto& a = b.request;
   if (a.segments.size() > std::size_t(b.shape.queries) + 1 || a.prefixes.size() > 65535)
@@ -148,10 +141,10 @@ Component plan(Shape s, const Request& request, int device, cudaStream_t stream)
     CUDA_CHECK(cudaStreamGetDevice(stream, &owner));
     if (owner != device) throw std::runtime_error("Volta attention: stream device mismatch");
   }
-  for (const auto r : b->reads) pointer_device(r.data, device);
-  for (const auto r : b->writes) pointer_device(r.data, device);
+  for (const auto r : b->reads) gpu::require_device_pointer(r.data, device);
+  for (const auto r : b->writes) gpu::require_device_pointer(r.data, device);
   auto measure = Bump::measure();
-  carve_buffers(measure, s, b->total_keys);
+  carve_buffers(measure, s, b->total_keys, request.reuse_staged_q);
   b->bytes = measure.bytes();
   b->fast = s.heads == s.kv_heads && s.keys > 0 && !request.causal && b->prefixes.empty() &&
       !request.query_lengths && !request.key_lengths && !request.weights && b->segments.size() == 1 &&
@@ -172,10 +165,10 @@ void attend(const Component& component, void* scratch, std::size_t bytes, cudaSt
     for (const auto r : regions)
       if (overlaps(r.data, r.bytes, scratch, bytes)) throw std::runtime_error("Volta attention: scratch alias");
   gpu::DeviceGuard guard(b.device);
-  pointer_device(scratch, b.device);
+  gpu::require_device_pointer(scratch, b.device);
   if (stream != b.stream) throw std::runtime_error("Volta attention: stream binding changed");
   auto bump = Bump::over(scratch, bytes);
-  execute_component(b, carve_buffers(bump, b.shape, b.total_keys), stream, trace);
+  execute_component(b, carve_buffers(bump, b.shape, b.total_keys, b.request.reuse_staged_q), stream, trace);
 }
 
 }

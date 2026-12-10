@@ -232,6 +232,31 @@ struct Graph {
   ~Graph() noexcept { if (exec) cudaGraphExecDestroy(exec); if (graph) cudaGraphDestroy(graph); }
 };
 
+void snapshot_transform(Graph& graph, cudaEvent_t event, const float* source, float* target, std::size_t count) {
+  if (!count) return;
+  std::size_t size = 0;
+  CUDA_CHECK(cudaGraphGetNodes(graph.graph, nullptr, &size));
+  std::vector<cudaGraphNode_t> nodes(size);
+  CUDA_CHECK(cudaGraphGetNodes(graph.graph, nodes.data(), &size));
+  for (auto node : nodes) {
+    cudaGraphNodeType type{};
+    CUDA_CHECK(cudaGraphNodeGetType(node, &type));
+    if (type != cudaGraphNodeTypeEventRecord) continue;
+    cudaEvent_t recorded = nullptr;
+    CUDA_CHECK(cudaGraphEventRecordNodeGetEvent(node, &recorded));
+    if (recorded != event) continue;
+    std::size_t successors = 0;
+    CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, nullptr, &successors));
+    std::vector<cudaGraphNode_t> next(successors);
+    CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, next.data(), &successors));
+    cudaGraphNode_t copy = nullptr;
+    CUDA_CHECK(cudaGraphAddMemcpyNode1D(&copy, graph.graph, &node, 1, target, source, count * sizeof(float), cudaMemcpyDeviceToDevice));
+    for (auto after : next) CUDA_CHECK(cudaGraphAddDependencies(graph.graph, &copy, &after, 1));
+    return;
+  }
+  throw std::runtime_error("transformed event missing from oracle graph");
+}
+
 void print_errors(Spec spec, const Metrics& raw, const Metrics& prepared) {
   std::printf("component_errors {\"case\":\"%s\",\"queries\":%d,\"keys\":%d,\"heads\":%d,\"kv_heads\":%d,\"dim\":%d,\"value_dim\":%d,\"batches\":%d",
       spec.name, spec.shape.queries, spec.shape.keys, spec.shape.heads, spec.shape.kv_heads,
@@ -246,10 +271,11 @@ void print_errors(Spec spec, const Metrics& raw, const Metrics& prepared) {
 }
 
 template<class T, class Out>
-void run(Spec spec) {
+void run(Spec spec, bool reuse_q = true) {
   Fixture<T, Out> f(spec);
   Reference raw(f.s, f.host);
   auto request = f.upload();
+  request.reuse_staged_q = reuse_q;
   auto component = dense::plan(f.s, request, 0, f.stream);
   Arena scratch;
   scratch.resize(component.scratch_bytes());
@@ -264,7 +290,18 @@ void run(Spec spec) {
   std::iota(queries.begin(), queries.end(), 0);
   const auto out_layout = std::get<dense::View<Out>>(request.output);
   auto bump = Bump::over(scratch.at(0), scratch.capacity());
-  const auto buffers = dense::carve_buffers(bump, f.s, raw.keys);
+  const auto buffers = dense::carve_buffers(bump, f.s, raw.keys, reuse_q);
+  check::require((buffers.q == buffers.out) == reuse_q, "plan selects Q/output lifetime reuse");
+  Device<float> staged_q(std::size_t(f.s.batches) * f.s.queries * f.s.heads * 128);
+  gpu::Event transformed = gpu::Event::create();
+  Graph observed;
+  CUDA_CHECK(cudaStreamBeginCapture(f.stream, cudaStreamCaptureModeThreadLocal));
+  dense::attend(component, scratch.at(0), scratch.capacity(), f.stream,
+                {transformed.get(), nullptr, nullptr, nullptr, cudaEventRecordExternal});
+  CUDA_CHECK(cudaStreamEndCapture(f.stream, &observed.graph));
+  snapshot_transform(observed, transformed, buffers.q, staged_q.data, staged_q.count);
+  CUDA_CHECK(cudaGraphInstantiate(&observed.exec, observed.graph, 0));
+  CUDA_CHECK(cudaGraphLaunch(observed.exec, f.stream));
   const auto check_transform = [&](const float* data, const std::vector<double>& wanted, int rows, int heads, bool query) {
     std::vector<float> staged(std::size_t(f.s.batches) * rows * heads * 128);
     if (!staged.empty()) CUDA_CHECK(cudaMemcpyAsync(staged.data(), data, staged.size() * sizeof(float), cudaMemcpyDeviceToHost, f.stream));
@@ -286,7 +323,7 @@ void run(Spec spec) {
       }
     }
   };
-  check_transform(buffers.q, raw.q, f.s.queries, f.s.heads, true);
+  check_transform(staged_q.data, raw.q, f.s.queries, f.s.heads, true);
   check_transform(buffers.k, raw.k, raw.keys, f.s.kv_heads, false);
   std::vector<float> packed(std::size_t(f.s.batches) * f.s.queries * f.s.heads * 128);
   if (!packed.empty()) CUDA_CHECK(cudaMemcpyAsync(packed.data(), buffers.out, packed.size() * sizeof(float), cudaMemcpyDeviceToHost, f.stream));
@@ -316,7 +353,7 @@ void run(Spec spec) {
   auto prepared_error = prepared.compare(packed, packed_layout, lse, queries, true);
   if (spec.range == 4) {
     std::vector<float> transformed(std::size_t(f.s.queries) * f.s.heads * 128);
-    CUDA_CHECK(cudaMemcpyAsync(transformed.data(), buffers.q, transformed.size() * sizeof(float), cudaMemcpyDeviceToHost, f.stream));
+    CUDA_CHECK(cudaMemcpyAsync(transformed.data(), staged_q.data, transformed.size() * sizeof(float), cudaMemcpyDeviceToHost, f.stream));
     gpu::sync_download(f.stream);
     check::require(std::any_of(transformed.begin(), transformed.end(), [](float x) { return x != 0 && std::isfinite(x); }), "epsilon retains tiny RMS input");
   }
@@ -521,6 +558,7 @@ int main() {
     }
     for (int rows : {1, 128, 512, 1024}) run<__half, float>({"prepared-size", {rows, rows, 1, 1, 1, 128, 128}});
     run<float, float>({"matrix-partial-rope", {63, 65, 2, 2, 2, 128, 128}, 3, 0, 2, true});
+    run<float, float>({"conservative-q-output", {63, 65, 2, 2, 2, 128, 128}, 3, 0, 2, true}, false);
     run<float, float>({"distinct-dv", {17, 31, 4, 1, 2, 72, 64}, 2, 0, 0, false, true});
     run<float, float>({"qk-range-scale", {17, 31, 4, 1, 2, 64, 72}, 0, 1, 0, false, true, false, false, false, true});
     run<float, float>({"pv-range-scale", {17, 32, 4, 1, 2, 64, 72}, 0, 6});

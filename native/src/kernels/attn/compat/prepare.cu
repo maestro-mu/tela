@@ -233,8 +233,8 @@ __global__ void finish(Execution e, View<T> out) {
       e.lse[i] = CUDART_NAN_F;
 }
 
-void event(cudaEvent_t value, cudaStream_t stream) {
-  if (value) CUDA_CHECK(cudaEventRecord(value, stream));
+void event(cudaEvent_t value, cudaStream_t stream, unsigned flags) {
+  if (value) CUDA_CHECK(cudaEventRecordWithFlags(value, stream, flags));
 }
 
 Rotation rotation(const Rope& rope) {
@@ -301,7 +301,7 @@ void execute_component(const Binding& b, Buffers m, cudaStream_t stream, Trace t
     stage(p.k, m.k, e, p.rows, s.kv_heads, s.dim, b.prefix_offsets[i], false, {}, stream);
     stage(p.v, m.v, e, p.rows, s.kv_heads, s.value_dim, b.prefix_offsets[i], false, {}, stream);
   }
-  event(trace.transformed, stream);
+  event(trace.transformed, stream, trace.flags);
   const auto q = std::size_t(s.batches) * s.queries * s.heads, k = std::size_t(s.batches) * e.keys * s.kv_heads;
   if (q) { quantize_rows<<<q, 128, 0, stream>>>(e, true); CUDA_CHECK(cudaGetLastError()); }
   if (k) { quantize_rows<<<k, 128, 0, stream>>>(e, false); CUDA_CHECK(cudaGetLastError()); }
@@ -309,12 +309,12 @@ void execute_component(const Binding& b, Buffers m, cudaStream_t stream, Trace t
   CUDA_CHECK(cudaGetLastError());
   error_budget<<<s.batches * s.heads, 128, 0, stream>>>(e);
   CUDA_CHECK(cudaGetLastError());
-  event(trace.prepared, stream);
+  event(trace.prepared, stream, trace.flags);
   for (const auto segment : b.segments) {
     const int slot = segment.prefix_slot;
     dispatch(e, segment, slot < 0 ? 0 : b.prefix_offsets[slot], slot < 0 ? 0 : b.prefixes[slot].rows, a.causal, stream);
   }
-  event(trace.attended, stream);
+  event(trace.attended, stream, trace.flags);
   std::visit([&](auto output) {
     using T = std::remove_pointer_t<decltype(output.data)>;
     check_output<T><<<512, 256, 0, stream>>>(e);
@@ -322,7 +322,7 @@ void execute_component(const Binding& b, Buffers m, cudaStream_t stream, Trace t
     finish<<<512, 256, 0, stream>>>(e, output);
     CUDA_CHECK(cudaGetLastError());
   }, a.output);
-  event(trace.finished, stream);
+  event(trace.finished, stream, trace.flags);
 }
 
 }

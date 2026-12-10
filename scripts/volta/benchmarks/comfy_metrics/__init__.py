@@ -90,3 +90,7 @@ def record_sampler(self, *args, **kwargs):
 
 comfy.samplers.KSampler.__init__ = record_sampler
 NODE_CLASS_MAPPINGS = {}
+
+if os.environ.get("VOLTA_ACTIVATION_DIR"):
+    import runpy
+    runpy.run_path(str(Path(__file__).resolve().parents[1] / "capture_activation.py"))

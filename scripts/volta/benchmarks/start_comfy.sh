@@ -4,7 +4,7 @@ cd "${TELA_PROBE_ROOT:-$HOME/tela}"
 probe_root="$PWD/build-volta-probe"
 mkdir -p "$probe_root"/comfy/{custom_nodes,output,input,temp,user} "$probe_root/results"
 ln -sfn "$PWD/scripts/volta/benchmarks/comfy_metrics" "$probe_root/comfy/custom_nodes/volta_metrics"
-export VOLTA_METRICS_LOG="$probe_root/results/comfy-metrics.jsonl"
+export VOLTA_METRICS_LOG="${VOLTA_METRICS_LOG:-$probe_root/results/comfy-metrics.jsonl}"
 cd "$HOME/ComfyUI"
 exec "$HOME/venvs/comfy-v100/bin/python" main.py \
   --listen 127.0.0.1 --port 8289 --base-directory "$probe_root/comfy" \

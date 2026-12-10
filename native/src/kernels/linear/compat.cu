@@ -1,4 +1,5 @@
 #include "kernels/linear/compat/layout.h"
+#include "kernels/linear/compat/regions.h"
 
 #include "core/check.h"
 #include "core/perf.h"
@@ -12,54 +13,7 @@ namespace {
 
 constexpr int block = 256;
 
-struct Region {
-  const void* pointer;
-  std::size_t bytes;
-};
-
-std::uintptr_t end(Region r) {
-  const auto begin = reinterpret_cast<std::uintptr_t>(r.pointer);
-  if (!r.pointer || r.bytes > std::numeric_limits<std::uintptr_t>::max() - begin)
-    throw std::runtime_error("compat: null pointer or address overflow");
-  return begin + r.bytes;
-}
-
-void disjoint(Region a, Region b) {
-  end(a);
-  end(b);
-  if (overlaps(a.pointer, a.bytes, b.pointer, b.bytes))
-    throw std::runtime_error("compat: overlapping output, input or scratch");
-}
-
-void buffers(Region output, Region scratch, std::initializer_list<Region> inputs) {
-  end(output);
-  end(scratch);
-  if (reinterpret_cast<std::uintptr_t>(scratch.pointer) % 256)
-    throw std::runtime_error("compat: scratch must be 256-byte aligned");
-  if (reinterpret_cast<std::uintptr_t>(output.pointer) % 2)
-    throw std::runtime_error("compat: output must be BF16 aligned");
-  disjoint(output, scratch);
-  for (Region input : inputs) {
-    if (!input.bytes) continue;
-    end(input);
-    disjoint(output, input);
-    disjoint(scratch, input);
-  }
-}
-
 int grid(std::size_t count) { return int(std::min<std::size_t>((count + block - 1) / block, 65535)); }
-
-void validate_trace(Trace trace, Shape s) {
-  if (!trace.weights && trace.chunks.empty()) return;
-  if (!trace.weights || trace.chunks.size() != std::size_t(1 + (s.m - 1) / s.chunk_rows))
-    throw std::runtime_error("compat: trace must contain one event triplet per chunk");
-  for (const auto& chunk : trace.chunks)
-    if (!chunk.input || !chunk.product || !chunk.output) throw std::runtime_error("compat: null trace event");
-}
-
-void record(cudaEvent_t event, cudaStream_t stream) {
-  if (event) CUDA_CHECK(cudaEventRecord(event, stream));
-}
 
 template <class In, class Out>
 __global__ void convert_kernel(const In* __restrict__ x, Out* __restrict__ y, std::size_t count) {

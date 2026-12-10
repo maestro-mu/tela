@@ -55,12 +55,13 @@ struct Execution {
   bool fast;
 };
 
-inline Buffers carve_buffers(Bump& bump, Shape s, int keys) {
+inline Buffers carve_buffers(Bump& bump, Shape s, int keys, bool reuse_q = true) {
   const auto q = std::size_t(s.batches) * s.queries * s.heads;
   const auto k = std::size_t(s.batches) * keys * s.kv_heads;
-  return {bump.alloc<float>(q * 128), bump.alloc<float>(k * 128), bump.alloc<float>(k * 128),
+  auto* staged_q = bump.alloc<float>(q * 128);
+  return {staged_q, bump.alloc<float>(k * 128), bump.alloc<float>(k * 128),
       bump.alloc<__half>(q * 128), bump.alloc<__half>(k * 128), bump.alloc<__half>(k * 128),
-      bump.alloc<float>(q * 128), bump.alloc<float>(std::size_t(s.batches) * keys),
+      reuse_q ? staged_q : bump.alloc<float>(q * 128), bump.alloc<float>(std::size_t(s.batches) * keys),
       bump.alloc<int>(q), bump.alloc<int>(k), bump.alloc<int>(std::size_t(s.batches) * s.kv_heads),
       bump.alloc<unsigned>(1), bump.alloc<unsigned>(std::size_t(s.batches) * s.queries),
       bump.alloc<unsigned>(std::size_t(s.batches) * keys), bump.alloc<double2>(q), bump.alloc<double2>(k),

@@ -7,6 +7,8 @@
 
 namespace h3::linear::compat {
 
+inline constexpr std::size_t workspace_bytes = 32 * 1024 * 1024;
+
 struct Shape {
   int m = 0, n = 0, k = 0;
   int chunk_rows = 2048;

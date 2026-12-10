@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "gemm": "docs/volta/benchmarks/phase-2b-rework-gemm.json",
+  "attention": "docs/volta/benchmarks/phase-2b-rework-attention.json",
+  "previous": "docs/volta/benchmarks/phase-2c.1-model.json",
+  "base": "scripts/volta/phase-2b-input.json",
+  "comparison": "docs/volta/benchmarks/phase-2b.5-comparison.json",
+  "gemm_future_gain": 1,
+  "attention_future_gain": 1,
+  "capacity_gib": 31.732421875,
+  "external_residency_gib": 0.642578125,
+  "margins_gib": [0.5, 1, 2],
+  "chunks": [1024, 2048, 4096, 8192],
+  "fallback_sensitivity": {"optimistic": 0, "standard": 0.01, "pessimistic": 0.1},
+  "assumptions": "Component measurements plus estimated phase live sets. Replace prior safety margin, do not add it twice. CUDA context reserve450MiB and other scenario reserves remain estimates. Idle external residency must be updated from this run before reporting. One half matrix snapshot at a time; full FP32 FC1 output/SwiGLU phase live sets replace the former two-snapshot MLP assumption. Main projection measured cold includes activation/weight prepare/GEMM/epilogue, so conversion_s is zero and old1.2x gain retired. Fixed3% pedantic projection and hypothetical0/1/10% GEMM fallback sensitivity remain estimates, not implemented success paths. Attention actual activation refusal is separate: these are admitted-conditional costs, not successful generation times. No full scheduler/nn/model integration."
+}

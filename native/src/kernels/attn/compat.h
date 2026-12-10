@@ -111,10 +111,12 @@ struct Request {
   const std::int32_t* query_lengths = nullptr;
   const std::int32_t* key_lengths = nullptr;
   const float* weights = nullptr;
+  bool reuse_staged_q = true;
 };
 
 struct Trace {
   cudaEvent_t transformed = nullptr, prepared = nullptr, attended = nullptr, finished = nullptr;
+  unsigned flags = 0;
 };
 
 struct Binding;
