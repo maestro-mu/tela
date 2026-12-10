@@ -1,5 +1,13 @@
 # Phase 2以降の実装計画
 
+## Phase 2C.3 — 実 Activation の高速経路
+
+[報告](phase-2c.3-report.md)、[scaling](attention-scaling.md)。V scaleとkernel選択を分離し、Q/K全rowのGPU head flagsでfull/semanticを選ぶ。Q/output再利用と既存strict診断を保持する。通常推論にfull FP32 fallbackや常時2/3 QK productを追加していない。
+
+A1を単独で測定後、head選択とQ/K直接half候補を別variantで比較した。productionは既存row scaleを維持するhead分離を採用する。head共通温度、direct threshold変更、K側residual/限定FP32は追加の契約・品質gateが必要な候補として残す。
+
+旧独自raw/row/LSE barの不合格は保存し、本家の評価式と同じ数学比較tierを別に提示する。正式な独自bar変更/保留は依頼者の承認事項。公式fixtureとPhase3の動画/音声品質を省略しない。**Phase 2Dは未着手であり、自動開始しない。** 詳細な移行推奨/残gateは2C.3報告とモデルに従う。
+
 ## Phase 2B改 — isolated production GEMMと容量・性能
 
 [成果物](phase-2b-rework-report.md)と[memory契約](memory-performance.md)を追加した。A16 typed component、FP32 RMSNorm/epilogue、1行列snapshot、chunkとdirect FP32 output、staged-Q再利用を実装し、Prior Art FirstでFT fused decodeとPR235 K-tile scalingを評価した。選択目的は数値品質・容量・安全なlifetimeを満たす最短時間である。

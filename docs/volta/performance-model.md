@@ -1,5 +1,15 @@
 # Phase 1.5 — V100 PCIe 初期性能モデル
 
+## Phase 2C.3 — 実 scale/head 選択の費用
+
+[報告](phase-2c.3-report.md)、[再計算入力](../../scripts/volta/phase-2c.3-input.json)、[出力](benchmarks/phase-2c.3-model.json)。旧Phase2C.2の511.890秒はsynthetic full leaf条件付きの履歴である。今回は同一実9captureでA1、head選択、直接half候補を分けて測定し、全出力finiteと数値qualificationを別記する。
+
+modelは既存capacity/residency/Pareto solverとGEMM実測を再使用し、fresh synthetic Attentionの実scratch・timingを渡す。normal/strict/diagnosticのhead flagsと二つのsummaryも実carveへ反映する。実入力で置換するのは同Lのattend/range/finish費用だけで、postNorm captureのcopy時間をNorm/RoPE時間と取り違えずsynthetic transform費用を保持する。
+
+400回の候補統計からhead数の分布を得るが、head率に比例した時間を仮定しない。測定した**全headの混合invocation**をbucketで参照する。同じhead数でも配置/CTA occupancyが異なるため、その転用も推定である。未測定bucketにはfast/worst measured mixed/旧scalar semantic proxyの感度を示し、測定済み上限/下限とは称さない。9件の等重みと400回の観測頻度を別に出す。
+
+costには旧raw/LSE不合格の有限caseも含め、qualification6/9を落とさない。600秒・Comfy比2倍の費用予算と生成品質の合格は別である。実tela trajectory、統合allocator、transfer/overlap、公式fixture、動画/音声品質、Phase2Dは残gate。新しい将来gainや未実装fallback成功を加算しない。
+
 ## Phase 2B改 — Memory–Performance Co-optimization
 
 [新入力](../../scripts/volta/phase-2b-rework-input.json)、[計算コード](../../scripts/volta/phase2b_rework_model.py)、[新結果](benchmarks/phase-2b-rework-model.json)、[容量・Pareto](memory-performance.md)。旧2A/2B/2B.5/2C/2C.1入力・結果は保持する。production cold W8A16にはactivation prepare、weight decode、GEMM、FP32 epilogueを含み、旧conversion費用や既達成1.2倍を二重計上しない。

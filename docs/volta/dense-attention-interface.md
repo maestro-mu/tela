@@ -1,5 +1,15 @@
 # Phase 2Cへ渡すDense Attention境界
 
+## Phase 2C.3 — device head 選択と V 復元
+
+Q/K row scaleとV head scaleを分離した。[scaling設計](attention-scaling.md)、[実測](phase-2c.3-report.md)。既存full/MHA/no metadata条件では、GPU上の全row分類によるQ/K flagsでhead単位にQ64/K128またはQ64/K64を選ぶ。GQAのKV mapping、全metadata/emptyの意味論は既存semanticのまま。Q/K温度の変更やscale閾値の引上げはproductionへ追加していない。
+
+flagsはcaller-owned scratchの`B*(Hq+Hkv)+2` unsigned。末尾のany-QK/any-Vをdispatch/V復元と旧共通scale診断triggerへ共用する。全head unscaledでは従来4引数full、mixedでは別のfullがflat batch/head indexを使う。semantic/output側はGQA mappingを共有する。三つの固定launchをdevice flagで選び、診断専用scalarは追加しない。
+
+fastのV exponentは既存output検査で復元する。semanticは自身で復元する。restore後にFP32/BF16 overflowを検査し、finishは従来の丸め/poisonを行う。診断専用semanticはfast-owned output/LSEを書かない。Q/output再利用、非同期stream、measure/execute共通carve、graph binding、N² score禁止、hot allocation/host sync/downloadなしを保持する。
+
+graph replayでflags/診断triggerをresetし、headの移動・scale消失・fatal→成功→fatalを検証する。二つのfull leaf直後のoutput/LSE snapshotで所有者を確認し、後続semanticの上書きで誤dispatchが隠れることを防ぐ。full-model graph/Phase2D接続は未実施。
+
 ## Phase 2C.2 — 通常推論とstrict診断の分離
 
 現在の数値契約は[numeric-contract.md](numeric-contract.md)、実native出力・性能・残gateは[Phase 2C.2報告](phase-2c.2-report.md)を参照する。以下の2C.1の拒否条件・旧実activation0/9はstrict policyの履歴として保存する。通常推論は `Request.policy=NumericPolicy::normal` が既定となり、旧bit16/64を一律fatalにしない。

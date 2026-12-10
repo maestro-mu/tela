@@ -1,5 +1,17 @@
 # Volta Memory–Performance Co-optimization
 
+## Phase 2C.3 — V 復元と head 分離
+
+[scaling設計](attention-scaling.md)、[実測/再計算](phase-2c.3-report.md)。Vを既存output検査でin-place復元し、追加full outputを作らない。staged Q再利用、FP32 GEMM/Attention直接出力、same-stream lifetimeを保持する。
+
+L30801/H56のnormal scratchは3,988,238,080bytes（3.714336GiB）。Q/K flagsと二つのsummaryのpayload456bytesは256-byte carveで512bytesとなり、全policyで旧scalar比+256bytes（0.0000002384GiB）。診断専用scalarはなく、summary ORで旧triggerを再現する。一般shapeの増分はalign境界も含め実carveで計算する。execute時allocator増分は0であり、全head fallbackや生FP32 QKVのlifetime延長は追加していない。
+
+実nativeの全invocationをtransform/range/attend/finishに分け、容量と併記する。peerのallocatorは事前常駐分、incremental peak、返すoutputを分ける。先に測ったpeer outputを保持したharnessの**絶対peak**を、後続peer固有のworkspaceとして比較しない。精度script初回のcapture間参照残りによるOOMは失敗logとして保存し、寿命を修正して9件を再実行した。
+
+限定高精度の追加費用は1側half residualで約0.41124GiB、両側で約0.82248GiB。16/56headなら両側約0.2350GiBに加え、分類・compaction・graph reserve・raw lifetimeが必要。FP32 SDPAの出力だけでも約0.82248GiBを要する。normalへこれらを常時追加しない。
+
+margin0.5/1/2GiB、resident blocks、offload/overlapの既存仮定は[モデル](benchmarks/phase-2c.3-model.json)で再計算する。実L30801の費用を別Lへ外挿しない。全trajectoryはEros/Comfyのcandidate分類であり、未統合tela W8A16の実allocatorや生成成功時間ではない。未測定のSpark効果、過去の1.2/1.3係数、成功したFP32 fallbackを加算しない。
+
 2026-12-10 JST。承認範囲は[Phase 2B改](phase-2b-rework-task.md)。**容量・数値品質を満たす計画の中で最速を選ぶ。VRAM最小化を目的にしない。** 以下は isolated component 実測と統合前の容量・時間推定である。生成成功・full allocator・full scheduler の証明ではない。
 
 ## 容量の基準

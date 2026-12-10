@@ -1,0 +1,816 @@
+{
+  "utc_start": "2026-12-10T12:04:46.109160+00:00",
+  "status": "passed",
+  "git_head": "16d2c0306e9b405b4b15b46255f50052c316415a",
+  "source_sha256": {
+    "native/CMakeLists.txt": "a7172ab1bf68cf3a4ceefe6f35b042b6c69af3f4496def636d87c351206cf9cd",
+    "native/cmake/VoltaDense.cmake": "6d29e4ae2253559c2450d1bdec4776bc2efb395b4f76b5780707c1160cfae536",
+    "native/src/kernels/attn/compat.h": "133bc4f74df36564b91ec27f42bf43661de6514bea1c6e410a6ce031ddcbf7e1",
+    "native/src/kernels/common/numeric.h": "3fbdcad0c591fc2e77cd45fa88f0c6880eb989d5d02c647db56f6d5cb47ecc79",
+    "native/src/kernels/attn/compat/component.cpp": "9ae241de2d79f64a734c1fb19fdafeee67a1074689d2c659e3d4fe28bf1f28f5",
+    "native/src/kernels/attn/compat/component.h": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+    "native/src/kernels/attn/compat/kernel.cuh": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+    "native/src/kernels/attn/compat/layout.h": "373b1e6c244c57c847fc9c73ad07c851b0fdcdc6e2615065e6c9a2190e42e57a",
+    "native/src/kernels/attn/compat/leaf.cu": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+    "native/src/kernels/attn/compat/numeric.cuh": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+    "native/src/kernels/attn/compat/prepare.cu": "24c0843e9b21c1e64da4577ff87f96daa90981170c400bf1c8430a0ee5ef2882",
+    "native/src/kernels/linear/compat/a16.cu": "bbb6bd73cb51705a965dd7ff60be71b1b256ed52c0cfe66785dd0ede19b31dd1",
+    "native/src/kernels/linear/compat/a16.h": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+    "native/src/kernels/linear/compat/layout.h": "44acd670ee7867deaef554b541d9872c08f5327b612f1a72eb4da39f5564faaa",
+    "native/src/kernels/linear/compat/regions.h": "285664dd4aec926c15632a61d2be6e1141d7effe89ccae6ef63e0b33f28f891f",
+    "native/tests/volta/a16.cpp": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+    "native/tests/volta/component.cpp": "64f0dd04dcbe6270029f21e68ca15d0ed09478160464dd0e5e6b7f34fcc9e30c",
+    "native/tests/volta/component_oracle.h": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+    "native/tests/volta/contract.cpp": "f37033462fc1a4030758c86d59347df602a53b2ab7f64e489319830a241b75a8",
+    "native/tests/volta/dense.cpp": "c7851e976024ee7a29fbf9c6916ae004382ff88950ac17690b25801a3b103f16",
+    "native/tests/volta/leaf.cpp": "9c69a42e4b7f9572876ff34725ed1fe37d85076fe4279eed3018793a09d6f38e",
+    "scripts/volta/numeric_safety.py": "985560c1a9d85d000e9a80c6b7180f61d55e8bcbb4a76a894de2918f22d957ba",
+    "scripts/volta/mutation_component.py": "d6cf8536ba9e07e6081c03999142237b6d13c43344f1faec445c48628aeb9f60",
+    "scripts/volta/mutation_a16.py": "0627ce8c4d25d147e898d6189ed3935cc7557916462436874531b88f04a5001d",
+    "scripts/racecheck.sh": "9521a314f7a346d1393ffd23f7eb9ccd10c58d957aa5df6c6546b847c324ebf6",
+    "scripts/profile_mem.py": "7527c377001eba69198c10b96e6094c570a7924fdf6af31564749e0f79d2b187",
+    "scripts/check_spills.py": "d3a9ff9efdfaa9a5a102eea2d1d9f895c9e8a6bf28679a888c375c57d477df87",
+    "scripts/volta/collect_phase2c1.py": "e77e8d0a00a116cdc47fb4be91dbe5b20865b0230aa3dc12819e716e3c920d04",
+    "scripts/volta/collect_phase2c.py": "9cd10da9d235aa269b6c3c73a91beb4cee62805736d3b9eaa274399fa1c290c0",
+    "scripts/volta/collect_phase2b5.py": "601613fb4516b3175943fc7d7f4e6d86b3aa22ebe5f0e2a6b44adf93d27ea3ec",
+    "scripts/volta/phase2c_model.py": "0871ff29b7fdad7d69ac61895446ee60cd373424e3c4057fc85bba4118573651",
+    "scripts/volta/test_numeric_safety.py": "a01d2c705915476bf6f32b970d7e1d018580cc423eaf953cd811f54ab8dcf131"
+  },
+  "binary_sha256": {
+    "build-volta-scaling/test_volta_contract": "ab11b482c69624dd779212b192b0c38808b2b46ae2ec7fbcd204fcdf099b0acf",
+    "build-volta-scaling/test_volta_leaf": "0abc66f4e75af26be05cc2c2a77c294febb31514156c76da192c3e900d16f579",
+    "build-volta-scaling/test_volta_a16": "6d8655c0dcd548442b86469c8136a7a41e381b59e6e0257719cfcf087dcb8acc",
+    "build-volta-scaling/test_volta_dense": "d52fa5e2aae0a82481720bc6adeb6857c23b3e46c4f880b270f73756e9b08f26",
+    "build-volta-scaling/test_volta_component": "2c41aec90ce4ef7988a61e9c2d671286fe48f91a8fa1f54ac1ba2c95a117df52",
+    "build-volta-scaling-asan/test_volta_contract": "d947cf6a0ba93f8afd4a62abb78222c56252003936f4457889c7bdfa8bc9d5c1",
+    "build-volta-scaling-asan/test_volta_leaf": "025546cf44183ae56c07ce4bdba5760610cf82b2723ac6f0df0288f53f0e7f5d",
+    "build-volta-scaling-asan/test_volta_a16": "6ac7d042b07356054c589287c5e4c4275e4f37d0466a2209a61436e69475fcef",
+    "build-volta-scaling-asan/test_volta_dense": "0b8adf76c703973d168c23f33035d9e4402fdc1ac69266cbf486a0aad3c9c758",
+    "build-volta-scaling-asan/test_volta_component": "c276e37afb2c1fe2f2b378438d1af42019c448fe12bd64046c66ba291adb1d11",
+    "build-volta-scaling/libh3_volta.a": "7204b18326180f802e13666298b15bc4edb808dac4f4ad9aed8f915add4b75b6",
+    "build-volta-scaling-asan/libh3_volta.a": "836024f471db686527726f37d8d064eb04185ed18f6d03121ff975fbc257d859",
+    "build-volta-scaling/mutation_component/aliases/test_component": "965eac5435c8827ef2d2b0ce8e416f1002cd006303332e7976553543384e0ebb",
+    "build-volta-scaling/mutation_component/all_full_admission/test_component": "46f8f07d08be287b0bf8e2182887795fb125b55215a12ff9448b081d5f866bea",
+    "build-volta-scaling/mutation_component/causal/test_component": "21908a3e3397826a375453bed569159afceb50fc5f99bbfdab3b3cc910dba52c",
+    "build-volta-scaling/mutation_component/empty/test_component": "4808c67d5968585341b5308e22a2dac2e7231f413805b41bc28ab28c4e24c60a",
+    "build-volta-scaling/mutation_component/epsilon/test_component": "7b1333eb868c98a428fb352b8b9c2c1b9dc05f81dc0abeb9bddcc3a40a58ad62",
+    "build-volta-scaling/mutation_component/fast_ignores_k/test_component": "2703c71a1147a56f6b89d2d8ac1f4e62e8fa59bd801fffb4d3826a3292d4d83c",
+    "build-volta-scaling/mutation_component/fast_ignores_qk/test_component": "b6749316ed4b4324494a378567f20ee415c199832c887934160bb20db6ad6ab1",
+    "build-volta-scaling/mutation_component/fast_v_restore/test_component": "9bb552110ec3a8aedfe4ca087103a0c82bf28935335a90d16c64611ee9a393e2",
+    "build-volta-scaling/mutation_component/fast_wrong_batch/test_component": "348ecba452b4170eb65dab653ebbfb9c6f8e9c0e7ec56b7a8ee9c473b40b7d64",
+    "build-volta-scaling/mutation_component/graph/test_component": "548c967df81cdd781a3537419d69f6a3781981fc0547ab2eb9a69bf2f7f6a884",
+    "build-volta-scaling/mutation_component/half_p/test_component": "601961e56b73e50f91a95970e76dd27e0f98c618c0902d37641f30aeacd50a6a",
+    "build-volta-scaling/mutation_component/hard_conversion/test_component": "51f130eab083590eb0e6bfcaeefc50ef48c8689f169dd32b1f83dd727ff65998",
+    "build-volta-scaling/mutation_component/head_flag_reset/test_component": "b732c02b91a97d9c18d70c77ef023b73f495bca6598c02c34c6707b1974addab",
+    "build-volta-scaling/mutation_component/legacy_p_diagnostic/test_component": "ad33b7539739cb590961261e7beec615931d656200e6fb0c2293ad142815ff40",
+    "build-volta-scaling/mutation_component/legacy_trigger_reset/test_component": "e8dbba5ada0bcc2120372387a35211bc4d2c43b3d13150a8804694e22ef91e9b",
+    "build-volta-scaling/mutation_component/lse/test_component": "4cc6f205b5be37ec4dec785ec61610620ef6c60c3353bcb19ffafcf41b94e64c",
+    "build-volta-scaling/mutation_component/mixed_summary/test_component": "232d083db4bdc96adafd78edf2ae8282e6361beb47314c80aa1687e918552cd5",
+    "build-volta-scaling/mutation_component/output_amplification/test_component": "aa4be5bd759491f9361feb3e0118df92668a8d94040e424706284852069c9dfa",
+    "build-volta-scaling/mutation_component/prefix/test_component": "c65d700044be3d199b11a6218ed03f0bd075098ea32badce813c80b238cecf11",
+    "build-volta-scaling/mutation_component/pv_scale/test_component": "719dc346d3f3aa7c76213f07ac27b98610dc7471b768f8ee52d98578f63e0085",
+    "build-volta-scaling/mutation_component/qk_scale/test_component": "d6273ecd8f21a1b1ba37f55bf89c9bc24c1bdcac089298789d3dc11d50d10abc",
+    "build-volta-scaling/mutation_component/qk_summary/test_component": "0d3b6b0b45baa3faefb40a485e9df4ac0b4afad912e0242d1ae6ff443d76b1d7",
+    "build-volta-scaling/mutation_component/segments/test_component": "3ca7c8a9873e74170ac61fb03ce545ea1bf02afa8441f5da4599e27003c795f3",
+    "build-volta-scaling/mutation_component/semantic_double_lse/test_component": "abf1d446e7be6989776757ead9d6cb1386b7c9d4fd1e4059cc64dc5c7e0971a4",
+    "build-volta-scaling/mutation_component/semantic_double_output/test_component": "672dc14c8423ab93f129aaac39404bc385033798a44a6a12b7db3cbd85a75c3e",
+    "build-volta-scaling/mutation_component/tail/test_component": "de4c41baa623d52efe6613c73222e7ca21b92e04a75669246597decdf4fe884e",
+    "build-volta-scaling/mutation_component/v_selects_semantic/test_component": "6981485f73d17bf4cd9838fb19b93aeb0b01ea3cc0ca5533a0f513f02f9af99a",
+    "build-volta-scaling/mutation_component/v_summary/test_component": "07f81eb841b8bb8e689ca010edaf510d1bff8ddf144787e90ef2017777190323",
+    "build-volta-scaling/mutation_component/visible_logit_overflow/test_component": "32d56c7119cf8c84bb1ee1aff19d7443bd2e1482fa32491af938e4e5b51341dd",
+    "build-volta-scaling/mutation_component/warning_fatal/test_component": "1a140db019af28d83fae8c5de29dc6f28cdb61a2f16c637ee1a88ec66b231a81",
+    "build-volta-scaling/mutation_component/warning_output_check/test_component": "7ceb16cafac49e031f73867de294dbd222edf6a67cb07135916f24307639e4e1",
+    "build-volta-scaling/mutation_component/warning_reset/test_component": "1b5d64921d26647f7d5ff038d6fd245c197d8efa96d153fb617e4e862af9c5ed",
+    "build-volta-scaling/mutation_component/weight/test_component": "19f76b51df5ed0422a21bdd7a35eb99fedb0417c1f4069118d583a171f4ebbc1",
+    "build-volta-scaling/mutation_a16/bias/test_a16": "21d945433fcef8bc27361d61c3f5ce5528991df898bf05998986db3967a34e3b",
+    "build-volta-scaling/mutation_a16/epsilon/test_a16": "fd997f080338559f4f1392e20a86b4cb33dfc78613700ea40d3f7ab4720c1aeb",
+    "build-volta-scaling/mutation_a16/overflow/test_a16": "25be3454843f2e07c7148acdff363eb5305cbe02a2b72dfd24f358320873ed6d",
+    "build-volta-scaling/mutation_a16/range/test_a16": "960e231fe38c30c216b62e94dbfc518a64e0ea47a6b276017c937eb0ab4b9e96",
+    "build-volta-scaling/mutation_a16/reset/test_a16": "7fa7d0e4d25e1bdaba47fe3976eb26d7d2d6d1aec747cefce2d861eba3805fc5",
+    "build-volta-scaling/mutation_a16/rotation/test_a16": "4e7315da0cf9be56f6e2c514fe7a4aa991d9d99f17b14f4d617e8acf2b670239",
+    "build-volta-scaling/mutation_a16/scale/test_a16": "f9a50f48ec1fbb7da628b19880146ec092aaabaf665604464eddfafab6146e9c",
+    "build-volta-scaling/mutation_a16/snapshot_quality_fatal/test_a16": "e61637aa18bd9fd505144671cd023c153695f862579c822d088aa2dcd3eb43ee",
+    "build-volta-scaling/mutation_a16/tiny/test_a16": "38e8a542fbc02c57fd005407653aeb455f509c15d18dfca5e9581dd30a5d58ba",
+    "build-volta-scaling/mutation_a16/version/test_a16": "3ea917b9b1504e829957f795d4611716f43e88c0a62ae9612cca3ad86b9bf075",
+    "build-volta-scaling/mutation_a16/warning_fatal/test_a16": "44221c9819ea9285e62ce2c8ecb9d10668340b11484d2f92e5dd3c2e98620670",
+    "build-volta-scaling/mutation_a16/warning_output_overflow/test_a16": "ca3237708996d1c6f2ca20a4484b841280dede2790f8104128b5f4e490198c6a",
+    "build-volta-scaling/mutation_a16/warning_reset/test_a16": "414ca5e3c6459621003242eb830d3462cab18775ff92c48d03ba1f7aea04a35b"
+  },
+  "build_evidence_sha256": {
+    "build-volta-scaling/CMakeCache.txt": "3823bbabb6987c851b4fa16ec2583fa9be521da75c8d37333916f0012d41cf20",
+    "build-volta-scaling-asan/CMakeCache.txt": "17b853baeb52cfc8268c68659d65cfb8004c96ff4e75d97418610791d6e19839",
+    "build-volta-scaling/results/safety-build-final.log": "6a75b0b5b86d7c59af6d192504a3e924eb5f630a2a90aa38c84f827cea18b7f5",
+    "build-volta-scaling-asan/build-final.log": "efff47f339ad9764f0eb9bbba7069df9c10a01d1645d8c6da5455dc565dc3539",
+    "build-volta-scaling/results/mutation-compile-final.log": "06559cbd9d658e3e870eab1d1611839c15b9d296fb4cd1e74e334ee534ed6464",
+    "build-volta-scaling/results/mutation-a16-compile-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "isolated production components, not full model graph or canonical render",
+  "commands": [
+    {
+      "name": "ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build-volta-scaling",
+        "--output-on-failure"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-ctest.log",
+      "sha256": "9dc17fe8d71b2334a1ec4cda42a5633cbb5d1b5a2a418c1104c1f76b8fbaef04"
+    },
+    {
+      "name": "mutation",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/volta/mutation_component.py",
+        "--build",
+        "build-volta-scaling",
+        "--policies",
+        "--run-only",
+        "--scaling"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-mutation.log",
+      "sha256": "19e3c66dbce679933d03ba9566ec9801aed77cc185a41716c4ca8ee950f549ae"
+    },
+    {
+      "name": "mutation-a16",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/volta/mutation_a16.py",
+        "--build",
+        "build-volta-scaling",
+        "--policies",
+        "--run-only"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-mutation-a16.log",
+      "sha256": "8e0c435f5b8da85b78a4a65aaf5d6250f94e1fd180c75a0292deba4915426408"
+    },
+    {
+      "name": "asan",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build-volta-scaling-asan",
+        "--output-on-failure"
+      ],
+      "environment": {
+        "LD_PRELOAD": null,
+        "ASAN_OPTIONS": "protect_shadow_gap=0:detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "log": "build-volta-scaling/results/numeric-asan.log",
+      "sha256": "11fae071d5905662c77a694c3169abd0cd47a401e6527b8d35950f9bae8759c2"
+    },
+    {
+      "name": "memcheck",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "build-volta-scaling/test_volta_component"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-memcheck.log",
+      "sha256": "ce3dbe283affab40468551fc4a724bb00eab96844176aac4c80715d237b98e72"
+    },
+    {
+      "name": "memcheck-a16",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "build-volta-scaling/test_volta_a16"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-memcheck-a16.log",
+      "sha256": "2f788edf647b5d5a2bf0d7d05be90d5239e60215429ec911af847705397c82d4"
+    },
+    {
+      "name": "racecheck",
+      "command": [
+        "bash",
+        "scripts/racecheck.sh",
+        "build-volta-scaling"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-racecheck.log",
+      "sha256": "0081d21f64b6867062687741e6561e11b5aad8f38b393789552ad436e16d22ce"
+    },
+    {
+      "name": "memory",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/profile_mem.py",
+        "--repeat",
+        "2",
+        "--ram-cap",
+        "2G",
+        "--warm-max-write-mb",
+        "1",
+        "--max-vram-leak-mb",
+        "0",
+        "--forbid-nonzero",
+        "--forbid-oom",
+        "--forbid-orphans",
+        "--json",
+        "build-volta-scaling/results/numeric-memory.json",
+        "--",
+        "build-volta-scaling/test_volta_component"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-memory.log",
+      "sha256": "6aa06bf06bef3aca81f63b3504e1a02c823fad7a8326db90f1b35853283df43d"
+    },
+    {
+      "name": "memory-a16",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/profile_mem.py",
+        "--repeat",
+        "2",
+        "--ram-cap",
+        "2G",
+        "--warm-max-write-mb",
+        "1",
+        "--max-vram-leak-mb",
+        "0",
+        "--forbid-nonzero",
+        "--forbid-oom",
+        "--forbid-orphans",
+        "--json",
+        "build-volta-scaling/results/numeric-memory-a16.json",
+        "--",
+        "build-volta-scaling/test_volta_a16"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-memory-a16.log",
+      "sha256": "dfd4b4e6b27f1a2147fd98294bdb6633042f24b68455411258b9c3efb59bfdd2"
+    },
+    {
+      "name": "spills",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_spills.py",
+        "build-volta-scaling",
+        "--strict-hot",
+        "--json",
+        "build-volta-scaling/results/numeric-spills.json"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-spills.log",
+      "sha256": "351637440dcbd517f47f208c8fb30b645dce3ecdd96a2706c233522244d40609"
+    },
+    {
+      "name": "sass",
+      "command": [
+        "cuobjdump",
+        "--dump-sass",
+        "build-volta-scaling/libh3_volta.a"
+      ],
+      "environment": {},
+      "log": "build-volta-scaling/results/numeric-sass.log",
+      "sha256": "2ce375d67bf21566a8a94e6de92dbf1e9ed74f520ffe50ded45bf8ff6191e6d6"
+    }
+  ],
+  "residual": {
+    "model_graph_cfg1_cfg2": "not run: sm70 model not integrated",
+    "sm86_sm89_canonical": "not run: hardware unavailable",
+    "windows": "not run",
+    "tsan": "not applicable to changed scope: no new host shared mutable state"
+  },
+  "gates": {
+    "release": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "asan_ubsan_lsan": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "mutations": [
+      {
+        "kind": "causal",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "prefix",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "segments",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "weight",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "qk_scale",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "pv_scale",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: per-head per-row relative/near-zero FP64 bar"
+      },
+      {
+        "kind": "lse",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "empty",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: all-masked LSE=-Inf"
+      },
+      {
+        "kind": "tail",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: per-head per-row relative/near-zero FP64 bar"
+      },
+      {
+        "kind": "half_p",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: reject QK/PV cancellation, FP32 accumulation or half-P loss: kind=4 code=0"
+      },
+      {
+        "kind": "output_amplification",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: reject QK/PV cancellation, FP32 accumulation or half-P loss: kind=5 code=0"
+      },
+      {
+        "kind": "epsilon",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: every transformed Q/K channel versus FP64 (epsilon, RoPE, padding)"
+      },
+      {
+        "kind": "aliases",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: invalid API binding rejected"
+      },
+      {
+        "kind": "graph",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: graph resets admission"
+      },
+      {
+        "kind": "warning_fatal",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: finite adversarial approximation remains executable"
+      },
+      {
+        "kind": "warning_reset",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: normal/strict reset unused warnings"
+      },
+      {
+        "kind": "hard_conversion",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: finite source rounded beyond FP32 range remains fatal"
+      },
+      {
+        "kind": "warning_output_check",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: diagnostic fast output matches normal"
+      },
+      {
+        "kind": "visible_logit_overflow",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: positive and negative visible logit overflow are fatal"
+      },
+      {
+        "kind": "fast_v_restore",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: BF16 output overflow is an explicit failure"
+      },
+      {
+        "kind": "fast_ignores_qk",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: unique full LSE owner"
+      },
+      {
+        "kind": "fast_wrong_batch",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: unique full LSE owner"
+      },
+      {
+        "kind": "fast_ignores_k",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: unique full LSE owner"
+      },
+      {
+        "kind": "semantic_double_output",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: diagnostic fast output matches normal"
+      },
+      {
+        "kind": "semantic_double_lse",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: diagnostic fast LSE matches normal"
+      },
+      {
+        "kind": "head_flag_reset",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: independent batch Q/K head flags"
+      },
+      {
+        "kind": "v_selects_semantic",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: independent batch Q/K head flags"
+      },
+      {
+        "kind": "legacy_p_diagnostic",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: legacy P-half diagnostic warning"
+      },
+      {
+        "kind": "legacy_trigger_reset",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: any Q/K summary matches head flags"
+      },
+      {
+        "kind": "qk_summary",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: any Q/K summary matches head flags"
+      },
+      {
+        "kind": "v_summary",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: BF16 output overflow is an explicit failure"
+      },
+      {
+        "kind": "all_full_admission",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: unique full LSE owner"
+      },
+      {
+        "kind": "mixed_summary",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: head replay fatal-success-fatal status"
+      }
+    ],
+    "a16_mutations": [
+      {
+        "mutation": "tiny",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: finite ordinary/tiny rows admitted"
+      },
+      {
+        "mutation": "rotation",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: finite ordinary/tiny rows admitted"
+      },
+      {
+        "mutation": "bias",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: all-output FP64 canonical rotation/dot/bias bound"
+      },
+      {
+        "mutation": "scale",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: invalid scale classified"
+      },
+      {
+        "mutation": "range",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: wide dynamic row cannot silently lose tiny terms"
+      },
+      {
+        "mutation": "version",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: stale source rejected"
+      },
+      {
+        "mutation": "reset",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: finite ordinary/tiny rows admitted"
+      },
+      {
+        "mutation": "epsilon",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: peak RMSNorm FP64 oracle"
+      },
+      {
+        "mutation": "warning_fatal",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: only strict rejects ordinary half rounding"
+      },
+      {
+        "mutation": "warning_reset",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: A16 warning resets across graph failure/success"
+      },
+      {
+        "mutation": "snapshot_quality_fatal",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: only strict rejects ordinary half rounding"
+      },
+      {
+        "mutation": "warning_output_overflow",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: A16 BF16 output overflow remains fatal despite quality warning"
+      },
+      {
+        "mutation": "overflow",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: A16 nonfinite packed operand is unconditionally fatal"
+      }
+    ],
+    "cuda_sanitizers": {
+      "memcheck_component": "passed",
+      "memcheck_a16": "passed",
+      "synccheck_runs": 3,
+      "racecheck_runs": 3,
+      "errors": 0,
+      "hazards": 0,
+      "warnings": 0
+    },
+    "memory": {
+      "schema_version": 1,
+      "command": [
+        "build-volta-scaling/test_volta_component"
+      ],
+      "ram_cap": "2G",
+      "vram_leave_mib": null,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "passed": true,
+      "failures": [],
+      "runs": [
+        {
+          "run_index": 1,
+          "label": "cold",
+          "exit_code": 0,
+          "signal_name": null,
+          "status": "OK",
+          "timed_out": false,
+          "oom_killed": false,
+          "cgroup_oom_kills": 0,
+          "wall_s": 3.8152,
+          "cpu_user_s": 3.5403,
+          "cpu_sys_s": 0.2096,
+          "peak_rss_mb": 174.01,
+          "peak_pss_mb": 162.6,
+          "peak_private_dirty_mb": 63.69,
+          "peak_swap_mb": 0.0,
+          "peak_vm_mb": 4971.08,
+          "cgroup_peak_mb": 57.95,
+          "major_faults": 0,
+          "minor_faults": 31642,
+          "read_mb": 0.0,
+          "write_mb": 0.09,
+          "cancelled_write_mb": 0.0,
+          "rchar_mb": 0.04,
+          "wchar_mb": 0.09,
+          "syscr": 90,
+          "syscw": 40,
+          "fs_in_mb": 0.0,
+          "fs_out_mb": 0.09,
+          "cgroup_io_read_mb": null,
+          "cgroup_io_write_mb": null,
+          "peak_fds": 45,
+          "peak_vmas": 170,
+          "peak_threads": 4,
+          "orphan_pids": [],
+          "orphan_count": 0,
+          "gpu_available": true,
+          "gpu_index": 0,
+          "baseline_vram_mb": 931.8,
+          "peak_vram_mb": 330.0,
+          "peak_gpu_delta_mb": 330.0,
+          "peak_gpu_total_mb": 1261.8,
+          "vram_leak_mb": 0,
+          "failures": []
+        },
+        {
+          "run_index": 2,
+          "label": "warm-1",
+          "exit_code": 0,
+          "signal_name": null,
+          "status": "OK",
+          "timed_out": false,
+          "oom_killed": false,
+          "cgroup_oom_kills": 0,
+          "wall_s": 3.8807,
+          "cpu_user_s": 3.5389,
+          "cpu_sys_s": 0.2644,
+          "peak_rss_mb": 173.98,
+          "peak_pss_mb": 162.59,
+          "peak_private_dirty_mb": 63.66,
+          "peak_swap_mb": 0.0,
+          "peak_vm_mb": 4971.08,
+          "cgroup_peak_mb": 57.9,
+          "major_faults": 0,
+          "minor_faults": 31632,
+          "read_mb": 0.0,
+          "write_mb": 0.09,
+          "cancelled_write_mb": 0.0,
+          "rchar_mb": 0.04,
+          "wchar_mb": 0.09,
+          "syscr": 90,
+          "syscw": 40,
+          "fs_in_mb": 0.0,
+          "fs_out_mb": 0.09,
+          "cgroup_io_read_mb": null,
+          "cgroup_io_write_mb": null,
+          "peak_fds": 45,
+          "peak_vmas": 173,
+          "peak_threads": 4,
+          "orphan_pids": [],
+          "orphan_count": 0,
+          "gpu_available": true,
+          "gpu_index": 0,
+          "baseline_vram_mb": 931.8,
+          "peak_vram_mb": 330.0,
+          "peak_gpu_delta_mb": 330.0,
+          "peak_gpu_total_mb": 1261.8,
+          "vram_leak_mb": 0,
+          "failures": []
+        }
+      ]
+    },
+    "a16_memory": {
+      "schema_version": 1,
+      "command": [
+        "build-volta-scaling/test_volta_a16"
+      ],
+      "ram_cap": "2G",
+      "vram_leave_mib": null,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "passed": true,
+      "failures": [],
+      "runs": [
+        {
+          "run_index": 1,
+          "label": "cold",
+          "exit_code": 0,
+          "signal_name": null,
+          "status": "OK",
+          "timed_out": false,
+          "oom_killed": false,
+          "cgroup_oom_kills": 0,
+          "wall_s": 0.4696,
+          "cpu_user_s": 0.0942,
+          "cpu_sys_s": 0.2924,
+          "peak_rss_mb": 430.82,
+          "peak_pss_mb": 423.04,
+          "peak_private_dirty_mb": 186.25,
+          "peak_swap_mb": 0.0,
+          "peak_vm_mb": 5924.51,
+          "cgroup_peak_mb": 182.68,
+          "major_faults": 0,
+          "minor_faults": 49594,
+          "read_mb": 0.0,
+          "write_mb": 0.0,
+          "cancelled_write_mb": 0.0,
+          "rchar_mb": 0.05,
+          "wchar_mb": 0.0,
+          "syscr": 94,
+          "syscw": 21,
+          "fs_in_mb": 0.0,
+          "fs_out_mb": 0.0,
+          "cgroup_io_read_mb": null,
+          "cgroup_io_write_mb": null,
+          "peak_fds": 45,
+          "peak_vmas": 183,
+          "peak_threads": 5,
+          "orphan_pids": [],
+          "orphan_count": 0,
+          "gpu_available": true,
+          "gpu_index": 0,
+          "baseline_vram_mb": 931.8,
+          "peak_vram_mb": 312.0,
+          "peak_gpu_delta_mb": 312.0,
+          "peak_gpu_total_mb": 1243.8,
+          "vram_leak_mb": 0,
+          "failures": []
+        },
+        {
+          "run_index": 2,
+          "label": "warm-1",
+          "exit_code": 0,
+          "signal_name": null,
+          "status": "OK",
+          "timed_out": false,
+          "oom_killed": false,
+          "cgroup_oom_kills": 0,
+          "wall_s": 0.4628,
+          "cpu_user_s": 0.1088,
+          "cpu_sys_s": 0.3045,
+          "peak_rss_mb": 431.0,
+          "peak_pss_mb": 423.28,
+          "peak_private_dirty_mb": 186.25,
+          "peak_swap_mb": 0.0,
+          "peak_vm_mb": 5924.51,
+          "cgroup_peak_mb": 182.93,
+          "major_faults": 0,
+          "minor_faults": 49570,
+          "read_mb": 0.0,
+          "write_mb": 0.0,
+          "cancelled_write_mb": 0.0,
+          "rchar_mb": 0.05,
+          "wchar_mb": 0.0,
+          "syscr": 94,
+          "syscw": 21,
+          "fs_in_mb": 0.0,
+          "fs_out_mb": 0.0,
+          "cgroup_io_read_mb": null,
+          "cgroup_io_write_mb": null,
+          "peak_fds": 45,
+          "peak_vmas": 185,
+          "peak_threads": 5,
+          "orphan_pids": [],
+          "orphan_count": 0,
+          "gpu_available": true,
+          "gpu_index": 0,
+          "baseline_vram_mb": 931.8,
+          "peak_vram_mb": 312.0,
+          "peak_gpu_delta_mb": 312.0,
+          "peak_gpu_total_mb": 1243.8,
+          "vram_leak_mb": 0,
+          "failures": []
+        }
+      ]
+    },
+    "spills": {
+      "targets": 5,
+      "arches": [
+        "sm_70"
+      ],
+      "total_entries": 40,
+      "hot_spill_count": 0,
+      "cold_spill_count": 0,
+      "spills": [],
+      "all": null
+    },
+    "sass": {
+      "HMMA": 2304,
+      "LDSM": 0,
+      "LDGSTS": 0,
+      "LDL": 0,
+      "STL": 0
+    }
+  },
+  "utc_end": "2026-12-10T12:07:52.617878+00:00",
+  "raw_sha256": "00757c4a8a07a0701019dd9724cf4bdc01f7a41835936477875723eb6c3e2389"
+}

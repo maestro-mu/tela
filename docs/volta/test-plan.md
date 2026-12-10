@@ -1,5 +1,19 @@
 # テスト・性能・品質評価計画
 
+## Phase 2C.3 — scale/head の検証
+
+[報告](phase-2c.3-report.md)、[安全性manifest](benchmarks/phase-2c.3-safety.json)。既存CPU54/Volta5/Python75/mutation32を出発点とし、以下を追加する。
+
+- 同一実9件、全出力finite scan、従来20,169 query/head rows×全keyの独立raw/prepared FP64 oracle。Vだけ/Qだけ/Kだけ/組合せ、実packed half/exponentを使用し、旧不合格は保持する。
+- B2/H4、Q/K別・同head・V-only、tail query128/key256、異なる正負V exponent。全row flag配列を直接検査する。
+- 同じCUDA graphでhead選択/scaleが変わり消失する入力とfatal→成功→fatal。scratch/output/LSEをpoisonしてreset/recoveryを検証する。
+- 二つのfull leaf直後・semantic直前のoutput/LSEをsnapshotし、head所有者を確認する。後続semanticが誤full書込みを隠すmutationも検出する。
+- 旧P-halfだけが失敗するexact変換fixture、normal/diagnostic bit一致、strict64/warning64、診断trigger reset。
+- scale無視、batch誤mapping、K無視、V復元漏れ、Vでsemantic選択、output/LSE二重store、flags/診断trigger reset漏れ、any-QK/any-V summary欠落、full/mixed summary条件の追加14mutation。
+- 公開trajectory全8×50のbounded統計。text refinerを対象外にする回帰、1024-row chunkを越えたtail outlier、Sage量子化のsign-half-away/full-block/zero/tailをCPUで確認する。
+
+ASan/UBSan/LSan、memcheck、racecheck/synccheck、sm70 SASS/spill、2回memory profile、modern build/CPU、style/perfを実行する。modernの既存4 hot spillを新規退行と混同しない。新しいhost共有可変stateはなくTSan追加対象はない。full-model graph CFG1/2、sm86/sm89 canonical A/B、Windows、公式golden、Phase3生成品質は未実施なら別gateとして残す。
+
 ## Phase 2B改 — production API、容量とadmission
 
 [報告](phase-2b-rework-report.md)のgate表と[manifest](benchmarks/phase-2b-rework-manifest.json)を正とする。新しい `volta_a16` は全出力FP64小shape、H256、W16 K tail、FP32/BF16両入力と両出力、tiny/±200000、nonfinite/wide range、不正scale、alias/scratch/version/generation/device/stream、graph poison/replay、allocation境界注入・再実行・shape往復・owned fragmentation・event完了を対象とする。A16 mutationは実production objectを置換して同じC++ testで検出する。

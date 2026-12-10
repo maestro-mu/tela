@@ -148,3 +148,24 @@ ComfyUI Erosのpost Norm/RoPE captureはtela W8A16 trajectoryそのものでは�
 この実証に基づき、`a16::Plan`にも共有enumの`NumericPolicy policy`（既定normal）と任意device `warnings`を追加した。diagnosticではwarning pointer必須。prepared snapshotのrow/column bit2はquality記録として保持し、strictでは従来どおりstatus/poison、diagnosticではwarnings、normalでは拒否しない。normalのactivation packはquality判定を省く。真のpack非finiteはoverflow8へ区別し、最終FP32/BF16 outputの非finiteはquality warningがあっても必ずfatalとする。nonfinite1/invalid_scale4/overflow8などはbitwise ORなので同時発生し得る。未知bitをqualityとして無視しない。
 
 shape/alias/capacity/source version/generation/device/stream、weight metadataの検証、caller-owned snapshot、same-stream lifetime、FP32 product/output直接書込みとscratchサイズは維持する。warningsは各invocation/graph replayでresetする。新しいPlan policy/warningsを将来caller graph keyへ含める。通常計算のoperand/output bitsは診断の有無で変えない。
+
+## Phase 2C.3 — scaling と比較 tier
+
+V scaleをfast admissionから分離し、Q/Kの全rowをhead単位に分類する。Q/K row exponent、極端入力のhard failure、FP32/BF16丸め・overflow・poisonを保持する。head flagはprecision合格を示すものではない。
+
+strict/diagnosticには旧Q/K/V共通scale ORを診断専用に残す。fast headのoutput/LSEはfull leafだけが所有し、追加semantic走査は旧P-half診断とhard checkだけを行う。normalはこの走査をしない。exact変換fixture（Q=`2^-9`、K=`32,0`、V=`2^14,-2^14`、scale1）でstrict64/diagnostic warning64を維持し、二重storeをmutationで検出する。
+
+旧 `.004` head/row、raw/prepared absolute、prepared LSE `1e-4+2^-20*abs(ref)`、Phase2C.2 BF16-QKV v1は変更しない。旧不合格を新比較で上書きしない。
+
+上流Denseの式は`native/tests/l0/kernels_attn_dense.cpp:136–151`の `relL2(N_BF16,R_FP64) <= relL2(Sage_BF16,R_FP64) + relL2(BF16(FP32(R_FP64)),R_FP64)`、**per-head**である。row/LSE閾値をこの式に含めない。公式capture `native/tools/capture/attn_goldens.py:192–204`はBF16・centered K・Q128/K64 INT8・smooth_k=Falseを使う。参照SHA`6e629214...`から判断時の`4de9be300...`まで、このコードに差分はない。
+
+追加実験はそれぞれ実行前にcontract JSONへ固定する。
+
+| tier | 入力/参照/比較 | 意味と制限 |
+|---|---|---|
+| `same-bf16-centred-qkv-sage-math-v1` | nativeとFP64参照の双方へ`BF16(rawQ), BF16(BF16(rawK)-mean_fp32(BF16(rawK))), BF16(rawV)`。SageのQ128/K64 block量子化、Q温度/log2e、sign-half-away roundingを独立実装し、FP64 softmax/PV、half V、BF16 outputで比較 | 同じBF16入力で上流と同じper-head式を使う**fork独自数学比較**。実SageのP-half、tilewise half PV、online FP32丸めを省く。元FP32 nativeの精度合格とはしない |
+| `raw-fp32-sage-algorithm-v1` | 元FP32 captureをnative/FP64参照へそのまま渡す。centerせず同じINT8 block algorithmを数学的に外挿。native/baselineをBF16出力へ丸め、同じper-head式で比較 | Sage APIはFP32を受け付けない。合法な実kernel結果ではなく元FP32精度の比較診断。公式合格・旧row/LSE barの変更/保留を承認するものではない |
+
+実Sage kernelと公式fixtureは未実施。sm70にnative INT8 TCがなく、modern kernelを無理に移植しない。[precision](benchmarks/phase-2c.3-precision.json)、[raw tier](benchmarks/phase-2c.3-raw-tier.json)に入力・式・省略・contract hashを保存する。
+
+LSEの約48–50ULP差とoutput誤差を別に記録する。自然対数、元logit、weighted bias、emptyの意味論を維持する。compat LSEには現nn/model consumerがなく、上流Dense出力barにもLSE条件はないが、旧prepared LSEを合格にしない。正式な独自bar変更/保留は依頼者の承認事項で、[報告](phase-2c.3-report.md)は保留**案**を提示する。Phase3の動画/音声品質gateは必須のまま。

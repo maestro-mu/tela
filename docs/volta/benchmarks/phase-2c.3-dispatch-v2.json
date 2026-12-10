@@ -1,0 +1,731 @@
+{
+  "scope": "rejected five-argument full leaf at 5f93b26; superseded after shared-address fast regression",
+  "paired": {
+    "environment": {
+      "utc": "2026-12-10T11:38:41.405428+00:00",
+      "tela_sha": "16d2c0306e9b405b4b15b46255f50052c316415a",
+      "torch": "2.10.0+cu126",
+      "torch_git": "449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",
+      "torch_cuda": "12.6",
+      "gpu": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 658 MiB, 0 %, 50, 39.61 W, 1230 MHz, 877 MHz, Enabled",
+      "device": "_CudaDeviceProperties(name='Tesla V100-PCIE-32GB', major=7, minor=0, total_memory=32494MB, multi_processor_count=80, uuid=f9f671dc-0e33-eb48-8ac2-e0152b3106ae, pci_bus_id=129, pci_device_id=0, pci_domain_id=0, L2_cache_size=6MB)",
+      "script_sha256": {
+        "a16_rejection.py": "d98ca2e0b8560b37f3c06db7d12b4378723c4eb23368f34c93bc4cf17cbd9ed1",
+        "attention.py": "6a0ee8b79f65b72e567f22a112b15dc52977ed691d4dd13ba7cd182a88abd78e",
+        "build.sh": "80c7ac0b16e82ef0e2a0e28fbfe21ab221aa00d0fe4bede21456a022be8e33e4",
+        "build_candidates.sh": "c6eaaaf7b11b6b57d8d742d59b7d79c00e5b910c690f4c6a8b2b9a08b6378854",
+        "build_cat.sh": "264d112443a0add5146beebdc95cf494faae4549881ef1be91b0dce9fd19e7ee",
+        "build_component.sh": "761dabf51ef80d032a767ff2f4ed2ce7df40ea719ab6e1136ab13abde10778a6",
+        "build_fa2.sh": "fff95fec84734a9f6d04e2d29dd4ac2424b52fcfc5db927616adad216bf2068d",
+        "build_numeric.sh": "4c680159acf1ad4b383026883822ed1c8b9bbb76291f5bba466a2a65f092cd5e",
+        "build_rework.sh": "3121d84b9354161d6d6409082d75bf90dc95e0a1a80c286fadbb33ac589465db",
+        "build_roofline.py": "147e2abc75f075535dd51e8153890c89aed6c3def33b2bd5dbe8f0f753957ebb",
+        "build_scaling_qk.sh": "8a80dcc3a00ef3538648242a5091b4c9bbe3d0c1f9ae3a550e97acad45c258df",
+        "build_scaling_variants.py": "eeec82ac78fee97b60594d31d6e677e1204cc8aca3b000cd21e835a1bdbfb3e0",
+        "candidate.cu": "200feba310cd65a68fba850d0d1db7afa5347f829a6564dcb172d4d13e59041e",
+        "candidates.py": "57ed3d20df3755dd1c97da649f0ccb3040ac9a838ed889b9a45f85f78b05bb1b",
+        "capture_activation.py": "c6e1a1e09998f91b9b597ecb65d25d9dee571ac522a3b176c84c0114dafd3613",
+        "capture_numeric.py": "1c9acb6b6632f4fc0e6c85a4d08095193d09977320aab7ce22b48b9d9cdb52ba",
+        "capture_numeric.sh": "3f04139d3267f72dadd980f0781221b1a075c939f115be6d7f5dc8d766b5180b",
+        "capture_scaling.py": "15849ed8c68a0aa47db86b96f0b52a55f4aa08e7fbb38d38517eef8ee1f3827f",
+        "capture_scaling.sh": "5f663a767d068e0cb3e2b7f246b2d8d36fda7a59487216def5c662a668156e94",
+        "cat_adapter.cu": "9197100d0374695dbc9a100d3ea32a6c0f8e2ce7240194f5bdfc88cdbbb877b4",
+        "collect_comfy.py": "464dd4da5dd7ac82b6919058ec5561bc4cf394a585c7ca64325cb8a717b555e3",
+        "collect_phase2c2_a16.py": "c752fa27396d5ed557291d229989236501e01a1cf116d3137f69e279d2c7e33b",
+        "comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+        "comfy_metrics/__init__.py": "7d50bb5d3d054a37aae1113e8810b4ee25ad53916b825821603dab3e5eca37ba",
+        "common.py": "038ebcde31db389ee05c5dbfa0913fa92293158f18e3f5b6f593a4f8eb567a38",
+        "compare_attention.py": "29bbbcceb0044113d8c5a49890b31d67bb1dc2d6b693590c31036670bb07007d",
+        "compare_gemm.py": "87af7391c00a0978b0893be21e97ca5eedf4bd59e07f417062b04539f3458f3f",
+        "compare_norm.py": "d9936bf4b40fe7df33f4a8e44d8b021d04cac6d1085f978d7b3e77d9fea47d67",
+        "compare_phase2c.py": "b787eed5915c01b02838d16187a1e9b332d93c24648ab37296aa6b2771e2e658",
+        "compare_storage.py": "47e7f86be10b1a444cf3323645e56970977d24a099c0c4cefd37673dec282fb9",
+        "component_attention.py": "4bb363705f0e3d47ef49d53847b248303f9f04eb7b27c44d52d1142cd3a88b08",
+        "decision.py": "a2f63cd94f1a1142b5d58214a2190a0cdde41c93356ca03f224a0c43b2632935",
+        "fa2_adapter.cu": "ab72e07fdcbedc5fdbfa7024f4a8f9903b7e44189f76867004acb3f30a1b9727",
+        "ft_adapter.cu": "ac7f109ad403b13925c2e20008db61523bbf38b0cba0ebaa601c029073a11e24",
+        "gemm.py": "93d5ab3acec559d628343ea0f4da09621d3a695c4c5e3ed7a9074f9142e086e2",
+        "memory.py": "3ed3ca0cf0d93d474c7357529d29c898939132642c2eb585b4a46ff06a99ecd5",
+        "native.py": "2e11388a635e80afd91faf2040625eaf03859be0f72ac4a6d8a06e965c4bd771",
+        "numeric_attention.py": "17af41827ee52ae2c4a10be732f72dba1388472d886812236a1a4ece591ec8d3",
+        "numeric_comparison.py": "761ad69090cf0700c1e7b67385b126840b00d0a7257a1d41b80e02985e1f1b86",
+        "numeric_gemm_performance.py": "068844328a52438b771df4922d11e8e28b19b0f5aec6e4c3424b2156b3b93d7a",
+        "numeric_performance.py": "a3b125cdc38774f9e655bb1c49a75f473de8a1e1fd756f8e4988c9a00d08e22f",
+        "paired_component.py": "53d9970f55b48cd7691fb5de5afd436e92a2307163e0a7217d95bb13746ff1dd",
+        "paired_leaf.py": "9e41660c967ce24d7c3cdfe604d8b77b9c66d0400d32030cab406412306522f7",
+        "phase2c1.py": "6b39532dee39b26dd255520c59371496f2b34ea114a05dd856a8508a5f42202d",
+        "phase2c2_a16.py": "4e3fcfecd21b981707441d7bf6f9c508ceb52f7021c03934254057f1776a471a",
+        "phase2c_roofline.py": "5bf99dbe72635e0c354917c834bcd997ddb379548e49bf74e56f060c54ab7b41",
+        "probe.cu": "21bc69e890ee00056fbaa6d87976da484d89051b2bfeef4e92eb39927b746df6",
+        "rework_activation.py": "1e6194e5af14c51e454dd68903262c7b4347b391c2e57f7d14dcdb543f2e0707",
+        "rework_attention.py": "18400a7dc6239009fc939f64c4b3557859ecad5542c32f32cb729ed92e030af1",
+        "rework_bitexact.py": "88e1dcdc8e417887a6b2d2ed45bc97242a895654d57430ce43a3c2cd271dd046",
+        "rework_gemm.py": "7e0cb38824ff640d22b7c4a9c5678b68eed0d054f113295f7763ec2a76ee9353",
+        "rework_oracles.py": "31ada015fb9b78c6b38d5ca206a3672b3269348d7bbdc2f4dcb394c3e8081e68",
+        "rework_scaling.py": "7706147829ef91489ddef6aab635c0d5cb0ce729fbe082d8274252db27d86987",
+        "rework_startup.py": "b8a72da9d87ce45acecfaaf75dc9d174fe4f04ae07cd737eab110479a91b1edc",
+        "rework_transfer.py": "0f8e60e72fb19f5b19932d7511b61a9a476bcde28b8d9129ce3e73676a4b9fa7",
+        "run_comparison.sh": "d01b431a00e837151d9c35f6957bed7d3c2a1a679607d47be1c4d526b4016837",
+        "run_native.sh": "d7ffffe70e93be84b5f5f069012db19b64c88b52d320efd771b6523e8e4e7b3b",
+        "run_phase2c_native.sh": "6683f04102e189ea9699b2ba0e4cf7dee27a670d8ee96bd55b34461bb15a23c5",
+        "run_rework.sh": "207da9ae67549b25edbe72cae8f2f26fe09c198ceb1d22393bcefa346e4608cc",
+        "sanitize.sh": "1ea3ba16f98285e9d17bce59d245e4da753370895e3ac56efb763306d98b0032",
+        "scaling_attention.py": "ac1a0efe6d929af182d63b82c10841ee85901742eed4bff33982172d46d7d10b",
+        "scaling_precision.py": "62253f04047459a8f95b2c70f0de33b3d0fc340ff303a6dbedca3ada51e8b2d0",
+        "scaling_qk.cu": "1b98a2501a48df6c8926a8a9fbbfcaf2bb87ee99ac8d321a8e7115295a73bb50",
+        "scaling_qk.py": "7204784719379983e6906dbc00534cd6cb723b62fccc3f1a7d21fff1a1c92f7d",
+        "scaling_rawtier.py": "ac31e956263d921c987ba23b90381005f003f7e82c41a94fcb16a975c3cccd8e",
+        "spark_model.py": "6e156f7c63a555914282350a9ac9f53f1f9fd56dd792206b0de6e44cdbd6e19e",
+        "start_comfy.sh": "652c9da6af05c2d2760281ef2a0091b64ef89eb57ba30577c910ee2bfe2233e6",
+        "summarize.py": "c3b05c8dfe9ac2455f2615773f01b0185d9b804c195e9c85441fd7cbe1298c9a",
+        "test_candidates.py": "642741593ae3a44db3c3fe8ca3cd2e3ac0d734671673f1674d7bbd1b06552bb7",
+        "test_capture_numeric.py": "14dca8a65f1771b592c2d130ac68444a1d6a8e8607cd1d30f4e816c97015c2fc",
+        "test_numeric_attention.py": "67d4222d2ce6a67ee0d6142e3e116b6e391ff6fb41e75a45fe647913bfae32d4",
+        "test_numeric_comparison.py": "d5b03f01e66197d58893c60c9cb03857dae22078798544414447c151ff7f596b",
+        "test_phase2c_scan.py": "e348c63bdbdf363548a66e491766f9b74a1300cbc930ccd8fa57e1d1cd3237ed",
+        "test_scaling_precision.py": "2c2f4c46dfbcb15aee0b68cebd41ec7332243026d5995a40f7c7e48a4eab1e36",
+        "update_model.py": "fac4e81874b9c8bca798d1a2f8153212418725b3bf3cc409999c25c8f9d4e1b1"
+      }
+    },
+    "binary_sha256": {
+      "old": "dcd20405f1ccf69606a6b2e7d18c23a7b355814b1e4d5b830a696ab0c22a42bd",
+      "new": "a1b976b928e82ba18ccacf13e293b655e4050114ca5f86d60a034b958e2816b0"
+    },
+    "scope": "same existing seeded half-lattice FP32 Norm/RoPE synthetic regression fixture; not real activation or model speed",
+    "independent_oracle": "existing per-shape FP64 synthetic qualification; this probe adds whole-output/LSE bit equality and shared-address timings",
+    "warmup": 1,
+    "repeats": 3,
+    "alternating_rounds": 4,
+    "results": [
+      {
+        "length": 30801,
+        "same_input_output_lse_scratch": true,
+        "results": {
+          "old": {
+            "bit_exact": true,
+            "timing": [
+              {
+                "samples": [
+                  {
+                    "total_ms": 593.9281616210938,
+                    "transform_ms": 16.24166488647461,
+                    "range_prepare_ms": 25.72390365600586,
+                    "attention_ms": 545.6680908203125,
+                    "finish_ms": 6.294528007507324
+                  },
+                  {
+                    "total_ms": 610.145263671875,
+                    "transform_ms": 16.24166488647461,
+                    "range_prepare_ms": 25.868288040161133,
+                    "attention_ms": 561.7520751953125,
+                    "finish_ms": 6.28326416015625
+                  },
+                  {
+                    "total_ms": 607.308837890625,
+                    "transform_ms": 16.246784210205078,
+                    "range_prepare_ms": 25.333759307861328,
+                    "attention_ms": 559.3999633789062,
+                    "finish_ms": 6.328320026397705
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 607.308837890625,
+                  "transform_ms": 16.24166488647461,
+                  "range_prepare_ms": 25.72390365600586,
+                  "attention_ms": 559.3999633789062,
+                  "finish_ms": 6.294528007507324
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 592.927734375,
+                    "transform_ms": 16.416767120361328,
+                    "range_prepare_ms": 26.049535751342773,
+                    "attention_ms": 544.3123168945312,
+                    "finish_ms": 6.149119853973389
+                  },
+                  {
+                    "total_ms": 608.8816528320312,
+                    "transform_ms": 16.461824417114258,
+                    "range_prepare_ms": 26.137632369995117,
+                    "attention_ms": 559.9620971679688,
+                    "finish_ms": 6.320127964019775
+                  },
+                  {
+                    "total_ms": 605.3519287109375,
+                    "transform_ms": 16.40959930419922,
+                    "range_prepare_ms": 25.460735321044922,
+                    "attention_ms": 557.1461181640625,
+                    "finish_ms": 6.3354878425598145
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 605.3519287109375,
+                  "transform_ms": 16.416767120361328,
+                  "range_prepare_ms": 26.049535751342773,
+                  "attention_ms": 557.1461181640625,
+                  "finish_ms": 6.320127964019775
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 601.933837890625,
+                    "transform_ms": 16.41574478149414,
+                    "range_prepare_ms": 25.998336791992188,
+                    "attention_ms": 553.19140625,
+                    "finish_ms": 6.328320026397705
+                  },
+                  {
+                    "total_ms": 607.6641235351562,
+                    "transform_ms": 16.3635196685791,
+                    "range_prepare_ms": 25.89900779724121,
+                    "attention_ms": 559.088623046875,
+                    "finish_ms": 6.312960147857666
+                  },
+                  {
+                    "total_ms": 598.1491088867188,
+                    "transform_ms": 16.41164779663086,
+                    "range_prepare_ms": 25.996288299560547,
+                    "attention_ms": 549.4108276367188,
+                    "finish_ms": 6.3303680419921875
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 601.933837890625,
+                  "transform_ms": 16.41164779663086,
+                  "range_prepare_ms": 25.996288299560547,
+                  "attention_ms": 553.19140625,
+                  "finish_ms": 6.328320026397705
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 608.0870361328125,
+                    "transform_ms": 16.4085750579834,
+                    "range_prepare_ms": 26.067968368530273,
+                    "attention_ms": 559.288330078125,
+                    "finish_ms": 6.322175979614258
+                  },
+                  {
+                    "total_ms": 608.2529296875,
+                    "transform_ms": 16.40755271911621,
+                    "range_prepare_ms": 26.045440673828125,
+                    "attention_ms": 559.4542236328125,
+                    "finish_ms": 6.345727920532227
+                  },
+                  {
+                    "total_ms": 600.364013671875,
+                    "transform_ms": 16.533504486083984,
+                    "range_prepare_ms": 26.09868812561035,
+                    "attention_ms": 551.394287109375,
+                    "finish_ms": 6.337535858154297
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 608.0870361328125,
+                  "transform_ms": 16.4085750579834,
+                  "range_prepare_ms": 26.067968368530273,
+                  "attention_ms": 559.288330078125,
+                  "finish_ms": 6.337535858154297
+                }
+              }
+            ],
+            "median_ms": {
+              "total_ms": 606.3303833007812,
+              "transform_ms": 16.40908718109131,
+              "range_prepare_ms": 25.997312545776367,
+              "attention_ms": 558.1173706054688,
+              "finish_ms": 6.3252480030059814
+            }
+          },
+          "new": {
+            "bit_exact": true,
+            "timing": [
+              {
+                "samples": [
+                  {
+                    "total_ms": 618.9547729492188,
+                    "transform_ms": 16.41574478149414,
+                    "range_prepare_ms": 26.083328247070312,
+                    "attention_ms": 565.3729248046875,
+                    "finish_ms": 11.082752227783203
+                  },
+                  {
+                    "total_ms": 621.4461669921875,
+                    "transform_ms": 16.4085750579834,
+                    "range_prepare_ms": 25.394176483154297,
+                    "attention_ms": 568.56884765625,
+                    "finish_ms": 11.074560165405273
+                  },
+                  {
+                    "total_ms": 624.1771240234375,
+                    "transform_ms": 16.425983428955078,
+                    "range_prepare_ms": 26.174463272094727,
+                    "attention_ms": 570.6895141601562,
+                    "finish_ms": 10.887167930603027
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 621.4461669921875,
+                  "transform_ms": 16.41574478149414,
+                  "range_prepare_ms": 26.083328247070312,
+                  "attention_ms": 568.56884765625,
+                  "finish_ms": 11.074560165405273
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 626.6224365234375,
+                    "transform_ms": 16.450559616088867,
+                    "range_prepare_ms": 26.003456115722656,
+                    "attention_ms": 573.1092529296875,
+                    "finish_ms": 11.059200286865234
+                  },
+                  {
+                    "total_ms": 616.6978759765625,
+                    "transform_ms": 16.42393684387207,
+                    "range_prepare_ms": 26.053632736206055,
+                    "attention_ms": 563.1385498046875,
+                    "finish_ms": 11.081727981567383
+                  },
+                  {
+                    "total_ms": 613.7293090820312,
+                    "transform_ms": 16.41267204284668,
+                    "range_prepare_ms": 25.975807189941406,
+                    "attention_ms": 560.6779174804688,
+                    "finish_ms": 10.662912368774414
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 616.6978759765625,
+                  "transform_ms": 16.42393684387207,
+                  "range_prepare_ms": 26.003456115722656,
+                  "attention_ms": 563.1385498046875,
+                  "finish_ms": 11.059200286865234
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 626.6214599609375,
+                    "transform_ms": 16.41164779663086,
+                    "range_prepare_ms": 26.049535751342773,
+                    "attention_ms": 573.4430541992188,
+                    "finish_ms": 10.717184066772461
+                  },
+                  {
+                    "total_ms": 626.509765625,
+                    "transform_ms": 16.647136688232422,
+                    "range_prepare_ms": 26.292255401611328,
+                    "attention_ms": 572.3955078125,
+                    "finish_ms": 11.174912452697754
+                  },
+                  {
+                    "total_ms": 626.2886352539062,
+                    "transform_ms": 16.60927963256836,
+                    "range_prepare_ms": 26.240032196044922,
+                    "attention_ms": 572.580810546875,
+                    "finish_ms": 10.858495712280273
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 626.509765625,
+                  "transform_ms": 16.60927963256836,
+                  "range_prepare_ms": 26.240032196044922,
+                  "attention_ms": 572.580810546875,
+                  "finish_ms": 10.858495712280273
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 619.6613159179688,
+                    "transform_ms": 16.41574478149414,
+                    "range_prepare_ms": 25.967615127563477,
+                    "attention_ms": 566.4255981445312,
+                    "finish_ms": 10.852352142333984
+                  },
+                  {
+                    "total_ms": 622.5521240234375,
+                    "transform_ms": 16.547840118408203,
+                    "range_prepare_ms": 26.043392181396484,
+                    "attention_ms": 569.068603515625,
+                    "finish_ms": 10.892288208007812
+                  },
+                  {
+                    "total_ms": 621.6878051757812,
+                    "transform_ms": 16.711711883544922,
+                    "range_prepare_ms": 26.305503845214844,
+                    "attention_ms": 567.4844360351562,
+                    "finish_ms": 11.186176300048828
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 621.6878051757812,
+                  "transform_ms": 16.547840118408203,
+                  "range_prepare_ms": 26.043392181396484,
+                  "attention_ms": 567.4844360351562,
+                  "finish_ms": 10.892288208007812
+                }
+              }
+            ],
+            "median_ms": {
+              "total_ms": 622.1199645996094,
+              "transform_ms": 16.424960136413574,
+              "range_prepare_ms": 26.051584243774414,
+              "attention_ms": 568.8187255859375,
+              "finish_ms": 10.975744247436523
+            }
+          }
+        },
+        "new_over_old": 1.026041217352282,
+        "gpu_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 10734 MiB, 81 %, 66, 50.13 W, 1335 MHz, 877 MHz, Enabled"
+      },
+      {
+        "length": 75626,
+        "same_input_output_lse_scratch": true,
+        "results": {
+          "old": {
+            "bit_exact": true,
+            "timing": [
+              {
+                "samples": [
+                  {
+                    "total_ms": 3560.4501953125,
+                    "transform_ms": 38.567935943603516,
+                    "range_prepare_ms": 61.12972640991211,
+                    "attention_ms": 3444.303955078125,
+                    "finish_ms": 16.448543548583984
+                  },
+                  {
+                    "total_ms": 3591.647216796875,
+                    "transform_ms": 40.69068908691406,
+                    "range_prepare_ms": 63.56480026245117,
+                    "attention_ms": 3471.64990234375,
+                    "finish_ms": 15.741951942443848
+                  },
+                  {
+                    "total_ms": 3538.121826171875,
+                    "transform_ms": 40.11315155029297,
+                    "range_prepare_ms": 61.71955108642578,
+                    "attention_ms": 3420.607421875,
+                    "finish_ms": 15.681535720825195
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 3560.4501953125,
+                  "transform_ms": 40.11315155029297,
+                  "range_prepare_ms": 61.71955108642578,
+                  "attention_ms": 3444.303955078125,
+                  "finish_ms": 15.741951942443848
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 3592.46337890625,
+                    "transform_ms": 39.323646545410156,
+                    "range_prepare_ms": 61.04064178466797,
+                    "attention_ms": 3476.789306640625,
+                    "finish_ms": 15.309823989868164
+                  },
+                  {
+                    "total_ms": 3594.8125,
+                    "transform_ms": 40.55244827270508,
+                    "range_prepare_ms": 64.1628189086914,
+                    "attention_ms": 3474.2744140625,
+                    "finish_ms": 15.822848320007324
+                  },
+                  {
+                    "total_ms": 3641.362548828125,
+                    "transform_ms": 40.70604705810547,
+                    "range_prepare_ms": 62.14041519165039,
+                    "attention_ms": 3522.692138671875,
+                    "finish_ms": 15.823871612548828
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 3594.8125,
+                  "transform_ms": 40.55244827270508,
+                  "range_prepare_ms": 62.14041519165039,
+                  "attention_ms": 3476.789306640625,
+                  "finish_ms": 15.822848320007324
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 3645.45947265625,
+                    "transform_ms": 39.388160705566406,
+                    "range_prepare_ms": 61.71955108642578,
+                    "attention_ms": 3528.52587890625,
+                    "finish_ms": 15.82595157623291
+                  },
+                  {
+                    "total_ms": 3639.84375,
+                    "transform_ms": 40.700927734375,
+                    "range_prepare_ms": 64.72294616699219,
+                    "attention_ms": 3518.65234375,
+                    "finish_ms": 15.767552375793457
+                  },
+                  {
+                    "total_ms": 3578.534912109375,
+                    "transform_ms": 40.56883239746094,
+                    "range_prepare_ms": 62.17011260986328,
+                    "attention_ms": 3459.344482421875,
+                    "finish_ms": 16.451583862304688
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 3639.84375,
+                  "transform_ms": 40.56883239746094,
+                  "range_prepare_ms": 62.17011260986328,
+                  "attention_ms": 3518.65234375,
+                  "finish_ms": 15.82595157623291
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 3615.318115234375,
+                    "transform_ms": 40.69171142578125,
+                    "range_prepare_ms": 62.738433837890625,
+                    "attention_ms": 3495.448486328125,
+                    "finish_ms": 16.43929672241211
+                  },
+                  {
+                    "total_ms": 3576.2431640625,
+                    "transform_ms": 40.69683074951172,
+                    "range_prepare_ms": 64.82434844970703,
+                    "attention_ms": 3454.2900390625,
+                    "finish_ms": 16.43212890625
+                  },
+                  {
+                    "total_ms": 3604.03759765625,
+                    "transform_ms": 40.68867111206055,
+                    "range_prepare_ms": 63.523807525634766,
+                    "attention_ms": 3483.376708984375,
+                    "finish_ms": 16.448543548583984
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 3604.03759765625,
+                  "transform_ms": 40.69171142578125,
+                  "range_prepare_ms": 63.523807525634766,
+                  "attention_ms": 3483.376708984375,
+                  "finish_ms": 16.43929672241211
+                }
+              }
+            ],
+            "median_ms": {
+              "total_ms": 3593.637939453125,
+              "transform_ms": 40.62875175476074,
+              "range_prepare_ms": 62.45427322387695,
+              "attention_ms": 3475.5318603515625,
+              "finish_ms": 15.82491159439087
+            }
+          },
+          "new": {
+            "bit_exact": true,
+            "timing": [
+              {
+                "samples": [
+                  {
+                    "total_ms": 3797.23876953125,
+                    "transform_ms": 39.3809928894043,
+                    "range_prepare_ms": 62.18956756591797,
+                    "attention_ms": 3668.746337890625,
+                    "finish_ms": 26.92198371887207
+                  },
+                  {
+                    "total_ms": 3907.756103515625,
+                    "transform_ms": 39.40556716918945,
+                    "range_prepare_ms": 63.324161529541016,
+                    "attention_ms": 3778.914306640625,
+                    "finish_ms": 26.11199951171875
+                  },
+                  {
+                    "total_ms": 4341.1025390625,
+                    "transform_ms": 39.28166580200195,
+                    "range_prepare_ms": 62.117889404296875,
+                    "attention_ms": 4213.72412109375,
+                    "finish_ms": 25.978879928588867
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 3907.756103515625,
+                  "transform_ms": 39.3809928894043,
+                  "range_prepare_ms": 62.18956756591797,
+                  "attention_ms": 3778.914306640625,
+                  "finish_ms": 26.11199951171875
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 3812.83837890625,
+                    "transform_ms": 39.772159576416016,
+                    "range_prepare_ms": 60.7457275390625,
+                    "attention_ms": 3685.6298828125,
+                    "finish_ms": 26.69055938720703
+                  },
+                  {
+                    "total_ms": 3645.287353515625,
+                    "transform_ms": 38.965248107910156,
+                    "range_prepare_ms": 62.20083236694336,
+                    "attention_ms": 3516.504150390625,
+                    "finish_ms": 27.617311477661133
+                  },
+                  {
+                    "total_ms": 4060.416015625,
+                    "transform_ms": 40.69987106323242,
+                    "range_prepare_ms": 64.81100463867188,
+                    "attention_ms": 3928.81982421875,
+                    "finish_ms": 26.085376739501953
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 3812.83837890625,
+                  "transform_ms": 39.772159576416016,
+                  "range_prepare_ms": 62.20083236694336,
+                  "attention_ms": 3685.6298828125,
+                  "finish_ms": 26.69055938720703
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 3795.324951171875,
+                    "transform_ms": 39.007232666015625,
+                    "range_prepare_ms": 62.7957763671875,
+                    "attention_ms": 3666.6142578125,
+                    "finish_ms": 26.90764808654785
+                  },
+                  {
+                    "total_ms": 4163.1787109375,
+                    "transform_ms": 38.28121566772461,
+                    "range_prepare_ms": 61.63353729248047,
+                    "attention_ms": 4037.4619140625,
+                    "finish_ms": 25.801727294921875
+                  },
+                  {
+                    "total_ms": 4086.824951171875,
+                    "transform_ms": 38.975486755371094,
+                    "range_prepare_ms": 61.34579086303711,
+                    "attention_ms": 3960.133544921875,
+                    "finish_ms": 26.37004852294922
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 4086.824951171875,
+                  "transform_ms": 38.975486755371094,
+                  "range_prepare_ms": 61.63353729248047,
+                  "attention_ms": 3960.133544921875,
+                  "finish_ms": 26.37004852294922
+                }
+              },
+              {
+                "samples": [
+                  {
+                    "total_ms": 3825.435546875,
+                    "transform_ms": 39.3779182434082,
+                    "range_prepare_ms": 61.6366081237793,
+                    "attention_ms": 3697.5390625,
+                    "finish_ms": 26.882047653198242
+                  },
+                  {
+                    "total_ms": 4028.44873046875,
+                    "transform_ms": 39.382015228271484,
+                    "range_prepare_ms": 62.98112106323242,
+                    "attention_ms": 3899.356201171875,
+                    "finish_ms": 26.72947120666504
+                  },
+                  {
+                    "total_ms": 3980.32275390625,
+                    "transform_ms": 39.27552032470703,
+                    "range_prepare_ms": 62.811134338378906,
+                    "attention_ms": 3851.4453125,
+                    "finish_ms": 26.790912628173828
+                  }
+                ],
+                "stages_ms": {
+                  "total_ms": 3980.32275390625,
+                  "transform_ms": 39.3779182434082,
+                  "range_prepare_ms": 62.811134338378906,
+                  "attention_ms": 3851.4453125,
+                  "finish_ms": 26.790912628173828
+                }
+              }
+            ],
+            "median_ms": {
+              "total_ms": 3944.0394287109375,
+              "transform_ms": 39.32979202270508,
+              "range_prepare_ms": 62.195199966430664,
+              "attention_ms": 3815.1798095703125,
+              "finish_ms": 26.710015296936035
+            }
+          }
+        },
+        "new_over_old": 1.0975060635382585,
+        "gpu_after": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 24844 MiB, 100 %, 72, 48.85 W, 1245 MHz, 877 MHz, Enabled"
+      }
+    ]
+  },
+  "attention_raw_sha256": "c4b71b415f3b1d9e49682d4dd9cbe5804220c81c31a864931557795ad182e343",
+  "binary_sha256": {
+    "headsv1": "0bffcb7196939b8affe16646c457b0b383cbbdb9e6edb22d90ac7300d06e24c7",
+    "heads": "a1b976b928e82ba18ccacf13e293b655e4050114ca5f86d60a034b958e2816b0",
+    "direct": "f1f0c7e76b4714d4048e10fbd69046ef102cc759e63f40eca984fdd28b4bf8a2"
+  },
+  "equivalence_to_43bb0f0": [
+    {
+      "step": 0,
+      "block": 0,
+      "output_lse_bit_exact": true
+    },
+    {
+      "step": 0,
+      "block": 24,
+      "output_lse_bit_exact": true
+    },
+    {
+      "step": 0,
+      "block": 49,
+      "output_lse_bit_exact": true
+    },
+    {
+      "step": 3,
+      "block": 0,
+      "output_lse_bit_exact": true
+    },
+    {
+      "step": 3,
+      "block": 24,
+      "output_lse_bit_exact": true
+    },
+    {
+      "step": 3,
+      "block": 49,
+      "output_lse_bit_exact": true
+    },
+    {
+      "step": 7,
+      "block": 0,
+      "output_lse_bit_exact": true
+    },
+    {
+      "step": 7,
+      "block": 24,
+      "output_lse_bit_exact": true
+    },
+    {
+      "step": 7,
+      "block": 49,
+      "output_lse_bit_exact": true
+    }
+  ]
+}

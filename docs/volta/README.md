@@ -1,5 +1,11 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
+## Phase 2C.3（実 Activation の高速経路）
+
+[報告](phase-2c.3-report.md)、[scaling設計](attention-scaling.md)、[実測モデル](benchmarks/phase-2c.3-model.json)。V scaleが全headを低速化していた問題を分離し、Q/K全rowのGPU head選択を追加した。旧strict診断、Q再利用、FP32直接出力を維持する。実9件の比較、400回の候補統計、精度の原因分解と独立数学比較を保存する。
+
+旧独自raw/row/LSE不合格は合格へ書き換えていない。独自barの保留案は承認待ちで、公式fixture・実モデル品質のgateを残す。**Phase2Dは未着手。** 以下の2C.2以前の記述は履歴である。
+
 ## Phase 2C.2（数値gate N3は未達）
 
 [報告](phase-2c.2-report.md)、[数値契約](numeric-contract.md)、[再計算予算](benchmarks/phase-2c.2-model.json)。上流oracleを維持し、Attention/A16のnormal・strict・diagnosticを分離した。実W8A16は72/72合格し、通常丸めによる1行の過剰拒否を解決した。旧head0 Attention9件は正常だが、追加全56headでは後段3件のraw出力/prepared LSE・BF16比較条件が未達で、全9件精度合格とはしない。高精度leaf比較・容量/費用を記録し、production fallbackは追加していない。
