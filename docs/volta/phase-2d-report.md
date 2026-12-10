@@ -108,7 +108,7 @@ modern既存4件は `nvfp4::fill_gaussian_philox_kernel`、`embed::rope_kernel`�
 
 ## 再現・Git・未実施事項
 
-開始local SHA `a7833724c83759f7ead2f37b03d4d6a6ed2e4640`、origin同期後/測定base `5a13146a493ccc9c61facc6685f841069c53737c`。測定時はworking-tree source hashとbinary hashを[manifest](benchmarks/phase-2d-manifest.json)へ固定した。最終commitは本報告を含むfeature branchのGit履歴と完了返信に記録する。通常commit/pushのみ、並行commitを保持し、main/upstream merge/rebase/force push無し。
+開始local SHA `a7833724c83759f7ead2f37b03d4d6a6ed2e4640`、origin同期後/測定base `5a13146a493ccc9c61facc6685f841069c53737c`。測定時はworking-tree source hashとbinary hashを[manifest](benchmarks/phase-2d-manifest.json)へ固定した。成果本体/実装終了SHAは `6003a4fd2ca68d86eaf9c8e1208138da38aa4b41`。manifestへこのSHAを固定する追加記録commitを含む最終HEADはfeature branchのGit履歴と完了返信に記録する。通常commit/pushのみ、並行commitを保持し、main/upstream merge/rebase/force push無し。
 
 ```bash
 # build手順は backend-integration.md。既存CUDA12.9/GCC14/固定外部rootを使用

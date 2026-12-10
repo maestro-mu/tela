@@ -1310,5 +1310,8 @@
     "phase-2d-shapes.json": "2773504977e65e253af579149928ef8cb111ae442e5dce2cdefd86ce13a412c4",
     "phase-2d-stream-memory.json": "7fa0bb7a26d5872d7f998d1495987ab5c31d714e926bec2a03a80b8dcc0f78ac",
     "phase-2d-streaming.json": "e16aebfe5f41a9602111018c5722548d0b2b6f5627e71a52b7fe3305775013b0"
-  }
+  },
+  "implementation_commit": "6003a4fd2ca68d86eaf9c8e1208138da38aa4b41",
+  "implementation_end_sha": "6003a4fd2ca68d86eaf9c8e1208138da38aa4b41",
+  "measurement_source_identity": "working-tree hashes match implementation commit; GPU measurements were based on synchronized start plus these sources"
 }
