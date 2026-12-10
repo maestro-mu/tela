@@ -21,6 +21,7 @@ def main():
     p.add_argument('--output',type=Path,default=Path('docs/volta/benchmarks'))
     args=p.parse_args()
     work=args.work; logs=work/'logs'; out=args.output
+    assert (logs/'final-verify.complete').read_text().strip()=='complete'
     out.mkdir(parents=True,exist_ok=True)
     def save(kind,value): (out/f'phase-3b.2-{kind}.json').write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')
     def content(name): return (logs/name).read_text()
@@ -58,7 +59,12 @@ def main():
         if line.startswith('repeat='):
             lines.append({k:float(v) for k,v in re.findall(r'(\w+)=([\d.]+)',line)})
     assert len(lines)==4 and content('final-api.log').count('volta_pipeline ok')==2
-    performance=dict(cli=dict(process_wall_s=451.50,engine_clip_s=450.978726,encode_ms=3904.321455,
+    final_clips=[line for line in content('frozen-cli.log').splitlines() if line.startswith('clip i=')]
+    assert len(final_clips)==1
+    final_stages={k:float(v) for k,v in re.findall(r'(encode_ms|sample_ms|decode_ms|s)=([\d.]+)',final_clips[0])}
+    assert len(final_stages)==4 and all(value>0 for value in final_stages.values())
+    final_stages['output']=re.search(r'out=(\S+)',final_clips[0])[1]
+    performance=dict(frozen_cli_stages=final_stages,cli=dict(process_wall_s=451.50,clip_render_and_mux_s=450.978726,encode_ms=3904.321455,
         sample_ms=413192.071316,decode_ms=32257.356739,max_rss_kib=20472788,major_faults=9),
         cli_source_log=record(logs/'native-cli.log'),final_api_renders=lines,final_api_profile=profile,
         first_api_profile=json.loads((work/'initial-api-memory.json').read_text()),
