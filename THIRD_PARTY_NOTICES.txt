@@ -166,3 +166,25 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--------------------------------------------------------------------------------
+Volta SM70 optional build: 1Cat FlashAttention and external NVIDIA CUTLASS
+--------------------------------------------------------------------------------
+Only the separate SM70 build uses these explicitly supplied source checkouts.
+No automatic dependency download or external source vendoring is performed.
+
+1CatAI/1Cat-vLLM, revision d02a050666497ba88c9c048f656f46ae544fc170
+https://github.com/1CatAI/1Cat-vLLM/tree/d02a050666497ba88c9c048f656f46ae544fc170/flash-attention-v100
+Consumed headers: kernel/h3/default_fmha.h, fmha.h, prefetch_mma.h.
+BSD-3-Clause; flash-attention-v100/LICENSE: Copyright (c) 2025 D.Skryabin.
+The headers also retain their NVIDIA BSD-3-Clause copyright notices.
+
+NVIDIA/cutlass, revision da5e086dab31d63815acafdac9a9c5893b1c69e2
+https://github.com/NVIDIA/cutlass/tree/da5e086dab31d63815acafdac9a9c5893b1c69e2
+Consumed headers: include/ and examples/41_fused_multi_head_attention/.
+BSD-3-Clause; Copyright (c) 2017 - 2026 NVIDIA CORPORATION & AFFILIATES.
+
+The SM70 install includes both complete dependency license files as
+share/tela/licenses/1Cat-FlashAttention-BSD3.txt and CUTLASS-BSD3.txt.
+These dependencies remain under their original licenses. Tela's LICENSE
+and contributor agreement are unchanged. No tlsneo source is included.

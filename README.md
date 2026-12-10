@@ -592,6 +592,8 @@ ctest --test-dir build -L cpu --output-on-failure
 
 For portable release fatbins, replace `-DCMAKE_CUDA_ARCHITECTURES=native` with `-DCMAKE_CUDA_ARCHITECTURES="86;89;120"`. On Windows, run from an **x64 Native Tools Command Prompt for VS 2022**.
 
+For the separate V100/SM70 Native T2VA build, see [SM70 build requirements and support limits](docs/SM70.md).
+
 </details>
 
 ### 2. Download Weights (INT8 Default Stack)

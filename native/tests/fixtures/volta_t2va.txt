@@ -1,0 +1,6 @@
+subject_definitions: A blue wooden toy boat on clear water in a white basin.
+summary: The boat drifts slowly across the basin.
+retention_analysis: Keep the same boat and basin throughout the shot.
+detailed_description: A fixed camera shows the whole basin in flat overcast daylight with deep focus. Small ripples move around the boat.
+overall_soundscape: Gentle water ripples. No speech or singing.
+non_diegetic_music: None.
