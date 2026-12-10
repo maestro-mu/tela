@@ -1,5 +1,9 @@
 # Phase 2C比較・full D128 leafの再現手順
 
+## Phase 2D
+
+[報告](../phase-2d-report.md)、[manifest](phase-2d-manifest.json)、[model](phase-2d-model.json)。`phase-2d-{blocks,sequence,shapes,streaming,representative,cupti-pinned1,cupti-pinned2,cupti-staged2,memory,stream-memory}.json` は限定caller/実weight scheduleのsummary。生tensor/sample値/Chrome trace/binary/巨大logはbuild配下に留め、公開物にはhashを保存する。`scripts/volta/benchmarks/run_integration.sh` と `run_integration_safety.sh`、`collect_integration.py`、`phase2d_model.py` が再現入口。生成/Phase3Aは未実施。以下は旧成果物の索引。
+
 ## Phase 2C.1 — typed componentと同一binding追試
 
 [報告](../phase-2c.1-report.md)、[確定contract](../dense-attention-interface.md)、[raw/paired性能](phase-2c.1-performance.json)、[高負荷共有binding追試](phase-2c.1-paired-leaf.json)、[build/gate manifest](phase-2c.1-build.json)。以下はsweetの既存CUDA12.9/GCC14、固定1Cat/CUTLASS checkout、既存venvで実行する。新規package/モデル、service/clock変更は不要。

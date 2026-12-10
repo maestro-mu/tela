@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "previous": "docs/volta/benchmarks/phase-2c.3-model.json",
+  "blocks": "docs/volta/benchmarks/phase-2d-blocks.json",
+  "shapes": "docs/volta/benchmarks/phase-2d-shapes.json",
+  "streaming": "docs/volta/benchmarks/phase-2d-streaming.json",
+  "representative": "docs/volta/benchmarks/phase-2d-representative.json",
+  "profiles": [
+    "docs/volta/benchmarks/phase-2d-cupti-pinned1.json",
+    "docs/volta/benchmarks/phase-2d-cupti-pinned2.json",
+    "docs/volta/benchmarks/phase-2d-cupti-staged2.json"
+  ],
+  "invocations": 400,
+  "hidden": 5376,
+  "margins_gib": [0.5, 1, 2],
+  "unconnected_sampler_extra_gib": [0, 1, 2],
+  "assumptions": "Same implementation cost sensitivities, never three backends. Replace measured main four projections, two hidden norms, auxiliary/launch and integration reserve with complete caller non-Attention stage times. Remove the old unimplemented GEMM fallback premium; retain only the fixed-projection FP32 estimate (3% of FP32 main cost), load/TE/VAE/refiner/output estimates and previous Attention mixture uncertainty. New synthetic/reinterpreted Attention timing is shown separately, never treated as actual tela trajectory frequency. Capacity is measured limited-block/all-weight residency plus explicitly hypothetical unconnected sampler bytes, not a full engine fit guarantee. Other-length transfer costs remain explicitly legacy assumptions; matched L30801 native schedule deltas supply separate eight-schedule latency sensitivities. CUPTI records real copy/kernel intersection; this is not itself an end-to-end transfer stall coefficient. No generation, same-quality Comfy speedup or Phase3 claim."
+}

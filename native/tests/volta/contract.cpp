@@ -30,6 +30,20 @@ int main() {
       }
     }
     const int sm86[] = {86};
+    for (int cc : {61, 70, 75, 86, 89, 120}) for (bool integrated : {false, true}) {
+      const gpu::Build build{.volta = true, .volta_dense = true, .volta_dit = integrated};
+      const gpu::Facts facts{.cc = cc};
+      check::require(gpu::capability(facts, build).dit_block == (cc == 70 && integrated), "limited block capability is scoped");
+      for (auto format : {linear::Format::bf16, linear::Format::int8, linear::Format::int4, linear::Format::nvfp4}) {
+        const bool legal = cc == 70 && integrated && (format == linear::Format::bf16 || format == linear::Format::int8);
+        check::require(check::error_of([&] { gpu::pick_block(facts, build, {.storage = format}); }).empty() == legal,
+                       "limited storage policy rejects unsupported ISA before load");
+      }
+    }
+    for (gpu::BlockFeatures features : {gpu::BlockFeatures{.cfg = 2}, {.spark = true}, {.dwd = true},
+                                        {.reuse = true}, {.window = true}, {.lora = true}})
+      check::require(!check::error_of([&] { gpu::pick_block({.cc = 70}, {.volta = true, .volta_dense = true, .volta_dit = true}, features); }).empty(),
+                     "unsupported features fail before plan without silent fallback");
     for (int cc : {70, 75, 80}) for (bool dense : {false, true}) for (bool volta : {false, true}) {
       const auto capability = gpu::capability({.cc = cc}, {.volta = volta, .volta_dense = dense});
       check::require(capability.dense_full_fp32 == (cc == 70 && dense && volta) && !capability.model,

@@ -1,5 +1,11 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
+## Phase 2D — 限定 DiT caller 統合
+
+[完了報告](phase-2d-report.md)、[接続とfeature matrix](backend-integration.md)、[メモリ/転送](memory-performance.md)、[再計算モデル](benchmarks/phase-2d-model.json)。W8A16/W16A16、FP32状態、Dense Attentionを実H3 block callerへ接続し、実重み代表block・短列、全50圧縮重みschedule、CUDA Graph/status/lifetimeを検証した。通常full engine/model capabilityはfalseで、全50block実forward・全step・TE/VAE・生成品質は未検証。
+
+Phase2C.3の独自raw/row/LSE未達は**承認済み保留**。本家必須数値基準は維持し、公式fixture未実行をPassとしない。**Phase3A以降は未着手**で、移行は報告の残gateを条件として別承認後に行う。以下の「承認待ち／2D未着手」は過去の履歴。
+
 ## Phase 2C.3（実 Activation の高速経路）
 
 [報告](phase-2c.3-report.md)、[scaling設計](attention-scaling.md)、[実測モデル](benchmarks/phase-2c.3-model.json)。V scaleが全headを低速化していた問題を分離し、Q/K全rowのGPU head選択を追加した。旧strict診断、Q再利用、FP32直接出力を維持する。実9件の比較、400回の候補統計、精度の原因分解と独立数学比較を保存する。

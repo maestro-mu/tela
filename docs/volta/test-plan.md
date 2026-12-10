@@ -1,5 +1,21 @@
 # テスト・性能・品質評価計画
 
+## Phase 2D — 実caller・lifetime・streaming gate（2026-12-10 JST）
+
+[報告](phase-2d-report.md)、[manifest](benchmarks/phase-2d-manifest.json)。基準CPU54/Volta5/Python85/mutation46を保持し、実APIのVolta integration1とモデルPython6、mutation16を追加。結果はCPU54/54、Volta6/6、Python91/91、mutation62/62検出。独自旧raw/row/LSE未達は承認済み保留、本家必須oracle/semantic/overflow/strict/diagnosticを緩めない。
+
+- native FP64全row/column/key block oracle（H256、L17/129）、normal/strict/diagnostic、W8/W16、FP32/BF16 input、row_mod/ranges/row offset、gate/SwiGLU/bias、48pair RoPE/packed QKV、2block sequence。
+- 実Ref2VA block0/24/49、L17/30801。全output finite、長L24query×56head×全key、projection全K/column。全5局所gateをassertし、rawAttention downstream差は別記。実0→1短列、eager/capture/replay bit-exact。
+- source/version/generation/backend/metadata/qknorm/tablealias/trace容量・alias拒否、fatal/warning sticky/reset、strict poison、capture中prepare、hot-swap owner再構築、shape17→129→17。
+- 小budget cap、postallocation constructor失敗、queued work後bad_alloc unwind、fragments/retry、warm free delta0。同じRingのcancel後FIFO再利用、consumerに64MiB作業を持たせたwrapでpremature reuseを顕在化。
+- 実50compressed weight schedule、resident50/47/40/39/0、1/2slot、pageable/pinned/bounded128MiB staging、margin0.5/1/2GiB、24/12GiB cap。firstrow16column/fullK perblockをresident/反復間bit比較し、公開値はdigestのみ。別途CUPTI copy/kernelを測定。
+- 新16mutation: backend、row_mod、gate offset、norm二重、RoPE省略/二重、QKV stride、scale restore、arena不足、ring reuse、graph stale、fatal overwrite、generation、trace bounds/alias、metadata。LoRAは未対応としてmetadata/feature早期拒否を検査し、対応済みとは称さない。
+- Python6は局所不合格/短列不合格/未検証shape上書き/空DMA/不完全schedule/stream identityを拒否、固定投影と未実装fallback費用分離、モデル再計算、sample値の非公開を検査する。
+
+Volta ASan/UBSan/LSan6/6、memcheck5実行0errors、racecheck/synccheck8/8（0skip/0hazards）、sm70 SASS44entries/0spills、memory repeat2はblock/実staging双方0VRAMleak/orphan。新しい共有可変host state/worker threadは追加しておらず、TSan追加対象なし。既存modern full build/CPUはPass、strict spillは旧hot4件Fail・新増分0を保持する。style/perf strictとdiff checkを通す。
+
+公式Sage実kernel/modern golden、sm86/89/120実GPU、Windows、full-model graph CFG1/2、canonical生成/同品質Comfy比較はNot run。理由は対応実機・fullsampler接続が無いこと。数学比較を公式合格に置換せず、3A/3Bでの最小残作業は[実装計画](implementation-plan.md)。以下は過去段階の試験計画。
+
 ## Phase 2C.3 — scale/head の検証
 
 [報告](phase-2c.3-report.md)、[安全性manifest](benchmarks/phase-2c.3-safety.json)。既存CPU54/Volta5/Python75/mutation32を出発点とし、以下を追加する。

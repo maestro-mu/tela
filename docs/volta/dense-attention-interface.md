@@ -1,5 +1,13 @@
 # Phase 2Cへ渡すDense Attention境界
 
+## Phase 2D — production caller（2026-12-10 JST）
+
+`models/h3/dense.cpp::Block` が `nn::f32` と既存 Component を接続する。[型・到達表](backend-integration.md)、[結果](phase-2d-report.md)。H3は packed row内 Q plane/K plane/V plane、row stride=3×heads×128、head stride=128。weighted Q/K RMS とRoPEは Component 側で一回だけ適用。V全有効keyの共通head scale、GPU head選択、FP32直接output、staged Q再利用、normal/strict/diagnosticを維持する。`scratch_bytes(Shape,Policy)` は既存carveをmeasureする純粋queryで、独立した容量式を増やさない。
+
+ownerの固定device/stream/address/shape/source/version/generationとscratchは最後のconsumerまで生存する。fatal/warningsは列全体へsticky OR、resetは列の先頭、finishは合法な完了境界。graph replayのhost binding再検証はownerのrun入口で行う。host feederのRing streamingはgraph captureに入れない。borrowed traceはeager限定・byte capacity/device/非aliasをenqueue前検査する。
+
+限定Dense CFG1のみ。CFG2、window/reuse/Spark/DWD/LoRAは中央policyでplan前に拒否。Qwen GQA/prefix/cache/prepare_only、vision D72、image/video FP16 D64、audio FP32 D256は具体的adapter境界として[feature matrix](backend-integration.md)に残す。独自raw/row/LSE未達は承認済み保留で、本家必須契約を緩めない。以下は過去のcomponent段階の履歴。
+
 ## Phase 2C.3 — device head 選択と V 復元
 
 Q/K row scaleとV head scaleを分離した。[scaling設計](attention-scaling.md)、[実測](phase-2c.3-report.md)。既存full/MHA/no metadata条件では、GPU上の全row分類によるQ/K flagsでhead単位にQ64/K128またはQ64/K64を選ぶ。GQAのKV mapping、全metadata/emptyの意味論は既存semanticのまま。Q/K温度の変更やscale閾値の引上げはproductionへ追加していない。

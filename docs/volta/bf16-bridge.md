@@ -1,5 +1,13 @@
 # Phase 2B BF16 bridge の契約
 
+## Phase 2D — storage と state の接続（2026-12-10 JST）
+
+[実装範囲](backend-integration.md)、[数値/実測](phase-2d-report.md)。BF16保存weight/normとFP32 hidden/residual/modulationを別の型で扱う。`nn::f32::Linear` はINT8 ConvRot W8A16/BF16 W16A16、FP32またはBF16入力、FP32直接outputを選ぶ。prepared half snapshotは一行列だけで、checkpoint全体を展開しない。LoRA/rank/group/smooth/hadamard等の未対応metadataは両保存形式でallocation前に拒否する。
+
+FP32 AdaNorm、row_mod、attention/MLP gate、SwiGLU、residualを実H3 block意味論で接続した。範囲外row_modはOOBせずsticky fatal、後続演算の成功で消さない。modern BF16 fused dispatchとpublic C ABIは維持する。W16 final-head実入力は Not runであり、blockでのW16対応をfull head検証済みとしない。Qwen visionは現行FP32 hidden＋BF16 QKV/Attention outputで、3Bにはこのadapter境界を保つ。
+
+独自Attention raw/row/LSE未達は承認済み保留。本家必須oracle、実overflow、semantic、strict/diagnosticは従来基準のまま。以下は過去段階の履歴。
+
 **Phase 2C.2追記:** [数値契約台帳](numeric-contract.md)で、upstreamのFP64/FP32 oracle・量子化floor・graph/生成品質gateと、このfork独自のruntime guardを区別した。Attentionの通常呼出は `NumericPolicy::normal`、旧拒否再現はstrict、quality warningと実出力の同時診断はdiagnosticを明示する。warningsはadmissionと別のdevice unsignedで毎回resetし、fatal admissionだけを通常推論の失敗判定にする。[Dense契約](dense-attention-interface.md)に移行方法を記載する。
 
 A16の `.001` 相対変換guardはupstream共通の公式閾値ではなく、Phase2B改で追加した独自range_loss2の一部である。実FP32/BF16 activation・実weightで通常丸めによる過剰拒否を確認したため、A16のPlanにもnormal/strict/diagnosticを追加した。quality bit2はstrictでstatus、diagnosticでwarnings、normalでは拒否せず、実pack/output非finiteはfatalとする。prepared weight lifetime・FP32直接output・scratch、pedantic FP32/BF16 referenceと整数厳密referenceは保持する。根拠と旧新結果は[Phase2C.2報告](phase-2c.2-report.md)を参照。以下のPhase2B/2B.5記述は各経路の歴史的契約であり、全生成品質合格を意味しない。

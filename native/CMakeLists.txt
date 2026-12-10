@@ -173,10 +173,30 @@ if(H3_VOLTA_FOUNDATION)
   set(H3_VOLTA_CUTLASS_ROOT "" CACHE PATH "Pinned CUTLASS v4.4.2 checkout for Volta FMHA")
   if(H3_VOLTA_FMHA_ROOT OR H3_VOLTA_CUTLASS_ROOT)
     include(cmake/VoltaDense.cmake)
+    target_compile_definitions(h3_volta PRIVATE H3_VOLTA_DIT=1)
+    add_library(h3_volta_dit STATIC
+      src/kernels/norm/f32.cu
+      src/nn/bounds.cpp
+      src/nn/f32/linear.cpp
+      src/nn/f32/norm.cpp
+      src/nn/f32/mlp.cpp
+      src/models/common/graph.cpp
+      src/models/common/vram.cpp
+      src/models/h3/dense.cpp
+    )
+    target_link_libraries(h3_volta_dit PUBLIC h3_volta)
+    h3_apply_warnings(h3_volta_dit)
   endif()
   h3_apply_warnings(h3_volta)
   add_executable(tela-volta apps/volta/main.cpp)
   target_link_libraries(tela-volta PRIVATE h3_volta)
+  if(TARGET h3_volta_dit)
+    target_link_libraries(tela-volta PRIVATE h3_volta_dit)
+    add_executable(tela-volta-stream apps/volta/stream.cpp)
+    target_link_libraries(tela-volta-stream PRIVATE h3_volta_dit)
+    target_include_directories(tela-volta-stream SYSTEM PRIVATE third_party)
+    h3_apply_warnings(tela-volta-stream)
+  endif()
   h3_apply_warnings(tela-volta)
   if(H3_TESTS)
     enable_testing()
@@ -204,9 +224,15 @@ if(H3_VOLTA_FOUNDATION)
       h3_apply_warnings(test_volta_component)
       add_test(NAME volta_component COMMAND test_volta_component)
       set_tests_properties(volta_component PROPERTIES LABELS "l0;volta" RESOURCE_LOCK gpu)
+      add_executable(test_volta_integration tests/volta/integration.cpp)
+      target_include_directories(test_volta_integration PRIVATE tests)
+      target_link_libraries(test_volta_integration PRIVATE h3_volta_dit)
+      h3_apply_warnings(test_volta_integration)
+      add_test(NAME volta_integration COMMAND test_volta_integration)
+      set_tests_properties(volta_integration PROPERTIES LABELS "l0;volta" RESOURCE_LOCK gpu)
     endif()
   endif()
-  message(STATUS "Volta foundation only: optional typed Dense attention component; full engine/CLI and fusion integration unavailable")
+  message(STATUS "Volta: optional FP32 Dense DiT block integration; full engine/CLI and TE/VAE unavailable")
   return()
 endif()
 
@@ -297,6 +323,7 @@ target_link_libraries(h3_lora PUBLIC h3_kernels)
 target_include_directories(h3_lora SYSTEM PRIVATE third_party)
 
 add_library(h3_nn STATIC
+  src/nn/bounds.cpp
   src/nn/norm.cpp
   src/nn/linear.cpp
   src/nn/mlp.cpp

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "tela-volta-stream",
+    "/home/mune/ComfyUI/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "build-volta-integration/input-30801-f32.bin",
+    "30801",
+    "47",
+    "2",
+    "2",
+    "1",
+    "1",
+    "0",
+    "0"
+  ],
+  "trace_bytes": 22052950,
+  "kernel_count": 11424,
+  "steady_h2d_count": 66,
+  "steady_h2d_ms": 93.591556640625,
+  "h2d_overlapping_actual_kernel_ms": 91.523630859375,
+  "h2d_no_kernel_ms": 2.06792578125,
+  "h2d_overlap_fraction": 0.977904782701815,
+  "all_memcpy_async_cpu_ms": 2717.299187,
+  "steady_h2d_api_cpu_ms": 1.0244069999999998,
+  "actual_h2d_bytes": 1162078560,
+  "actual_h2d_gbs": 12.416489282918713,
+  "library_sha256": "5a69ebf3e023affaaa468a8a904e06040afbb1f1e1f91f1043924b7ef4fcb619",
+  "model_sha256": "9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779",
+  "trace_sha256": "d3f2778122e54aeac90ae64928e134803eecfe8924999f65918accf744569b67",
+  "scope": "actual CUPTI GPU-copy/kernel interval intersection; initial H2D excluded before first warm kernel; host API durations include initial load; no full DiT/trajectory claim"
+}

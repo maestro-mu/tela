@@ -1,5 +1,15 @@
 # Volta 数値契約 — Phase 2C.2
 
+## Phase 2D — caller 数値契約（2026-12-10 JST）
+
+[統合報告](phase-2d-report.md)、[block証拠](benchmarks/phase-2d-blocks.json)、[短列](benchmarks/phase-2d-sequence.json)。Phase2C.3 の独自 raw/row/LSE 未達は**承認済み保留**。以下の過去の「承認待ち／2D停止」は履歴であり、本節を現行状態とする。本家必須 oracle・semantic・overflow・strict/diagnostic の基準は変更していない。
+
+独立 FP64 block oracle は Norm/AdaNorm→QKV→weighted Q/K Norm→48-pair MatrixRoPE→Attention→out/bias→gate/residual→Norm2→FC1/SwiGLU/FC2→gate/residual を検査する。native 小shapeは全row/column/key、公開実重み L17 は全stage、L30801 は24 query（modality境界を含む）×56head×全30801key、GEMM全K/全column。局所A16基準は従来通り global relL2≤0.002、row≤0.004、cell≤0.002×absdot+1e-6×abs(reference)。Norm bound 5e-6×(1+abs(reference))、gate 4ε×operand sum、MLP composite relL2≤0.004 を実行時に assert する。値がfiniteだけでは合格にしない。
+
+実 Ref2VA 重みと Eros capture は異なるcheckpoint。capture は pre-linear の正規化済み入力で、今回 residual として再解釈した。AdaLN は Ref2VA 実biasを zero curve で使い、position は合成。**実際の同一checkpoint block境界goldenではない**。Block49のAttention→out→残差への誤差とLSE非consumerを記録し、独自未達をPassへ変更しない。局所semantic/数値不合格をこの保留へ混ぜない。`phase2d_model.py` は局所gate失敗・短列失敗・未検証shapeによる上書きを拒否する。
+
+Sage実kernel/modern golden、full-model CFG1/2、canonical生成品質は Not run。旧数学比較504/504を公式fixture合格と読み替えない。これらの残gateと実conditioning/latentの取得は3A/3B承認後に閉じる。
+
 2026-12-10 JST。[依頼書](phase-2c.2-task.md)、[実測・判定](phase-2c.2-report.md)。調査開始の feature HEAD は `969f720`。この台帳は upstream の既存合格条件と、この fork が追加した runtime admission を区別する。Phase 2D の全面接続、全 DiT trajectory、生成品質の合格は含まない。
 
 ## 固定 source と更新確認

@@ -1,0 +1,1495 @@
+{
+  "schema_version": 1,
+  "kind": "conditional measured-caller budget; no generation or quality claim",
+  "practical141": [
+    {
+      "workload": "practical-141",
+      "scenario": "standard",
+      "attention_length": 30801,
+      "mixture": "fast_cost_for_unknown",
+      "numeric_policy": "normal",
+      "chunk": 4096,
+      "stages": {
+        "load_configure_s": 26.63992576599121,
+        "text_encode_s": 5.728864990524016,
+        "input_encode_s": 0,
+        "refiner_s": 0.008117911744242123,
+        "gemm_s": 0,
+        "attention_s": 224.37515697224936,
+        "conversion_s": 0,
+        "other_s": 0,
+        "uncovered_transfer_s": 0.0,
+        "video_vae_s": 41.737337771992316,
+        "audio_vae_s": 0.4317666074784938,
+        "output_s": 3.782837656501215,
+        "attention_output_conversion_s": 4.304043706655502,
+        "normalization_s": 0,
+        "integration_reserve_s": 0,
+        "attention_prepare_s": 17.447177135308586,
+        "fixed_projection_estimate_s": 21.12218719199999,
+        "caller_nonattention_s": 155.18148078918458
+      },
+      "total_s": 500.7588964996295,
+      "legacy_main_gemm_fallback_removed_s": 5.5895081472519506,
+      "fixed_projection_measurement": "unmeasured legacy 3% FP32 estimate; retained separately",
+      "transfer_measurement": "resident50: zero DMA",
+      "previous_capacity_estimate": {
+        "resident_blocks": 50,
+        "peak_gib": 30.391496509313583,
+        "margin_gib": 1
+      },
+      "actual_capacity": "see separate capacity sensitivity, not previous estimate",
+      "total_excluding_load_s": 474.11897073363826,
+      "caller_delta_s": -14.256060922146105,
+      "previous_total_s": 515.0149574217755,
+      "target_600_gap_s": -99.24110350037051,
+      "target_500_gap_s": 0.7588964996294862,
+      "conditional_comfy_141_ratio": 3.133931340950547,
+      "conditional_comfy_158_ratio": null,
+      "generated_timing": false,
+      "quality_validated": false,
+      "full_engine_capacity_validated": false,
+      "cost_sensitivity": "optimistic",
+      "reinterpreted_attention_all_fast_proxy_s": 496.0466544276036,
+      "reinterpreted_attention_all_slowest_proxy_s": 667.002635872916
+    },
+    {
+      "workload": "practical-141",
+      "scenario": "standard",
+      "attention_length": 30801,
+      "mixture": "worst_measured_mixed_cost_for_unknown",
+      "numeric_policy": "normal",
+      "chunk": 4096,
+      "stages": {
+        "load_configure_s": 26.63992576599121,
+        "text_encode_s": 5.728864990524016,
+        "input_encode_s": 0,
+        "refiner_s": 0.008117911744242123,
+        "gemm_s": 0,
+        "attention_s": 231.81927336629232,
+        "conversion_s": 0,
+        "other_s": 0,
+        "uncovered_transfer_s": 0.0,
+        "video_vae_s": 41.737337771992316,
+        "audio_vae_s": 0.4317666074784938,
+        "output_s": 3.782837656501215,
+        "attention_output_conversion_s": 4.302441663980484,
+        "normalization_s": 0,
+        "integration_reserve_s": 0,
+        "attention_prepare_s": 17.418521515687306,
+        "fixed_projection_estimate_s": 21.12218719199999,
+        "caller_nonattention_s": 155.85322132110596
+      },
+      "total_s": 508.8444957632976,
+      "legacy_main_gemm_fallback_removed_s": 5.5895081472519506,
+      "fixed_projection_measurement": "unmeasured legacy 3% FP32 estimate; retained separately",
+      "transfer_measurement": "resident50: zero DMA",
+      "previous_capacity_estimate": {
+        "resident_blocks": 50,
+        "peak_gib": 30.391496509313583,
+        "margin_gib": 1
+      },
+      "actual_capacity": "see separate capacity sensitivity, not previous estimate",
+      "total_excluding_load_s": 482.20456999730635,
+      "caller_delta_s": -13.584320390224718,
+      "previous_total_s": 522.4288161535222,
+      "target_600_gap_s": -91.15550423670243,
+      "target_500_gap_s": 8.844495763297573,
+      "conditional_comfy_141_ratio": 3.0841328010159352,
+      "conditional_comfy_158_ratio": null,
+      "generated_timing": false,
+      "quality_validated": false,
+      "full_engine_capacity_validated": false,
+      "cost_sensitivity": "standard",
+      "reinterpreted_attention_all_fast_proxy_s": 496.71839495952497,
+      "reinterpreted_attention_all_slowest_proxy_s": 667.6743764048374
+    },
+    {
+      "workload": "practical-141",
+      "scenario": "standard",
+      "attention_length": 30801,
+      "mixture": "old_scalar_semantic_proxy_for_unknown",
+      "numeric_policy": "normal",
+      "chunk": 4096,
+      "stages": {
+        "load_configure_s": 26.63992576599121,
+        "text_encode_s": 5.728864990524016,
+        "input_encode_s": 0,
+        "refiner_s": 0.008117911744242123,
+        "gemm_s": 0,
+        "attention_s": 248.5209711201986,
+        "conversion_s": 0,
+        "other_s": 0,
+        "uncovered_transfer_s": 0.0,
+        "video_vae_s": 41.737337771992316,
+        "audio_vae_s": 0.4317666074784938,
+        "output_s": 3.782837656501215,
+        "attention_output_conversion_s": 4.218440890073777,
+        "normalization_s": 0,
+        "integration_reserve_s": 0,
+        "attention_prepare_s": 17.417356723626455,
+        "fixed_projection_estimate_s": 21.12218719199999,
+        "caller_nonattention_s": 156.81988143920898
+      },
+      "total_s": 526.4276880693393,
+      "legacy_main_gemm_fallback_removed_s": 5.5895081472519506,
+      "fixed_projection_measurement": "unmeasured legacy 3% FP32 estimate; retained separately",
+      "transfer_measurement": "resident50: zero DMA",
+      "previous_capacity_estimate": {
+        "resident_blocks": 50,
+        "peak_gib": 30.391496509313583,
+        "margin_gib": 1
+      },
+      "actual_capacity": "see separate capacity sensitivity, not previous estimate",
+      "total_excluding_load_s": 499.7877623033481,
+      "caller_delta_s": -12.617660272121697,
+      "previous_total_s": 539.045348341461,
+      "target_600_gap_s": -73.5723119306607,
+      "target_500_gap_s": 26.427688069339297,
+      "conditional_comfy_141_ratio": 2.9811197920753956,
+      "conditional_comfy_158_ratio": null,
+      "generated_timing": false,
+      "quality_validated": false,
+      "full_engine_capacity_validated": false,
+      "cost_sensitivity": "pessimistic",
+      "reinterpreted_attention_all_fast_proxy_s": 497.68505507762796,
+      "reinterpreted_attention_all_slowest_proxy_s": 668.6410365229405
+    }
+  ],
+  "other_workloads": [
+    {
+      "workload": "daily-141",
+      "scenario": "standard",
+      "attention_length": 31222,
+      "mixture": null,
+      "numeric_policy": "normal",
+      "chunk": 4096,
+      "stages": {
+        "load_configure_s": 26.63992576599121,
+        "text_encode_s": 32.23273489173952,
+        "input_encode_s": 0,
+        "refiner_s": 0.021742235157575455,
+        "gemm_s": 0,
+        "attention_s": 228.70240478515623,
+        "conversion_s": 0,
+        "other_s": 0,
+        "uncovered_transfer_s": 0.0,
+        "video_vae_s": 41.737337771992316,
+        "audio_vae_s": 0.4317666074784938,
+        "output_s": 3.782837656501215,
+        "attention_output_conversion_s": 2.8676095962524415,
+        "normalization_s": 0,
+        "integration_reserve_s": 0,
+        "attention_prepare_s": 17.322393417358402,
+        "fixed_projection_estimate_s": 41.25068623871999,
+        "caller_nonattention_s": 158.23871898651123
+      },
+      "total_s": 553.2281579528586,
+      "legacy_main_gemm_fallback_removed_s": 12.282818330590583,
+      "fixed_projection_measurement": "unmeasured legacy 3% FP32 estimate; retained separately",
+      "transfer_measurement": "legacy transfer assumption retained for other lengths; not measured full sampler",
+      "previous_capacity_estimate": {
+        "resident_blocks": 50,
+        "peak_gib": 30.504334270954132,
+        "margin_gib": 1
+      },
+      "actual_capacity": "see separate capacity sensitivity, not previous estimate",
+      "total_excluding_load_s": 526.5882321868675,
+      "caller_delta_s": -19.766791169724286,
+      "previous_total_s": 572.994949122583,
+      "target_600_gap_s": -46.77184204714138,
+      "target_500_gap_s": 53.22815795285862,
+      "conditional_comfy_141_ratio": null,
+      "conditional_comfy_158_ratio": null,
+      "generated_timing": false,
+      "quality_validated": false,
+      "full_engine_capacity_validated": false
+    },
+    {
+      "workload": "daily-158",
+      "scenario": "standard",
+      "attention_length": 34878,
+      "mixture": null,
+      "numeric_policy": "normal",
+      "chunk": 4096,
+      "stages": {
+        "load_configure_s": 26.551643629418688,
+        "text_encode_s": 32.23273489173952,
+        "input_encode_s": 0,
+        "refiner_s": 0.021742235157575455,
+        "gemm_s": 0,
+        "attention_s": 289.242724609375,
+        "conversion_s": 0,
+        "other_s": 0,
+        "uncovered_transfer_s": 0.28250283703207996,
+        "video_vae_s": 46.76949906365097,
+        "audio_vae_s": 0.48382357433760304,
+        "output_s": 4.238924466150298,
+        "attention_output_conversion_s": 3.26759033203125,
+        "normalization_s": 0,
+        "integration_reserve_s": 0,
+        "attention_prepare_s": 19.382271957397464,
+        "fixed_projection_estimate_s": 46.08101449727999,
+        "caller_nonattention_s": 177.7737892150879
+      },
+      "total_s": 646.3282613086583,
+      "legacy_main_gemm_fallback_removed_s": 13.719638206958727,
+      "fixed_projection_measurement": "unmeasured legacy 3% FP32 estimate; retained separately",
+      "transfer_measurement": "legacy transfer assumption retained for other lengths; not measured full sampler",
+      "previous_capacity_estimate": {
+        "resident_blocks": 47,
+        "peak_gib": 30.701328098773956,
+        "margin_gib": 1
+      },
+      "actual_capacity": "see separate capacity sensitivity, not previous estimate",
+      "total_excluding_load_s": 619.7766176792396,
+      "caller_delta_s": -21.210633090620604,
+      "previous_total_s": 667.5388943992789,
+      "target_600_gap_s": 46.328261308658284,
+      "target_500_gap_s": 146.32826130865828,
+      "conditional_comfy_141_ratio": null,
+      "conditional_comfy_158_ratio": null,
+      "generated_timing": false,
+      "quality_validated": false,
+      "full_engine_capacity_validated": false
+    },
+    {
+      "workload": "high",
+      "scenario": "standard",
+      "attention_length": 75626,
+      "mixture": null,
+      "numeric_policy": "normal",
+      "chunk": 4096,
+      "stages": {
+        "load_configure_s": 25.639394884835934,
+        "text_encode_s": 32.23273489173952,
+        "input_encode_s": 0,
+        "refiner_s": 0.021742235157575455,
+        "gemm_s": 0,
+        "attention_s": 1403.96806640625,
+        "conversion_s": 0,
+        "other_s": 0,
+        "uncovered_transfer_s": 3.2016988196969036,
+        "video_vae_s": 103.10010458145337,
+        "audio_vae_s": 0.744108408633149,
+        "output_s": 9.344413870633852,
+        "attention_output_conversion_s": 7.233951950073242,
+        "normalization_s": 0,
+        "integration_reserve_s": 0,
+        "attention_prepare_s": 39.69658813476562,
+        "fixed_projection_estimate_s": 99.91750680575997,
+        "caller_nonattention_s": 386.1213382720947
+      },
+      "total_s": 2111.2216492610937,
+      "legacy_main_gemm_fallback_removed_s": 29.76196018993269,
+      "fixed_projection_measurement": "unmeasured legacy 3% FP32 estimate; retained separately",
+      "transfer_measurement": "legacy transfer assumption retained for other lengths; not measured full sampler",
+      "previous_capacity_estimate": {
+        "resident_blocks": 16,
+        "peak_gib": 30.569615066051483,
+        "margin_gib": 1
+      },
+      "actual_capacity": "see separate capacity sensitivity, not previous estimate",
+      "total_excluding_load_s": 2085.582254376258,
+      "caller_delta_s": -43.948269516824894,
+      "previous_total_s": 2155.1699187779186,
+      "target_600_gap_s": 1511.2216492610937,
+      "target_500_gap_s": 1611.2216492610937,
+      "conditional_comfy_141_ratio": null,
+      "conditional_comfy_158_ratio": null,
+      "generated_timing": false,
+      "quality_validated": false,
+      "full_engine_capacity_validated": false
+    },
+    {
+      "workload": "practical-158",
+      "scenario": "standard",
+      "attention_length": 34457,
+      "mixture": null,
+      "numeric_policy": "normal",
+      "chunk": 4096,
+      "stages": {
+        "load_configure_s": 26.551643629418688,
+        "text_encode_s": 5.728864990524016,
+        "input_encode_s": 0,
+        "refiner_s": 0.008117911744242123,
+        "gemm_s": 0,
+        "attention_s": 282.03785400390626,
+        "conversion_s": 0,
+        "other_s": 0,
+        "uncovered_transfer_s": 0.28250283703207996,
+        "video_vae_s": 46.76949906365097,
+        "audio_vae_s": 0.48382357433760304,
+        "output_s": 4.238924466150298,
+        "attention_output_conversion_s": 3.254476737976074,
+        "normalization_s": 0,
+        "integration_reserve_s": 0,
+        "attention_prepare_s": 18.963046646118165,
+        "fixed_projection_estimate_s": 23.71263243599996,
+        "caller_nonattention_s": 175.00447998046874
+      },
+      "total_s": 587.035866277327,
+      "legacy_main_gemm_fallback_removed_s": 6.284378002551745,
+      "fixed_projection_measurement": "unmeasured legacy 3% FP32 estimate; retained separately",
+      "transfer_measurement": "legacy transfer assumption retained for other lengths; not measured full sampler",
+      "previous_capacity_estimate": {
+        "resident_blocks": 47,
+        "peak_gib": 30.588490337133408,
+        "margin_gib": 1
+      },
+      "actual_capacity": "see separate capacity sensitivity, not previous estimate",
+      "total_excluding_load_s": 560.4842226479084,
+      "caller_delta_s": -14.206355036024434,
+      "previous_total_s": 601.2422213133516,
+      "target_600_gap_s": -12.964133722672955,
+      "target_500_gap_s": 87.03586627732705,
+      "conditional_comfy_141_ratio": null,
+      "conditional_comfy_158_ratio": 3.303833907626621,
+      "generated_timing": false,
+      "quality_validated": false,
+      "full_engine_capacity_validated": false
+    }
+  ],
+  "capacity": [
+    {
+      "rows": 30801,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 27.169144812971354,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 30801,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 27.169144812971354,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 30801,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 50,
+      "owned_gib": 27.169144812971354,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 30801,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 27.169144812971354,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 30801,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 27.169144812971354,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 30801,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 50,
+      "owned_gib": 27.169144812971354,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 30801,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 27.169144812971354,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 30801,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 27.169144812971354,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 30801,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 46,
+      "owned_gib": 26.447630111128092,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 31222,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 27.273552857339382,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 31222,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 27.273552857339382,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 31222,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 50,
+      "owned_gib": 27.273552857339382,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 31222,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 27.273552857339382,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 31222,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 27.273552857339382,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 31222,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 50,
+      "owned_gib": 27.273552857339382,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 31222,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 27.273552857339382,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 31222,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 27.273552857339382,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 31222,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 46,
+      "owned_gib": 26.55203815549612,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34457,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 28.075832817703485,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34457,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 28.075832817703485,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34457,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 50,
+      "owned_gib": 28.075832817703485,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34457,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 28.075832817703485,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34457,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 28.075832817703485,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34457,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 47,
+      "owned_gib": 27.715075466781855,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34457,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 28.075832817703485,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34457,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 47,
+      "owned_gib": 27.715075466781855,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34457,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 44,
+      "owned_gib": 26.632803414016962,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34878,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 28.180240862071514,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34878,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 28.180240862071514,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34878,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 50,
+      "owned_gib": 28.180240862071514,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34878,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 28.180240862071514,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34878,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 50,
+      "owned_gib": 28.180240862071514,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34878,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 46,
+      "owned_gib": 27.458726160228252,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34878,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 50,
+      "owned_gib": 28.180240862071514,
+      "legal": true,
+      "ring_slots": 0,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34878,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 46,
+      "owned_gib": 27.458726160228252,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 34878,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 44,
+      "owned_gib": 26.73721145838499,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 75626,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 25,
+      "owned_gib": 29.988326705992222,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 75626,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 23,
+      "owned_gib": 29.26681200414896,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 75626,
+      "margin_gib": 0.5,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 20,
+      "owned_gib": 28.184539951384068,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 75626,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 24,
+      "owned_gib": 29.62756935507059,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 75626,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 21,
+      "owned_gib": 28.5452973023057,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 75626,
+      "margin_gib": 1,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 18,
+      "owned_gib": 27.463025249540806,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 75626,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 0,
+      "resident": 21,
+      "owned_gib": 28.5452973023057,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 75626,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 1,
+      "resident": 18,
+      "owned_gib": 27.463025249540806,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    },
+    {
+      "rows": 75626,
+      "margin_gib": 2,
+      "unconnected_extra_assumed_gib": 2,
+      "resident": 16,
+      "owned_gib": 26.741510547697544,
+      "legal": true,
+      "ring_slots": 2,
+      "measurement": "actual carve/span/free-memory anchor; extra sampler bytes are assumptions; not full engine fit"
+    }
+  ],
+  "projection_schedules": [
+    {
+      "plan": 0,
+      "legal": true,
+      "resident": 50,
+      "slots": 2,
+      "source_mode": 0,
+      "margin_gib": 1.0,
+      "owned_gib": 27.157654285430908,
+      "event_ms": 27652.115234375,
+      "event_range_ms": [
+        27552.333984375,
+        27751.896484375
+      ],
+      "submission_and_wait_gap_ms": 0.2507254686206579,
+      "copy_stream_interval_ms": 0.0,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.0,
+      "host_peak_rss_gib": 20.464111328125,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 1,
+      "legal": true,
+      "resident": 47,
+      "slots": 1,
+      "source_mode": 0,
+      "margin_gib": 1.0,
+      "owned_gib": 26.436139583587646,
+      "event_ms": 27896.7744140625,
+      "event_range_ms": [
+        27879.751953125,
+        27913.796875
+      ],
+      "submission_and_wait_gap_ms": 102.40750217437744,
+      "copy_stream_interval_ms": 102.17369747161865,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.0,
+      "host_peak_rss_gib": 20.46497344970703,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 2,
+      "legal": true,
+      "resident": 47,
+      "slots": 2,
+      "source_mode": 0,
+      "margin_gib": 1.0,
+      "owned_gib": 26.796896934509277,
+      "event_ms": 27944.6220703125,
+      "event_range_ms": [
+        27936.08984375,
+        27953.154296875
+      ],
+      "submission_and_wait_gap_ms": 101.93648147583008,
+      "copy_stream_interval_ms": 101.73491096496582,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.0,
+      "host_peak_rss_gib": 20.46387481689453,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 3,
+      "legal": true,
+      "resident": 47,
+      "slots": 2,
+      "source_mode": 1,
+      "margin_gib": 1.0,
+      "owned_gib": 26.796896934509277,
+      "event_ms": 27846.1005859375,
+      "event_range_ms": [
+        27823.138671875,
+        27869.0625
+      ],
+      "submission_and_wait_gap_ms": 0.40429842472076416,
+      "copy_stream_interval_ms": 88.90137577056885,
+      "pure_dma_claim": false,
+      "pinned_gib": 1.082275390625,
+      "host_peak_rss_gib": 21.54559326171875,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 4,
+      "legal": true,
+      "resident": 40,
+      "slots": 2,
+      "source_mode": 1,
+      "margin_gib": 1.0,
+      "owned_gib": 24.27159547805786,
+      "event_ms": 27856.2998046875,
+      "event_range_ms": [
+        27831.66015625,
+        27880.939453125
+      ],
+      "submission_and_wait_gap_ms": 0.40896398574113846,
+      "copy_stream_interval_ms": 296.3015995025635,
+      "pure_dma_claim": false,
+      "pinned_gib": 3.607574462890625,
+      "host_peak_rss_gib": 24.072254180908203,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 5,
+      "legal": true,
+      "resident": 40,
+      "slots": 2,
+      "source_mode": 0,
+      "margin_gib": 1.0,
+      "owned_gib": 24.27159547805786,
+      "event_ms": 28160.5068359375,
+      "event_range_ms": [
+        28155.18359375,
+        28165.830078125
+      ],
+      "submission_and_wait_gap_ms": 336.0360164642334,
+      "copy_stream_interval_ms": 336.1305742263794,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.0,
+      "host_peak_rss_gib": 20.464168548583984,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 6,
+      "legal": true,
+      "resident": 0,
+      "slots": 2,
+      "source_mode": 1,
+      "margin_gib": 1.0,
+      "owned_gib": 9.841301441192627,
+      "event_ms": 27820.583984375,
+      "event_range_ms": [
+        27764.287109375,
+        27876.880859375
+      ],
+      "submission_and_wait_gap_ms": 29.867050170898438,
+      "copy_stream_interval_ms": 1476.6076183319092,
+      "pure_dma_claim": false,
+      "pinned_gib": 18.03786849975586,
+      "host_peak_rss_gib": 38.5002326965332,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 7,
+      "legal": true,
+      "resident": 50,
+      "slots": 2,
+      "source_mode": 0,
+      "margin_gib": 0.5,
+      "owned_gib": 27.157654285430908,
+      "event_ms": 27839.69921875,
+      "event_range_ms": [
+        27801.50390625,
+        27877.89453125
+      ],
+      "submission_and_wait_gap_ms": 0.24999304674565792,
+      "copy_stream_interval_ms": 0.0,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.0,
+      "host_peak_rss_gib": 20.46432876586914,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 8,
+      "legal": true,
+      "resident": 50,
+      "slots": 2,
+      "source_mode": 0,
+      "margin_gib": 2.0,
+      "owned_gib": 27.157654285430908,
+      "event_ms": 27860.0126953125,
+      "event_range_ms": [
+        27831.23828125,
+        27888.787109375
+      ],
+      "submission_and_wait_gap_ms": 0.2558524217456579,
+      "copy_stream_interval_ms": 0.0,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.0,
+      "host_peak_rss_gib": 20.46471405029297,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 9,
+      "resident": 50,
+      "slots": 2,
+      "margin_gib": 1.0,
+      "required_bytes": 29160309248,
+      "available_bytes": 25769803776,
+      "legal": false
+    },
+    {
+      "plan": 10,
+      "resident": 40,
+      "slots": 2,
+      "margin_gib": 1.0,
+      "required_bytes": 26061427200,
+      "available_bytes": 25769803776,
+      "legal": false
+    },
+    {
+      "plan": 11,
+      "legal": true,
+      "resident": 0,
+      "slots": 1,
+      "source_mode": 1,
+      "margin_gib": 1.0,
+      "owned_gib": 9.480544090270996,
+      "event_ms": 29100.224609375,
+      "event_range_ms": [
+        29043.5234375,
+        29156.92578125
+      ],
+      "submission_and_wait_gap_ms": 1476.517809867859,
+      "copy_stream_interval_ms": 1476.0173778533936,
+      "pure_dma_claim": false,
+      "pinned_gib": 18.03786849975586,
+      "host_peak_rss_gib": 38.500667572021484,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 12,
+      "legal": true,
+      "resident": 39,
+      "slots": 2,
+      "source_mode": 1,
+      "margin_gib": 1.0,
+      "owned_gib": 23.91083812713623,
+      "event_ms": 27810.9541015625,
+      "event_range_ms": [
+        27767.560546875,
+        27854.34765625
+      ],
+      "submission_and_wait_gap_ms": 0.4081570878624916,
+      "copy_stream_interval_ms": 325.9087028503418,
+      "pure_dma_claim": false,
+      "pinned_gib": 3.968334197998047,
+      "host_peak_rss_gib": 24.433570861816406,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 13,
+      "legal": true,
+      "resident": 47,
+      "slots": 2,
+      "source_mode": 2,
+      "margin_gib": 1.0,
+      "owned_gib": 26.796896934509277,
+      "event_ms": 27849.130859375,
+      "event_range_ms": [
+        27824.51953125,
+        27873.7421875
+      ],
+      "submission_and_wait_gap_ms": 0.3822452649474144,
+      "copy_stream_interval_ms": 115.89023971557617,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.1250152587890625,
+      "host_peak_rss_gib": 19.508281707763672,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 14,
+      "legal": true,
+      "resident": 47,
+      "slots": 1,
+      "source_mode": 2,
+      "margin_gib": 1.0,
+      "owned_gib": 26.436139583587646,
+      "event_ms": 27906.2109375,
+      "event_range_ms": [
+        27888.609375,
+        27923.8125
+      ],
+      "submission_and_wait_gap_ms": 66.63568045943975,
+      "copy_stream_interval_ms": 108.44623947143555,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.1250152587890625,
+      "host_peak_rss_gib": 19.50792694091797,
+      "comparison_baseline": "primary"
+    }
+  ],
+  "representative_schedules": [
+    {
+      "plan": 0,
+      "legal": true,
+      "resident": 50,
+      "slots": 2,
+      "source_mode": 0,
+      "margin_gib": 1.0,
+      "owned_gib": 28.093782901763916,
+      "event_ms": 50054.8515625,
+      "event_range_ms": [
+        49914.578125,
+        50195.125
+      ],
+      "submission_and_wait_gap_ms": 0.24719994724728167,
+      "copy_stream_interval_ms": 0.0,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.0,
+      "host_peak_rss_gib": 20.47967529296875,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 1,
+      "legal": true,
+      "resident": 47,
+      "slots": 1,
+      "source_mode": 0,
+      "margin_gib": 1.0,
+      "owned_gib": 27.372268199920654,
+      "event_ms": 50521.853515625,
+      "event_range_ms": [
+        50501.71484375,
+        50541.9921875
+      ],
+      "submission_and_wait_gap_ms": 102.05559921264648,
+      "copy_stream_interval_ms": 101.82142353057861,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.0,
+      "host_peak_rss_gib": 20.480304718017578,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 3,
+      "legal": true,
+      "resident": 47,
+      "slots": 2,
+      "source_mode": 1,
+      "margin_gib": 1.0,
+      "owned_gib": 27.733025550842285,
+      "event_ms": 50318.912109375,
+      "event_range_ms": [
+        50277.89453125,
+        50359.9296875
+      ],
+      "submission_and_wait_gap_ms": 0.40527907758951187,
+      "copy_stream_interval_ms": 88.88895988464355,
+      "pure_dma_claim": false,
+      "pinned_gib": 1.082275390625,
+      "host_peak_rss_gib": 21.5625,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 13,
+      "legal": true,
+      "resident": 47,
+      "slots": 2,
+      "source_mode": 2,
+      "margin_gib": 1.0,
+      "owned_gib": 27.733025550842285,
+      "event_ms": 50335.662109375,
+      "event_range_ms": [
+        50286.5390625,
+        50384.78515625
+      ],
+      "submission_and_wait_gap_ms": 0.37839146330952644,
+      "copy_stream_interval_ms": 106.9877758026123,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.1250152587890625,
+      "host_peak_rss_gib": 19.52437973022461,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 14,
+      "legal": true,
+      "resident": 47,
+      "slots": 1,
+      "source_mode": 2,
+      "margin_gib": 1.0,
+      "owned_gib": 27.372268199920654,
+      "event_ms": 50458.21875,
+      "event_range_ms": [
+        50441.97265625,
+        50474.46484375
+      ],
+      "submission_and_wait_gap_ms": 64.052271515131,
+      "copy_stream_interval_ms": 98.81686592102051,
+      "pure_dma_claim": false,
+      "pinned_gib": 0.1250152587890625,
+      "host_peak_rss_gib": 19.521404266357422,
+      "comparison_baseline": "primary"
+    },
+    {
+      "plan": 15,
+      "legal": true,
+      "resident": 47,
+      "slots": 1,
+      "source_mode": 1,
+      "margin_gib": 1.0,
+      "owned_gib": 27.372268199920654,
+      "event_ms": 50463.41796875,
+      "event_range_ms": [
+        50401.00390625,
+        50525.83203125
+      ],
+      "submission_and_wait_gap_ms": 59.59774424880743,
+      "copy_stream_interval_ms": 88.8812313079834,
+      "pure_dma_claim": false,
+      "pinned_gib": 1.082275390625,
+      "host_peak_rss_gib": 21.563072204589844,
+      "comparison_baseline": "additional_baseline"
+    }
+  ],
+  "transfer_sensitivity": [
+    {
+      "resident": 50,
+      "slots": 2,
+      "source_mode": 0,
+      "schedule_event_delta_s": 0.0,
+      "schedule_submission_wait_delta_s": 0.0,
+      "conditional_eight_schedules_delta_s": 0.0,
+      "conditional_practical141_s": [
+        500.7588964996295,
+        508.8444957632976,
+        526.4276880693393
+      ],
+      "scope": "same L30801 reset-block0 schedule, two repeats in separate processes; signed delta includes contention/clock variation; eight repeats are sensitivity only, not full trajectory; gap is not all contention"
+    },
+    {
+      "resident": 47,
+      "slots": 1,
+      "source_mode": 0,
+      "schedule_event_delta_s": 0.467001953125,
+      "schedule_submission_wait_delta_s": 0.1018083992653992,
+      "conditional_eight_schedules_delta_s": 3.736015625,
+      "conditional_practical141_s": [
+        504.4949121246295,
+        512.5805113882976,
+        530.1637036943393
+      ],
+      "scope": "same L30801 reset-block0 schedule, two repeats in separate processes; signed delta includes contention/clock variation; eight repeats are sensitivity only, not full trajectory; gap is not all contention"
+    },
+    {
+      "resident": 47,
+      "slots": 2,
+      "source_mode": 1,
+      "schedule_event_delta_s": 0.264060546875,
+      "schedule_submission_wait_delta_s": 0.0001580791303422302,
+      "conditional_eight_schedules_delta_s": 2.112484375,
+      "conditional_practical141_s": [
+        502.8713808746295,
+        510.9569801382976,
+        528.5401724443393
+      ],
+      "scope": "same L30801 reset-block0 schedule, two repeats in separate processes; signed delta includes contention/clock variation; eight repeats are sensitivity only, not full trajectory; gap is not all contention"
+    },
+    {
+      "resident": 47,
+      "slots": 2,
+      "source_mode": 2,
+      "schedule_event_delta_s": 0.280810546875,
+      "schedule_submission_wait_delta_s": 0.00013119151606224476,
+      "conditional_eight_schedules_delta_s": 2.246484375,
+      "conditional_practical141_s": [
+        503.0053808746295,
+        511.0909801382976,
+        528.6741724443393
+      ],
+      "scope": "same L30801 reset-block0 schedule, two repeats in separate processes; signed delta includes contention/clock variation; eight repeats are sensitivity only, not full trajectory; gap is not all contention"
+    },
+    {
+      "resident": 47,
+      "slots": 1,
+      "source_mode": 2,
+      "schedule_event_delta_s": 0.4033671875,
+      "schedule_submission_wait_delta_s": 0.06380507156788372,
+      "conditional_eight_schedules_delta_s": 3.2269375,
+      "conditional_practical141_s": [
+        503.9858339996295,
+        512.0714332632975,
+        529.6546255693393
+      ],
+      "scope": "same L30801 reset-block0 schedule, two repeats in separate processes; signed delta includes contention/clock variation; eight repeats are sensitivity only, not full trajectory; gap is not all contention"
+    },
+    {
+      "resident": 47,
+      "slots": 1,
+      "source_mode": 1,
+      "schedule_event_delta_s": 0.437427734375,
+      "schedule_submission_wait_delta_s": 0.059344424786046145,
+      "conditional_eight_schedules_delta_s": 3.499421875,
+      "conditional_practical141_s": [
+        504.2583183746295,
+        512.3439176382976,
+        529.9271099443393
+      ],
+      "scope": "same L30801 reset-block0 schedule, two repeats in separate processes; signed delta includes contention/clock variation; eight repeats are sensitivity only, not full trajectory; gap is not all contention"
+    }
+  ],
+  "measured_dma": [
+    {
+      "command": [
+        "tela-volta-stream",
+        "/home/mune/ComfyUI/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "build-volta-integration/input-30801-f32.bin",
+        "30801",
+        "47",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "trace_bytes": 22032229,
+      "kernel_count": 11424,
+      "steady_h2d_count": 54,
+      "steady_h2d_ms": 88.850919921875,
+      "h2d_overlapping_actual_kernel_ms": 27.71955078125,
+      "h2d_no_kernel_ms": 61.131369140625,
+      "h2d_overlap_fraction": 0.31197820805483273,
+      "all_memcpy_async_cpu_ms": 2720.3873879999996,
+      "steady_h2d_api_cpu_ms": 0.203041,
+      "actual_h2d_bytes": 1162078560,
+      "actual_h2d_gbs": 13.07897049374159,
+      "library_sha256": "5a69ebf3e023affaaa468a8a904e06040afbb1f1e1f91f1043924b7ef4fcb619",
+      "model_sha256": "9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779",
+      "trace_sha256": "b18416fa2562445f8a556f126c4064514dd231d5752100a65b8c3cf6270aa938",
+      "scope": "actual CUPTI GPU-copy/kernel interval intersection; initial H2D excluded before first warm kernel; host API durations include initial load; no full DiT/trajectory claim"
+    },
+    {
+      "command": [
+        "tela-volta-stream",
+        "/home/mune/ComfyUI/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "build-volta-integration/input-30801-f32.bin",
+        "30801",
+        "47",
+        "2",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "trace_bytes": 22022698,
+      "kernel_count": 11424,
+      "steady_h2d_count": 54,
+      "steady_h2d_ms": 88.8660390625,
+      "h2d_overlapping_actual_kernel_ms": 85.0050927734375,
+      "h2d_no_kernel_ms": 3.8609462890625,
+      "h2d_overlap_fraction": 0.9565531857862251,
+      "all_memcpy_async_cpu_ms": 2716.884187,
+      "steady_h2d_api_cpu_ms": 0.204899,
+      "actual_h2d_bytes": 1162078560,
+      "actual_h2d_gbs": 13.076745315302096,
+      "library_sha256": "5a69ebf3e023affaaa468a8a904e06040afbb1f1e1f91f1043924b7ef4fcb619",
+      "model_sha256": "9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779",
+      "trace_sha256": "92e562fa042f7369e15044ded7b6fff223787c131356f1373c1fc5b61896b627",
+      "scope": "actual CUPTI GPU-copy/kernel interval intersection; initial H2D excluded before first warm kernel; host API durations include initial load; no full DiT/trajectory claim"
+    },
+    {
+      "command": [
+        "tela-volta-stream",
+        "/home/mune/ComfyUI/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "build-volta-integration/input-30801-f32.bin",
+        "30801",
+        "47",
+        "2",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "trace_bytes": 22052950,
+      "kernel_count": 11424,
+      "steady_h2d_count": 66,
+      "steady_h2d_ms": 93.591556640625,
+      "h2d_overlapping_actual_kernel_ms": 91.523630859375,
+      "h2d_no_kernel_ms": 2.06792578125,
+      "h2d_overlap_fraction": 0.977904782701815,
+      "all_memcpy_async_cpu_ms": 2717.299187,
+      "steady_h2d_api_cpu_ms": 1.0244069999999998,
+      "actual_h2d_bytes": 1162078560,
+      "actual_h2d_gbs": 12.416489282918713,
+      "library_sha256": "5a69ebf3e023affaaa468a8a904e06040afbb1f1e1f91f1043924b7ef4fcb619",
+      "model_sha256": "9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779",
+      "trace_sha256": "d3f2778122e54aeac90ae64928e134803eecfe8924999f65918accf744569b67",
+      "scope": "actual CUPTI GPU-copy/kernel interval intersection; initial H2D excluded before first warm kernel; host API durations include initial load; no full DiT/trajectory claim"
+    }
+  ],
+  "caller_points": {
+    "30801": {
+      "samples": [
+        389.585955619812,
+        388.8589057922363,
+        389.87372398376465,
+        392.04970359802246,
+        390.36418867111206,
+        390.8096022605896,
+        389.11081314086914,
+        389.6330533027649,
+        387.9537019729614
+      ],
+      "attention": [
+        615.6553955078125,
+        614.8187866210938,
+        610.4155883789062,
+        624.4136352539062,
+        603.5353393554688,
+        615.5745239257812,
+        1019.9756469726562,
+        1027.162109375,
+        1030.92529296875
+      ],
+      "arena_bytes": 7527642880,
+      "blocks": [
+        0,
+        24,
+        49
+      ]
+    },
+    "34457": {
+      "samples": [
+        436.5015287399292,
+        437.6248607635498,
+        437.5111999511719
+      ],
+      "attention": [
+        748.4661254882812,
+        762.166259765625,
+        767.10498046875
+      ],
+      "arena_bytes": 8421154560,
+      "blocks": [
+        0
+      ]
+    },
+    "31222": {
+      "samples": [
+        395.2813997268677,
+        397.11644077301025,
+        395.5967974662781
+      ],
+      "attention": [
+        630.0518188476562,
+        629.76611328125,
+        634.1529541015625
+      ],
+      "arena_bytes": 7630533632,
+      "blocks": [
+        0
+      ]
+    },
+    "34878": {
+      "samples": [
+        444.4344730377197,
+        444.4938678741455,
+        443.10532808303833
+      ],
+      "attention": [
+        785.1683349609375,
+        782.562255859375,
+        779.4820556640625
+      ],
+      "arena_bytes": 8524045312,
+      "blocks": [
+        0
+      ]
+    },
+    "75626": {
+      "samples": [
+        965.1169633865356,
+        966.2566823959351,
+        965.3033456802368
+      ],
+      "attention": [
+        3623.065673828125,
+        3630.571533203125,
+        3578.24609375
+      ],
+      "arena_bytes": 18482693376,
+      "blocks": [
+        0
+      ]
+    }
+  },
+  "original_raw_row_lse_status": "approved deferral; unchanged failures",
+  "official_oracle": "Not run on unsupported modern hardware; mathematical tests are not official fixtures",
+  "phase3_started": false,
+  "full_model_measured": false,
+  "assumptions": "Same implementation cost sensitivities, never three backends. Replace measured main four projections, two hidden norms, auxiliary/launch and integration reserve with complete caller non-Attention stage times. Remove the old unimplemented GEMM fallback premium; retain only the fixed-projection FP32 estimate (3% of FP32 main cost), load/TE/VAE/refiner/output estimates and previous Attention mixture uncertainty. New synthetic/reinterpreted Attention timing is shown separately, never treated as actual tela trajectory frequency. Capacity is measured limited-block/all-weight residency plus explicitly hypothetical unconnected sampler bytes, not a full engine fit guarantee. Other-length transfer costs remain explicitly legacy assumptions; matched L30801 native schedule deltas supply separate eight-schedule latency sensitivities. CUPTI records real copy/kernel intersection; this is not itself an end-to-end transfer stall coefficient. No generation, same-quality Comfy speedup or Phase3 claim.",
+  "input_sha256": {
+    "previous": "81db54f31528e6dbba9375cc84f177fcac63e993b2d7032a0754c89143535518",
+    "blocks": "3f3d7039d69186492b077d20b25eccde98c5fa1e17d1219300b98ff2eebc5ef5",
+    "shapes": "2773504977e65e253af579149928ef8cb111ae442e5dce2cdefd86ce13a412c4",
+    "streaming": "e16aebfe5f41a9602111018c5722548d0b2b6f5627e71a52b7fe3305775013b0",
+    "representative": "442ae7d5c0791b5e79fa3bd308b930463c89fe781d147eaf54a00dcc4931cd67"
+  },
+  "configuration_sha256": "f8ec031586e9caa425d3b9c6d13623a3d4d6827d47305c9c2f5d9059e6726fec",
+  "source_sha256": "104fc528fd40848fd5960b1ef8b9e673bacea3d3c5fa9bace50e43bed83c17fe"
+}

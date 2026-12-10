@@ -1,5 +1,15 @@
 # Volta Prior Art 台帳
 
+## Phase 2D — caller / residency / graph（2026-12-10 JST）
+
+開始upstream main=`d329cc32bbda3ed6bfe16c08a99b9af927209a80`、採用中再確認=`63b97785cdfe28b7f312f81649cd8a60c03e54ca`、終了前再確認=[`1210246cb48f50a7d24c2b3cb9001fd1392fdbe8`](https://github.com/sfumato-ai/tela/commit/1210246cb48f50a7d24c2b3cb9001fd1392fdbe8)。開始時にはPR252 residency planner/host RAM health経路を読み、既存 `vram::Option/pick`、Ring、PinnedUploader、Ctx/Arenaを再利用した。以降の差はprofile_nsys引数検査、v0.5.19 version、MSVC LoRA testのarray includeで、GEMM/Attentionの再選定を要する変更は無い。upstreamをmerge/rebaseしていない。
+
+[PR235](https://github.com/sfumato-ai/tela/pull/235) はopen、head=`99b976103656b84790ab405c3598e399ec191043`で不変。sm75のMMA/fusionをsm70へそのまま転用しない。[tlsneo feature](https://github.com/tlsneo/tela-v100/tree/b61a7fbb425650accaa0a1021a055ed4b0e5dd17) は同SHA、[1Cat main](https://github.com/1CatAI/1Cat-vLLM/tree/d04898a6d08f47b35424c79612845780c9133550) も不変。production root d02a050とCUTLASS da5e086のclean/SHA/noticesを保持する。旧source-availableコードのcopy/cherry-pickは0。
+
+[llama.cpp ggml-backend.cpp](https://github.com/ggml-org/llama.cpp/blob/758aae5ae0839f5fffb3aafc3bfa3c1da98269b0/ggml/src/ggml-backend.cpp#L2238) `2238–2281,2293–2347,2351–2436`を読み、prefetch inputのevent待ち、copy完了/consumer完了の区別、split前prefetch、reuse前のeventを参照した。終了前masterは[`7de1119facdc7d8184594929e9182774beaf16c4`](https://github.com/ggml-org/llama.cpp/commit/7de1119facdc7d8184594929e9182774beaf16c4)。差分4commitに当該backend fileの変更なし。新schedulerを移植せず既存Ringのconsumer fenceを維持する。
+
+公開canonical dataset metadata SHA=`fdb8cf7b07ecf2451a39a364c461d5e6b4abc86a`を `hf datasets info sfumato-ai/tela-showcase --format json` で確認。新capture/生成は行わず、既存公開Eros captureとRef2VAをhash固定で利用した。nativeにTorch/ATenなし。Torchは独立FP64 oracleとCUPTI計測harnessだけで用いる。[manifest](benchmarks/phase-2d-manifest.json)と[報告](phase-2d-report.md)参照。以下は過去段階の台帳。
+
 ## Phase 2C.1の限定再確認（2026-12-10 JST）
 
 Phase2Cは承認済みで、長L方式の再選定/全面再測定はしない。[2C.1報告](phase-2c.1-report.md)、[確定contract](dense-attention-interface.md)を現在の採用範囲とする。開始/終了のread-only metadata確認では次のrevisionに変更がなかった。

@@ -13,6 +13,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <span>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -245,6 +246,9 @@ struct Pieces {
 
 class Ring {
  public:
+  struct Trace {
+    std::span<const cudaEvent_t> begin, end;
+  };
   class Guard {
    public:
     Guard() = default;
@@ -303,7 +307,8 @@ class Ring {
     Guard g1_, g0_;
   };
 
-  Ring(const Pieces& pieces, int slots, std::byte* device, cudaStream_t compute, PinnedUploader* uploader = nullptr);
+  Ring(const Pieces& pieces, int slots, std::byte* device, cudaStream_t compute, PinnedUploader* uploader = nullptr,
+       Trace trace = {});
   ~Ring() noexcept;
   Ring(const Ring&) = delete;
   Ring& operator=(const Ring&) = delete;
@@ -329,6 +334,7 @@ class Ring {
   std::exception_ptr issue_error_;
   int dev_ = 0;
   std::unique_ptr<RingFeeder> feeder_;
+  Trace trace_;
   void upload_piece(int piece);
   void issue();
 };

@@ -1,5 +1,19 @@
 # Phase 1.5 — V100 PCIe 初期性能モデル
 
+## Phase 2D — 実caller・転送・容量の更新（2026-12-10 JST）
+
+[報告](phase-2d-report.md)、[入力](../../scripts/volta/phase-2d-input.json)、[計算](../../scripts/volta/phase2d_model.py)、[出力](benchmarks/phase-2d-model.json)。旧522.429秒のpractical141標準を出発点とし、non-Attention caller実測389.633ms×400を採用した。同じ実装の費用感度は**500.759 / 508.844 / 526.428秒**。標準600秒との差−91.156秒、500秒との差+8.844秒、同品質を仮定したComfy1569.344秒との算術比3.084×。全engine・全trajectory・品質の実測値ではない。
+
+旧main4projection/norm/aux-launch/integration reserveをcaller費用へ置換し、二重計上しない。旧GEMM式 `(1-f)*main + f*FP32 + .03*FP32` を分解し、未実装fallback premium5.589508秒を除去、未測定fixed projection21.122187秒だけを保持する。TE/VAE/load/output/refinerと旧Comfy Attention bucket・未測定18回は依然仮定。旧容量/常駐数は`previous_capacity_estimate`に隔離し、新実carve容量を別表で算出した。
+
+[実streaming](memory-performance.md)で47residentのpinned2slot/staging2slotのDMA重複95.66/97.79%を確認。一slot pinnedは31.20%。旧85%隠蔽（15%非隠蔽）を一律適用しない。CUPTI intersectionをlatency係数にせず、同L・同reset block scheduleのresident基準から実event差を使う別感度を追加した。8scheduleならpinned2slot+2.112秒、bounded2slot+2.246秒、pageable1slot+3.736秒。2反復のclock/host/帯域競合も含み、旧約0.2秒の余裕差を保証しない。resident50時DMA0。**他Lの転送費用は旧仮定のまま**で、L30801の実測を外挿しない。
+
+実L30801 caller入力も同checkpoint境界goldenではないため、旧trajectory頻度を新しい真のtela dispatchと扱わない。新再解釈入力が全て最速/最遅Attention costだった場合の別感度は約496–669秒。Block49 downstream品質が最優先の未確定gateであり、数字を合わせる追加fallback/Spark/gainを導入しない。
+
+他shapeのcaller実測（cyclic repeat入力、block0）を加えた旧仮定付き予算はpractical158587.036、daily141553.228、daily158646.328、high2111.222秒。daily158/highは600秒に未達。実tela frequency/TEVAE/fixed projectionを閉じてから改善箇所を再順位付けする。実carve＋weight spanのmargin1GiB/未接続追加0の容量推定では日常4Lはresident50、highは24/2slots。full engine fit保証は無い。
+
+モデルは小shape/長L局所gate・短列status/finite・graph bit-exact・streamed output identity・50block順序・3種類DMA profileを検証し、失敗を独自Attention保留に混ぜない。未知18回の3感度、未接続sampler追加0/1/2GiB×margin0.5/1/2GiBを出力する。Phase3A以降は未実施。以下は旧モデルの履歴。
+
 ## Phase 2C.3 — 実 scale/head 選択の費用
 
 [報告](phase-2c.3-report.md)、[再計算入力](../../scripts/volta/phase-2c.3-input.json)、[出力](benchmarks/phase-2c.3-model.json)。旧Phase2C.2の511.890秒はsynthetic full leaf条件付きの履歴である。今回は同一実9captureでA1、head選択、直接half候補を分けて測定し、全出力finiteと数値qualificationを別記する。

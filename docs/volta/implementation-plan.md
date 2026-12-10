@@ -1,5 +1,19 @@
 # Phase 2以降の実装計画
 
+## Phase 2D 完了範囲と3A前の残gate（2026-12-10 JST）
+
+[報告](phase-2d-report.md)、[build/caller](backend-integration.md)、[memory](memory-performance.md)。限定 `h3_volta_dit` の実caller、FP32 state、中央policy、実重み代表block/0→1短列、全50圧縮重みRing schedule、graph/status/lifetime/recoveryを追加した。`model=false`、通常 full engine/CLI は未対応。Phase2C.3独自bar保留は承認済み。以下の過去の2D未着手表記は履歴である。
+
+**3A以降は未着手。次の手順は承認後に実施する計画であり、今回の実行記録ではない。**
+
+1. 同じ公開Ref2VA SHAをread-onlyで使用し、[canonical_scenes.md](../calibration/canonical_scenes.md)からscene/ref/prompt/seed/resolutionをそのまま選ぶ。canonicalで必要なLoRAを勝手に外さない。未対応LoRAが必須ならその構成を拒否したままadapter gateを閉じる。
+2. 最小の固定conditioning/latent runnerを通常のH3 loader/embedding/modulation/positionに接続する。同一checkpointの正しいblock0入力、curve/modality/position、conditioning/latentを取得し、既存Eros正規化inputをresidualと見なすfixtureから置き換える。生tensorは専用build配下へ保存し、公開物はhash/shape/誤差のみ。
+3. `dit_sampler.cpp::layout_dit_slots/prepare_dit_plan` の既存Slots/planにFP32 Hと共通一つのblock arenaを配線する。50個のowning Blockを並べてscratchを50倍確保しない。resident/Ring lease/versionをgraphの固定binding領域へ反映し、全50blockはeagerから開始する。
+4. `dit.cpp` のembedding/final head/refiner、CFG1分岐と固定投影W16、schedulerの全step更新を接続する。CFG2/LoRA/window等は明示的に対応した後でfeature gateを解除。graph変更時はdrain→invalidate→replan→warm→recaptureし、`test_model_cuda_graph` の同意味論を維持する。
+5. 固定入力・全50block/全step、正常/strict/diagnostic、同shape hot swap・residency変更、margin/host pin budgetの再測定を行う。実telaのhead dispatch頻度と下流誤差、500–600秒予算を更新する。TE/VAE、encode/decode、動画音声品質・同品質Comfy比較は3B承認後。
+
+full link blockerはmodern Dense/Spark PTX（ldmatrix/cp.async/modern mma）、INT4/W4A8/fused epilogue、DWD、Qwen encoder/LM cache、image/video convolutionとFP16 attention、audio D256、通常full Model/samplerのBF16 Slots closure。stubでlink成功にしない。必要TUを一つずつtyped adapterへ接続し、[feature matrix](backend-integration.md)の拒否を維持する。
+
 ## Phase 2C.3 — 実 Activation の高速経路
 
 [報告](phase-2c.3-report.md)、[scaling](attention-scaling.md)。V scaleとkernel選択を分離し、Q/K全rowのGPU head flagsでfull/semanticを選ぶ。Q/output再利用と既存strict診断を保持する。通常推論にfull FP32 fallbackや常時2/3 QK productを追加していない。

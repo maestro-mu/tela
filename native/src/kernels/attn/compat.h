@@ -143,6 +143,7 @@ class Component {
 };
 
 Component plan(Shape shape, const Request& request, int device, cudaStream_t stream = nullptr);
+std::size_t scratch_bytes(Shape shape, NumericPolicy policy);
 void attend(const Component& component, void* scratch, std::size_t bytes, cudaStream_t stream, Trace trace = {});
 
 }

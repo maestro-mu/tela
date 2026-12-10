@@ -1,5 +1,84 @@
 # Volta Memory–Performance Co-optimization
 
+## Phase 2D — 実caller live setと実weight streaming（2026-12-10 JST）
+
+[報告](phase-2d-report.md)、[binding契約](backend-integration.md)、[実測/容量モデル](benchmarks/phase-2d-model.json)。以下の旧Phase2C以前の式は履歴。今回も容量と必須数値・安全性を満たす候補内で性能を比較する。
+
+### 共通carveとstage lifetime
+
+L30801/H5376/H56/D128/F14336、chunk4096、Lt workspace32MiB、normal。`dense::scratch_bytes` と実forwardは同じCtx carve。owner arena7,527,642,880bytes（7.010664GiB、status/alignment含む）。外部FP32 H=662,344,704bytes（0.616857GiB）。
+
+| stage | 同時live payloadと退役 |
+|---|---|
+| Norm1/QKV | out0.822475GiB＋raw QKV2.467426GiB＋normalized H0.616857GiB＋一行列snapshot＋A16 chunk/workspace。Norm bufferはQKV後退役 |
+| Attention（peak） | out0.822475＋raw QKV2.467426＋LSE0.006426＋Component scratch3.714336GiB。Qは既存in-place overlay、V全有効key peakの共通scale。追加full output無し |
+| out/gate | QKV/LSE/component scratch退役後、out＋FP32 delta H＋out一行列snapshot/chunk。FP32直接output、gate後scratchをrewind |
+| MLP | 全L中間を作らず4096rowsごとにx/out計0.164062＋dual0.4375＋activated0.21875GiB。snapshotはFC1 half0.287109またはFC2 half0.143555GiBとscale/metadata、同時両方を保持しない |
+| weights | 全50圧縮block19,368,012,800bytes＋nonblock1,602,308,864bytes。checkpoint全体をhalf/FP32へ展開しない |
+| streaming | offload時だけ最大compressed block387,360,256bytes×slots。2slots=0.721515GiB。resident50時0。copy/consumer eventで次のreuseを許可 |
+| graph/外部 | immutable owner graph、CUDA/Lt context/heuristicはactual free-memoryで観測。control約0.011491GiBを別加算。TE/VAE/sampler latent/history/final headの未接続bytesは仮定感度0/1/2GiBとし実測扱いしない |
+
+stage最大を取り、時系列で死んだbufferは加算しない。非同期Ring windowは同時liveとして加算。MLPはchunkごとにFC1/2 snapshotを再decodeする費用を実測に含む。raw QK直接half chunk化や全block高精度fallbackは現段階で追加しない。
+
+CUDA total34,072,559,616bytes（32494.125MiB）を取得。resident50 projection proxyではowned29,160,309,248bytes、実free3,892,576,256bytes。合計usable owned30.782898GiBをfree起点アンカーとし、旧NVML reserved274MiB/external658MiBを再控除しない。context/外部はこの時点の差分に既に含む。各planのfresh cudaMemGetInfo、NVML before/after、RSS/page faultsをJSON保存した。
+
+full weight＋単block live setのprojection proxyowned27.157654GiB、実block反復proxyは検証用original H/FC1 source consumer等を追加して28.094GiB。後者のharness追加領域をfull engineの必須scratchと混同しない。0→1短列は試験上二ownerでarena14.021327GiB。full samplerでは一つのarena/Slotsを共有する配線が3A前gateであり、50owner分の確保を計画しない。
+
+### projection proxy Pareto（実測、50block×FC1 L30801を4回、2反復）
+
+| resident | slots | source | margin GiB | owned GiB | event中央値 ms | submission+wait gap ms | pinned GiB | RSS peak GiB |
+|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| 50 | 2 | pageable | 1.0 | 27.158 | 27652.12 | 0.25 | 0.000 | 20.464 |
+| 47 | 1 | pageable | 1.0 | 26.436 | 27896.77 | 102.41 | 0.000 | 20.465 |
+| 47 | 2 | pageable | 1.0 | 26.797 | 27944.62 | 101.94 | 0.000 | 20.464 |
+| 47 | 2 | pinned tail | 1.0 | 26.797 | 27846.10 | 0.40 | 1.082 | 21.546 |
+| 40 | 2 | pinned tail | 1.0 | 24.272 | 27856.30 | 0.41 | 3.608 | 24.072 |
+| 40 | 2 | pageable | 1.0 | 24.272 | 28160.51 | 336.04 | 0.000 | 20.464 |
+| 0 | 2 | pinned tail | 1.0 | 9.841 | 27820.58 | 29.87 | 18.038 | 38.500 |
+| 50 | 2 | pageable | 0.5 | 27.158 | 27839.70 | 0.25 | 0.000 | 20.464 |
+| 50 | 2 | pageable | 2.0 | 27.158 | 27860.01 | 0.26 | 0.000 | 20.465 |
+| 0 | 1 | pinned tail | 1.0 | 9.481 | 29100.22 | 1476.52 | 18.038 | 38.501 |
+| 39 | 2 | pinned tail | 1.0 | 23.911 | 27810.95 | 0.41 | 3.968 | 24.434 |
+| 47 | 2 | bounded staging | 1.0 | 26.797 | 27849.13 | 0.38 | 0.125 | 19.508 |
+| 47 | 1 | bounded staging | 1.0 | 26.436 | 27906.21 | 66.64 | 0.125 | 19.508 |
+
+24GiB capでresident50（必要27.158GiB）とresident40/2slots（24.272GiB）はbefore execution拒否、resident39/2slots（23.910838GiB）は成立。12GiB capでresident0/1slot（9.481GiB）成立。実driver OOMを発生させずcapの同じcapacity failure classを検査した。margin0.5/1/2GiBでresident50が全てfitし、時間差は測定ばらつきと区別できない。**今回の限定scopeではresident50・1GiB marginを比較の基準**とし、0.5GiBへ下げる利益は確認できず、2GiBでも同scopeはfitする。full sampler最速/安全marginは未確定。
+
+全offload+pinned tailはhost pin18.038GiB/RSS38.5GiBになるため既定として推奨しない。128MiB bounded stagingは既存PinnedUploaderを再利用し、pin不足なら明示拒否してpageableを無言採用しない。ring2slotは1slotより0.360758GiB多い。無圧迫のV100での余裕と、host pin予算の両方を扱う。
+
+### 代表block proxy / DMA（実測）
+
+全50の実圧縮sourceのFC1 M1を各consumerが読んでから、常駐する実block0をreset input・zero-curve全row modality0・RoPE無しで実行する。数値oracle harnessのmodality/RoPE構成とも異なる。全50異blockのDiT forwardではない。同じ構成のresident50/streaming出力を照合した。
+
+| resident / slots / source | owned GiB | event中央値 ms | 追加gap ms | 8scheduleのevent差 感度s |
+|---|---:|---:|---:|---:|
+| 50 / 2 / pageable | 28.094 | 50054.85 | 0.000 | +0.000 |
+| 47 / 1 / pageable | 27.372 | 50521.85 | 101.808 | +3.736 |
+| 47 / 2 / pinned | 27.733 | 50318.91 | 0.158 | +2.112 |
+| 47 / 2 / staging | 27.733 | 50335.66 | 0.131 | +2.246 |
+| 47 / 1 / staging | 27.372 | 50458.22 | 63.805 | +3.227 |
+| 47 / 1 / pinned | 27.372 | 50463.42 | 59.344 | +3.499 |
+
+pinned1slotは別のresident50基準50,025.990msに対する差、他は50,054.852ms基準。初回upload約1.94–2.07s、source prepare pin約208–209ms/staging約47msをsteady前に分離。成功trialはend.sync()でconsumerと依存copyの完了を待ち、Ringのcopy streamはdrain-on-destroy RAII（core/cuda_raii.h:48）で全sourceのH2D完了をhost pinned tail解放前に待つ。staged sourceではfeeder停止とcopy/uploader drainも行う。例外時のconsumerはouter StreamSyncGuardがGPU arena解放前にdrainする。CPU drain単体の時間は独立測定しておらず、wall−event残差にhost enqueue等と共に含まれる。
+
+| CUPTI source / slots | H2D GB/s | 実DMA ms | kernel重複% | kernel無しDMA ms | steady CPU H2D API ms |
+|---|---:|---:|---:|---:|---:|
+| pinned / 1 | 13.079 | 88.851 | 31.198 | 61.131 | 0.203 |
+| pinned / 2 | 13.077 | 88.866 | 95.655 | 3.861 | 0.205 |
+| staging / 2 | 12.416 | 93.592 | 97.790 | 2.068 | 1.024 |
+
+各profileは1.16207856GB（3block）の実H2D。初回upload/初回staging warmは除外。二slot pinned/stagingの**実重複は95.7/97.8%**で、旧85%隠蔽（15%非隠蔽）の一律仮定とは区別する。一slot pinnedは31.2%に下がる。pageableのCPU同期はbefore/afterwait eventだけだとほぼ0に見えるため、ready_i−前consumer doneのgapも計測した。copy stream event intervalはhost staging/submit gapを含みpure DMAではない。
+
+kernel無しDMA時間にはkernel間gapも含まれ、critical-path stall/帯域競合そのものとは異なる。実end-to-end差をモデルの別感度として採用し、重複率を直接時間短縮係数にしない。47resident2slotsの8schedule差はpinned+2.112s/staging+2.246sで、clock/host/contentionも含む。旧margin差約0.2s推定を保証しない。他Lへは外挿せず旧転送仮定と明示。D2Hは終了後のstatus16B+sample3200B/turnのみ、steadyにfull tensor D2H無し。
+
+### 容量更新とfailure recovery
+
+実carve/weight spans/free anchorとcontrolを使う限定容量モデルでは、margin1GiB・未接続追加bytes0でL30801/31222/34457/34878はresident50、high75626はresident24/2slotsと推定。これはallweight scheduleで各Lのfull所有を実確保した結果ではなく、実carveと測定weight spanを合成した**容量見積もり**。追加sampler0/1/2GiB、margin0.5/1/2の全45候補を[JSON](benchmarks/phase-2d-model.json)に保存し、full engine fit保証はしない。
+
+owner構築失敗はlocal stateをcommitせず、drain→graph破棄→arena解放。`Arena::try_resize`失敗後emptyの仕様を維持する。queued work後のbad_alloc、postallocation constructor failure、small fragments、budget cap、別owner再plan、shape17→129→17、同一Ring FIFOのcancel/unwind/reuseを検査し、warm free delta0。graph存続中の誤reuse/version変更を拒否した。Ctx scopeのrewindはfenceではなく、same stream順序とRing cross-stream eventがlifetimeを規定する。
+
+memory profile repeat2はblock試験RSS409.16/409.23MiB、VRAM leak0、write0、orphan0。実staging stream L17はRSS19364.23/19363.99MiB、minor faults247002/246986、major0、warm write0.02MiB（summary stdout）、VRAM leak0/orphan0/OOM0。longL反復のfinite/graph/arena往復とallweight各fresh processのNVML解放を別に確認。連続full動画生成の安定性は3A/3B承認後のgate。
+
 ## Phase 2C.3 — V 復元と head 分離
 
 [scaling設計](attention-scaling.md)、[実測/再計算](phase-2c.3-report.md)。Vを既存output検査でin-place復元し、追加full outputを作らない。staged Q再利用、FP32 GEMM/Attention直接出力、same-stream lifetimeを保持する。

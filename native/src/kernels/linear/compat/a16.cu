@@ -48,9 +48,13 @@ void validate_binding(Binding b, bool preparing = false) {
   if (!b.version || !b.generation || device != b.device)
     throw std::runtime_error("A16: source version, arena generation and current device must match binding");
   if (preparing && b.stream) {
-    int owner = -1;
-    CUDA_CHECK(cudaStreamGetDevice(b.stream, &owner));
-    if (owner != device) throw std::runtime_error("A16: foreign-device stream");
+    cudaStreamCaptureStatus capture = cudaStreamCaptureStatusNone;
+    CUDA_CHECK(cudaStreamIsCapturing(b.stream, &capture));
+    if (capture == cudaStreamCaptureStatusNone) {
+      int owner = -1;
+      CUDA_CHECK(cudaStreamGetDevice(b.stream, &owner));
+      if (owner != device) throw std::runtime_error("A16: foreign-device stream");
+    }
   }
 }
 

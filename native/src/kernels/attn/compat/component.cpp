@@ -109,6 +109,13 @@ Component& Component::operator=(Component&&) noexcept = default;
 Component::~Component() = default;
 std::size_t Component::scratch_bytes() const noexcept { return binding_ ? binding_->bytes : 0; }
 
+std::size_t scratch_bytes(Shape s, NumericPolicy policy) {
+  shape(s);
+  auto b = Bump::measure();
+  carve_buffers(b, s, s.keys, true, policy != NumericPolicy::normal);
+  return b.bytes();
+}
+
 Component plan(Shape s, const Request& request, int device, cudaStream_t stream) {
   shape(s);
   if (!std::isfinite(request.scale) || request.scale <= 0)
