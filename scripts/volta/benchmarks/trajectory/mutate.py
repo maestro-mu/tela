@@ -13,7 +13,7 @@ CASES={
  'sigma':('models/h3/trajectory.cpp','const float sigma = sigmas[step], sigma_a','const float sigma = 1.f, sigma_a'),
  'latent_update':('models/h3/trajectory.cpp','steps::linear(x, prediction,','steps::linear(noise, prediction,'),
  'audio_head':('models/h3/trajectory.cpp','"final_layer.audio_out.weight"),','"final_layer.video_out.weight"),'),
- 'row_mod':('models/h3/trajectory.cpp','inputs.at("row_mod").data + std::size_t(step) * rows * sizeof(std::int32_t)','inputs.at("row_mod").data'),
+ 'row_mod':('models/h3/trajectory.cpp','cudaMemcpyAsync(row_mod, input.row_mod.data() + std::size_t(step) * rows,','cudaMemcpyAsync(row_mod, input.row_mod.data(),'),
  'fixed_projection':('models/h3/kernels/dit_embed.cu','y[std::size_t(row) * hidden + col] = from_f32<T>(acc[i][j] + (std::is_same_v<T, float> ? bias[col] : round_bf16(bias[col])));','y[std::size_t(row) * hidden + col] = from_f32<T>(0.f);'),
  'audio_export':('models/h3/trajectory.cpp','value /= shift_video / shift_audio;','value *= 1.f;'),
 }
@@ -50,7 +50,7 @@ def main():
    subprocess.run(cmd,cwd=entry['directory'],check=True,capture_output=True)
    test_object='CMakeFiles/test_volta_trajectory.dir/tests/volta/trajectory.cpp.o' if name=='rms_overflow' else 'CMakeFiles/test_volta_trajectory_api.dir/tests/volta/trajectory_api.cpp.o'
    subprocess.run(['g++-14',str(build/test_object),str(obj),
-    '-Wl,--start-group',str(build/'libh3_volta_dit.a'),str(build/'libh3_volta.a'),str(build/'libh3_core.a'),'-Wl,--end-group',
+    '-Wl,--start-group',str(build/'libh3_volta_dit.a'),str(build/'libh3_volta_nn.a'),str(build/'libh3_volta.a'),str(build/'libh3_core.a'),'-Wl,--end-group',
     '-L/usr/local/cuda/lib64','-Wl,-rpath,/usr/local/cuda/lib64','-lcudart','-lcublasLt','-ldl','-pthread','-o',str(executable)],check=True,capture_output=True)
   if not args.compile_only:
    out=Path(tempfile.mkdtemp(prefix='run-',dir=folder))/'output'

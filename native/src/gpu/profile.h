@@ -54,6 +54,7 @@ struct Profile {
   Support support;
   Precision precision;
   Residency residency;
+  bool fp32_state = false;
 };
 
 Facts read(int device);

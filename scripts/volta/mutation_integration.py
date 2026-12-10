@@ -59,7 +59,7 @@ def main():
                 command[command.index("-o") + 1] = str(obj)
                 subprocess.run(command, cwd=entry["directory"], check=True, capture_output=True)
             subprocess.run(["g++-14", str(build / "CMakeFiles/test_volta_integration.dir/tests/volta/integration.cpp.o"), str(obj),
-                "-Wl,--start-group", str(build / "libh3_volta_dit.a"), str(build / "libh3_volta.a"), str(build / "libh3_core.a"),
+                "-Wl,--start-group", str(build / "libh3_volta_dit.a"), str(build / "libh3_volta_nn.a"), str(build / "libh3_volta.a"), str(build / "libh3_core.a"),
                 "-Wl,--end-group", "-L/usr/local/cuda/lib64", "-Wl,-rpath,/usr/local/cuda/lib64", "-lcudart", "-lcublasLt", "-ldl", "-pthread", "-o", str(executable)],
                 check=True, capture_output=True)
         if not args.compile_only:

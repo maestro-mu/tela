@@ -182,6 +182,43 @@ bool is_cancelled(const std::atomic<bool>* cancel) noexcept {
   return cancel && cancel->load(std::memory_order_acquire);
 }
 
+template<class Conv,class Act,class Tensor,class Reserve,class Flush>
+bool visit_decoder(const DecoderLayout& out,Conv conv,Act act,Tensor tensor,Reserve reserve,Flush flush) {
+  conv("dec_in_proj", out.dec_in_proj, false);
+  conv("decoder.conv_pre", out.conv_pre, false);
+  if (!flush()) return false;
+
+  int ch = 1024;
+  for (int i = 0; i < 7; ++i) {
+    const int next_ch = ch / 2;
+    std::size_t stage_3d_elems =
+        static_cast<std::size_t>(next_ch) * static_cast<std::size_t>(ch) * static_cast<std::size_t>(k_up_kernels[i]);
+    for (int j = 0; j < 3; ++j)
+      stage_3d_elems += static_cast<std::size_t>(6) * static_cast<std::size_t>(next_ch) *
+                        static_cast<std::size_t>(next_ch) * static_cast<std::size_t>(k_res_kernels[j]);
+    reserve(stage_3d_elems);
+
+    conv("decoder.ups." + std::to_string(i) + ".0", out.stages[i].up, true);
+    for (int j = 0; j < 3; ++j) {
+      const std::string rb = "decoder.resblocks." + std::to_string(i * 3 + j);
+      const AmpBlock& blk = out.stages[i].resblocks[j];
+      for (int a = 0; a < 6; ++a) act(rb + ".activations." + std::to_string(a), blk.acts[a], next_ch);
+      for (int m = 0; m < 3; ++m) {
+        conv(rb + ".convs1." + std::to_string(m), blk.convs1[m], false);
+        conv(rb + ".convs2." + std::to_string(m), blk.convs2[m], false);
+      }
+    }
+    if (!flush()) return false;
+    ch = next_ch;
+  }
+
+  act("decoder.activation_post", out.act_post, ch);
+  tensor("decoder.conv_post.weight", {1, ch, 7}, out.conv_post_weight);
+  tensor("latents_mean", {k_channels}, out.latents_mean);
+  tensor("latents_std", {k_channels}, out.latents_std);
+  return flush();
+}
+
 bool load_decoder_host_into(DecoderHostModel& out, const std::filesystem::path& checkpoint, Math math,
                             const std::atomic<bool>* cancel) {
   if (is_cancelled(cancel)) return false;
@@ -242,39 +279,10 @@ bool load_decoder_host_into(DecoderHostModel& out, const std::filesystem::path& 
   };
 
   raw_3d.reserve(static_cast<std::size_t>(1024) * 2048 * 7);
-  queue_conv("dec_in_proj", out.dec_in_proj, false);
-  queue_conv("decoder.conv_pre", out.conv_pre, false);
-  if (!flush()) return false;
-
-  int ch = 1024;
-  for (int i = 0; i < 7; ++i) {
-    const int next_ch = ch / 2;
-    std::size_t stage_3d_elems =
-        static_cast<std::size_t>(next_ch) * static_cast<std::size_t>(ch) * static_cast<std::size_t>(k_up_kernels[i]);
-    for (int j = 0; j < 3; ++j)
-      stage_3d_elems += static_cast<std::size_t>(6) * static_cast<std::size_t>(next_ch) *
-                        static_cast<std::size_t>(next_ch) * static_cast<std::size_t>(k_res_kernels[j]);
-    raw_3d.reserve(stage_3d_elems);
-
-    queue_conv("decoder.ups." + std::to_string(i) + ".0", out.stages[i].up, true);
-    for (int j = 0; j < 3; ++j) {
-      const std::string rb = "decoder.resblocks." + std::to_string(i * 3 + j);
-      const AmpBlock& blk = out.stages[i].resblocks[j];
-      for (int a = 0; a < 6; ++a) queue_act(rb + ".activations." + std::to_string(a), blk.acts[a], next_ch);
-      for (int m = 0; m < 3; ++m) {
-        queue_conv(rb + ".convs1." + std::to_string(m), blk.convs1[m], false);
-        queue_conv(rb + ".convs2." + std::to_string(m), blk.convs2[m], false);
-      }
-    }
-    if (!flush()) return false;
-    ch = next_ch;
-  }
-
-  queue_act("decoder.activation_post", out.act_post, ch);
-  queue_or_convert(st, "decoder.conv_post.weight", {1, ch, 7}, dst_f32 + out.conv_post_weight, batch);
-  queue_or_convert(st, "latents_mean", {k_channels}, dst_f32 + out.latents_mean, batch);
-  queue_or_convert(st, "latents_std", {k_channels}, dst_f32 + out.latents_std, batch);
-  return flush();
+  return visit_decoder(out,queue_conv,queue_act,
+      [&](const std::string& name,std::initializer_list<std::int64_t> shape,Offset offset) {
+        queue_or_convert(st,name,shape,dst_f32+offset,batch);
+      },[&](std::size_t count) { raw_3d.reserve(count); },flush);
 }
 
 std::unique_ptr<Pinned> pin_weights(const std::vector<float>& host, std::size_t bytes) {
@@ -327,6 +335,24 @@ DecoderLayout measure_decoder_layout(Math math) noexcept {
   out.latents_std = reserve(static_cast<std::size_t>(k_channels));
   out.weight_bytes = elems * sizeof(float);
   return out;
+}
+
+void validate_decoder_checkpoint(const std::filesystem::path& checkpoint) {
+  const Safetensors st(checkpoint);
+  const auto layout=measure_decoder_layout();
+  const auto conv=[&](const std::string& prefix,const Layer& layer,bool transposed) {
+    expect_float(st,prefix+".weight",{transposed ? layer.in : layer.out,transposed ? layer.out : layer.in,layer.taps});
+    expect_float(st,prefix+".bias",{layer.out});
+  };
+  const auto act=[&](const std::string& prefix,const AntiAliasAct&,int channels) {
+    expect_float(st,prefix+".act.alpha",{channels});
+    expect_float(st,prefix+".act.beta",{channels});
+    expect_float(st,prefix+".upsample.filter",{1,1,12});
+    expect_float(st,prefix+".downsample.lowpass.filter",{1,1,12});
+  };
+  visit_decoder(layout,conv,act,[&](const std::string& name,std::initializer_list<std::int64_t> shape,Offset) {
+    expect_float(st,name,shape);
+  },[](std::size_t) {},[]{return true;});
 }
 
 std::size_t decode_weight_bytes() noexcept { return measure_decoder_layout().weight_bytes; }

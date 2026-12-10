@@ -1,3 +1,4 @@
+#include "models/common/checkpoint.h"
 #include "models/h3/dit_graph.h"
 #include "models/h3/checkpoint.h"
 #include "models/h3/dit_weights_internal.h"
@@ -366,7 +367,7 @@ Format check_linear(const Load& l, const lora::Linear& linear) {
   const std::string rel = strip_diffusion_prefix(linear.key);
   const ResolvedTensor res = resolve_tensor(l, rel + ".weight", false);
   const std::string stem = res.name.substr(0, res.name.size() - std::string_view(".weight").size());
-  return checkpoint::check_linear(*res.file, stem, linear.rows, linear.cols);
+  return h3::checkpoint::linear_format(*res.file, stem, linear.rows, linear.cols);
 }
 
 void check_counts(const Load& l) {

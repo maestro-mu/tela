@@ -237,6 +237,8 @@ __global__ void check_output(Execution e) {
     if (!isfinite(value)) atomicOr(e.admission, unsigned(arithmetic_overflow));
     if constexpr (std::is_same_v<T, __nv_bfloat16>)
       if (!isfinite(__bfloat162float(__float2bfloat16_rn(value)))) atomicOr(e.admission, unsigned(arithmetic_overflow));
+    if constexpr (std::is_same_v<T, __half>)
+      if (!isfinite(__half2float(__float2half_rn(value)))) atomicOr(e.admission, unsigned(arithmetic_overflow));
   }
   for (auto i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x; i < total; i += std::size_t(gridDim.x) * blockDim.x)
     if (isnan(e.lse[i]) || e.lse[i] == CUDART_INF_F) atomicOr(e.admission, unsigned(arithmetic_overflow));
@@ -254,6 +256,8 @@ __global__ void finish(Execution e, View<T> out) {
     const float value = failed ? CUDART_NAN_F : e.memory.out[item * 128 + d];
     if constexpr (std::is_same_v<T, __nv_bfloat16>)
       out.data[batch * out.batch_stride + row * out.row_stride + head * out.head_stride + d] = __float2bfloat16_rn(value);
+    else if constexpr (std::is_same_v<T, __half>)
+      out.data[batch * out.batch_stride + row * out.row_stride + head * out.head_stride + d] = __float2half_rn(value);
     else out.data[batch * out.batch_stride + row * out.row_stride + head * out.head_stride + d] = value;
   }
   if (failed)

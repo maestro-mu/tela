@@ -159,35 +159,6 @@ model::W4A4LoadOptions make_w4a4_opts(const model::Options& o, const fs::path& o
           .vram_budget = o.vram_budget_bytes, .nvfp4_hadamard = o.is_nvfp4_hadamard, .on_calibrate = std::move(on_cal)};
 }
 
-void build_default_knots(model::Options& options, const char* head_source = nullptr) {
-  const char* source = head_source ? head_source : "explicit --knots";
-  if (options.pack.knots.empty()) {
-    if (options.pack.sampler == model::Sampler::piflow) {
-      source = "--steps + --shift";
-      options.pack.knots = model::shifted_schedule(options.steps > 0 ? options.steps : 4, options.pack.shift_video);
-    } else if (options.steps > 0) {
-      source = "--steps + --shift";
-      options.pack.knots.reserve(std::size_t(options.steps) + 1);
-      const float s = options.pack.shift_video;
-      for (int i = 0; i < options.steps; ++i) {
-        const float t = 1.f - float(i) / float(options.steps);
-        options.pack.knots.push_back((s * t) / (1.f + (s - 1.f) * t));
-      }
-      options.pack.knots.push_back(0.f);
-    } else {
-      source = "default";
-      options.pack.knots = {1.0f, 0.972973f, 0.923077f, 0.8f, 0.571429f, 0.333333f, 0.0f};
-    }
-  }
-  if (options.pack.knots.size() >= 2) {
-    const float sv = options.pack.shift_video, sa = options.pack.shift_audio;
-    const float s0 = options.pack.knots[0], s1 = options.pack.knots[1];
-    log("schedule", std::format("source={} steps={} shift={:g}/{:g} s0=({:.4f},{:.4f}) s1=({:.4f},{:.4f})",
-                                source, options.pack.knots.size() - 1, sv, sa,
-                                s0, model::shift_sigma(s0, sv, sa), s1, model::shift_sigma(s1, sv, sa)));
-  }
-}
-
 model::Options resolve_options(model::Options options, bool query_gpu = true) {
   engine::apply_env_defaults(options);
   const auto roots = parse::model_search_roots(options.has_explicit_models ? options.models : fs::path{});
@@ -802,6 +773,8 @@ class H3Pipeline final : public engine::Pipeline {
 
 void validate_options(const engine::Options& common) {
   const model::Options parsed = model::parse(common);
+  if (parsed.vae_decode_precision == vae::DecodePrecision::fp16)
+    throw std::runtime_error("FP16 video decode currently requires the Volta native build");
   if (parsed.checkpoint.empty()) { models::h3::check_canvas_options(parsed); return; }
   const model::Options opts = resolve_options(parsed, false);
   check_files(opts, true);

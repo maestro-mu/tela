@@ -16,6 +16,10 @@ void* operator new(std::size_t bytes) {
   if (void* result = std::malloc(bytes ? bytes : 1)) return result;
   throw std::bad_alloc();
 }
+void* operator new(std::size_t bytes, const std::nothrow_t&) noexcept {
+  try { return ::operator new(bytes); } catch (const std::bad_alloc&) { return nullptr; }
+}
+void operator delete(void* pointer, const std::nothrow_t&) noexcept { ::operator delete(pointer); }
 void operator delete(void* pointer) noexcept { std::free(pointer); }
 void operator delete(void* pointer, std::size_t) noexcept { std::free(pointer); }
 

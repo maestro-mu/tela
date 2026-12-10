@@ -15,6 +15,7 @@ struct Build {
   std::span<const int> family;
   bool volta_dense = false;
   bool volta_dit = false;
+  bool volta_pipeline = false;
 };
 
 struct Capability {

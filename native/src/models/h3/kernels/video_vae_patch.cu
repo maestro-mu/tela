@@ -3,11 +3,32 @@
 #include "core/check.h"
 #include "core/math.h"
 #include "kernels/common/l2.cuh"
+#include "kernels/linear/compat/regions.h"
 
 #include <cstddef>
 
 namespace h3::vae {
 namespace {
+
+__global__ void check_fp16_kernel(const __half* __restrict__ values, std::size_t count, unsigned* status) {
+  const auto i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x;
+  if (i < count && !isfinite(__half2float(values[i]))) atomicOr(status, 1u);
+}
+
+__global__ void scaled_add_kernel(__half* __restrict__ x, const __half* __restrict__ y,
+                                   const float* __restrict__ scale, std::size_t count, int cols) {
+  const auto i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x;
+  if (i < count) x[i] = __float2half_rn(fmaf(__half2float(y[i]), scale[i % cols], __half2float(x[i])));
+}
+
+__global__ void swiglu_fp16_kernel(const __half* __restrict__ dual, __half* __restrict__ out,
+                                  std::size_t count, int cols) {
+  const auto i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x;
+  if (i >= count) return;
+  const auto at = (i / cols) * (2 * cols) + i % cols;
+  const float gate = __half2float(dual[at]), up = __half2float(dual[at + cols]);
+  out[i] = __float2half_rn(gate / (1.f + expf(-gate)) * up);
+}
 
 __device__ __forceinline__ void rotate_group_256(float (&x)[8]) {
 #pragma unroll
@@ -103,6 +124,7 @@ __global__ void build_rope_kernel(int B, int T, int H, int W, float2* __restrict
   }
 }
 
+template <bool Quantize>
 __global__ void __launch_bounds__(256)
 embed_and_norm0_quant_kernel(const float* __restrict__ z, int T, int H, int W, bool apply_post_quant,
                              StaticWeights sw, __half* __restrict__ x_out, std::int8_t* __restrict__ q_codes,
@@ -147,7 +169,8 @@ embed_and_norm0_quant_kernel(const float* __restrict__ z, int T, int H, int W, b
   }
 
   __shared__ float wbuf_ss[8], wbuf_peak[8];
-  rms_norm_rotate_quantize(v, ss, sw.norm1, q_codes + std::size_t(row) * k_dec_dim, q_scale + row, wbuf_ss, wbuf_peak);
+  if constexpr (Quantize)
+    rms_norm_rotate_quantize(v, ss, sw.norm1, q_codes + std::size_t(row) * k_dec_dim, q_scale + row, wbuf_ss, wbuf_peak);
 }
 
 __global__ void __launch_bounds__(256)
@@ -390,11 +413,67 @@ void launch_build_rope(int B, int T, int H, int W, float2* rope, std::int32_t* s
   CUDA_CHECK(cudaGetLastError());
 }
 
+void launch_scaled_add(__half* x, const __half* y, const float* scale, int rows, int cols, cudaStream_t stream) {
+  if (!x || !y || !scale || rows<=0 || cols<=0 || std::int64_t(rows)*cols>std::numeric_limits<int>::max())
+    throw std::runtime_error("FP16 scaled residual: invalid bindings or shape");
+  linear::compat::aligned(x,alignof(__half));
+  linear::compat::aligned(y,alignof(__half));
+  linear::compat::aligned(scale,alignof(float));
+  const auto count = std::size_t(rows) * cols;
+  linear::compat::disjoint({x,count*sizeof(__half)},{y,count*sizeof(__half)});
+  linear::compat::disjoint({x,count*sizeof(__half)},{scale,std::size_t(cols)*sizeof(float)});
+  scaled_add_kernel<<<blocks_for(count, 256), 256, 0, stream>>>(x, y, scale, count, cols);
+  CUDA_CHECK(cudaGetLastError());
+}
+
+void launch_check_fp16(const __half* values, std::size_t count, unsigned* status, cudaStream_t stream) {
+  if (!values || !status || count==0 || count>std::size_t(std::numeric_limits<int>::max()))
+    throw std::runtime_error("FP16 finite check: invalid binding or count");
+  linear::compat::aligned(values,alignof(__half));
+  linear::compat::aligned(status,alignof(unsigned));
+  linear::compat::disjoint({values,count*sizeof(__half)},{status,sizeof(unsigned)});
+  check_fp16_kernel<<<blocks_for(count, 256), 256, 0, stream>>>(values, count, status);
+  CUDA_CHECK(cudaGetLastError());
+}
+
+void launch_swiglu_fp16(const __half* dual, __half* out, int rows, int cols, cudaStream_t stream) {
+  if (!dual || !out || rows<=0 || cols<=0 || std::int64_t(rows)*cols>std::numeric_limits<int>::max()/2)
+    throw std::runtime_error("FP16 SwiGLU: invalid binding or shape");
+  linear::compat::aligned(dual,alignof(__half));
+  linear::compat::aligned(out,alignof(__half));
+  const auto count = std::size_t(rows) * cols;
+  linear::compat::disjoint({dual,2*count*sizeof(__half)},{out,count*sizeof(__half)});
+  swiglu_fp16_kernel<<<blocks_for(count, 256), 256, 0, stream>>>(dual, out, count, cols);
+  CUDA_CHECK(cudaGetLastError());
+}
+
+void launch_embed_fp16(const float* z, int B, int T, int H, int W, const StaticWeights& sw,
+                       __half* x, cudaStream_t stream) {
+  if (!z || !x || !sw.post_q_w || !sw.post_q_b || !sw.x_emb_w || !sw.x_emb_b || !sw.reg_tokens ||
+      B<=0 || T<=0 || H<=0 || W<=0 || std::int64_t(T)*H>std::numeric_limits<int>::max()/W ||
+      (std::int64_t(T)*H*W+k_dec_suffix_tokens)*B>std::numeric_limits<int>::max()/k_dec_dim)
+    throw std::runtime_error("FP16 embedding: invalid binding or shape");
+  linear::compat::aligned(z,alignof(float));
+  linear::compat::aligned(x,alignof(__half));
+  const int rows = B * (T * H * W + k_dec_suffix_tokens);
+  linear::compat::disjoint({z,std::size_t(B)*k_latent_channels*T*H*W*sizeof(float)},
+                           {x,std::size_t(rows)*k_dec_dim*sizeof(__half)});
+  const linear::compat::Region output{x,std::size_t(rows)*k_dec_dim*sizeof(__half)};
+  for (const auto region: {linear::compat::Region{sw.post_q_w,std::size_t(k_latent_channels)*k_latent_channels*sizeof(float)},
+       {sw.post_q_b,k_latent_channels*sizeof(float)}, {sw.x_emb_w,std::size_t(k_latent_channels)*k_dec_dim*sizeof(float)},
+       {sw.x_emb_b,k_dec_dim*sizeof(float)}, {sw.reg_tokens,std::size_t(k_dec_reg_tokens)*k_dec_dim*sizeof(float)}}) {
+    linear::compat::aligned(region.pointer,alignof(float));
+    linear::compat::disjoint(output,region);
+  }
+  embed_and_norm0_quant_kernel<false><<<rows, 256, 0, stream>>>(z, T, H, W, true, sw, x, nullptr, nullptr);
+  CUDA_CHECK(cudaGetLastError());
+}
+
 void launch_embed_norm0_quant(const float* z, int B, int T, int H, int W, bool apply_post_quant,
                               const StaticWeights& sw, __half* x_out, std::int8_t* q_codes, float* q_scale,
                               cudaStream_t stream) {
   const int total_rows = B * (T * H * W + k_dec_suffix_tokens);
-  embed_and_norm0_quant_kernel<<<total_rows, 256, 0, stream>>>(
+  embed_and_norm0_quant_kernel<true><<<total_rows, 256, 0, stream>>>(
       z, T, H, W, apply_post_quant, sw, x_out, q_codes, q_scale);
   CUDA_CHECK(cudaGetLastError());
 }

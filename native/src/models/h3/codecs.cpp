@@ -58,37 +58,6 @@ std::vector<std::uint8_t> fit_guide_rgb(const h3_video& v, const GuideGeometry& 
   return vae::fit_guide(v.rgb, gg.frames, v.width, v.height, gg.feed_width, gg.feed_height, gg.width, gg.height);
 }
 
-bool is_tokenizer_dir(const fs::path& dir) {
-  std::error_code ec;
-  return !dir.empty() && fs::is_directory(dir, ec) && fs::is_regular_file(dir / "vocab.json", ec);
-}
-
-fs::path find_tokenizer(const CodecPaths& paths) {
-  if (!paths.tokenizer.empty()) {
-    if (!is_tokenizer_dir(paths.tokenizer))
-      throw std::runtime_error("tokenizer not found (missing vocab.json): " + paths.tokenizer.string());
-    return paths.tokenizer;
-  }
-
-  std::vector<fs::path> candidates;
-  if (const fs::path dir = os::executable_dir(); !dir.empty()) {
-    for (const char* rel : {"assets/qwen2-tokenizer", "../assets/qwen2-tokenizer",
-                            "../../assets/qwen2-tokenizer", "../../../assets/qwen2-tokenizer"})
-      candidates.push_back(dir / rel);
-  }
-  const auto roots = parse::model_search_roots(paths.has_explicit_models ? paths.models : fs::path{});
-  for (const parse::ModelRoot& rt : roots)
-    candidates.push_back(rt.dir / "text_encoders" / "qwen2-tokenizer");
-  if (!paths.has_explicit_models && !paths.models.empty())
-    candidates.push_back(paths.models / "text_encoders" / "qwen2-tokenizer");
-#ifdef H3_ASSETS_DIR
-  candidates.push_back(fs::path(H3_ASSETS_DIR) / "qwen2-tokenizer");
-#endif
-  for (const fs::path& candidate : candidates)
-    if (is_tokenizer_dir(candidate)) return candidate;
-  throw std::runtime_error("tokenizer not found: pass --tokenizer <dir> pointing to qwen2-tokenizer");
-}
-
 std::vector<h3_picture> checked_sheets(const h3_inputs& in, const Geometry& g, const char* stage) {
   std::vector<h3_picture> pics = input_sheets(in);
   if (pics.size() != g.sheets.size())
@@ -158,6 +127,7 @@ const char* vae_dec_label(vae::DecodePrecision prec) {
     case vae::DecodePrecision::int8: return "int8";
     case vae::DecodePrecision::int8_bf16: return "int8:bf16";
     case vae::DecodePrecision::int4: return "w4a4";
+    case vae::DecodePrecision::fp16: return "fp16";
   }
   return "int8";
 }

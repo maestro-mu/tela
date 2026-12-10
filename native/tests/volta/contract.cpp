@@ -22,7 +22,8 @@ int main() {
                        "model load guard agrees with capability");
       }
       if (cc < 80) {
-        check::require(!check::error_of([&] { gpu::pick(facts, {}); }).empty(), "reject default Spark preset before load");
+        check::require(check::error_of([&] { gpu::pick(facts, {}); }).empty()==gpu::capability(facts,gpu::compiled_backends()).model,
+                       "profile admission follows integrated build capability");
         for (auto format : {linear::Format::int8, linear::Format::bf16, linear::Format::int4, linear::Format::nvfp4})
           check::require(!gpu::supported(format, facts), "storage support does not imply model support");
         for (auto path : {attn::Path::mma_int8_f16, attn::Path::mma_int8, attn::Path::mma_fp8, attn::Path::mma_fp4})
@@ -30,6 +31,12 @@ int main() {
       }
     }
     const int sm86[] = {86};
+    for (int cc:{61,70,75,86}) for (bool volta:{false,true}) for (bool dense:{false,true})
+      for (bool dit:{false,true}) for (bool pipeline:{false,true}) {
+        const gpu::Build build{.volta=volta,.volta_dense=dense,.volta_dit=dit,.volta_pipeline=pipeline};
+        check::require(gpu::capability({.cc=cc},build).model==(cc==70 && volta && dense && dit && pipeline),
+                       "full native capability requires all built stages and hardware");
+      }
     for (int cc : {61, 70, 75, 86, 89, 120}) for (bool integrated : {false, true}) {
       const gpu::Build build{.volta = true, .volta_dense = true, .volta_dit = integrated};
       const gpu::Facts facts{.cc = cc};

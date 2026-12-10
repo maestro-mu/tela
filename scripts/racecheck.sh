@@ -81,6 +81,12 @@ if [[ -x "${BUILD_DIR}/test_volta_dense" && ! -x "${BUILD_DIR}/test_kernels_norm
   if [[ -x "${BUILD_DIR}/test_volta_integration" ]]; then
     TESTS+=("test_volta_integration")
   fi
+  if [[ -x "${BUILD_DIR}/test_volta_text" ]]; then
+    TESTS+=("test_volta_text")
+  fi
+  if [[ -x "${BUILD_DIR}/test_volta_video_ops" ]]; then
+    TESTS+=("test_volta_video_ops")
+  fi
   if [[ -x "${BUILD_DIR}/test_volta_trajectory" ]]; then
     TESTS+=("test_volta_trajectory")
   fi

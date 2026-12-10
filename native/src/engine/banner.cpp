@@ -53,7 +53,8 @@ std::string banner(const Banner& b) {
   const bool is_untested = b.profile.support == gpu::Support::untested;
   const std::string gpu =
       std::format("{} (sm_{}, {}){}{}{}{}", b.gpu, b.profile.facts.cc, gb(b.vram_bytes),
-                  is_untested ? " untested: built, expected to work" : "", sep, gpu::name(b.profile.precision),
+                  is_untested ? " untested: built, expected to work" : "", sep,
+                  b.profile.fp32_state ? "A16.fp32.compat_dense" : gpu::name(b.profile.precision),
                   b.power_limit_w ? std::format("{}{} W", sep, *b.power_limit_w) : "");
 
   std::string residency_text = b.profile.residency == gpu::Residency::park ? "parked" : "resident";

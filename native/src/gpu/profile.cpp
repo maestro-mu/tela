@@ -85,6 +85,16 @@ attn::Device device(const Facts& facts) { return {.sms = facts.sms, .smem_per_sm
 
 Profile pick(const Facts& facts, const Overrides& overrides, Build build) {
   require_model(facts, build);
+  if (build.volta_pipeline && capability(facts,build).dit_block) {
+    const auto format = overrides.weights.value_or(linear::Format::int8);
+    if ((format != linear::Format::int8 && format != linear::Format::bf16) ||
+        overrides.linear.value_or(linear::Path::base)!=linear::Path::base || overrides.dense || overrides.sparse ||
+        overrides.residency.value_or(Residency::keep)!=Residency::keep)
+      throw std::runtime_error("Volta native requires W8A16/W16A16, compatibility Dense attention and residency=keep");
+    return {.facts=facts,.support=Support::untested,
+            .precision={format,linear::Path::base,attn::Path::mma_int8,attn::Path::mma_int8},
+            .residency=overrides.residency.value_or(Residency::keep),.fp32_state=true};
+  }
   const bool tested = facts.cc == 86 || facts.cc == 89 || facts.has_fp4;
   Profile profile{.facts = facts, .support = tested ? Support::tested : Support::untested};
   Precision& p = profile.precision;

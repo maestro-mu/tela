@@ -86,8 +86,8 @@ struct Prepared {
   View<const __half> q, k, v;
 };
 
-using Input = std::variant<Prepared, Raw<float>, Raw<__nv_bfloat16>>;
-using Output = std::variant<View<float>, View<__nv_bfloat16>>;
+using Input = std::variant<Prepared, Raw<float>, Raw<__nv_bfloat16>, Raw<__half>>;
+using Output = std::variant<View<float>, View<__nv_bfloat16>, View<__half>>;
 
 enum Admission : unsigned {
   success = 0,

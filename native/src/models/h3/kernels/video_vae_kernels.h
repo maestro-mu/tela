@@ -29,6 +29,11 @@ struct StaticWeights {
 };
 
 void launch_build_rope(int B, int T, int H, int W, float2* rope, std::int32_t* segs, cudaStream_t stream);
+void launch_embed_fp16(const float* z, int B, int T, int H, int W, const StaticWeights& sw,
+                       __half* x, cudaStream_t stream);
+void launch_scaled_add(__half* x, const __half* y, const float* scale, int rows, int cols, cudaStream_t stream);
+void launch_swiglu_fp16(const __half* dual, __half* out, int rows, int cols, cudaStream_t stream);
+void launch_check_fp16(const __half* values, std::size_t count, unsigned* status, cudaStream_t stream);
 void launch_embed_norm0_quant(const float* z, int B, int T, int H, int W, bool apply_post_quant,
                               const StaticWeights& sw, __half* x_out, std::int8_t* q_codes, float* q_scale,
                               cudaStream_t stream);

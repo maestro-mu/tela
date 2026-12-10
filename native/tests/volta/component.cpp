@@ -45,7 +45,7 @@ struct Spec {
   int offset = 0;
   int pairs = 0;
   bool unweighted = false, distinct_rope = false, zero_weights = false;
-  bool zero_prefix_weights = false;
+  bool zero_prefix_weights = false, raw_half = false;
 };
 
 template<class T, class Out> struct Fixture {
@@ -174,7 +174,10 @@ template<class T, class Out> struct Fixture {
         }
       }
     }
-    if constexpr (std::is_same_v<T, __half>) host.input = dense::Prepared{views[0], views[1], views[2]};
+    if constexpr (std::is_same_v<T, __half>) {
+      if (spec.raw_half) host.input = dense::Raw<T>{views[0], views[1], views[2], qt, kt};
+      else host.input = dense::Prepared{views[0], views[1], views[2]};
+    }
     else host.input = dense::Raw<T>{views[0], views[1], views[2], qt, kt};
     host.output = layout<Out>(nullptr, s.queries, s.heads, s.value_dim, s.batches, spec.layout == 1 ? 1 : 0);
     host.scale = .137f;
@@ -206,7 +209,10 @@ template<class T, class Out> struct Fixture {
         }
       }
     };
-    if constexpr (std::is_same_v<T, __half>) upload_raw(std::get<dense::Prepared>(result.input));
+    if constexpr (std::is_same_v<T, __half>) {
+      if (spec.raw_half) upload_raw(std::get<dense::Raw<T>>(result.input));
+      else upload_raw(std::get<dense::Prepared>(result.input));
+    }
     else upload_raw(std::get<dense::Raw<T>>(result.input));
     std::get<dense::View<Out>>(result.output).data = output.data;
     for (auto& p : prefixes) {
@@ -341,7 +347,7 @@ void run(Spec spec, bool reuse_q = true, dense::NumericPolicy policy = dense::Nu
   if (!packed.empty()) CUDA_CHECK(cudaMemcpyAsync(packed.data(), buffers.out, packed.size() * sizeof(float), cudaMemcpyDeviceToHost, f.stream));
   gpu::sync_download(f.stream);
   dense::View<float> packed_layout{packed.data(), f.s.heads * 128, 128, std::int64_t(f.s.queries) * f.s.heads * 128};
-  auto raw_error = raw.compare(packed, packed_layout, lse, queries, std::is_same_v<T, __half>);
+  auto raw_error = raw.compare(packed, packed_layout, lse, queries, std::holds_alternative<dense::Prepared>(f.host.input));
   for (int b = 0; b < f.s.batches; ++b) for (int row = 0; row < f.s.queries; ++row) for (int h = 0; h < f.s.heads; ++h)
     for (int d = 0; d < f.s.value_dim; ++d)
       check::require(check::scalar_f64(output[at(out_layout, b, row, h, d)]) ==
@@ -841,6 +847,32 @@ void value_probability_diagnostic(int kind) {
 
 }
 
+void half_output_range() {
+  for (const float value : {65504.f,70000.f}) {
+    Fixture<float,__half> f({"half-output-range",{3,32,1,1,1,64,64}});
+    std::fill(f.input.begin(),f.input.end(),0.f);
+    for (int row=0;row<f.s.keys;++row) for (int d=0;d<f.s.value_dim;++d)
+      f.input[f.views[2].data-f.input.data()+at(f.views[2],0,row,0,d)]=value;
+    auto request=f.upload();
+    request.policy=dense::NumericPolicy::normal;
+    const auto plan=dense::plan(f.s,request,0,f.stream);
+    Arena scratch;
+    scratch.resize(plan.scratch_bytes());
+    dense::attend(plan,scratch.at(0),scratch.capacity(),f.stream);
+    const auto status=f.status.download(f.stream)[0];
+    const auto values=f.output.download(f.stream);
+    if (value==65504.f) {
+      check::require(status==dense::success,"largest finite half output admitted");
+      const auto layout=std::get<dense::View<__half>>(request.output);
+      for (int row=0;row<f.s.queries;++row) for (int d=0;d<f.s.value_dim;++d)
+        check::require(std::isfinite(__half2float(values[at(layout,0,row,0,d)])),"finite half boundary");
+    } else {
+      check::require((status&dense::arithmetic_overflow)!=0,"half narrowing overflow is fatal");
+      check::require(std::isnan(__half2float(values[0])),"failed half output is not published as finite");
+    }
+  }
+}
+
 int main() {
   return check::run("volta_component", [] {
     for (int dim : {64, 72, 128}) {
@@ -848,6 +880,17 @@ int main() {
       run<float, float>({"raw-causal-gqa", {19, 37, 4, 2, 2, dim, dim}, 1, 0, 1, true, true, false, false, false, false, -2});
       run<__nv_bfloat16, __nv_bfloat16>({"bf16-segments-prefix-padding-weight", {19, 37, 4, 2, 2, dim, dim}, 2, 0, 1, true, true, true, true, true, true, 3});
     }
+    half_output_range();
+    Spec half{"raw-half-video-vae", {261,261,2,4,2,64,64},3,0,1,true};
+    half.pairs = 24;
+    half.unweighted = true;
+    half.distinct_rope = true;
+    half.raw_half = true;
+    run<__half,__half>(half);
+    half.name = "raw-half-video-vae-segments";
+    half.shape = {19,37,4,2,2,64,64};
+    half.segmented = true;
+    run<__half,__half>(half);
     for (int rows : {1, 128, 512, 1024}) run<__half, float>({"prepared-size", {rows, rows, 1, 1, 1, 128, 128}});
     run<float, float>({"matrix-partial-rope", {63, 65, 2, 2, 2, 128, 128}, 3, 0, 2, true});
     run<float, float>({"conservative-q-output", {63, 65, 2, 2, 2, 128, 128}, 3, 0, 2, true}, false);

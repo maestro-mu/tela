@@ -8,7 +8,11 @@ Build compiled_backends() noexcept {
 #ifdef H3_VOLTA_FOUNDATION
 #ifdef H3_VOLTA_DENSE
 #ifdef H3_VOLTA_DIT
+#ifdef H3_VOLTA_PIPELINE
+  return {.modern = false, .volta = true, .volta_dense = true, .volta_dit = true, .volta_pipeline = true};
+#else
   return {.modern = false, .volta = true, .volta_dense = true, .volta_dit = true};
+#endif
 #else
   return {.modern = false, .volta = true, .volta_dense = true};
 #endif
@@ -29,7 +33,8 @@ Capability capability(const Facts& facts, Build build) noexcept {
     executable |= cc > 0 && facts.cc / 10 == cc / 10 && facts.cc >= cc;
   for (int cc : build.exact) executable |= cc > 0 && facts.cc == cc;
   for (int cc : build.family) executable |= cc > 0 && facts.cc / 10 == cc / 10 && facts.cc >= cc;
-  return {.bf16_fp32 = leaves, .int8_split = leaves, .model = facts.cc >= 80 && build.modern && executable,
+  return {.bf16_fp32 = leaves, .int8_split = leaves,
+          .model = (facts.cc >= 80 && build.modern && executable) || (leaves && build.volta_dense && build.volta_dit && build.volta_pipeline),
           .dense_full_fp32 = leaves && build.volta_dense,
           .dit_block = leaves && build.volta_dense && build.volta_dit};
 }
