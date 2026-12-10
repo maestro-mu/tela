@@ -98,3 +98,13 @@ margin別の標準最速（resident/50、推定秒）は次の通り。
 初回benchmark harnessで、closureの参照cycleがsnapshot/Torch tensorを保持しM34457でOOMとなった。aborted runは性能採用から除外してhashを保存した。cycle除去とfinite scanのchunk化後、80caseすべてlive allocation差0で完走し、強制GCは使わない。TorchのFP64参照用初回cuBLAS workspace8.125MiBはbaseline前にwarmした。reserved/driver-usedとlive bytesを区別する。この回復確認をfull-model OOM回復の代用にはしない。
 
 2D/3の必須gateは、全schedulerでの実carve/allocator peak、resident/prefetch/graph切替、host pin/commit budget、fallbackの容量・品質・頻度、途中cancel/cleanup→次の実動画、TE/VAE peak、50/50 residentとstreaming、sm86/89 canonical A/B、Windowsである。既存 `vram::pick()` はoption0のfull-fitを即採用するため、一般的な最速Pareto solverの証明にはならない。実測順序に基づく候補選択を統合時に閉じる。
+
+## Phase 2C.2 — 数値policyと診断のlifetime
+
+[数値契約](numeric-contract.md)のnormalはQ/K norm/errorのdouble2配列とV peak診断配列をcarveしない。strict/diagnosticは旧配置を保持する。同じshape・同じstaged-Q再利用での削減は、256-byte alignment込みで `align256(16*B*Lq*Hq)+align256(16*B*Lk*Hkv)+align256(4*B*Hkv)` bytes。prepareの全量FP64 error reductionとsemantic P誤差追跡もnormalから除く。実演算・half復元・outputの非finite検査は保持する。
+
+追加する任意warning scalarはcaller所有4bytes、同streamでreset/ORする。新しいhost同期、N² score、FP32全Attention fallback reserveは追加しない。raw QKV、half QKV、staged-Q/output再利用、GEMM FP32直接output、weight snapshot lifetimeはPhase2B改を維持する。公開capture・独立FP64 oracle・prepared-headコピーは検証processだけの作業領域であり、production常駐予算へ含めない。
+
+[2C.2報告](phase-2c.2-report.md)と[policy別予算](benchmarks/phase-2c.2-model.json)にstage時間・実scratch・resident blocks・Pareto・real semantic頻度の感度を保存する。容量と時間を同時に再計算し、normalの削減GiBをそのまま全体peak削減と呼ばない。未実装fallback成功や退役したGEMM1.2倍／Attention1.3倍を加算しない。
+
+2C.2最終結果: A16の実native過剰拒否の証明後、A16 Planにも3policyと独立warningsを追加した。追加scratchは0、同snapshotを再利用する。実Attentionは9/9でV等のscaleによりsemantic leafを使用し、L30801 median1.898秒。合成full leaf0.559秒を実入力へ無条件適用しない。標準margin1GiBのpractical141は合成条件511.890秒/30.391GiBだが、同Lのsemantic100%費用感度1047.629秒。後段3件の数値gateが未達であり成功生成予算ではない。FP32 prototypeの増分0.822481GiBはTorch returned outputで、native reserve/lease未実装。highの旧最良はQ再利用なしであり、Q再利用あり同士の比較では削減0.126215GiB/16residentを明記する。

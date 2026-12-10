@@ -1,6 +1,12 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
-## Phase 2B改（現在の到達点）
+## Phase 2C.2（数値gate N3は未達）
+
+[報告](phase-2c.2-report.md)、[数値契約](numeric-contract.md)、[再計算予算](benchmarks/phase-2c.2-model.json)。上流oracleを維持し、Attention/A16のnormal・strict・diagnosticを分離した。実W8A16は72/72合格し、通常丸めによる1行の過剰拒否を解決した。旧head0 Attention9件は正常だが、追加全56headでは後段3件のraw出力/prepared LSE・BF16比較条件が未達で、全9件精度合格とはしない。高精度leaf比較・容量/費用を記録し、production fallbackは追加していない。
+
+**Phase 2Dへの移行は保留を推奨する。** 全面統合/全trajectory/生成品質は未検証。以下のPhase 2B改以前の記述は履歴として保持する。
+
+## Phase 2B改（承認済みの到達点）
 
 [production GEMMと比較報告](phase-2b-rework-report.md)、[Memory–Performance Co-optimization](memory-performance.md)、[再計算入力](../../scripts/volta/phase-2b-rework-input.json)。typed W8A16/W16A16、FP32 RMSNorm/scale/bias/output、caller-owned snapshot/chunk、Attention staged-Q再利用をisolated componentとして実装した。旧reference・2C.1成果物は保持する。容量・数値品質を満たす中で最速の計画を比較し、単純なVRAM最小化をしない。
 

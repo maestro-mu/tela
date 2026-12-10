@@ -1,5 +1,19 @@
 # Phase 2Cへ渡すDense Attention境界
 
+## Phase 2C.2 — 通常推論とstrict診断の分離
+
+現在の数値契約は[numeric-contract.md](numeric-contract.md)、実native出力・性能・残gateは[Phase 2C.2報告](phase-2c.2-report.md)を参照する。以下の2C.1の拒否条件・旧実activation0/9はstrict policyの履歴として保存する。通常推論は `Request.policy=NumericPolicy::normal` が既定となり、旧bit16/64を一律fatalにしない。
+
+| policy | admission / warnings | callerの扱い |
+|---|---|---|
+| normal | 有効入力/metadataの非finite、transform、実half表現・演算・出力/LSE overflowをadmissionへ返す。品質診断を省き、任意warningsは0 | admission非zeroなら後段へ渡さず失敗。成功でも任意入力の精度保証ではない |
+| strict | 従来の半精度変換・worst-case QK/PV riskをbit16/64でadmissionへ返す。旧保守的range boundのbit32も維持 | 旧oracle/adversarial fixture、旧拒否再現に明示指定する |
+| diagnostic | hard failureはadmission、旧品質条件は別のdevice `warnings` へ返す。旧保守的range boundはwarning bit64 | warnings必須。warningだけで出力をpoisonせず、出力oracleと併記する |
+
+admissionと任意warningsは毎invocation・graph replayでresetする。warningsはadmission/出力/LSE/入力/scratchとaliasできない。fatalがある場合は引き続き全出力/LSEをNaNでpoisonし、合法なmask/padding/empty rowのoutput0・LSE−Infは保持する。半精度丸めの診断bitと実overflowのfatal bitは混同しない。
+
+移行時は旧呼出の試験目的に応じてstrictを指定し、通常呼出ではadmissionだけを成功判定に使う。policyとwarnings addressはplan/graph bindingの一部であり、変更時は再planする。normalではQ/K double2 errorとV-peak診断bufferを確保しないため、scratch問い合わせは選択policyの `Component.scratch_bytes()` を使う。外部固定revision、stream/lease、staged-Q再利用、FP32 output、QK scaleのsoftmax前復元と共通V scaleの最終output復元を保持する。実出力の既存FP64 row/head/near-zero/LSE oracleは緩和せず、全面nn/model接続はPhase2D以降に残す。
+
 ## Phase 2B改の容量検証と実activation
 
 `Request.reuse_staged_q`で両配置をplan時に選べる。既定trueではstaged FP32 Qがhalf Qとerror budget確定後にdeadとなるため、packed FP32 outputと同一arena領域へ再利用する。falseでは別outputを確保する。measure/executeは同じpolicyを使い、高負荷の最速候補はfalseを選ぶ。`4*batches*queries*heads*128` bytesを削減し、外部alias禁止、V head共通scale、既存admission/leaf/output丸めは維持する。TraceはCUDA event record flagsを明示でき、test-only graph snapshotで変換済みQの全channel FP64 oracleを保持する。通常traceのflags=0と実行経路は同じである。

@@ -154,3 +154,11 @@ LoRAは基準sceneに必要なため、Phase3の生成gate前に対応する。�
 調査文書はforkの `feature/volta-sm70` に保持する。将来はtoolchain/feature policy、GEMM、Attention、component integration、streaming、最適化の順に、各PR単独でbuild/test可能な単位へ分ける。中間段階はfoundation-onlyと明記し、CLI全体対応と称しない。
 
 upstreamへ持ち込む前に最新mainへrebase/差分を再調査し、現代GPUの数値・性能回帰、Windows、House audits、third-party notices、CLA条件を満たす。調査docsを全てcherry-pickしない。Issue/PR投稿、第三者への連絡、費用の発生する実機利用は今回の作業範囲外である。
+
+## Phase 2C.2 — 実Activationの数値受入れ
+
+[依頼書](phase-2c.2-task.md)の範囲で、immutable Component planにnormal/strict/diagnosticを追加する。旧quality bit16/64の拒否fixtureはstrictに保存、diagnosticは別device warningへ返し、normalは品質上界診断を省く。実overflow・非finite・metadata/shape/alias/capacityの失敗は維持する。新しいGEMM方式、nn/model全面接続、scheduler、Sparkは追加しない。
+
+公開Eros/ComfyUIの既存9captureをhash照合して再使用し、同じ公開toy-boat fixtureの専用processから全56head QKVと主要4投影の全K入力を追加採取する。実C++/CUDA APIの出力をraw/prepared独立FP64で分解し、旧strict拒否と通常出力誤差を別々に判定する。範囲・合否・残gateは[2C.2報告](phase-2c.2-report.md)、根拠は[数値契約](numeric-contract.md)を参照。
+
+Phase2D以降の全面統合は未着手・別承認。Component合格をtela全trajectoryや動画・音声生成品質の合格に置き換えない。

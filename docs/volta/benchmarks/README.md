@@ -395,3 +395,11 @@ python3 scripts/perf_lint.py --strict
 ```
 
 GPU比較は同一CUDA stream・dtype・M/N/K・chunk・sourceで、2 roundの順序を反転する。Attentionは`--same-build`で両buffer policyを同じbinaryから選ぶ。ASanにはrepo既存の`protect_shadow_gap=0`をprocess-local指定し、LSanを有効にする。FT SASSはHMMA512行、LDSM/LDGSTS0行を確認した。全測定source/binaryと失敗を含むraw logは[manifest](phase-2b-rework-manifest.json)のhashで識別する。生tensor・model・外部source・binaryは公開物へ含めない。
+
+## Phase 2C.2 — 数値policy・実Activation
+
+[報告](../phase-2c.2-report.md)、[数値契約](../numeric-contract.md)、[総合manifest](phase-2c.2-manifest.json)。beforeは旧strict0/9拒否を再現、attentionは最終native binaryの旧9件＋全56head9件、comparisonは測定前に式を固定したBF16-QKV比較と既存FP32 SDPAの限定評価である。**N3の後段3件不合格は保存し、admission0/finiteを精度合格へ読み替えない。**
+
+a16は実W8A16 72ケースとW16実固定重み/input proxy12ケースを区別する。gemm-performanceは既存と同じ入力RNGを再現した20形状×3policy、performanceは同じAttention合成値・全invocationを交互測定する。modelは新20点chunk4096の条件付き予算と、不合格も含む実semantic leafの費用のみの感度を分離する。旧4chunk測定・旧strict oracle・旧reportは改変しない。
+
+capture tensor、model、外部source/binary、巨大raw logは専用build領域だけに保持する。公開JSONは全headの誤差・worst rows/failing IDs・有限性・数値/性能/容量・hashのbounded evidence。再現commandと全残gateは報告を参照。

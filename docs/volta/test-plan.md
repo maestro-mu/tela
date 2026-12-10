@@ -203,3 +203,24 @@ sweetの初回CPU suiteは `regressions_v0518` のみ失敗した。既存ComfyU
 [Phase 2B報告](phase-2b-report.md)、[leaf manifest](benchmarks/phase-2b-leaf.json)、[数値契約](bf16-bridge.md)を追加した。sm70 foundationのCPU/GPU tests、V100全BF16 encodingの変換・identity、RNE境界、通常/広値域GEMM、INT8 K=1/127/1024/1025/6144/25600と主要production N/K・M30801/34457、tail、alias、短scratchを検証した。productionは全出力finite＋抽出3行×3列の全K oracleであり、全行列FP64 oracleではない。極端な相殺のabsolute差は報告に残す。
 
 memcheck/racecheck/synccheck、sm70/89/120 spill検査、2回のメモリprofile、展開/RNE/整数合算のmutation proofを実施。modern CPU suiteとsm86 CLIを再buildした。full model、CUDA Graph CFG1/2、sm86/89実機canonical品質/性能、Windowsは今回未実施。foundation成功でこれらの後続gateを免除しない。Phase 1/2Aの旧試験記録・未合格gateは以下に保持する。
+
+## Phase 2C.2 — policy分離と実native output
+
+旧32 semantic/raw FP64 oracle、12 prepared leaf oracle、6 cancellation-risk fixture、range/metadata/prefix/mask/empty/LSE、旧mutationは削除しない。strictを明示して旧期待を保存し、normal/diagnosticのraw/prepared・scaled/unscaled oracle、warning-only成功、warning＋fatal、graphの失敗→成功→失敗/reset、非finite half復元、正負logit overflow、BF16 output overflowを追加する。既定normalでwarning buffer省略も試験する。
+
+実Activationのbarは[数値契約](numeric-contract.md)に実測前に固定。旧9件の各status/poisonを厳密再現し、全56head・全長native finite scanとtext/audio/video・位置・wide range/outlier query×全keyのFP64参照を別coverageで記録する。prepared参照はnative scratchの実half/exponentをコピーする。原post Norm/RoPEへ再transformしない。
+
+再現コマンド（sweet、固定external rootsとCUDA12.9/GCC14、共有lockを使用）:
+
+```bash
+flock /tmp/tela-volta-phase2a.lock bash scripts/volta/benchmarks/capture_numeric.sh
+LD_PRELOAD=/usr/local/cuda/lib64/libcudart.so.12:/usr/local/cuda/lib64/libcublasLt.so.12 \
+  flock /tmp/tela-volta-phase2a.lock ~/venvs/comfy-v100/bin/python \
+  scripts/volta/benchmarks/numeric_attention.py --output build-volta-numeric/results/attention-real.json
+LD_PRELOAD=/usr/local/cuda/lib64/libcudart.so.12:/usr/local/cuda/lib64/libcublasLt.so.12 \
+  flock /tmp/tela-volta-phase2a.lock ~/venvs/comfy-v100/bin/python \
+  scripts/volta/benchmarks/numeric_performance.py --output build-volta-numeric/results/performance.json
+python3 scripts/volta/mutation_component.py --build build-volta-numeric --policies
+```
+
+A16の実全行入力・全出力scanと層別全K oracle、sanitizer/memory/spills/build/CPU/Pythonの結果・正確な実行commandは[2C.2報告](phase-2c.2-report.md)と比較manifestを参照。upstream full-model graph CFG1/2、modern dual-GPU canonical/Windowsの未実施gateをcomponent graphへ読み替えない。

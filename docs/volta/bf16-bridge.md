@@ -1,5 +1,9 @@
 # Phase 2B BF16 bridge の契約
 
+**Phase 2C.2追記:** [数値契約台帳](numeric-contract.md)で、upstreamのFP64/FP32 oracle・量子化floor・graph/生成品質gateと、このfork独自のruntime guardを区別した。Attentionの通常呼出は `NumericPolicy::normal`、旧拒否再現はstrict、quality warningと実出力の同時診断はdiagnosticを明示する。warningsはadmissionと別のdevice unsignedで毎回resetし、fatal admissionだけを通常推論の失敗判定にする。[Dense契約](dense-attention-interface.md)に移行方法を記載する。
+
+A16の `.001` 相対変換guardはupstream共通の公式閾値ではなく、Phase2B改で追加した独自range_loss2の一部である。実FP32/BF16 activation・実weightで通常丸めによる過剰拒否を確認したため、A16のPlanにもnormal/strict/diagnosticを追加した。quality bit2はstrictでstatus、diagnosticでwarnings、normalでは拒否せず、実pack/output非finiteはfatalとする。prepared weight lifetime・FP32直接output・scratch、pedantic FP32/BF16 referenceと整数厳密referenceは保持する。根拠と旧新結果は[Phase2C.2報告](phase-2c.2-report.md)を参照。以下のPhase2B/2B.5記述は各経路の歴史的契約であり、全生成品質合格を意味しない。
+
 **Phase 2B改追記:** [A16 production component](phase-2b-rework-report.md)を追加した。旧BF16→pedantic FP32→BF16と整数厳密referenceは保持する。FP32/BF16 input→row-scaled half TC→FP32 scale/bias/output、明示BF16丸めを区別し、negative exponentでtinyを扱う。全BF16値域の無条件保存は主張しない。nonfinite/range loss/invalid scale/overflowはstatus＋NaNで拒否する。全checkpointのFP32/FP16常駐化、暗黙fallback、全nn/model接続は行わない。snapshot/lifetimeと容量計上は[memory-performance.md](memory-performance.md)。
 
 **Phase 2B.5追記:** 以下は実装済みreferenceの現行契約。W8A16＋FP32 hidden/residual/norm/epilogueとguarded W16A16を[比較評価](phase-2b.5-report.md)したが、無条件の置換やruntime自動選択は追加していない。FP32/half bridgeの先行方式、subnormal・相殺の限界と採否は[台帳](prior-art.md)を参照。
@@ -49,3 +53,5 @@ leaf内のGPU allocation、host download、stream/device synchronizeは0。cuBLA
 K≤1024ごとのhalf入力/FP32部分積をINT64へ変換・合算し、最後に `float(sum) * x_scale * w_scale + BF16_bias` をFP32で評価してBF16 RNEへ丸める。積和・scale・biasの演算順を固定し、scale乗算とbias加算をFMAに融合しない。`-128`を含む1部分和の絶対値上限は2^24、全Kがint最大でもINT64に収まる。ただし上限だけではcuBLASの整数厳密性を証明できないため、実GPU oracleを必須とする。
 
 `int8_bytes` は `2NK + 2CK + 4CN + 8CN + 32MiB`（整列前）。INT64はchunk内だけ保持する。optional `dots` は検証時だけ全Mの整数結果を取得し、そのコピーは性能測定で無効にする。実際の整数合算・変換込み時間を性能モデルへ反映した。Kサイズ探索、独自融合、誤差許容による一括K採用、実モデル品質研究はbacklog。
+
+Phase2C.2のpolicy移行詳細は[数値契約](numeric-contract.md)を参照。旧guard・fixtureはstrictに保持し、warning scalarは毎invocation/graph replayでresetする。

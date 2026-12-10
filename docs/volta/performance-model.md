@@ -538,3 +538,18 @@ Attentionは新しい同L/H/dの全head実測だけを置換する。L31222/3487
 | high | 2804.769 / 2271.101 | 旧モデルを保持 | 31.857GiB / 37 |
 
 141の最適化仮説は500–600秒内、158は600秒まで11.561秒不足する。guarded W16＋V-only案では158最適化仮説593.099秒だが、W16比率/外挿とlifetimeの追加仮定を要する。品質未検証のためtela実測speedupは出さない。全3シナリオ・候補・stageと更新Spark感度は[報告](phase-2b.5-report.md)に示す。
+
+## Phase 2C.2 — policy別の実測overlay
+
+`scripts/volta/phase2c2_model.py` と[新input](../../scripts/volta/phase-2c.2-input.json)は、承認済みPhase2B改の容量solver・GEMM実測を再使用し、normal/strict/diagnosticのtransform、range/prepare、Attention、finish時間と実carve bytesを置き換える。旧input/resultは保持する。
+
+```bash
+python3 scripts/volta/phase2c2_model.py \
+  --input scripts/volta/phase-2c.2-input.json \
+  --output docs/volta/benchmarks/phase-2c.2-model.json
+python3 scripts/volta/test_phase2c2.py
+```
+
+同shape・同値を各policy/roundで再生成し交互順に測定する。実Activationのscaled semantic leafは、同Lの実測を用いた頻度0/10/50/100%の感度として独立表示し、異なるLへ無条件に倍率を外挿しない。full trajectoryにおけるscale/refusal/fallback頻度は未確定。既定予算はcomponent合格を条件とする推定であり、生成時間・品質の実証ではない。Comfy比較にはErosとRef2VA、量子化・schedule・checkpointの差を残す。Spark効果、未実装fallback成功、退役したGEMM1.2倍／Attention1.3倍は加算しない。最終数値は[2C.2報告](phase-2c.2-report.md)と[再計算結果](benchmarks/phase-2c.2-model.json)を参照。
+
+2C.2最終再計算は新GEMM20点×3policyとAttention全stageを使用する。標準margin1GiB normalはpractical141/158=511.890/600.993秒、daily141/158=572.876/663.617秒、high2164.644秒（すべて合成unscaled leaf条件）。実L30801 semantic100%感度はpractical141=1047.629秒、同Comfy費用比約1.50で500–600秒/2倍目標を満たさない。数値不合格3/9も費用のみの感度へ含め、qualificationを併記する。生成成功・native fallback・Sparkの効果を加算しない。N3未達のためPhase2D非推奨。highの旧2149.290秒はQ再利用なし、新planは再利用ありのため、純policy比較は旧同条件2154.771秒/30.695830GiB/16と区別する。

@@ -1,0 +1,2136 @@
+{
+  "implementation_commit": "330a03894e1d8678a5ddaed394dedcfeff26d6ab",
+  "phase2d_recommended": false,
+  "n3_status": "open: raw strict and comparison6/9; prepared output9/9, prepared LSE6/9",
+  "branch": "feature/volta-sm70",
+  "start_sha": "969f7201cd96ce9eb8f3763363c9bdb4cd5b5036",
+  "initial_local_sha": "cd63f9544ef191797d475d7917f9ac4e326210d8",
+  "upstream_main": "6e629214acb5a4af14f38e0318350225467aea68",
+  "collection_git_head": "330a03894e1d8678a5ddaed394dedcfeff26d6ab",
+  "status": "numerical failure preserved",
+  "source_sha256": {
+    "native/src/kernels/attn/compat/component.h": "9088bded55985f3afaa667d59a9f097fbcf9da9dd42286f2f520d8978e8e1a18",
+    "native/src/kernels/attn/compat/kernel.cuh": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+    "native/src/kernels/attn/compat/component.cpp": "9ae241de2d79f64a734c1fb19fdafeee67a1074689d2c659e3d4fe28bf1f28f5",
+    "native/src/kernels/attn/compat/layout.h": "373b1e6c244c57c847fc9c73ad07c851b0fdcdc6e2615065e6c9a2190e42e57a",
+    "native/src/kernels/attn/compat/numeric.cuh": "8427230ba53cb50c83504d702ad155c4d44a10e15c9349cbeb938a293b58e4e5",
+    "native/src/kernels/attn/compat/prepare.cu": "748eea491eeea6cd514ca60c739e7405281b9fa6b31adf968f01446b90e52aee",
+    "native/src/kernels/attn/compat/leaf.cu": "7f3a17f92e4b8e9d5648a14046dd4845144d70174a34a0ac56c7cbdccb3fd5c5",
+    "native/src/kernels/linear/compat/layout.h": "44acd670ee7867deaef554b541d9872c08f5327b612f1a72eb4da39f5564faaa",
+    "native/src/kernels/linear/compat/a16.cu": "bbb6bd73cb51705a965dd7ff60be71b1b256ed52c0cfe66785dd0ede19b31dd1",
+    "native/src/kernels/linear/compat/regions.h": "285664dd4aec926c15632a61d2be6e1141d7effe89ccae6ef63e0b33f28f891f",
+    "native/src/kernels/linear/compat/a16.h": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+    "native/tests/volta/component.cpp": "4d94e09df56b5e56d0332bbc776e242b87d2633fb7d5b14c99126cb951987938",
+    "native/tests/volta/leaf.cpp": "9c69a42e4b7f9572876ff34725ed1fe37d85076fe4279eed3018793a09d6f38e",
+    "native/tests/volta/component_oracle.h": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+    "native/tests/volta/a16.cpp": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+    "native/tests/volta/contract.cpp": "f37033462fc1a4030758c86d59347df602a53b2ab7f64e489319830a241b75a8",
+    "native/tests/volta/dense.cpp": "c7851e976024ee7a29fbf9c6916ae004382ff88950ac17690b25801a3b103f16",
+    "scripts/volta/phase-2c.1-input.json": "9ae6e53c395c9c02f3897bd51c5f820a187d0aeafb9093ff6918cb727c64ac48",
+    "scripts/volta/numeric_safety.py": "5b11d084c4d7edae52c04bd67f09f0e9801cf95bf228c940f5fbe0078817d176",
+    "scripts/volta/phase-2b.5-input.json": "10870fef4330d88c80f9d99c44ba1062c08006feee489b96c7edd82c9410d576",
+    "scripts/volta/phase2b_rework_model.py": "da27c850d256be780af9a23807ce1d4c71c1c0ad3863a56fe731fd5722724f44",
+    "scripts/volta/mutation_component.py": "9ecba2b243df0aa6c945113ea11705ef21869c343d9520d51ae28e654dcac465",
+    "scripts/volta/phase-2c.2-input.json": "df51ae63470f7b588e10c8ea66bc41211d1cd3bb37456d766ec241e5459e5f30",
+    "scripts/volta/mutation.py": "7bf47ac517d1332384dc2e81198a6388e2affdc04effb70870588be5e6fa87de",
+    "scripts/volta/phase-2b-rework-input.json": "9de13fcd9003bcbed4b0e53a6606ea2b535cec0ce60d19751423e4bc336b554d",
+    "scripts/volta/measure_inventory.py": "8d5cdee993751cefe1595d3ede24d6e7d76068a35fcd90cbafc7305d464e1213",
+    "scripts/volta/test_phase2b5.py": "77eb145cc63678d19ca8e293da7f791a45e3e5f2835ce65cb78f78d0b47dc539",
+    "scripts/volta/phase-2a-input.json": "4081255626a383d1b1648304f7dcd987e778cf56ba5b4c1bcf5a0c063d30f0dd",
+    "scripts/volta/example-input.json": "30d9fdd9a0243b1728c3e29715a7dabe354907d50aab92aaf388d689c7fcb498",
+    "scripts/volta/inventory_phase2c.py": "bed7e041cc46e3e5d4627b34dba4ab4aea55fc39d5213ad8c2d160f6a44f7efe",
+    "scripts/volta/test_phase2b.py": "d53acfea6661af652b206c9ab188d47815182855ea34b7f2ea33055b564c3419",
+    "scripts/volta/phase-2c-input.json": "a8c26b7604a37b6a70d9aaf205c1d9bf651f065ae44d6d78b2af71b18d607f75",
+    "scripts/volta/performance_model.py": "69c375d8869c76f00b27c81167f251e73e898b4747d55e2c165d0de84479fd24",
+    "scripts/volta/report_io.py": "3bd742fdfbbd3e2dfb57194403e7e555c89c96d4ee4f16b8516f5b6b709baa03",
+    "scripts/volta/phase2c_model.py": "0871ff29b7fdad7d69ac61895446ee60cd373424e3c4057fc85bba4118573651",
+    "scripts/volta/validate_candidates.py": "9b347a8134338a4d22fca71c19ba6ace4f477ae24e6f7dd3fdacdde54cb06c72",
+    "scripts/volta/collect_phase2c.py": "9cd10da9d235aa269b6c3c73a91beb4cee62805736d3b9eaa274399fa1c290c0",
+    "scripts/volta/collect_numeric_comparison.py": "be45e029a3c4ad6edac901dc700fcc24bcaf7dcc8ee3f83562a3e72e18a6fc55",
+    "scripts/volta/mutation_dense.py": "e73f4ce9742daba4d7031623ac1274e0bfee291fd2f7e4de639e59cd91391e17",
+    "scripts/volta/test_performance_model.py": "cc23c87e76897ea9d6dddd8a40e81a4a43dd94fecdb658aecb35522c33a8e91b",
+    "scripts/volta/test_phase2c.py": "9ca96dcfe0226ef91b2a86ba3ca5f6a4175c4d1d3a96b5be7ac6dca9cf48661b",
+    "scripts/volta/test_phase2b_rework.py": "05c6018d5dda862dae2a79b381e6e20c0ec79f22cc6aed43f7dc40b6065e30f6",
+    "scripts/volta/test_phase2c1.py": "26147b2128345e52ee9c9ea24ec02ef8bfa0bf86045a04178fb2c493c692f5c1",
+    "scripts/volta/collect_rework.py": "150a528b055bfb0430a9edb195b51fd5b629d427dbdb83903399801e0a277b26",
+    "scripts/volta/phase2b_model.py": "2e3021ee9ec3ec75a95f544981446566739e5de7618947ea3ed2a7f5ed93d60c",
+    "scripts/volta/measure_output_conversion.py": "fe988b882fbd7a719568dc970d1646b81d1b6c38b045717b89789b05cf065fc0",
+    "scripts/volta/inventory_phase2c1.py": "e466433626db7bef24945a9c2db7df02a36f530cf595630d216832a048af7211",
+    "scripts/volta/collect_phase2b.py": "6529a7f7edac1437bc1a225f23c572c7e68df90540f03ce959e1c0d70c62096e",
+    "scripts/volta/phase-2b-input.json": "fec26e8c1b4c247d1b62a01eee50035f1f1647d4ec9e427e9a95cd0cbf73c61b",
+    "scripts/volta/collect_numeric.py": "b02e501fcc52e50c2b2669893fa3ddc3b6ca44fd32c573d8fbbf0ef1fa3dd479",
+    "scripts/volta/phase2c1_model.py": "09eb21f557dcb1be13cb09f4dafb444fe636ecd723d9488044950d0280c5d93d",
+    "scripts/volta/mutation_a16.py": "0627ce8c4d25d147e898d6189ed3935cc7557916462436874531b88f04a5001d",
+    "scripts/volta/phase-2a-input-raw.json": "36a48e6457370628fdb84b4242388f4da3e4f1548ea0ab5c26ffc58f82c3c20f",
+    "scripts/volta/phase2b5_model.py": "bf9933cbedd01819c556b0c46d5c29454b14c056af45eaa14c448789fcac9af3",
+    "scripts/volta/test_phase2c2.py": "0dc444ad4eda7a4ff333115c71bc828eeb682a033c645a1c44f881b8fad3251d",
+    "scripts/volta/test_numeric_safety.py": "a01d2c705915476bf6f32b970d7e1d018580cc423eaf953cd811f54ab8dcf131",
+    "scripts/volta/bridge_analysis.py": "42756037dad7a66defe1e511b2a1e23ad68de808c3389f6c5865da9b3a3096d7",
+    "scripts/volta/phase2c2_model.py": "64bb7b62bf422d16e87505e57ebeceb6bd7cce08d12da9b3bae902ea8bbf04a4",
+    "scripts/volta/collect_phase2c1.py": "e77e8d0a00a116cdc47fb4be91dbe5b20865b0230aa3dc12819e716e3c920d04",
+    "scripts/volta/collect_phase2b5.py": "601613fb4516b3175943fc7d7f4e6d86b3aa22ebe5f0e2a6b44adf93d27ea3ec",
+    "scripts/volta/benchmarks/a16_rejection.py": "d98ca2e0b8560b37f3c06db7d12b4378723c4eb23368f34c93bc4cf17cbd9ed1",
+    "scripts/volta/benchmarks/probe.cu": "21bc69e890ee00056fbaa6d87976da484d89051b2bfeef4e92eb39927b746df6",
+    "scripts/volta/benchmarks/gemm.py": "93d5ab3acec559d628343ea0f4da09621d3a695c4c5e3ed7a9074f9142e086e2",
+    "scripts/volta/benchmarks/capture_activation.py": "c6e1a1e09998f91b9b597ecb65d25d9dee571ac522a3b176c84c0114dafd3613",
+    "scripts/volta/benchmarks/build_rework.sh": "3121d84b9354161d6d6409082d75bf90dc95e0a1a80c286fadbb33ac589465db",
+    "scripts/volta/benchmarks/rework_transfer.py": "0f8e60e72fb19f5b19932d7511b61a9a476bcde28b8d9129ce3e73676a4b9fa7",
+    "scripts/volta/benchmarks/numeric_gemm_performance.py": "068844328a52438b771df4922d11e8e28b19b0f5aec6e4c3424b2156b3b93d7a",
+    "scripts/volta/benchmarks/memory.py": "3ed3ca0cf0d93d474c7357529d29c898939132642c2eb585b4a46ff06a99ecd5",
+    "scripts/volta/benchmarks/build.sh": "80c7ac0b16e82ef0e2a0e28fbfe21ab221aa00d0fe4bede21456a022be8e33e4",
+    "scripts/volta/benchmarks/update_model.py": "fac4e81874b9c8bca798d1a2f8153212418725b3bf3cc409999c25c8f9d4e1b1",
+    "scripts/volta/benchmarks/phase2c_roofline.py": "5bf99dbe72635e0c354917c834bcd997ddb379548e49bf74e56f060c54ab7b41",
+    "scripts/volta/benchmarks/capture_numeric.py": "1c9acb6b6632f4fc0e6c85a4d08095193d09977320aab7ce22b48b9d9cdb52ba",
+    "scripts/volta/benchmarks/numeric_performance.py": "a3b125cdc38774f9e655bb1c49a75f473de8a1e1fd756f8e4988c9a00d08e22f",
+    "scripts/volta/benchmarks/rework_gemm.py": "7e0cb38824ff640d22b7c4a9c5678b68eed0d054f113295f7763ec2a76ee9353",
+    "scripts/volta/benchmarks/paired_leaf.py": "9e41660c967ce24d7c3cdfe604d8b77b9c66d0400d32030cab406412306522f7",
+    "scripts/volta/benchmarks/spark_model.py": "6e156f7c63a555914282350a9ac9f53f1f9fd56dd792206b0de6e44cdbd6e19e",
+    "scripts/volta/benchmarks/start_comfy.sh": "652c9da6af05c2d2760281ef2a0091b64ef89eb57ba30577c910ee2bfe2233e6",
+    "scripts/volta/benchmarks/compare_phase2c.py": "b787eed5915c01b02838d16187a1e9b332d93c24648ab37296aa6b2771e2e658",
+    "scripts/volta/benchmarks/dense_adapter.cpp": "d6be82b75d945bc88a31eb363fd911322f4854f04c69f194792b388d1e07ec49",
+    "scripts/volta/benchmarks/build_numeric.sh": "4c680159acf1ad4b383026883822ed1c8b9bbb76291f5bba466a2a65f092cd5e",
+    "scripts/volta/benchmarks/rework_scaling.py": "7706147829ef91489ddef6aab635c0d5cb0ce729fbe082d8274252db27d86987",
+    "scripts/volta/benchmarks/summarize.py": "c3b05c8dfe9ac2455f2615773f01b0185d9b804c195e9c85441fd7cbe1298c9a",
+    "scripts/volta/benchmarks/component_adapter.cpp": "24997d52ee00c2e009e8c3ce7446b624c201a53dfcbf99620dea92b5dc56d9a2",
+    "scripts/volta/benchmarks/build_candidates.sh": "c6eaaaf7b11b6b57d8d742d59b7d79c00e5b910c690f4c6a8b2b9a08b6378854",
+    "scripts/volta/benchmarks/attention.py": "6a0ee8b79f65b72e567f22a112b15dc52977ed691d4dd13ba7cd182a88abd78e",
+    "scripts/volta/benchmarks/component_attention.py": "4bb363705f0e3d47ef49d53847b248303f9f04eb7b27c44d52d1142cd3a88b08",
+    "scripts/volta/benchmarks/sanitize.sh": "1ea3ba16f98285e9d17bce59d245e4da753370895e3ac56efb763306d98b0032",
+    "scripts/volta/benchmarks/candidates.py": "57ed3d20df3755dd1c97da649f0ccb3040ac9a838ed889b9a45f85f78b05bb1b",
+    "scripts/volta/benchmarks/test_numeric_attention.py": "67d4222d2ce6a67ee0d6142e3e116b6e391ff6fb41e75a45fe647913bfae32d4",
+    "scripts/volta/benchmarks/numeric_attention.py": "e0f51d7677ed03bb828ae1addc7c7c67530c3cc17aeb47a84bdcace5bb668f36",
+    "scripts/volta/benchmarks/comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+    "scripts/volta/benchmarks/capture_numeric.sh": "3f04139d3267f72dadd980f0781221b1a075c939f115be6d7f5dc8d766b5180b",
+    "scripts/volta/benchmarks/decision.py": "a2f63cd94f1a1142b5d58214a2190a0cdde41c93356ca03f224a0c43b2632935",
+    "scripts/volta/benchmarks/rework_attention.py": "18400a7dc6239009fc939f64c4b3557859ecad5542c32f32cb729ed92e030af1",
+    "scripts/volta/benchmarks/prior_adapter.cpp": "fde191baacba3bf00aa61674c92a239e257af6871035234814ee2743b643d625",
+    "scripts/volta/benchmarks/candidate.cu": "200feba310cd65a68fba850d0d1db7afa5347f829a6564dcb172d4d13e59041e",
+    "scripts/volta/benchmarks/build_cat.sh": "264d112443a0add5146beebdc95cf494faae4549881ef1be91b0dce9fd19e7ee",
+    "scripts/volta/benchmarks/common.py": "038ebcde31db389ee05c5dbfa0913fa92293158f18e3f5b6f593a4f8eb567a38",
+    "scripts/volta/benchmarks/cat_adapter.cu": "9197100d0374695dbc9a100d3ea32a6c0f8e2ce7240194f5bdfc88cdbbb877b4",
+    "scripts/volta/benchmarks/rework_startup.py": "b8a72da9d87ce45acecfaaf75dc9d174fe4f04ae07cd737eab110479a91b1edc",
+    "scripts/volta/benchmarks/compare_storage.py": "47e7f86be10b1a444cf3323645e56970977d24a099c0c4cefd37673dec282fb9",
+    "scripts/volta/benchmarks/collect_phase2c2_a16.py": "c752fa27396d5ed557291d229989236501e01a1cf116d3137f69e279d2c7e33b",
+    "scripts/volta/benchmarks/phase2c1.py": "6b39532dee39b26dd255520c59371496f2b34ea114a05dd856a8508a5f42202d",
+    "scripts/volta/benchmarks/baseline_adapter.cpp": "5b2f5ed6246b2f3ad5db24e5a8e3ee2bda1e1b8b30deb390178117f19765523a",
+    "scripts/volta/benchmarks/test_numeric_comparison.py": "d5b03f01e66197d58893c60c9cb03857dae22078798544414447c151ff7f596b",
+    "scripts/volta/benchmarks/collect_comfy.py": "464dd4da5dd7ac82b6919058ec5561bc4cf394a585c7ca64325cb8a717b555e3",
+    "scripts/volta/benchmarks/rework_activation.py": "1e6194e5af14c51e454dd68903262c7b4347b391c2e57f7d14dcdb543f2e0707",
+    "scripts/volta/benchmarks/run_native.sh": "d7ffffe70e93be84b5f5f069012db19b64c88b52d320efd771b6523e8e4e7b3b",
+    "scripts/volta/benchmarks/run_rework.sh": "207da9ae67549b25edbe72cae8f2f26fe09c198ceb1d22393bcefa346e4608cc",
+    "scripts/volta/benchmarks/build_roofline.py": "147e2abc75f075535dd51e8153890c89aed6c3def33b2bd5dbe8f0f753957ebb",
+    "scripts/volta/benchmarks/fa2_adapter.cu": "ab72e07fdcbedc5fdbfa7024f4a8f9903b7e44189f76867004acb3f30a1b9727",
+    "scripts/volta/benchmarks/test_capture_numeric.py": "d1980e4961203bb44be7d4f65f52ae61b320d2051c5942608874bca3696e64f0",
+    "scripts/volta/benchmarks/test_candidates.py": "642741593ae3a44db3c3fe8ca3cd2e3ac0d734671673f1674d7bbd1b06552bb7",
+    "scripts/volta/benchmarks/test_phase2c_scan.py": "e348c63bdbdf363548a66e491766f9b74a1300cbc930ccd8fa57e1d1cd3237ed",
+    "scripts/volta/benchmarks/build_fa2.sh": "fff95fec84734a9f6d04e2d29dd4ac2424b52fcfc5db927616adad216bf2068d",
+    "scripts/volta/benchmarks/rework_oracles.py": "31ada015fb9b78c6b38d5ca206a3672b3269348d7bbdc2f4dcb394c3e8081e68",
+    "scripts/volta/benchmarks/build_component.sh": "761dabf51ef80d032a767ff2f4ed2ce7df40ea719ab6e1136ab13abde10778a6",
+    "scripts/volta/benchmarks/rework_bitexact.py": "88e1dcdc8e417887a6b2d2ed45bc97242a895654d57430ce43a3c2cd271dd046",
+    "scripts/volta/benchmarks/compare_attention.py": "29bbbcceb0044113d8c5a49890b31d67bb1dc2d6b693590c31036670bb07007d",
+    "scripts/volta/benchmarks/run_comparison.sh": "d01b431a00e837151d9c35f6957bed7d3c2a1a679607d47be1c4d526b4016837",
+    "scripts/volta/benchmarks/compare_norm.py": "d9936bf4b40fe7df33f4a8e44d8b021d04cac6d1085f978d7b3e77d9fea47d67",
+    "scripts/volta/benchmarks/phase2c2_a16.py": "4e3fcfecd21b981707441d7bf6f9c508ceb52f7021c03934254057f1776a471a",
+    "scripts/volta/benchmarks/numeric_comparison.py": "761ad69090cf0700c1e7b67385b126840b00d0a7257a1d41b80e02985e1f1b86",
+    "scripts/volta/benchmarks/native.py": "2e11388a635e80afd91faf2040625eaf03859be0f72ac4a6d8a06e965c4bd771",
+    "scripts/volta/benchmarks/run_phase2c_native.sh": "6683f04102e189ea9699b2ba0e4cf7dee27a670d8ee96bd55b34461bb15a23c5",
+    "scripts/volta/benchmarks/a16_adapter.cpp": "55aaeaeba389cff4748ed39d69fca59ad940a9f9ed0d274a39f6844765eef824",
+    "scripts/volta/benchmarks/ft_adapter.cu": "ac7f109ad403b13925c2e20008db61523bbf38b0cba0ebaa601c029073a11e24",
+    "scripts/volta/benchmarks/compare_gemm.py": "87af7391c00a0978b0893be21e97ca5eedf4bd59e07f417062b04539f3458f3f",
+    "scripts/volta/benchmarks/comfy_metrics/__init__.py": "2070165320231bf25084b4e0460e2ed100ba3bee749ffac50c1783a4a7070c5d",
+    "native/src/kernels/attn/compat.h": "133bc4f74df36564b91ec27f42bf43661de6514bea1c6e410a6ce031ddcbf7e1",
+    "native/src/kernels/common/numeric.h": "3fbdcad0c591fc2e77cd45fa88f0c6880eb989d5d02c647db56f6d5cb47ecc79",
+    "native/CMakeLists.txt": "a7172ab1bf68cf3a4ceefe6f35b042b6c69af3f4496def636d87c351206cf9cd",
+    "native/cmake/VoltaDense.cmake": "6d29e4ae2253559c2450d1bdec4776bc2efb395b4f76b5780707c1160cfae536"
+  },
+  "published_sha256": {
+    "docs/volta/benchmarks/phase-2c.2-before.json": "d22dd29dd3889d475637813410d90fbb1eb21ea8316b069d856395a48363ba15",
+    "docs/volta/benchmarks/phase-2c.2-attention.json": "80f3e04922a012b94e8a6228170a13a59542782f93797b57777f594c8cb7e6de",
+    "docs/volta/benchmarks/phase-2c.2-performance.json": "2c907f930a813d6209254fc41a0942cbf4f1b3e8f2061ad05d8f5e508af6affe",
+    "docs/volta/benchmarks/phase-2c.2-safety.json": "164ea2ddb28e45c2e8c6614fb5b8a28eda30c91b70f6bd8e0bcfece3ad3c4ddd",
+    "docs/volta/benchmarks/phase-2c.2-a16.json": "84f877807a525d38fb50f44c122b1944ee95b24097478b9bf5413da184e02884",
+    "docs/volta/benchmarks/phase-2c.2-gemm-performance.json": "66d3f23a798843b073246b39249efd5212b896401514b9064215570fcf6a7a38",
+    "docs/volta/benchmarks/phase-2c.2-comparison.json": "44603e01965ccaf38e63bdf9000114c2eacddc7642b45c3005eb8f832de6b547",
+    "docs/volta/benchmarks/phase-2c.2-model.json": "ae61b9051214b1afa6ee978a3e5d3f5a2c8940062fd14c531043d1bddb90be6a",
+    "docs/volta/benchmarks/phase-2c.2-modern-spills.json": "de51fd96a7df2ceb04c46c08f76d9c158d4c47e1a4d2853cbf0a5f2d64175790"
+  },
+  "raw_sha256": {
+    "build-volta-numeric/results/a16-real.json": {
+      "bytes": 4212241,
+      "sha256": "a9ea309d81c6e2252db5a9cefef449500a572e9d719d4855c2ed872ffa1e9fa5"
+    },
+    "build-volta-numeric/results/attention-real-final.log": {
+      "bytes": 1930,
+      "sha256": "f358e194ae2057980d8174a451c461bfc0bd90119583fdd394c2cf9675b68595"
+    },
+    "build-volta-numeric/results/ctest-preflight.log": {
+      "bytes": 735,
+      "sha256": "e6a67079186a1e5c24a7198b70349f0c81c92dfb4f4078105be0aae13b8b428f"
+    },
+    "build-volta-numeric/results/adapters.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-volta-numeric/results/python-benchmark-tests.log": {
+      "bytes": 113,
+      "sha256": "c46d0b4828ed0a4991dcc028edaa3f90892fa4f6e4000662a7f0d6ca37c2a200"
+    },
+    "build-volta-numeric/results/attention-comparison.log": {
+      "bytes": 138,
+      "sha256": "d5c21e5be09b1a59d62625228c4c576f3dade00d90f403eb1657bc8d3fd1c239"
+    },
+    "build-volta-numeric/results/comfy-capture.json": {
+      "bytes": 9338,
+      "sha256": "a2f5d25ddb84d0e1407c39de76213a0e99a2e95109cada6eb1ee8c38da1bc251"
+    },
+    "build-volta-numeric/results/final-policy-component-adapters.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-volta-numeric/results/a16-real-normal.log": {
+      "bytes": 2172,
+      "sha256": "1175adec387cb46f5b575a7309184b3ab1a7bcd22eece91216296f6951f5eff8"
+    },
+    "build-volta-numeric/results/final-build.log": {
+      "bytes": 687,
+      "sha256": "fcd19c1162295f838ab827f1f41e17d072a6cc99851d13b7358b5f0688820569"
+    },
+    "build-volta-numeric/results/configure.log": {
+      "bytes": 1040,
+      "sha256": "91cb493f18b4955dce080a326460bfcf3adb7880703fa312212910499e229b2b"
+    },
+    "build-volta-numeric/results/capture-tests.log": {
+      "bytes": 102,
+      "sha256": "08cfe753dea342833ec59beb905243853f9c393973961852ed25ee316be39537"
+    },
+    "build-volta-numeric/results/attention-real.json": {
+      "bytes": 8305690,
+      "sha256": "5d59f7814342273b0ffd5c0e5bd268e801e663ce83d1d6bb74fe089464096640"
+    },
+    "build-volta-numeric/results/numeric-memory-a16.json": {
+      "bytes": 2540,
+      "sha256": "2c7a1bd4e8e716acef1bec891ab03ecce345d16fa83cc05375b336f408d48fa4"
+    },
+    "build-volta-numeric/results/inventory.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-volta-numeric/results/a16-real.baseline-partial.json": {
+      "bytes": 4134868,
+      "sha256": "c756ec20fdfcf689481bb87c93d6c0d54406bb5e7188a4d00b3649b9781811fb"
+    },
+    "build-volta-numeric/results/numeric-mutation-a16.log": {
+      "bytes": 1678,
+      "sha256": "8e0c435f5b8da85b78a4a65aaf5d6250f94e1fd180c75a0292deba4915426408"
+    },
+    "build-volta-numeric/results/comfy-server.log": {
+      "bytes": 10753,
+      "sha256": "31f5ca65d5a34bd4580327736467edeb2063782ebc58783d85bb09e4b5d90f42"
+    },
+    "build-volta-numeric/results/mutation-compile-final.log": {
+      "bytes": 616,
+      "sha256": "d469ac9f5afde92b1063f03b43c9b2ccfefd9d9dc58427f577c698037b000664"
+    },
+    "build-volta-numeric/results/before.json": {
+      "bytes": 31137,
+      "sha256": "bebc938e06f7bd2718f0d7b86cbab25075e4373608364b78ecb2b06b03baaa04"
+    },
+    "build-volta-numeric/results/attention-real-final.json": {
+      "bytes": 8305646,
+      "sha256": "3b250feddf07013f3c1e5f506e4dd0e02d97cd245dcbdcd6728505ead50f9731"
+    },
+    "build-volta-numeric/results/performance.json": {
+      "bytes": 318148,
+      "sha256": "29e715298aeb7cb422d1520a52d5157bc23d2ffe6863e0d296e7ec5817e73611"
+    },
+    "build-volta-numeric/results/numeric-memory-a16.log": {
+      "bytes": 8342,
+      "sha256": "fa78227a3e5cd5760c1e543f1d8c3ca1ce779ab152841e569f0c5572b261dc0b"
+    },
+    "build-volta-numeric/results/inventory.json": {
+      "bytes": 58291,
+      "sha256": "47f21b416d6e9b2d2219e537d1c852ea760e89363f0880685f9515b9291180aa"
+    },
+    "build-volta-numeric/results/capture.log": {
+      "bytes": 429,
+      "sha256": "3a26282643e55cecbe0c5f354894d5714c74852c7140daa09f6bf6251c249365"
+    },
+    "build-volta-numeric/results/oracle-tests.log": {
+      "bytes": 102,
+      "sha256": "80144f3bf12d071a1497821467ab02765712cb11da3f547a5e2b5cf79f938e9a"
+    },
+    "build-volta-numeric/results/numeric-memcheck-a16.log": {
+      "bytes": 3396,
+      "sha256": "2f788edf647b5d5a2bf0d7d05be90d5239e60215429ec911af847705397c82d4"
+    },
+    "build-volta-numeric/results/numeric-memory.log": {
+      "bytes": 193110,
+      "sha256": "a44c21c2120ef4a4e50f0b1b6647f6260aaf25d6dbecaa6ff2885d260912ce46"
+    },
+    "build-volta-numeric/results/attention-real.log": {
+      "bytes": 1930,
+      "sha256": "f358e194ae2057980d8174a451c461bfc0bd90119583fdd394c2cf9675b68595"
+    },
+    "build-volta-numeric/results/build.log": {
+      "bytes": 2757,
+      "sha256": "63a51f1466ec345f54d17a0fafcc2f61ce775c0a41577fd35245c1b895b00785"
+    },
+    "build-volta-numeric/results/a16-real.log": {
+      "bytes": 2504,
+      "sha256": "5b501695018baafeaa64b4c88b8dee54068b28ad9febebadc21f7d85d6fc3d1f"
+    },
+    "build-volta-numeric/results/numeric-racecheck.log": {
+      "bytes": 768,
+      "sha256": "fe892ff161939abbb98e645eea37256fa617451290f0ba2c439cd00c46d0c999"
+    },
+    "build-volta-numeric/results/numeric-spills.log": {
+      "bytes": 259,
+      "sha256": "ee677ab047975acd11f062bcdaa41dc90a8753cd7adc16e67f1217c2819e1c09"
+    },
+    "build-volta-numeric/results/attention-comparison.contract.json": {
+      "bytes": 1687,
+      "sha256": "785abb0e5f8ae2b0d62fa3e17152ebb06e0d4e396a82351bbfbdaa16fe52b21f"
+    },
+    "build-volta-numeric/results/safety.json": {
+      "bytes": 27813,
+      "sha256": "71930e465bb5dd471569a02e71b17ec2946ebbbac358e20a06bf0204950d2168"
+    },
+    "build-volta-numeric/results/python-all-benchmark-tests.log": {
+      "bytes": 117,
+      "sha256": "7c556eb6397782ace4120008c45e307cf7a5cdf9a3b312aeddc7dc5badd1e735"
+    },
+    "build-volta-numeric/results/a16-policy-adapter.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-volta-numeric/results/performance.log": {
+      "bytes": 8233,
+      "sha256": "70a63506c7e9383b0c22e4f48dfbc1036784eaa55d351b3472258071ed0f5063"
+    },
+    "build-volta-numeric/results/rebuild.log": {
+      "bytes": 411,
+      "sha256": "b70cea512709708bf5ff90c943001dbf388c976d9d43a0f4c09f3cf02ea1f2ef"
+    },
+    "build-volta-numeric/results/numeric-memory.json": {
+      "bytes": 2548,
+      "sha256": "3a7ab6e678e27ec519989deb544759ae1befff1420c667d5e8849df29ad4e96f"
+    },
+    "build-volta-numeric/results/numeric-mutation.log": {
+      "bytes": 2494,
+      "sha256": "efe7e50f5dc52cd080e81fbaa700c8765ea1180af3a813445c86462da8a1037a"
+    },
+    "build-volta-numeric/results/numeric-ctest.log": {
+      "bytes": 735,
+      "sha256": "47353a025c067695393410411d1d70f026afa4824a90bdf0f859f671c6a8b925"
+    },
+    "build-volta-numeric/results/a16-policy-build.log": {
+      "bytes": 556,
+      "sha256": "c770d124079a92f1917849b4fda331795986103b498cdc6fb8b9ed233a129281"
+    },
+    "build-volta-numeric/results/before.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-volta-numeric/results/gemm-performance.json": {
+      "bytes": 247494,
+      "sha256": "66d3f23a798843b073246b39249efd5212b896401514b9064215570fcf6a7a38"
+    },
+    "build-volta-numeric/results/a16-cpu-fc2-diagnostic.json": {
+      "bytes": 2056,
+      "sha256": "59320c6af89ed33e36f9f6e59c8461b7b7404f7fcf021f910fec5dab9ea8d483"
+    },
+    "build-volta-numeric/results/numeric-spills.json": {
+      "bytes": 153,
+      "sha256": "5a6da7b45ef9e59100b9a525f070435e1a333228b651c61058c61836a3458fa1"
+    },
+    "build-volta-numeric/results/numeric-sass.log": {
+      "bytes": 11869965,
+      "sha256": "b7f2203bb2ed38d356e1798b6c0829d4228bdec98f01e3c459a6f4be3dff1720"
+    },
+    "build-volta-numeric/results/gemm-performance-initial.log": {
+      "bytes": 606,
+      "sha256": "236d40d4ffe0211c472a975bb5fb583f187c796da747176f810cdb03df0ad365"
+    },
+    "build-volta-numeric/results/final-adapters.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-volta-numeric/results/gemm-performance.log": {
+      "bytes": 664,
+      "sha256": "c4d12aca0e2653b838189856df4b71acbb97dab5b3e679eee14b5512d2ffe920"
+    },
+    "build-volta-numeric/results/mutation-a16-compile-final.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-volta-numeric/results/attention-comparison.json": {
+      "bytes": 16226907,
+      "sha256": "aca39343ecceb66100174a95465fb8cb17c79740fab8cfa83407d71f684e2c3f"
+    },
+    "build-volta-numeric/results/safety-run.log": {
+      "bytes": 205,
+      "sha256": "c67bbd5a373b3f244e0d10e6995793c233c24cdd8ce01dd35e95c86f9371a8ce"
+    },
+    "build-volta-numeric/results/numeric-memcheck.log": {
+      "bytes": 95777,
+      "sha256": "a1769dfc3cb3a9a36fea4f59f84dda7c5c1d049f45a4f269a9b498fc26cd8270"
+    },
+    "build-volta-numeric/results/numeric-asan.log": {
+      "bytes": 740,
+      "sha256": "3fdcc6c898b0ad9a2530f48875e441eb3b0a47dcd686a0afe235dda19f3c09c7"
+    },
+    "build-volta-numeric/results/safety-build-final.log": {
+      "bytes": 646,
+      "sha256": "35534248a39b19b27f9401783c9ba2e4a106d4e77847514f83a5057ae4ce827c"
+    }
+  },
+  "modern_cpu": {
+    "passed": 54,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "c9734f082e04b0e3c326885d176233863d2f229b626e3bc80168eac3409f950d"
+  },
+  "modern_build_log_sha256": "bd8a4ba139c6f9ec04f39cb83d6d65ce9a76999eda091a9e6d58726f4cf94939",
+  "runtime_scope": "dirty execution tree pinned by source/binary hashes; no full model integration or canonical-quality claim",
+  "privacy": "only dedicated public fixture captures; no tensors/models/external sources/binaries/raw logs published",
+  "commands": [
+    {
+      "command": "flock /tmp/tela-volta-phase2a.lock bash scripts/volta/benchmarks/capture_numeric.sh",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/volta/benchmarks/rework_activation.py --samples build-volta-rework/activation --output build-volta-numeric/results/before.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/volta/benchmarks/numeric_attention.py --output build-volta-numeric/results/attention-real-final.json",
+      "exit_code": 1,
+      "reason": "preserved late-block numerical failures"
+    },
+    {
+      "command": "python scripts/volta/benchmarks/numeric_comparison.py --output build-volta-numeric/results/attention-comparison.json",
+      "exit_code": 1,
+      "reason": "preserved BF16 comparison/prepared LSE failures"
+    },
+    {
+      "command": "python scripts/volta/benchmarks/phase2c2_a16.py --samples build-volta-numeric/activation --model $EROS_MODEL --output build-volta-numeric/results/a16-real.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/volta/benchmarks/numeric_gemm_performance.py --model $REF2VA_MODEL --output build-volta-numeric/results/gemm-performance.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/volta/benchmarks/numeric_performance.py --output build-volta-numeric/results/performance.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 scripts/volta/numeric_safety.py --output build-volta-numeric/results/safety.json",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake --build build -j4 && COMFYUI_MODELS=off ctest --test-dir build --output-on-failure -L cpu",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 scripts/check_spills.py build --strict-hot",
+      "exit_code": 1,
+      "reason": "four unchanged sm86 hot spills; new compat spills0"
+    },
+    {
+      "command": "python3 scripts/volta/phase2c2_model.py",
+      "exit_code": 0
+    }
+  ],
+  "execution_environment": {
+    "gpu_lock": "/tmp/tela-volta-phase2a.lock",
+    "python": "/home/mune/venvs/comfy-v100/bin/python",
+    "LD_PRELOAD": "/usr/local/cuda/lib64/libcudart.so.12:/usr/local/cuda/lib64/libcublasLt.so.12",
+    "EROS_MODEL": "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+    "REF2VA_MODEL": "/home/mune/ComfyUI/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+  },
+  "doc_sha256": {
+    "docs/volta/phase-2c.1-report.md": "af199729dc457c06f54e7ac2daa0abcc2ee3b6f1c6e6e0ed305fc1647f2076c4",
+    "docs/volta/phase-2c.2-task.md": "d5641d205fcfa744fc97ba4d4ed30936140e2366c1a8a241f80022311aaf8e60",
+    "docs/volta/performance-model.md": "769e3fa7c5e0d368691efdce501ee2704f706716380c76e71e1d703941088ff5",
+    "docs/volta/implementation-plan.md": "e6f06c16c989fdd72e80981cb56afe271e8ada0c3bbb9ee495fc6de7a5321ad7",
+    "docs/volta/README.md": "41c963c0172abdddd3f9e33b3abdc728440d0ef4da32bb8209038d80d5dd2304",
+    "docs/volta/numeric-contract.md": "a03938c6c5c252529216d76b6fc5093af9663330ee55102f6810952b23cf2ce9",
+    "docs/volta/test-plan.md": "6d39feb80753450f69836e67851c40828b93648e640d10ecda080d3bfe629747",
+    "docs/volta/phase-2c.2-report.md": "8717bc4712e5847d8747dedabfa38aa6b04a6c205347bc0a135fa4b99f014ea4",
+    "docs/volta/phase-2b-task.md": "e02b16ef36acaf70b5ac4c49ed1ec15d028927513708efe7568253f3a18c3dda",
+    "docs/volta/phase-2b-rework-report.md": "b4163f73ab2ef440f848a154401e09f92bb7c3c2b335ee80dd7bda080a08348d",
+    "docs/volta/phase-2c.1-task.md": "4c72cbacca52b94bb0ac9bc5429b00881ffe3242e118aa7931cc2de20706c35e",
+    "docs/volta/phase-2c-task.md": "a150189d48d38a669433868372b835340d981a833cc89ba6a1d7622251f46407",
+    "docs/volta/phase-2a-report.md": "a501253932efd615787b64f3bcb2c9eaebb673ec4739e959363b88bfd3e560b8",
+    "docs/volta/code-reading-guide.md": "26d82b000bd82cbbcf89ffd18db7fcb3e52ba8fbf1e1ccd7ccfcb5e4eb519136",
+    "docs/volta/bf16-bridge.md": "f5a808c276bb787fc10a0b4250b88eb75c2f30f2940cd2b37ddfe2b3cb7a6e86",
+    "docs/volta/sm70-compatibility.md": "8addb199300520b79b241bdd1b870bc1810a57d6069a28b54d6c44da7e366d21",
+    "docs/volta/phase-2b-rework-task.md": "94d75091195d535ffc8614ce16988993394fd980e85eed8c6fd080d2c6983139",
+    "docs/volta/phase-2b.5-report.md": "aa496c97d42cb0e25d62622fd444408ce22c33b1828e6374dc418c176703d253",
+    "docs/volta/dense-attention-interface.md": "4237ea1bee007fd244ca48b9a2306aec903fc2c948baa694d1500d335702eee3",
+    "docs/volta/quantization-and-gemm.md": "c96c62e26eff3856b8723f9adae790a1c56c5980afb21c76425d6e15e40743c4",
+    "docs/volta/spark-feasibility.md": "bbe7d2e4fb95e01c97dbf7d92c89f4251707ee13300e65076ce4ac8d60727804",
+    "docs/volta/architecture.md": "bae010d498807cd10a7334b9a7ab485f5d43ad544a292f479b803651c85bbf7f",
+    "docs/volta/phase-2b.5-task.md": "9b04b31c63a6be742648033fba534e3bd27e087454fcc736c1c202f3813fe1f8",
+    "docs/volta/phase-2a-task.md": "f835ce8cbb1ac8fa99d5eabde310689816ea9d28ed08b3b93d65f0376e74f176",
+    "docs/volta/phase-1.5-task.md": "339f574c0c74862481aefe1050a8f199c2642c92adaa5754e5ce440a0b778026",
+    "docs/volta/phase-2c-report.md": "d4be0ffba08b53479feda3a2640541dfae86485ab39b7c348bfe2458a6293ed0",
+    "docs/volta/phase-2b-report.md": "313f4b9ffe3a2428c118f5f37178fee2942fb7a588242aed746d501d3628e1d2",
+    "docs/volta/memory-performance.md": "bae55ca2243267350006b8826bbf2ce41d044083911ceb22907d82b211feeff7",
+    "docs/volta/prior-art.md": "495f229c10714d3ff7f330c0589755c17831645ab142de0ad115d77fa4588aa0"
+  },
+  "python": {
+    "stdlib": {
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "017f2856adbee68288f8acae724c16c866795fe2cd17595a5492fbbcbccec907"
+    },
+    "benchmark": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "7c556eb6397782ace4120008c45e307cf7a5cdf9a3b312aeddc7dc5badd1e735"
+    }
+  },
+  "implementation_source_verification": {
+    "native/CMakeLists.txt": "a7172ab1bf68cf3a4ceefe6f35b042b6c69af3f4496def636d87c351206cf9cd",
+    "native/cmake/VoltaDense.cmake": "6d29e4ae2253559c2450d1bdec4776bc2efb395b4f76b5780707c1160cfae536",
+    "native/src/kernels/attn/compat.h": "133bc4f74df36564b91ec27f42bf43661de6514bea1c6e410a6ce031ddcbf7e1",
+    "native/src/kernels/common/numeric.h": "3fbdcad0c591fc2e77cd45fa88f0c6880eb989d5d02c647db56f6d5cb47ecc79",
+    "native/src/kernels/attn/compat/component.cpp": "9ae241de2d79f64a734c1fb19fdafeee67a1074689d2c659e3d4fe28bf1f28f5",
+    "native/src/kernels/attn/compat/component.h": "9088bded55985f3afaa667d59a9f097fbcf9da9dd42286f2f520d8978e8e1a18",
+    "native/src/kernels/attn/compat/kernel.cuh": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+    "native/src/kernels/attn/compat/layout.h": "373b1e6c244c57c847fc9c73ad07c851b0fdcdc6e2615065e6c9a2190e42e57a",
+    "native/src/kernels/attn/compat/leaf.cu": "7f3a17f92e4b8e9d5648a14046dd4845144d70174a34a0ac56c7cbdccb3fd5c5",
+    "native/src/kernels/attn/compat/numeric.cuh": "8427230ba53cb50c83504d702ad155c4d44a10e15c9349cbeb938a293b58e4e5",
+    "native/src/kernels/attn/compat/prepare.cu": "748eea491eeea6cd514ca60c739e7405281b9fa6b31adf968f01446b90e52aee",
+    "native/src/kernels/linear/compat/a16.cu": "bbb6bd73cb51705a965dd7ff60be71b1b256ed52c0cfe66785dd0ede19b31dd1",
+    "native/src/kernels/linear/compat/a16.h": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+    "native/src/kernels/linear/compat/layout.h": "44acd670ee7867deaef554b541d9872c08f5327b612f1a72eb4da39f5564faaa",
+    "native/src/kernels/linear/compat/regions.h": "285664dd4aec926c15632a61d2be6e1141d7effe89ccae6ef63e0b33f28f891f",
+    "native/tests/volta/a16.cpp": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+    "native/tests/volta/component.cpp": "4d94e09df56b5e56d0332bbc776e242b87d2633fb7d5b14c99126cb951987938",
+    "native/tests/volta/component_oracle.h": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+    "native/tests/volta/contract.cpp": "f37033462fc1a4030758c86d59347df602a53b2ab7f64e489319830a241b75a8",
+    "native/tests/volta/dense.cpp": "c7851e976024ee7a29fbf9c6916ae004382ff88950ac17690b25801a3b103f16",
+    "native/tests/volta/leaf.cpp": "9c69a42e4b7f9572876ff34725ed1fe37d85076fe4279eed3018793a09d6f38e",
+    "scripts/volta/mutation_component.py": "9ecba2b243df0aa6c945113ea11705ef21869c343d9520d51ae28e654dcac465",
+    "scripts/volta/mutation_a16.py": "0627ce8c4d25d147e898d6189ed3935cc7557916462436874531b88f04a5001d"
+  },
+  "native_inventory": {
+    "header_closure": [
+      {
+        "source": "1Cat",
+        "path": "flash-attention-v100/kernel/h3/default_fmha.h",
+        "sha256": "60fdd097e32f96cb76d90ffc3aab575bd5fc9d48ca58d5dd0d23e16ad202d307",
+        "bytes": 11693
+      },
+      {
+        "source": "1Cat",
+        "path": "flash-attention-v100/kernel/h3/fmha.h",
+        "sha256": "c3b88f0a080c88f56622e0a4490aee28c623ee5fa05516f3d57e2f3ffcd3bd34",
+        "bytes": 38938
+      },
+      {
+        "source": "1Cat",
+        "path": "flash-attention-v100/kernel/h3/prefetch_mma.h",
+        "sha256": "02e3272b4aa4dd4347c3b3b8ebfef79da8b60e075b379a5a544cb0ad9c714298",
+        "bytes": 7795
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/epilogue/epilogue_pipelined.h",
+        "sha256": "e50fab815d904fde5053e4da48ee55a4a5c7f136594e26b7d099c5ba7221a231",
+        "bytes": 22296
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/epilogue/epilogue_rescale_output.h",
+        "sha256": "2755d045a6b78e6898b4a31f7ed750e09ae06f4d0f01adc53f225aa71a01b0f7",
+        "bytes": 9101
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/epilogue/epilogue_thread_apply_logsumexp.h",
+        "sha256": "0369f6487f851615369b8e9398f8fcf2dbe756a683e8fadb57b41082f41c5366",
+        "bytes": 6118
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/fmha_grouped_problem_visitor.h",
+        "sha256": "e676709ecdce4df82cc8ea68aac16ce21bcd61ca8ca99822e425a6ca5808c255",
+        "bytes": 6666
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/gemm/custom_mma.h",
+        "sha256": "eaca26af82066943e737d40bcd63ef0f4a8ea4b1d6dada663c4cf07ddd92e8b0",
+        "bytes": 3994
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/gemm/custom_mma_base.h",
+        "sha256": "301df1671fbfbaa7f3ad17a3d82da80d34d8894bf57e475525244be2777f1be0",
+        "bytes": 6248
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/gemm/custom_mma_multistage.h",
+        "sha256": "40e684fce57b75457107e0ba806d13ccb93f4ebfde4db3fabacc9a6f22dd9fc7",
+        "bytes": 26967
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/gemm/custom_mma_pipelined.h",
+        "sha256": "e7fc126c9facfe6c30dc9553cc11012cea4a8c9144908e222872c091a335de6e",
+        "bytes": 14105
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/gemm/find_default_mma.h",
+        "sha256": "88ce5e12ee67bb3b1524f7e108236c0b9b8ce79a0df6a9098478c12fcb432ea5",
+        "bytes": 6783
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/gemm/mma_accum_lambda_iterator.h",
+        "sha256": "accfb930f650a3bdcba40d956e5aae4338ca15b8e0e62f4c4354a391f7fe0c28",
+        "bytes": 13959
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/gemm/mma_from_smem.h",
+        "sha256": "95590ab909c5eb8982879a80a8507a660a8861fe97faa8e846eee5ab234b555f",
+        "bytes": 68672
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/gemm_kernel_utils.h",
+        "sha256": "1421fcc8a1032124c8136570747c0d7b84ea2efbf7454ce0a746694bfcc3c3a4",
+        "bytes": 11079
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/iterators/default_warp_iterator_from_smem.h",
+        "sha256": "27e338222582c90761f1c5ded5674fdfc8732cdf577667b1cefcf2ce50611ac5",
+        "bytes": 5776
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/iterators/make_residual_last.h",
+        "sha256": "d9fb04ce540a4ab35e9897d78cd2c7cce676cb015ef2677b7ad1b95ddac98ec9",
+        "bytes": 3142
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/iterators/predicated_tile_access_iterator_residual_last.h",
+        "sha256": "a1ce08a5b56c99baf2d3c5826020c5ad1439e83a6d16a525db558739fcff6a37",
+        "bytes": 64473
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/iterators/predicated_tile_iterator_residual_last.h",
+        "sha256": "a02cb8cd5756d9dd8bfc1bfcab07e3a910e24398cfd7297f5d513dfd2e59aa07",
+        "bytes": 64508
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/iterators/transpose_warp_iterator.h",
+        "sha256": "5d189da50be1ef5b4194287bcd2ede37bb8c94752db664fa53fc3dd9c52efb7d",
+        "bytes": 2512
+      },
+      {
+        "source": "CUTLASS",
+        "path": "examples/41_fused_multi_head_attention/iterators/warp_iterator_from_smem.h",
+        "sha256": "4a95172eb033da218c5f80d7d1e4c5041f8823f14c400bd86825f524a22e3372",
+        "bytes": 10063
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/algorithm/functional.hpp",
+        "sha256": "ce2c2fc47b8dac322370c29ffa636325179d7d7baa4bedd7bd58b9543ac2518d",
+        "bytes": 10955
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/algorithm/tuple_algorithms.hpp",
+        "sha256": "e453c79cc676561ecf1cf549e88ee86d8bd64f9821687164f0d1999e1cbb289b",
+        "bytes": 26041
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/config.hpp",
+        "sha256": "c2843d95c46588c4789b50068cec00f10efdec6e28a80d590e84f28aee833b45",
+        "bytes": 8866
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/copy.hpp",
+        "sha256": "21b9842867421d4f1c3b47b41d16563a090888f2ad08c5052e6174e69cf176d1",
+        "bytes": 3626
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/copy_sm100_tma.hpp",
+        "sha256": "4fe26735f1d01879d79aad32cdc64297145465127112dd9d154aeadc06503b10",
+        "bytes": 28765
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/copy_sm75.hpp",
+        "sha256": "2afca694d36f79ff52f3abe62042f5c0ebed2d795251aa925ba8b3238ff1dd77",
+        "bytes": 8804
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/copy_sm90.hpp",
+        "sha256": "773b7707430d26ac7971352afb2380ff1690e99998ba2add1778f84497813e9c",
+        "bytes": 7267
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/copy_sm90_desc.hpp",
+        "sha256": "a04efe3836f9ccb8bc74c5b7fb4cb81cf0aa2a68f9f3c87d2e22dd95bb793374",
+        "bytes": 19914
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/copy_sm90_tma.hpp",
+        "sha256": "78d928e2551e698a46fe7f282792613cc9ca6dc679a00a8914e918de618b19e7",
+        "bytes": 57107
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/mma.hpp",
+        "sha256": "d5c998a76cc8a3fc1ba470c4371695bb002097b2dd87c8fdfab98d034968dab8",
+        "bytes": 2492
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/mma_sm100_desc.hpp",
+        "sha256": "283cf6b4d27616a36ec165b9e42c096c7ce1bc86a80797e3a542dd08b0082b13",
+        "bytes": 26060
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/arch/util.hpp",
+        "sha256": "41ab27ecac4423ef6f0157fca0cb04decf527e978d1a75c977d3c161bfbb2af8",
+        "bytes": 9422
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/config.hpp",
+        "sha256": "99d1ab9b25680fe19cd804e654ce3e7fcb3b3c03b06b81aff11d65254d296c41",
+        "bytes": 5323
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/container/alignment.hpp",
+        "sha256": "b3c87930342925652ae4123f97ab716900b2d980e582a58b5abb37bde784c38f",
+        "bytes": 3164
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/container/array.hpp",
+        "sha256": "a5a6c8357cf4311bed395db7dfa8fcc5c28b3d295fdfec9ad2b00b75253ad8ee",
+        "bytes": 9208
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/container/bit_field.hpp",
+        "sha256": "807f3c46954847712a2642230d86f360f97b832f1a7366964a3df08ade446372",
+        "bytes": 5587
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/container/cuda_types.hpp",
+        "sha256": "fa6bc1314024d3812f390e7c218dcc2aed9bed08d33750417cc61b843eee68ab",
+        "bytes": 4640
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/container/tuple.hpp",
+        "sha256": "fa6842d0d8665811b940e8cdaeadd9c480654e9f1e6368ece60a1658ff458546",
+        "bytes": 21014
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/container/type_list.hpp",
+        "sha256": "9dc5762aeafcfe57a45784efe2d7d42dfb7d7db9c1e93185773ba6240b7843b4",
+        "bytes": 4251
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/int_tuple.hpp",
+        "sha256": "fb282ccefc4735370b28e669fecb138b6fe0c71cf797707d1d57d94c504898ba",
+        "bytes": 26801
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/layout.hpp",
+        "sha256": "7ecaab029ea5a065a029f44c7e44142860f70bcb2fad53eb0d27ad460a68aa46",
+        "bytes": 64700
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/layout_composed.hpp",
+        "sha256": "a6bb12feb096b9f683e01a160e918c08c2adec5c8166bf54022f85f07b8b7ce4",
+        "bytes": 18748
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/numeric/arithmetic_tuple.hpp",
+        "sha256": "dca123eaf3c4e4f5e5ada1799bb130c239eaee8fb4cc04fba805b6357a4aca3e",
+        "bytes": 14547
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/numeric/complex.hpp",
+        "sha256": "67b1ced968b811f7bf3bb4d2c84086d87ab8f7070a72bd2b46a45e9da35a3b33",
+        "bytes": 2886
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/numeric/int.hpp",
+        "sha256": "f42e1f7c63b53fa9a27a08d7b549f2165a057fe2301291bcf4750db0d1dd9750",
+        "bytes": 4179
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/numeric/integer_sequence.hpp",
+        "sha256": "4745908f4fd67c113556c65bebfe31e6c3485215d0270e5cbed5623146da87be",
+        "bytes": 5143
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/numeric/integral_constant.hpp",
+        "sha256": "6ec510a057c81ae62dbc6d44ffd0d6ee9165dbefd939dc7a418f89d9324a4a8a",
+        "bytes": 15268
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/numeric/integral_ratio.hpp",
+        "sha256": "3b3f18ce600e4b626cffc8e9d92a7fe294421b6467c30ab1f92ca976601bafd6",
+        "bytes": 8454
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/numeric/math.hpp",
+        "sha256": "84d47318515ecb054ee445e8e0aa9bd6b2504ea06a4337c40018e3afe385fc8e",
+        "bytes": 9993
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/numeric/numeric_types.hpp",
+        "sha256": "41614b0d8a093d9448329829d64d83e86cfa80d12afdec3a0e80cd914e01327d",
+        "bytes": 5370
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/numeric/real.hpp",
+        "sha256": "45db0ecc2c0944d3c07b00ab529eebf1c44f624b6586ee076c1d8636d233a8a6",
+        "bytes": 2538
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/pointer_base.hpp",
+        "sha256": "122f9ea5756dae74cd0d178748b1c21c922b833e1dafe110340c968c26b90952",
+        "bytes": 11156
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/pointer_sparse.hpp",
+        "sha256": "71bcf4c033cb3e593f7565bd80909898b8aedef50b097716d481cdf9b71d60e6",
+        "bytes": 7239
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/stride.hpp",
+        "sha256": "b8b240f0b78aa4fcbadfd763e14216064884481aa12db5ed7131de6e454580f6",
+        "bytes": 21477
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/swizzle.hpp",
+        "sha256": "b2a7a78d24f812490cf728bbe33f5243790afe7695ec903d0177cc0d4237b2b8",
+        "bytes": 16120
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/swizzle_layout.hpp",
+        "sha256": "097b8e9bf1c8372599b57aea94b714528e7bede842a61c139533856b5dff8358",
+        "bytes": 22448
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/underscore.hpp",
+        "sha256": "90838069c028c3c23a2cbda86bc1b0305d0157f608057586166094425ec810f9",
+        "bytes": 6282
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/util/debug.hpp",
+        "sha256": "e2aceb8f20d8e6e9bad94654589f08a1440f72cde73ddf357878d2246788a8cc",
+        "bytes": 5115
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/util/print.hpp",
+        "sha256": "f94dc111b8014b3d34d7e5a1e0d8ebdb295ee18fbcb5b36aee480754caee3d56",
+        "bytes": 5647
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cute/util/type_traits.hpp",
+        "sha256": "39ecb6a46c5dcd800b6376f4096f4e42be4a71f306de9395ae16d65add3b9c31",
+        "bytes": 9772
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/aligned_buffer.h",
+        "sha256": "4e272a3f8f0f9e1f61c96a13de9b2036a81d949fbb0dd8bd47f9ff13ad9cad75",
+        "bytes": 3793
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/arch.h",
+        "sha256": "7519d330f68934b1315a70fef2f5f1dda75a4ace0c0a8d2f24acf5f7d21bc631",
+        "bytes": 4003
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/cache_operation.h",
+        "sha256": "3d4bcbca6a8a206c03c1cd1858d2528423c303066cea90cea171a9a805bf08f5",
+        "bytes": 2691
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/config.h",
+        "sha256": "1baf70cb9b5c0feba43b78e5791f0befca0a38de0806e15f66ef1c46d95cb6e9",
+        "bytes": 9833
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/memory.h",
+        "sha256": "ef4cf40a100e7788d439e595b1b1107fc0608af331ad83b794aec7b85205ebff",
+        "bytes": 18305
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/memory_sm75.h",
+        "sha256": "6ab69e1c324a9db12d5992afd3d0c70f98ba47d238a9f54f209f7b11233496be",
+        "bytes": 8282
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/memory_sm80.h",
+        "sha256": "e0aede1b96a9fd8bdd25e04afb58a4d33da97170c3aa224423b9cc68292b9d4b",
+        "bytes": 15687
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma.h",
+        "sha256": "59b4df24fa3b36820c2969edfd93df2e0c496edbc6f7f7fd2d95fb412fa390bd",
+        "bytes": 10302
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sm50.h",
+        "sha256": "fc0bc9cc74765c58cc9002102602b76675b19192a8fd9df2ce7c19097f40ea11",
+        "bytes": 11096
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sm60.h",
+        "sha256": "8a4f7c87d78db2c34f042b5b8fdf6c304ef9c5d728403f3bf71e9f11c83ef93f",
+        "bytes": 7040
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sm61.h",
+        "sha256": "01153545fd400b63c97e3aa2470294ab31eb85a70e1554ef55a1f996baf39349",
+        "bytes": 4193
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sm70.h",
+        "sha256": "b04f8d62eb06c2872a2b562da77f56f8c9f17a954258de9bc25d5125367a86dc",
+        "bytes": 16550
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sm75.h",
+        "sha256": "e7aeac355d5feb4dcdd8dc0e935cfe031b6dbfa1fe1b97ec534adf700fee12ac",
+        "bytes": 20441
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sm80.h",
+        "sha256": "055adb3694933b659904ac0fa671f5e9fdb36015c5e9bd23ef37d924a5f0d881",
+        "bytes": 39032
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sm89.h",
+        "sha256": "9d23a5a349408c5c148b3cb1707d151c87b75b8a0fdb5e18eccda5c7b802f90d",
+        "bytes": 19043
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sm90.h",
+        "sha256": "d42e15e40f0f79042f6b2b5107dd323ce71866ae087528a6d07db1841873d22d",
+        "bytes": 7608
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sparse_sm80.h",
+        "sha256": "c47e6474637ee0f34e5ae6bdfabad602dd2efca3f23671335955c7e26c32e14d",
+        "bytes": 37424
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/mma_sparse_sm89.h",
+        "sha256": "cf8917e4b78bdb0f3ceb29b7b8e7cedce82c3c54fbc20719e6abb83a71e63048",
+        "bytes": 12161
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/synclog.hpp",
+        "sha256": "b961cfcad8b0470ebef1f7154347883e74da08c685d37010be258b6d1a91a135",
+        "bytes": 48727
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/wmma.h",
+        "sha256": "1a04e3a24a6a895147a4f4868742103e943279747d4082fc062a8f039e03986e",
+        "bytes": 8322
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/wmma_sm70.h",
+        "sha256": "62544db5ba177c1a2827df708c87bc26e137788da73710182468fe9fd8aebab9",
+        "bytes": 5282
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/wmma_sm72.h",
+        "sha256": "19e1fb2575d36a69e435cc52b2f6b257cbafce937aaa949bc28a832ee2faed51",
+        "bytes": 7740
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/arch/wmma_sm75.h",
+        "sha256": "91117d6edadd8b47d15b07bc88d91e05affbac2a0675e19bc963c5c839c45d78",
+        "bytes": 7610
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/array.h",
+        "sha256": "8eb12e675786eca594538c58c6d0924c44926025335e7d8e964288754501fa66",
+        "bytes": 74793
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/array_planar_complex.h",
+        "sha256": "fbf866d52f5348cefeeae7d0c272e9c2964c442032f5d45d8835469526a080aa",
+        "bytes": 3463
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/array_subbyte.h",
+        "sha256": "b3f5bd097c8a497269f63d7336eedf9c02179a7edbd1a55b69997e7de16c0dde",
+        "bytes": 13537
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/bfloat16.h",
+        "sha256": "8735d6a10de4de0b890f6505ca15f4a0231495e0e8d8a5aa68c762561c578953",
+        "bytes": 19166
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/block_striped.h",
+        "sha256": "90c718b8e54ea5f0b9912f9ca9913fcd14e6e36f559f06971c965deed8cbd391",
+        "bytes": 9386
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/complex.h",
+        "sha256": "ba681615761870936699c68a418402a8e2d6dc33405452cfe2615ed533697fe8",
+        "bytes": 25058
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/constants.h",
+        "sha256": "e85424d11c1fa0d4c8eb4469fa10dbba8d557f6e11c59e9fbee365dbfaa745ee",
+        "bytes": 47943
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/conv/conv2d_problem_size.h",
+        "sha256": "e8f111fe7e98882d9d5e68465b3ae1f0efb98dd3f79af2370247e8218cc4ff7f",
+        "bytes": 23454
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/conv/conv3d_problem_size.h",
+        "sha256": "55866cb5f800a30f5dc49a0fae70eb2be558e2f8d8bb3a30d57105cc2d53b94d",
+        "bytes": 18548
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/conv/convolution.h",
+        "sha256": "db5c4ee98058f94f8e13df1796a903fbfefd9366992a7ebc17133b75d3c26d01",
+        "bytes": 7293
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/coord.h",
+        "sha256": "4dacd8ac5c4af336a62f9b0337025e18f6c07593fac8e8a552133d8d9bb952a7",
+        "bytes": 11861
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/core_io.h",
+        "sha256": "933fd8836726b394fa539cd0c3d2d1492cebf784b60cb98305141226fe6806e0",
+        "bytes": 11901
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/cutlass.h",
+        "sha256": "3f83df4d3164afea3a865a5e93d7c1aff3cfdd7c604319571a94332b4e9ec8da",
+        "bytes": 6529
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/detail/collective.hpp",
+        "sha256": "2c2fd0bdf6f178e2c372220c6042cddc529aca496ad2b3cf0f833b1f996994bc",
+        "bytes": 7885
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/detail/dependent_false.hpp",
+        "sha256": "49106bdafa0ef73be240ada95e87a130d3787c38880bb9f05294c14bac7d5e8a",
+        "bytes": 3710
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/detail/helper_macros.hpp",
+        "sha256": "be3a5a1a94af0ceb540a8e7343f1cfc0bbace6177bf02446f62b193c377fc3d2",
+        "bytes": 8169
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/detail/layout.hpp",
+        "sha256": "e9a08143ff28f16fed929cb939912e7ac1a5cd70926ad9398be953c10bbfa10a",
+        "bytes": 15934
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/activation.h",
+        "sha256": "ebaa2f8e3c0332154c239215ed400974928a8e37b1832d685cf9eddf3e5deec3",
+        "bytes": 24071
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/conversion_op.h",
+        "sha256": "7ddba6de507214d79bdc6ca15a57c1e19881fcb55bac53b8eb79595a9f5200a9",
+        "bytes": 5360
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination.h",
+        "sha256": "7a2342568f7edb5cb87282c82d08c3c7cd3c150a71e55f6f7bce618ddc1585bd",
+        "bytes": 19123
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination_clamp.h",
+        "sha256": "9dd3fad965d1f61b19d0dcf13cd924ddafdf1de5c03d41006ad8f29e5a2527fd",
+        "bytes": 23368
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination_gelu.h",
+        "sha256": "6e39fbdfdc510cb6807fb82d6e7e0b3730641c0c529eb0d48c50874503dfa9f6",
+        "bytes": 3669
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination_generic.h",
+        "sha256": "07cd7680a49a101e974e3183b805d189306af91df5cc28df8d02231bcf1e024f",
+        "bytes": 10056
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination_hardswish.h",
+        "sha256": "61972c3ece5a5f0dab037101a4ded552ebece2fb98706fda97e138122d144023",
+        "bytes": 3693
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination_params.h",
+        "sha256": "48ddc361141932bae17a97a8b187a26f4f3c77640c6e5b7fd591ef7c8a93f1d5",
+        "bytes": 3046
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination_planar_complex.h",
+        "sha256": "623662f6ec760002ca663f7a73dc428063b0459b2455225c9934ccf1de22fc60",
+        "bytes": 9278
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination_relu.h",
+        "sha256": "f35314036e000d1420f3947eda24962a26faca02cb5f32d40c01d07ea27687b3",
+        "bytes": 20623
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination_relu0.h",
+        "sha256": "fec4140fbe00285edc5a91f4d1f13cbd9fdf4fbab0df77f6f987a57ac783910e",
+        "bytes": 19485
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/linear_combination_sigmoid.h",
+        "sha256": "b0d462c25af60a289401a17ae43fad354d70bb8b0a802b2c8847245732695875",
+        "bytes": 3688
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/reduction_op.h",
+        "sha256": "96c3bdce107d7572d08b05b6e8505587859936fab7414a1ec197c5772962e151",
+        "bytes": 3416
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/thread/scale_type.h",
+        "sha256": "141b44df48a497933356a5259ccbfbfb2a811d9c9f4738837502cbf9dbed2b98",
+        "bytes": 3048
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/default_epilogue_simt.h",
+        "sha256": "c8496cf3c691080a27d5450666111c0cfa3f1d79078763f800911ff6b2c496d6",
+        "bytes": 14255
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/default_epilogue_tensor_op.h",
+        "sha256": "e881e1815c948b80acaa574f87d5a8f10df731a6e0455b2949dfe7bf84b57d43",
+        "bytes": 30009
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/default_epilogue_volta_tensor_op.h",
+        "sha256": "7eb5c52c7b2c2c493ba48d5d34acd271c1ea95edeeef8bb687d31286846c3851",
+        "bytes": 10846
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/default_epilogue_wmma_tensor_op.h",
+        "sha256": "37a9f8c4365a44a9a112f8e202c981908ab0af58479a3a09509476dd05bb6b6c",
+        "bytes": 5947
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/default_thread_map_simt.h",
+        "sha256": "b4991acb029d46f0f163f918bb6cc5566491c35a6da61df9af5022d849dd242e",
+        "bytes": 4438
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/default_thread_map_tensor_op.h",
+        "sha256": "e0d566b58be4e775ad3c0d1418a60d8c447c0c61232ab6525310b1e7ecccb5a7",
+        "bytes": 7427
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/default_thread_map_volta_tensor_op.h",
+        "sha256": "40708051d62a6811a63dc565fdf6aae078dab8f67b982032689059941668fa56",
+        "bytes": 7332
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/default_thread_map_wmma_tensor_op.h",
+        "sha256": "b36638789dcd83cfc1b01a8d49cd955dfd7b57eab9db179ee5d9dcb0bf6240ec",
+        "bytes": 4127
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/epilogue.h",
+        "sha256": "f9f261e17fc5786d17a2c0ce7478e9ee5b8852c6a3afc1efd2feaef869ad8c68",
+        "bytes": 19452
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/epilogue_base.h",
+        "sha256": "82d1797dd50a42e47b654db67f159e5ad79aefe40a79272ce4a0e445818c2a79",
+        "bytes": 8245
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/epilogue_base_streamk.h",
+        "sha256": "aa5b218ec8ca0cd8bfc48e6545f1ae6cf662d75abd9c43b5628facf37c2ca8a8",
+        "bytes": 7455
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/epilogue_depthwise.h",
+        "sha256": "fe37b57f830edf64b1cbfe6f536c8a1045f9747eb89c279a3668bb8124028f1e",
+        "bytes": 13424
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/epilogue_smem_accumulator.h",
+        "sha256": "a4eaf2cf19baf2324fba7d2ee6102addf2c7ad097e57d431b71d9f723ccef647",
+        "bytes": 9016
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/interleaved_epilogue.h",
+        "sha256": "55cff96cc749664524195e6caebe5e4ada474a1f416b62c1fbc5e34701d32f2c",
+        "bytes": 14359
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/output_tile_thread_map.h",
+        "sha256": "6b69c7e6ce7abf969d5e7db51d832dd663da89a2510e0e59dafdcfa459275d09",
+        "bytes": 19852
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator.h",
+        "sha256": "3e05003de651623a4cb5286086f113ab1bcc419098c5ed9d4e324365f6051785",
+        "bytes": 41699
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_affine.h",
+        "sha256": "4c5c7f010d1085b591c403848848377865456f87dcf1f8b3e864a0859ec07a8b",
+        "bytes": 18821
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_conv.h",
+        "sha256": "70d74edf770f2d22d1c6135fbbee5723d4eda9b60fbf1436d4e13c2c2931266f",
+        "bytes": 17733
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_direct_conv.h",
+        "sha256": "93b1b9c973d1730384198e1749fef8b9bf5b88424cdbfb7d6e296775a13f810a",
+        "bytes": 13873
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_params.h",
+        "sha256": "66f26be1802361971a139efe5bdbc488238a1dbb54748f68a50529528e3311ca",
+        "bytes": 14985
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_strided_dgrad.h",
+        "sha256": "c66de23d6bffb2a76aeda682046e73d7c7e736e13e22af4eaa079806a2ed2b09",
+        "bytes": 15534
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/shared_load_iterator.h",
+        "sha256": "25247c844c2ee019ec3a1d94c17c1c214de675d43937df1a4b291a81604ee398",
+        "bytes": 7487
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/shared_load_iterator_mixed.h",
+        "sha256": "9d537cd5f4f9b013f09f18a44206e26076714b26286e72cb5f1f77d26629bfc2",
+        "bytes": 18100
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/threadblock/shared_load_iterator_pitch_linear.h",
+        "sha256": "cf92c45f3e943d519d3d57100e3207d5c0a146984266d38df2dd0c2ff89f1963",
+        "bytes": 7396
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/fragment_iterator_complex_tensor_op.h",
+        "sha256": "55f56370d5250618f808469b648141b44dd8b895b0066cc6bf8307a5e8b56857",
+        "bytes": 7055
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/fragment_iterator_simt.h",
+        "sha256": "94c46f6503e23943242162603bbc826e1db723844b626ed73b08c90fa5fb10ba",
+        "bytes": 5880
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/fragment_iterator_tensor_op.h",
+        "sha256": "db9472d45093c80e2add565d749251726a212e62fdb5422496fb585557e2e350",
+        "bytes": 12945
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/fragment_iterator_volta_tensor_op.h",
+        "sha256": "3590387de04cdfa0d353816c965653123a2e07519c08c4a81828d911abe40ad2",
+        "bytes": 8924
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/fragment_iterator_wmma_tensor_op.h",
+        "sha256": "7f0120a694914d662488c20ffda336ee6631d479e71494a53d590628a43949d1",
+        "bytes": 5911
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/simt_policy.h",
+        "sha256": "2ff89da0b401eb06132b8ee28d18043228e8e05b39b9ce915ec28b6ee695b8d5",
+        "bytes": 4864
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/tensor_op_policy.h",
+        "sha256": "e2510cc0214421d7f4c51b11407ae8d2961ae36fedbad0806c4bee1741f93e2d",
+        "bytes": 7363
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/tile_iterator_simt.h",
+        "sha256": "d69ffd056bf114bdff6ba973cb33e9ddd0139585a28977df492b2c383f930d36",
+        "bytes": 25658
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/tile_iterator_tensor_op.h",
+        "sha256": "5e16a1d248d2af6f869d5005f5a5f1fb042f537ead8e37edca1e1c3f4de2fa60",
+        "bytes": 20290
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/tile_iterator_tensor_op_mixed.h",
+        "sha256": "967135af0826e6b7a2b4446a9f06ec578595d1987bf544abc90026968ccc04ca",
+        "bytes": 33464
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/tile_iterator_volta_tensor_op.h",
+        "sha256": "a3654817ee3f5275ea583d9f4fb0345d4010c6de5a6c2d453aec0ec019769e3d",
+        "bytes": 14250
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/tile_iterator_wmma_tensor_op.h",
+        "sha256": "d9441dde87556909102b9d78c98367e151e4b508dc4e0975e6df1204029adaff",
+        "bytes": 7626
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/volta_tensor_op_policy.h",
+        "sha256": "5f72eba076a87210e91b85c214f5666c3d6f3dff9e94c1f736fe5bc9e9f6310e",
+        "bytes": 7485
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/epilogue/warp/wmma_tensor_op_policy.h",
+        "sha256": "1ad1b5156fd72eb28d1d6bcb1439e0bd585ec572096256602e32efa3692da992",
+        "bytes": 3916
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/exmy_base.h",
+        "sha256": "231bfdeef99a4968ffdeaa002c003df44560035baeaaa0a3117d09c9453dd8c9",
+        "bytes": 45113
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/fast_math.h",
+        "sha256": "1d343d0a76cce4d4cfb8d8b18cfcca3131bfb6a63a694e3b1d4f796506ab3110",
+        "bytes": 29425
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/float8.h",
+        "sha256": "adc7cf102061af629f59c8d15be2e2db5251e27d5cb63b7a2f5b7ec5704afd10",
+        "bytes": 50223
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/float_subbyte.h",
+        "sha256": "da7bae8ce842df7861600b9e6b6521460b3480a1b3c5d4070a8535d2f403f113",
+        "bytes": 24831
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/functional.h",
+        "sha256": "0e57e706d226d1bd4dc7b2853ea190ff3dff416ec2edeb49a557ee0d15158674",
+        "bytes": 31703
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/device/default_gemm_configuration.h",
+        "sha256": "834d77aea9a59d9f6305a25ca7914322f0c3f910d91d2d1219f8f5b6c7f2502f",
+        "bytes": 28995
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/gemm.h",
+        "sha256": "fc35da6fd3be7c404867e4405635613c7d3277c29fafa75337119bf84fb012a5",
+        "bytes": 4942
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/gemm_enumerated_types.h",
+        "sha256": "0f43e12fe13d82477f1e91e8c8b569313db38b406ff851be2a8e473a6176d021",
+        "bytes": 3174
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/kernel/default_gemm.h",
+        "sha256": "3d4128792da55f3869f69204f9af458a1a86ede8818ec51c0828f8e5ee898191",
+        "bytes": 42401
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/kernel/gemm.h",
+        "sha256": "8e293ca5a8b3cf3e891d83a404e16de654998a2a497f8156114c4c7d14a4e237",
+        "bytes": 13362
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/kernel/gemm_pipelined.h",
+        "sha256": "3db1351262ee05c2de2e6231b117fc0b911949bbe996b402fbde4827da9d0485",
+        "bytes": 5150
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/kernel/gemm_transpose_operands.h",
+        "sha256": "fde393d8512c767a5cb1dd651e56eab44678f73083ddd434e963f6de337e9469",
+        "bytes": 4291
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/kernel/grouped_problem_visitor.h",
+        "sha256": "194e0f7b40499b1912601b1bfd9b7594291aa9329aa2ebd6f12a61253b3ce864",
+        "bytes": 16775
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/thread/mma.h",
+        "sha256": "2401355b10a47213eba3fbb6993b497ecc93021f2856fda54b84c286a9f876b8",
+        "bytes": 3567
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/thread/mma_sm50.h",
+        "sha256": "b85e63673c65784a61580fbdac7c2107faa806284d314d6ee69e58d32961b8f6",
+        "bytes": 15471
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/thread/mma_sm60.h",
+        "sha256": "a8c6ae554b6922054235ddf3e2065e6bd2d2fb12c952ffcb5ec94dfffa62f502",
+        "bytes": 29390
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/thread/mma_sm61.h",
+        "sha256": "ced7f31f2cca908e78b041f00233fe419d56632abc1f908d1758303feb869532",
+        "bytes": 8142
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/default_mma.h",
+        "sha256": "37d4f83b71c89ce13692e77dba20545ec41915c5c6e2aee432b44eaf7d94f5b1",
+        "bytes": 35585
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/default_mma_core.h",
+        "sha256": "cbc33aa01d9a824c77b0cf6fb364fae0150223a6d4b9c5658f8e689398da8548",
+        "bytes": 5123
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/default_mma_core_simt.h",
+        "sha256": "ab85fce019c079ffd660cf3eb1f1ea258d8292e402d12ff51c29a5553a22f576",
+        "bytes": 57426
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/default_mma_core_sm70.h",
+        "sha256": "71dcca7b903732eddcd99e900bf0f336de67186360403b0a54437c9d421d057c",
+        "bytes": 19257
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/default_mma_core_sm75.h",
+        "sha256": "ed8d3846742a830b8414b447432af04d5713c602e78b3fd2e87b66be3baa6b1e",
+        "bytes": 44176
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/default_mma_core_sm80.h",
+        "sha256": "9232dff7ae96901cc5d0dd88ece693a9198d8fb147e1a7bcbfe1f44fdbfab8ea",
+        "bytes": 104739
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/default_mma_core_wmma.h",
+        "sha256": "ad7b1652f25888088a9f824d3296b470a37ef86ad08d8758aacf36102d993e50",
+        "bytes": 20975
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/default_multistage_mma_complex_core.h",
+        "sha256": "12eeb029f2d94cb0243ca2590e86fd9d8c9c14d6c5b2d6b2d00ffac796e94060",
+        "bytes": 4959
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/default_multistage_mma_complex_core_sm80.h",
+        "sha256": "19b59ce1de6c082731a30285ed4722b7f7ba70f0338876b2764b2630333b45ec",
+        "bytes": 65005
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/index_remat.h",
+        "sha256": "54ea73fe45e549b210a828cd0501201be439f38f937af4aeb6e036587eefe4ff",
+        "bytes": 3652
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/mma_base.h",
+        "sha256": "4415a4b0a409ce1837708670bf3f344f527313a0a87d7489bbc9c6aefdb0295b",
+        "bytes": 7823
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/mma_multistage.h",
+        "sha256": "f762ee08aeb8201b8f2c1cd537de8f766dc6674a57a80641c258e08946543400",
+        "bytes": 27904
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/mma_multistage_blockwise.h",
+        "sha256": "deef89a16546618b152f7d321ed380beaba68c2f2d6cfbda81a961cdc7278715",
+        "bytes": 18672
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/mma_pipelined.h",
+        "sha256": "1e9a7cc49e3486bf5b5d54836c51d1990cd78f66fdae1e0e37324ecfbc7f6352",
+        "bytes": 15995
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/mma_singlestage.h",
+        "sha256": "98207f644a4eb0d44c969f25c9d25b8affc59cf48c04811e31b900ffa23554b8",
+        "bytes": 9864
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/threadblock_swizzle.h",
+        "sha256": "84e9415e2daa65ce423374b889364325147b00dd0ae3d34e0039b4876fface40",
+        "bytes": 15041
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/threadblock/threadblock_swizzle_streamk.h",
+        "sha256": "c0191acadb6a741c5233073e985b87d2f06c8b613d0be975f998365a55297c13",
+        "bytes": 26219
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/default_mma_complex_tensor_op.h",
+        "sha256": "d726d58c8b17117a4a7781fb70fa7c1d0dadf13d466acb85226c29b2d07a3dae",
+        "bytes": 20553
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/default_mma_tensor_op.h",
+        "sha256": "99ac7271292f9fa4c7e3fa064b566b922c759a959be6080161d3d5fa05b82ccd",
+        "bytes": 5178
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/default_mma_tensor_op_sm80.h",
+        "sha256": "a0d259f53ccf3cac555c10786eb69cb4b17f0e2e027d94825a97f30f204f698d",
+        "bytes": 15236
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma.h",
+        "sha256": "5349df0fc14632f49ee898d5d665ea766825d792f4112cf535db8af511105e2a",
+        "bytes": 2619
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_complex_tensor_op.h",
+        "sha256": "d513caa0ccdce345b28cbf249582a6560afae45a6f1238a366e2b780b7130bf2",
+        "bytes": 37767
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_complex_tensor_op_fast_f32.h",
+        "sha256": "7eefe28108113c34bac2d8032fc5d5acc12596eeb3bc9458b92f759ac439a617",
+        "bytes": 23132
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_complex_tensor_op_tile_iterator_sm80.h",
+        "sha256": "c343cb985bc28ed0a8372b7e49d9b5e6da3b1bf8328872416bc4e9316f36aad7",
+        "bytes": 78519
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_gaussian_complex_tensor_op.h",
+        "sha256": "985dcc870eb4c342c7c63f0d32e60545994d0fd553766d2cb9949c892d7eb27c",
+        "bytes": 21178
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_gaussian_complex_tensor_op_tile_iterator_sm80.h",
+        "sha256": "823cb6d1eb81ab559a29029888a8a91ac1c8a78183cb59b991df5567a3c082cc",
+        "bytes": 14589
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_mixed_input_tensor_op.h",
+        "sha256": "5bc554b9982eff881954f86da41fc2ff06eb7b4c6eaba2482bbadb41b95d7025",
+        "bytes": 20380
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_simt.h",
+        "sha256": "66db492e498cb56c0da238eeb40a7353b8910a3eea60a791b629e28a8f4ead80",
+        "bytes": 8419
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_simt_policy.h",
+        "sha256": "c5f6d1b98a5c66f1ccf1fe0a944dde21f30d51b99fdfdcda586d1ce9253f6677",
+        "bytes": 3079
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_simt_tile_iterator.h",
+        "sha256": "103febe6771f459d494ecf5567694f42673274220372c61808e9b70efed3e2ab",
+        "bytes": 59793
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op.h",
+        "sha256": "686bcc13fab61b7506628a3c7f0d308be6d7ca3bc17e1f60df591c0f988b9e7b",
+        "bytes": 14034
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_fast_f32.h",
+        "sha256": "3e68f3c5051e22ed7c57f4e87081839530a9ff2e198d6656ef7c09619e53063f",
+        "bytes": 15721
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_fragment_iterator.h",
+        "sha256": "0da893a941fdc3ed43e8430d5cb5c4f40835e7bfa4a72e706f37f0cb7aae2df8",
+        "bytes": 20471
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_policy.h",
+        "sha256": "121e12b849bf0e7e562fb3efc231b9c74c58b530a1d9074f6661af71ffdfbe14",
+        "bytes": 2939
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_sm70.h",
+        "sha256": "1a0585947fd26040a6686c709fc1abe725e24144842664b85f13e2fe17625a1e",
+        "bytes": 8966
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_tile_access_iterator.h",
+        "sha256": "dc0d12a4124ec1b5fc52e54006d4698829ad9c073fd3ecbd5a812800841cdca6",
+        "bytes": 11018
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_tile_iterator.h",
+        "sha256": "42a449fa95452897be90f38dfeaf1847c12151e50e876676c7753bc4fa82a7c8",
+        "bytes": 164206
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_tile_iterator_sm70.h",
+        "sha256": "ab4a9ed15a796bc4e6c9c88fc5662c9443f0b8badca7728aa90d39229cd996aa",
+        "bytes": 99452
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_tile_iterator_sm80.h",
+        "sha256": "f1bcacff9d897bdd93d1a7b4c6f1e0b6053ecff067103b782da6509c23994b8a",
+        "bytes": 74974
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_tile_iterator_wmma.h",
+        "sha256": "f22d2247205a2e70a3f28dae0985b7fe737f6b73d8bd2b714325f57f4d616c01",
+        "bytes": 27101
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm/warp/mma_tensor_op_wmma.h",
+        "sha256": "c01de48aab77180bbc905351b9519a22096a5077ead29e43b39990c36d20e2dc",
+        "bytes": 7241
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/gemm_coord.h",
+        "sha256": "a019821152ec1e677553fb91afe8e8c425c429d9c19c3952986569f5e8bdc731",
+        "bytes": 10599
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/half.h",
+        "sha256": "282871d26e9a35096c990c287c68ddad8eb0d1000ba54f6c89e6a65cda4c08b5",
+        "bytes": 23868
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/integer_subbyte.h",
+        "sha256": "1c595f0bc8ebcaa0dc8cebe7dad542a3b0aba0e185f56ae70bee580a22f1f046",
+        "bytes": 9443
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/layout/matrix.h",
+        "sha256": "6c62ec676d26d5d63b51f936f81707aca6af3fb837b77cd953537908294fbc35",
+        "bytes": 34719
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/layout/permute.h",
+        "sha256": "ba40b655f1d2bf8149ec4e9f33653897e33f19451183dcac4df86b7776fb0099",
+        "bytes": 24874
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/layout/pitch_linear.h",
+        "sha256": "f1376e0bd52900e7f313135c63bab67f385b5dc0a05eeb60c8824cb171b17034",
+        "bytes": 4697
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/layout/tensor.h",
+        "sha256": "dcee2eb2d147375d213588b89b23d3da90c54bb66b4df205413d3110bd08a029",
+        "bytes": 18670
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/layout/tensor_op_multiplicand_sm70.h",
+        "sha256": "3e0437dcdab8a5730593b29f59e0d82789b6cb4f10d80cde91be94ef13088ae0",
+        "bytes": 29657
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/layout/tensor_op_multiplicand_sm75.h",
+        "sha256": "41f6bc6f5010bcbeea6225d5d9906d7fe224b11d3cedf32a4eeb1433c8499dce",
+        "bytes": 33494
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/layout/tensor_op_multiplicand_sm80.h",
+        "sha256": "65556a58457bde86759a2ffa7181effadf1021257a2f039668c2dce5d9555284",
+        "bytes": 29336
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/layout/vector.h",
+        "sha256": "35ff257a42db4447c8ac16ea4f4df5e96339c94f5a4f17b876f6e67d9e74dbbd",
+        "bytes": 3354
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/matrix.h",
+        "sha256": "5cf8a6357e432ee6385647407b9fef521dd58ea19480203bb3cb60632e2ba00a",
+        "bytes": 363945
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/matrix_coord.h",
+        "sha256": "117f4139a926ee5642eee9d3e883c5155583f1f6488b6506529e72e5ff719d50",
+        "bytes": 4991
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/matrix_shape.h",
+        "sha256": "1eeb1ebacf2033db020f1e9752e607fcf650a226a4266dbe72e16e1588573bf5",
+        "bytes": 2726
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/numeric_conversion.h",
+        "sha256": "406019ca880a113fad49275db444ce7ee24e012ed68e31298fbb9ebb36550306",
+        "bytes": 279482
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/numeric_size.h",
+        "sha256": "ca0e04228d4fd676f1cd2699714804d8e80b84490b976fe9b3fd75fde514231c",
+        "bytes": 3504
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/numeric_types.h",
+        "sha256": "42ee0ad3fc77a45b8562ba714830c21edf9e8b21c62d1e689e2fba79dc1b66c8",
+        "bytes": 4884
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/pitch_linear_coord.h",
+        "sha256": "2869415850b05eaacd6dbec629acc4a89f2c1882ea6157d59a1dbd449dc77873",
+        "bytes": 5492
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/platform/platform.h",
+        "sha256": "50b1b50334716ce30894a0816f36c11f6f0fe92ed3cdfe6938d1c8da912e291e",
+        "bytes": 28761
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/predicate_vector.h",
+        "sha256": "186f858284a62a7394a078b5e56384271d410ad903a5cc54945427b53a1ce29f",
+        "bytes": 16292
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/quaternion.h",
+        "sha256": "804b4edf3661909cc33a364cb689b1d795da5f776d70f0aeeba0042548966f29",
+        "bytes": 20891
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/real.h",
+        "sha256": "e148ea47bcfe0032dc620b83463de603ea735a6a93feb01bf5ddb562327fda53",
+        "bytes": 2432
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/reduction/thread/reduce.h",
+        "sha256": "5582ef80a9af76d8dff240811662fb9faf18dc8aff01d657e270d0e460fc7609",
+        "bytes": 7208
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/semaphore.h",
+        "sha256": "3eea8d0ff500659f636cf5c5db6a5a10289075d27047ca08c42b220914b2fbfa",
+        "bytes": 3984
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/subbyte_reference.h",
+        "sha256": "fe29895c6aefb65a490f8a372fea445ab0db93ad0852846c19905c2b857f2c99",
+        "bytes": 40804
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/tensor_coord.h",
+        "sha256": "180248098a3ea9dbed271d808a78c6ff34d135dca0829e257fa73cc8d66943fc",
+        "bytes": 8964
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/tensor_ref.h",
+        "sha256": "a1f06211976fbf7517aa165474ab733dc49ef0544f140d8543dcd407e01c281e",
+        "bytes": 12344
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/tensor_view.h",
+        "sha256": "8620238bf392316d64087576d0bc17538263944131feeda92d93e042e367a82c",
+        "bytes": 9509
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/tfloat32.h",
+        "sha256": "84d7d38197a12805a311da0eefb0ad423be0089d934ddd9055d893ffa2ce7b16",
+        "bytes": 12908
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/trace.h",
+        "sha256": "28c938ad8f266dfa77a85a3ee7659bfcde9f7c1173fd8f21f6274e4a79c9960e",
+        "bytes": 2581
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/pitch_linear_thread_map.h",
+        "sha256": "dce63f0724bbbfd4820097f145e7b3207d63aef8f10cd8fd3f03a6a567ff3f03",
+        "bytes": 33343
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/thread/transpose.h",
+        "sha256": "c1a52ec4e3cea2d1f9ee372ca0dce6c8c0fc97c79d5fade8ccfac39101bbf1ac",
+        "bytes": 3835
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/thread/unary_op.h",
+        "sha256": "72718df7a7d1b7f4997d309a4901630881f528f7f942bd40a6b6c568684029a3",
+        "bytes": 4309
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/predicated_tile_access_iterator.h",
+        "sha256": "7700c217a413f4e6c2e69f69e42a90a37bab39a31fc7ec3395dafd5cc79e06b0",
+        "bytes": 72536
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/predicated_tile_access_iterator_2dthreadtile.h",
+        "sha256": "d705266d285d78642b8827f7c44a528ea285d98a26ed30d70abe296491a2f5e0",
+        "bytes": 28232
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/predicated_tile_access_iterator_params.h",
+        "sha256": "10ee5d4924f625e2c465311a9a821ab1821d020a7ab09ae27b784894ae09a768",
+        "bytes": 10395
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/predicated_tile_iterator.h",
+        "sha256": "894c373193b06e6592aec5403fc585bc6c6bc67a492a81a035f4cb89059e9557",
+        "bytes": 62950
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/predicated_tile_iterator_2dthreadtile.h",
+        "sha256": "3855b9c9742f69db948fe882689e754a9759e08031ee95aefd572368d28cc7ab",
+        "bytes": 27178
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/predicated_vector_access_iterator.h",
+        "sha256": "644bb1f6ec72e4913fe1724a58ae80cc660d9a3793c86fa214a8ca3a9d02dfcd",
+        "bytes": 13088
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/regular_tile_access_iterator.h",
+        "sha256": "dec7250b39f0345f69dc1bab0f7a18f827f39bfd495b32186f5174899588c90a",
+        "bytes": 2638
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/regular_tile_access_iterator_pitch_linear.h",
+        "sha256": "5234118ed3c94104ea70f10b51c3f1fa30e107050aa6f78331731670dde2768a",
+        "bytes": 13283
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/regular_tile_access_iterator_tensor_op.h",
+        "sha256": "2c7630a9672b3ae6f847360b13728ca7c0c3233e060765265d7eec05cedf5833",
+        "bytes": 27938
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/regular_tile_access_iterator_tensor_op_sm80.h",
+        "sha256": "b4c95675d46a0efe73e7f4f871da4b7f8261b163ec453195ff0c464061597106",
+        "bytes": 47789
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/regular_tile_iterator.h",
+        "sha256": "93aa302e3e79b08c8d1ce66bb66f7ad993a0a19489b0e2790e5b788aaf60b508",
+        "bytes": 2616
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/regular_tile_iterator_pitch_linear.h",
+        "sha256": "2fed43eb9695187c2e5da89d68c6949a5a7544dd40088a9fb976e6c1c893145d",
+        "bytes": 16538
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/regular_tile_iterator_pitch_linear_2dthreadtile.h",
+        "sha256": "54772e9331b0aa4fa83ae5d4cf2d78c828ce9c6d9e40627938c62e25fe86c149",
+        "bytes": 15516
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/regular_tile_iterator_tensor_op.h",
+        "sha256": "c4a00de83b83cbc28c8ed2a0d8a53c3134394a65900bb2812bea1948976fb95c",
+        "bytes": 35956
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/regular_tile_iterator_tensor_op_sm70.h",
+        "sha256": "382c5747dec50950c679f981c208c4b0ecb7456039bdbbad6f86686f3f9b8890",
+        "bytes": 43663
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/transform/threadblock/vector_iterator.h",
+        "sha256": "e6efc290d14eae70c924d2440b4cc8ff9ec73a3b150943234b026fe781b696d6",
+        "bytes": 5226
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/uint128.h",
+        "sha256": "7f39859eff3ce83fa9d7e7f9caea909a1f5b930885adef6a0cafc9864257bb82",
+        "bytes": 8869
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/uint256.h",
+        "sha256": "36f8ec73f4f20536560abfe218f6cbd2dc65a5e4fab11455523dfee2cdb7a4d2",
+        "bytes": 3173
+      },
+      {
+        "source": "CUTLASS",
+        "path": "include/cutlass/wmma_array.h",
+        "sha256": "06e3a77c0b599a61784a9ad315fc97ba4dbf7ec2f4df00c0908fc926f15f2d6e",
+        "bytes": 4540
+      }
+    ],
+    "external_header_count": 263,
+    "total_dependencies": 909,
+    "binary_sha256": "00dc71edc2955baa5af9bca47a8525aa2d5b0975ac9f4a8592b686bc102f84f3",
+    "sass_sha256": "613b8244e06ae7d644d77bbc60a311cf5328ad256bd6f8d17bc61699d35b1043",
+    "native_ldd": "\tlinux-vdso.so.1 (0x000073045cbe1000)\n\tlibcudart.so.12 => /usr/local/cuda-12.9/lib64/libcudart.so.12 (0x000073045c600000)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x000073045c200000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x000073045c945000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000073045c917000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000073045be00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000073045cbe3000)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x000073045c910000)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x000073045c90b000)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x000073045c906000)\n",
+    "sass_hmma_lines": 1280,
+    "sass_ldmatrix_lines": 0,
+    "sass_cp_async_lines": 0,
+    "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:21:03_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0\n",
+    "gpu": "name, driver_version, memory.total [MiB], memory.used [MiB], power.limit [W], clocks.current.sm [MHz], clocks.current.memory [MHz], ecc.mode.current, ecc.errors.uncorrected.volatile.total\nTesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 658 MiB, 250.00 W, 1230 MHz, 877 MHz, Enabled, 0\n",
+    "external_head": {
+      "1Cat": "d02a050666497ba88c9c048f656f46ae544fc170",
+      "CUTLASS": "da5e086dab31d63815acafdac9a9c5893b1c69e2"
+    },
+    "notice_sha256": {
+      "CUTLASS-BSD3.txt": "7bc733829f16663593865344541c6dcc433beb6b6b555c8f86a43e9b399993cf",
+      "1Cat-FlashAttention-BSD3.txt": "f5bb48b59e45ad3f1481627d8906448b456ebed0d31a874cdf2a12f1e3a8854f"
+    },
+    "component_sha256": {
+      "native/src/kernels/attn/compat/numeric.cuh": "8427230ba53cb50c83504d702ad155c4d44a10e15c9349cbeb938a293b58e4e5",
+      "native/src/kernels/attn/compat/kernel.cuh": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+      "native/src/kernels/attn/compat/layout.h": "373b1e6c244c57c847fc9c73ad07c851b0fdcdc6e2615065e6c9a2190e42e57a",
+      "native/src/kernels/attn/compat/leaf.cu": "7f3a17f92e4b8e9d5648a14046dd4845144d70174a34a0ac56c7cbdccb3fd5c5",
+      "native/src/kernels/attn/compat/prepare.cu": "748eea491eeea6cd514ca60c739e7405281b9fa6b31adf968f01446b90e52aee",
+      "native/src/kernels/attn/compat/component.cpp": "9ae241de2d79f64a734c1fb19fdafeee67a1074689d2c659e3d4fe28bf1f28f5",
+      "native/src/kernels/attn/compat/component.h": "9088bded55985f3afaa667d59a9f097fbcf9da9dd42286f2f520d8978e8e1a18",
+      "native/src/kernels/attn/compat.h": "133bc4f74df36564b91ec27f42bf43661de6514bea1c6e410a6ce031ddcbf7e1",
+      "native/src/kernels/attn/compat.cu": "aa0acccea1d7dbb0d6a37a882eb0a4a398b5ac75a1895ef4b63224fd7256065f",
+      "native/tests/volta/component.cpp": "4d94e09df56b5e56d0332bbc776e242b87d2633fb7d5b14c99126cb951987938",
+      "native/tests/volta/component_oracle.h": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26"
+    }
+  },
+  "native_inventory_sha256": "47f21b416d6e9b2d2219e537d1c852ea760e89363f0880685f9515b9291180aa"
+}

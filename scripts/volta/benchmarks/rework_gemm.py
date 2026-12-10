@@ -20,7 +20,7 @@ class Events(C.Structure):
 
 
 class Production:
-    def __init__(self, x, w, scale, bias, chunk, workspace=32 * 1024**2, library_path="build-volta-rework/liba16.so"):
+    def __init__(self, x, w, scale, bias, chunk, workspace=32 * 1024**2, library_path="build-volta-rework/liba16.so", numeric_policy=None):
         self.x, self.w, self.scale, self.bias = x, w, scale, bias
         self.m, self.k = x.shape
         self.n = w.shape[0]
@@ -30,6 +30,11 @@ class Production:
             ("a16_scratch_bytes", [I]*4+[Z], Z), ("a16_destroy", [P], None),
             ("a16_create", [P]*3+[I]*2+[P,Z,P], P),
             ("a16_run", [P]*4+[I]*3+[P,Z,Z,P,P,Z], I)])
+        self.numeric_policy = numeric_policy
+        self.warnings = torch.empty(1, device="cuda", dtype=torch.int32) if numeric_policy is not None else None
+        if numeric_policy is not None:
+            self.lib.a16_run_numeric.argtypes = [P]*4+[I]*3+[P,Z,Z,P,P,Z,I,P]
+            self.lib.a16_run_numeric.restype = I
         wb = self.lib.a16_weight_bytes(self.n, self.k)
         sb = self.lib.a16_scratch_bytes(self.m, self.n, self.k, chunk, workspace)
         if not wb or not sb: raise RuntimeError(self.lib.a16_error().decode())
@@ -49,9 +54,11 @@ class Production:
     def run(self, cold=False, trace=None):
         if cold: self.prepare()
         weight, events, count = trace if trace else (0, 0, 0)
-        code = self.lib.a16_run(self.handle, pointer(self.x), pointer(self.y), pointer(self.status),
+        args = (self.handle, pointer(self.x), pointer(self.y), pointer(self.status),
             self.m, self.chunk, int(self.x.dtype == torch.bfloat16), pointer(self.scratch), self.scratch.numel(),
             self.workspace, weight, events, count)
+        code = (self.lib.a16_run_numeric(*args, self.numeric_policy, pointer(self.warnings))
+            if self.numeric_policy is not None else self.lib.a16_run(*args))
         if code: raise RuntimeError(self.lib.a16_error().decode())
         return self.y
 

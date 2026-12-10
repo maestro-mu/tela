@@ -36,15 +36,31 @@ extern "C" void* a16_create(void* source, float* scale, const __nv_bfloat16* bia
   } catch (const std::exception& e) { error = e.what(); return nullptr; }
 }
 extern "C" void a16_destroy(void* handle) { delete static_cast<Handle*>(handle); }
-extern "C" int a16_run(void* handle, const void* x, float* y, unsigned* status, int m, int chunk,
+namespace {
+int run(void* handle, const void* x, float* y, unsigned* status, int m, int chunk,
     int bf16, void* scratch, std::size_t bytes, std::size_t workspace, cudaEvent_t weights,
-    const h3::linear::compat::ChunkEvents* events, std::size_t count) {
+    const h3::linear::compat::ChunkEvents* events, std::size_t count, a16::NumericPolicy policy, unsigned* warnings) {
   try {
     const auto& h = *static_cast<Handle*>(handle);
-    const a16::Plan plan{{m, h.weight.n, h.weight.k, chunk}, workspace};
+    const a16::Plan plan{{m, h.weight.n, h.weight.k, chunk}, workspace, false, policy, warnings};
     const h3::linear::compat::Trace trace{weights, {events, count}};
     if (bf16) a16::multiply(plan, h.weight, h.binding, static_cast<const __nv_bfloat16*>(x), y, status, scratch, bytes, trace);
     else a16::multiply(plan, h.weight, h.binding, static_cast<const float*>(x), y, status, scratch, bytes, trace);
     return 0;
   } catch (const std::exception& e) { error = e.what(); return 1; }
+}
+}
+
+extern "C" int a16_run(void* handle, const void* x, float* y, unsigned* status, int m, int chunk,
+    int bf16, void* scratch, std::size_t bytes, std::size_t workspace, cudaEvent_t weights,
+    const h3::linear::compat::ChunkEvents* events, std::size_t count) {
+  return run(handle, x, y, status, m, chunk, bf16, scratch, bytes, workspace, weights, events, count,
+      a16::NumericPolicy::strict, nullptr);
+}
+
+extern "C" int a16_run_numeric(void* handle, const void* x, float* y, unsigned* status, int m, int chunk,
+    int bf16, void* scratch, std::size_t bytes, std::size_t workspace, cudaEvent_t weights,
+    const h3::linear::compat::ChunkEvents* events, std::size_t count, int policy, unsigned* warnings) {
+  return run(handle, x, y, status, m, chunk, bf16, scratch, bytes, workspace, weights, events, count,
+      static_cast<a16::NumericPolicy>(policy), warnings);
 }

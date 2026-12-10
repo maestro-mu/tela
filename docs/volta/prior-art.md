@@ -111,3 +111,9 @@ tlsneo A16はConvRot W4、group INT4、FP8 E4M3/E5M2、NVFP4 software decode、W
 ### 権利と再現性の継続
 
 コードの参照、アルゴリズムの独立prototype、コードの再配布は分ける。今回の外部forkは変更せず別cloneで実行し、repo内adapterはその公開関数を呼ぶだけである。外部kernel/source/binary/重みを本branchへcopy/cherry-pickしていない。依存をproductionへ入れる段階では該当固定treeのLICENSE/noticeと追加部分の権利を再確認する。疑義のあるコードを転載できないことを、アルゴリズムを比較から外す理由にしない。
+
+## Phase 2C.2 — 数値契約の再照合（2026-12-10 JST）
+
+upstream main `6e629214acb5a4af14f38e0318350225467aea68`、PR235 head `99b976103656b84790ab405c3598e399ec191043`、tlsneo feature `b61a7fbb425650accaa0a1021a055ed4b0e5dd17`、1Cat固定版・mainは前回から変更なし。開始時の公開metadataと実コード・テスト・maintainer発言を再照合した。[数値契約台帳](numeric-contract.md)にrepo/SHA/file:line、適用演算、上流必須／先行例／独自guard、runtime／oracle／診断の対応表を保存する。
+
+upstream DenseのSage誤差＋BF16 floor、Flashのdtype別FP64 bar、GEMMの量子化floor、graph bit-exact、canonical PSNR/SSIM gateを一律のabsolute runtime guardと混同しない。旧Phase2C.1のV変換`.001`、relative narrow、QK/PV conservative boundはfork独自であり、strictに保存して通常policyから分離する。実測結果・未実施gateは[2C.2報告](phase-2c.2-report.md)を参照。先行実装の速度・品質を未実測のtela trajectoryへ転用しない。

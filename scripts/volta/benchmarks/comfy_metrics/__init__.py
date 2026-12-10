@@ -94,3 +94,9 @@ NODE_CLASS_MAPPINGS = {}
 if os.environ.get("VOLTA_ACTIVATION_DIR"):
     import runpy
     runpy.run_path(str(Path(__file__).resolve().parents[1] / "capture_activation.py"))
+
+if os.environ.get("VOLTA_NUMERIC_DIR"):
+    if os.environ.get("VOLTA_ACTIVATION_DIR"):
+        raise RuntimeError("choose one public-fixture activation hook")
+    import runpy
+    runpy.run_path(str(Path(__file__).resolve().parents[1] / "capture_numeric.py"))

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "gemm": "docs/volta/benchmarks/phase-2c.2-gemm-performance.json",
+  "attention": "docs/volta/benchmarks/phase-2c.2-performance.json",
+  "previous": "docs/volta/benchmarks/phase-2c.1-model.json",
+  "previous_budget": "docs/volta/benchmarks/phase-2b-rework-model.json",
+  "base": "scripts/volta/phase-2b-input.json",
+  "comparison": "docs/volta/benchmarks/phase-2b.5-comparison.json",
+  "real_attention": "docs/volta/benchmarks/phase-2c.2-attention.json",
+  "numeric_comparison": "docs/volta/benchmarks/phase-2c.2-comparison.json",
+  "policies": ["normal", "strict", "diagnostic"],
+  "semantic_frequencies": [0, 0.1, 0.5, 1],
+  "gemm_future_gain": 1,
+  "attention_future_gain": 1,
+  "capacity_gib": 31.732421875,
+  "external_residency_gib": 0.642578125,
+  "margins_gib": [0.5, 1, 2],
+  "chunks": [4096],
+  "fallback_sensitivity": {"optimistic": 0, "standard": 0.01, "pessimistic": 0.1},
+  "assumptions": "Reuse approved Phase2B rework capacity/residency/Pareto equations; preserve all old four-chunk measurements as history. New budgets use fresh qualified20points x3GEMM policy measurements at chunk4096 only, with policy-specific cold totals including snapshot preparation once. Replace Attention timing and actual carved scratch per numeric policy; retain staged-Q reuse and FP32-direct GEMM output. Future gains remain1. Normal removes Q/K error and V-peak diagnostics, strict/diagnostic preserve them. No extra fallback reserve or successful fallback is credited. Old hypothetical GEMM fallback0/1/10%, fixed3% projections, CUDA context/scenario reserves remain estimates. External residency must be verified against this run. Default synthetic full-leaf budget is conditional only. Real semantic COST-ONLY sensitivity includes all9finite admitted captures even where rawstrict, preparedLSE or BF16v1 criteria fail, with explicit numeric qualification counts; do not discard late-block costs or treat them as successful-generation times. Real scaled frequency and cross-length behavior remain unknown. Ref2VA synthetic component and Eros Comfy baseline differ in checkpoint/schedule/quality. No full nn/model/DiT integration, Spark gain, canonical-quality or generated-video success claim."
+}
