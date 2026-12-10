@@ -1,0 +1,600 @@
+{
+  "cupti": [
+    {
+      "command": [
+        "tela-volta-trajectory",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "build-phase3a/reference/tensors",
+        "build-phase3a/cupti-source-1",
+        "1",
+        "47",
+        "1",
+        "0",
+        "0",
+        "1"
+      ],
+      "checkpoint_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+      "input_sha256": "66a656b6d9bfc394c8929aef4e382464295f9e121eef18ab368d8abf8fe4cbed",
+      "library_sha256": "968359cb15b926eb2e4c5b96629c9f9dc579f2cc3a59b2be650259e34b0e9d97",
+      "source": 1,
+      "steps": 1,
+      "blocks": 50,
+      "kernel_count": 11072,
+      "stream_h2d_count": 3,
+      "stream_h2d_bytes": 1156852224,
+      "stream_h2d_ms": 88.40420703125,
+      "h2d_overlap_ms": 33.07846875,
+      "h2d_unhidden_ms": 55.32573828125,
+      "overlap_fraction": 0.3741730157514686,
+      "h2d_gbs": 13.085940848845173,
+      "host_copy_api_ms": 0.02377,
+      "trace_sha256": "16bb99b12e4de3bf1b06902ba2f30669cea18ef9d7d47e91f2f1e9d915e492d6",
+      "trace_bytes": 21100986,
+      "copy_streams": [
+        14
+      ],
+      "scope": "CUPTI intersection of all H2D on Ring copy streams identified by large weight transfers after first patchify; includes small chunks/headers, excludes initial upload and compute-stream input/noise; not a latency speedup ratio",
+      "steady_kernel_union_ms": 51198.10373828125,
+      "initial_all_h2d_bytes": 19064674884,
+      "initial_all_h2d_union_ms": 2046.2291533203124,
+      "export_d2h_ms": 2.955775,
+      "post_last_kernel_sync_api_ms": 0.138712,
+      "outputs": {
+        "prediction-0.safetensors": "b2d0b679106a5ab486fddd39fb0ca367e11f942a5df226b75b0487b4085f40cf",
+        "latent-0.safetensors": "34ebfc032b30b3ce3bb708b0682b9d8bfad0f28df062d07f4e4b4c15eed78456"
+      },
+      "copy_intervals": [
+        {
+          "start_after_embed_ms": 48809.524751953126,
+          "duration_ms": 29.467642,
+          "kernel_overlap_ms": 29.4171484375,
+          "bytes": 385617408
+        },
+        {
+          "start_after_embed_ms": 0.08364453125,
+          "duration_ms": 29.499194,
+          "kernel_overlap_ms": 3.6613203125,
+          "bytes": 385617408
+        },
+        {
+          "start_after_embed_ms": 29.590357421875,
+          "duration_ms": 29.437371,
+          "kernel_overlap_ms": 0.0,
+          "bytes": 385617408
+        }
+      ],
+      "native_summary": {
+        "arena_bytes": 724670728,
+        "audio_rows": 470,
+        "blocks": 50,
+        "forwards": 1,
+        "free_before": 33047183360,
+        "free_peak": 4966318080,
+        "full_trajectory": false,
+        "load_ms": 2476.973724,
+        "output_ms": 58.682394,
+        "pinned_bytes": 1156853760,
+        "plan_ms": 258.721471,
+        "refiner_event_ms": 40.97785568237305,
+        "refiner_ms": 41.007568,
+        "ring_bytes": 771234816,
+        "rows": 30801,
+        "scratch_bytes": 7527642880,
+        "steps": [
+          {
+            "audio_head_ms": 1.3160959482192993,
+            "block_ms": [
+              1058.824951171875,
+              1005.58837890625,
+              1017.9750366210938,
+              996.7267456054688,
+              1012.4671630859375,
+              1004.6724243164062,
+              1014.916259765625,
+              1012.5667114257812,
+              1015.0339965820312,
+              1017.2361450195312,
+              1013.8943481445312,
+              1015.6968994140625,
+              1000.5374145507812,
+              1016.1766357421875,
+              1013.7496337890625,
+              1016.3450927734375,
+              1010.6834106445312,
+              1017.24365234375,
+              1023.5429077148438,
+              1018.3800048828125,
+              1009.7432861328125,
+              1025.2056884765625,
+              1013.8075561523438,
+              1017.6411743164062,
+              1017.067626953125,
+              1024.9912109375,
+              1018.9425048828125,
+              1016.1641845703125,
+              1019.5819702148438,
+              1007.6377563476562,
+              1019.2482299804688,
+              1013.3328857421875,
+              1017.0780029296875,
+              1011.669677734375,
+              1025.5799560546875,
+              1011.4073486328125,
+              998.9439086914062,
+              1020.0436401367188,
+              1010.406982421875,
+              1016.2442626953125,
+              1014.8994750976562,
+              1023.3754272460938,
+              1012.5517578125,
+              1008.4739379882812,
+              1018.97119140625,
+              1078.8233642578125,
+              1025.722900390625,
+              1007.4854125976562,
+              1085.121337890625,
+              1370.011474609375
+            ],
+            "blocks_ms": 51262.44921875,
+            "embed_ms": 3.939903974533081,
+            "h2d_ms": 88.42854309082031,
+            "head_ms": 9.128000259399414,
+            "lease_wall_ms": 0.006540000000000001,
+            "phase": "eager",
+            "sampler_ms": 1.3330559730529785,
+            "status": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 0,
+            "video_head_ms": 7.72492790222168,
+            "wall_ms": 51275.220047
+          }
+        ],
+        "text_rows": 91,
+        "total_bytes": 34072559616,
+        "total_steps": 8,
+        "video_rows": 30240,
+        "wall_ms": 51275.354839,
+        "weight_bytes": 19050148096,
+        "weight_upload_ms": 2066.427490234375
+      }
+    },
+    {
+      "command": [
+        "tela-volta-trajectory",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "build-phase3a/reference/tensors",
+        "build-phase3a/cupti-source-2",
+        "1",
+        "47",
+        "1",
+        "0",
+        "0",
+        "2"
+      ],
+      "checkpoint_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+      "input_sha256": "66a656b6d9bfc394c8929aef4e382464295f9e121eef18ab368d8abf8fe4cbed",
+      "library_sha256": "968359cb15b926eb2e4c5b96629c9f9dc579f2cc3a59b2be650259e34b0e9d97",
+      "source": 2,
+      "steps": 1,
+      "blocks": 50,
+      "kernel_count": 11072,
+      "stream_h2d_count": 48,
+      "stream_h2d_bytes": 1156852224,
+      "stream_h2d_ms": 88.410982421875,
+      "h2d_overlap_ms": 88.338470703125,
+      "h2d_unhidden_ms": 0.07251171875,
+      "overlap_fraction": 0.9991798335821676,
+      "h2d_gbs": 13.084938005549942,
+      "host_copy_api_ms": 0.40446299999999996,
+      "trace_sha256": "3ff7ed9aaa4c1a8c0eda12229c261db046e747daa6c255a7a9dcff99a6bc682f",
+      "trace_bytes": 21132813,
+      "copy_streams": [
+        14
+      ],
+      "scope": "CUPTI intersection of all H2D on Ring copy streams identified by large weight transfers after first patchify; includes small chunks/headers, excludes initial upload and compute-stream input/noise; not a latency speedup ratio",
+      "steady_kernel_union_ms": 51003.504090820315,
+      "initial_all_h2d_bytes": 19064674884,
+      "initial_all_h2d_union_ms": 2063.9037783203125,
+      "export_d2h_ms": 2.9532089999999998,
+      "post_last_kernel_sync_api_ms": 0.121902,
+      "outputs": {
+        "prediction-0.safetensors": "b2d0b679106a5ab486fddd39fb0ca367e11f942a5df226b75b0487b4085f40cf",
+        "latent-0.safetensors": "34ebfc032b30b3ce3bb708b0682b9d8bfad0f28df062d07f4e4b4c15eed78456"
+      },
+      "copy_intervals": [
+        {
+          "start_after_embed_ms": 48553.483745117184,
+          "duration_ms": 5.122948,
+          "kernel_overlap_ms": 5.1210595703125,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 48558.61222949219,
+          "duration_ms": 3.703398,
+          "kernel_overlap_ms": 3.660966796875,
+          "bytes": 48496640
+        },
+        {
+          "start_after_embed_ms": 48562.31943554687,
+          "duration_ms": 0.008990999999999999,
+          "kernel_overlap_ms": 0.0089912109375,
+          "bytes": 86016
+        },
+        {
+          "start_after_embed_ms": 48562.33076269531,
+          "duration_ms": 2.937528,
+          "kernel_overlap_ms": 2.9375283203125,
+          "bytes": 38535168
+        },
+        {
+          "start_after_embed_ms": 48565.27126757812,
+          "duration_ms": 0.003552,
+          "kernel_overlap_ms": 0.0035517578125,
+          "bytes": 21504
+        },
+        {
+          "start_after_embed_ms": 48565.84834082031,
+          "duration_ms": 5.1189160000000005,
+          "kernel_overlap_ms": 5.118916015625,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 48570.97004101562,
+          "duration_ms": 5.125027,
+          "kernel_overlap_ms": 5.1221484375,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 48576.09750097656,
+          "duration_ms": 1.525211,
+          "kernel_overlap_ms": 1.5252109375,
+          "bytes": 19922944
+        },
+        {
+          "start_after_embed_ms": 48577.62600683594,
+          "duration_ms": 0.01184,
+          "kernel_overlap_ms": 0.01183984375,
+          "bytes": 114688
+        },
+        {
+          "start_after_embed_ms": 48580.94055078125,
+          "duration_ms": 5.125764,
+          "kernel_overlap_ms": 5.1248037109375,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 48586.06916308594,
+          "duration_ms": 0.764205,
+          "kernel_overlap_ms": 0.76097265625,
+          "bytes": 9961472
+        },
+        {
+          "start_after_embed_ms": 48586.83644042969,
+          "duration_ms": 0.004224,
+          "kernel_overlap_ms": 0.0042236328125,
+          "bytes": 21504
+        },
+        {
+          "start_after_embed_ms": 48586.84258398438,
+          "duration_ms": 0.002944,
+          "kernel_overlap_ms": 0.0029443359375,
+          "bytes": 10752
+        },
+        {
+          "start_after_embed_ms": 48586.847896484374,
+          "duration_ms": 0.002944,
+          "kernel_overlap_ms": 0.0029443359375,
+          "bytes": 10752
+        },
+        {
+          "start_after_embed_ms": 48586.854072265625,
+          "duration_ms": 0.002079,
+          "kernel_overlap_ms": 0.0020791015625,
+          "bytes": 256
+        },
+        {
+          "start_after_embed_ms": 48586.858040039064,
+          "duration_ms": 0.002048,
+          "kernel_overlap_ms": 0.0020478515625,
+          "bytes": 256
+        },
+        {
+          "start_after_embed_ms": 22.0742509765625,
+          "duration_ms": 5.125764,
+          "kernel_overlap_ms": 5.1247705078125,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 27.202703125,
+          "duration_ms": 3.706119,
+          "kernel_overlap_ms": 3.706119140625,
+          "bytes": 48496640
+        },
+        {
+          "start_after_embed_ms": 30.9111259765625,
+          "duration_ms": 0.009183,
+          "kernel_overlap_ms": 0.0091826171875,
+          "bytes": 86016
+        },
+        {
+          "start_after_embed_ms": 30.9221015625,
+          "duration_ms": 2.938137,
+          "kernel_overlap_ms": 2.9373046875,
+          "bytes": 38535168
+        },
+        {
+          "start_after_embed_ms": 33.8640458984375,
+          "duration_ms": 0.003584,
+          "kernel_overlap_ms": 0.003583984375,
+          "bytes": 21504
+        },
+        {
+          "start_after_embed_ms": 34.023978515625,
+          "duration_ms": 5.120933,
+          "kernel_overlap_ms": 5.1152373046875,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 39.148302734375,
+          "duration_ms": 5.125508,
+          "kernel_overlap_ms": 5.1255078125,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 44.276626953125,
+          "duration_ms": 1.524571,
+          "kernel_overlap_ms": 1.5245712890625,
+          "bytes": 19922944
+        },
+        {
+          "start_after_embed_ms": 45.8044296875,
+          "duration_ms": 0.011616,
+          "kernel_overlap_ms": 0.0116162109375,
+          "bytes": 114688
+        },
+        {
+          "start_after_embed_ms": 49.240955078125,
+          "duration_ms": 5.131364,
+          "kernel_overlap_ms": 5.1313642578125,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 54.375134765625,
+          "duration_ms": 0.763598,
+          "kernel_overlap_ms": 0.76359765625,
+          "bytes": 9961472
+        },
+        {
+          "start_after_embed_ms": 55.1418046875,
+          "duration_ms": 0.004192,
+          "kernel_overlap_ms": 0.0041923828125,
+          "bytes": 21504
+        },
+        {
+          "start_after_embed_ms": 55.147884765625,
+          "duration_ms": 0.002848,
+          "kernel_overlap_ms": 0.00284765625,
+          "bytes": 10752
+        },
+        {
+          "start_after_embed_ms": 55.15262109375,
+          "duration_ms": 0.003648,
+          "kernel_overlap_ms": 0.0036484375,
+          "bytes": 10752
+        },
+        {
+          "start_after_embed_ms": 55.15815625,
+          "duration_ms": 0.001984,
+          "kernel_overlap_ms": 0.001984375,
+          "bytes": 256
+        },
+        {
+          "start_after_embed_ms": 55.1620283203125,
+          "duration_ms": 0.002016,
+          "kernel_overlap_ms": 0.002015625,
+          "bytes": 256
+        },
+        {
+          "start_after_embed_ms": 58.33481640625,
+          "duration_ms": 5.123492000000001,
+          "kernel_overlap_ms": 5.120515625,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 63.4618603515625,
+          "duration_ms": 3.703463,
+          "kernel_overlap_ms": 3.703462890625,
+          "bytes": 48496640
+        },
+        {
+          "start_after_embed_ms": 67.1682353515625,
+          "duration_ms": 0.009311,
+          "kernel_overlap_ms": 0.009310546875,
+          "bytes": 86016
+        },
+        {
+          "start_after_embed_ms": 67.1795302734375,
+          "duration_ms": 2.939033,
+          "kernel_overlap_ms": 2.939033203125,
+          "bytes": 38535168
+        },
+        {
+          "start_after_embed_ms": 70.12102734375,
+          "duration_ms": 0.003648,
+          "kernel_overlap_ms": 0.0036484375,
+          "bytes": 21504
+        },
+        {
+          "start_after_embed_ms": 70.6656220703125,
+          "duration_ms": 5.124613,
+          "kernel_overlap_ms": 5.1200703125,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 75.7936259765625,
+          "duration_ms": 5.1276530000000005,
+          "kernel_overlap_ms": 5.1276533203125,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 80.923837890625,
+          "duration_ms": 1.525084,
+          "kernel_overlap_ms": 1.525083984375,
+          "bytes": 19922944
+        },
+        {
+          "start_after_embed_ms": 82.4514501953125,
+          "duration_ms": 0.012095,
+          "kernel_overlap_ms": 0.0120947265625,
+          "bytes": 114688
+        },
+        {
+          "start_after_embed_ms": 85.69537109375,
+          "duration_ms": 5.127717,
+          "kernel_overlap_ms": 5.12163671875,
+          "bytes": 67108864
+        },
+        {
+          "start_after_embed_ms": 90.8266083984375,
+          "duration_ms": 0.763501,
+          "kernel_overlap_ms": 0.7635009765625,
+          "bytes": 9961472
+        },
+        {
+          "start_after_embed_ms": 91.5927333984375,
+          "duration_ms": 0.004704,
+          "kernel_overlap_ms": 0.0047041015625,
+          "bytes": 21504
+        },
+        {
+          "start_after_embed_ms": 91.5999013671875,
+          "duration_ms": 0.002912,
+          "kernel_overlap_ms": 0.002912109375,
+          "bytes": 10752
+        },
+        {
+          "start_after_embed_ms": 91.605693359375,
+          "duration_ms": 0.0028799999999999997,
+          "kernel_overlap_ms": 0.0028798828125,
+          "bytes": 10752
+        },
+        {
+          "start_after_embed_ms": 91.610525390625,
+          "duration_ms": 0.002111,
+          "kernel_overlap_ms": 0.002111328125,
+          "bytes": 256
+        },
+        {
+          "start_after_embed_ms": 91.6145576171875,
+          "duration_ms": 0.0020800000000000003,
+          "kernel_overlap_ms": 0.002080078125,
+          "bytes": 256
+        }
+      ],
+      "native_summary": {
+        "arena_bytes": 724670728,
+        "audio_rows": 470,
+        "blocks": 50,
+        "forwards": 1,
+        "free_before": 33047183360,
+        "free_peak": 4968415232,
+        "full_trajectory": false,
+        "load_ms": 2495.025193,
+        "output_ms": 80.587039,
+        "pinned_bytes": 134234112,
+        "plan_ms": 16.878786,
+        "refiner_event_ms": 40.858497619628906,
+        "refiner_ms": 40.886255,
+        "ring_bytes": 771234816,
+        "rows": 30801,
+        "scratch_bytes": 7527642880,
+        "steps": [
+          {
+            "audio_head_ms": 1.3182400465011597,
+            "block_ms": [
+              1005.894775390625,
+              1015.9030151367188,
+              1002.4971313476562,
+              1004.104248046875,
+              999.1384887695312,
+              1013.5132446289062,
+              1015.11572265625,
+              998.7312622070312,
+              1012.35791015625,
+              1012.343017578125,
+              1001.9893188476562,
+              1017.4962158203125,
+              1003.5148315429688,
+              1005.7297973632812,
+              1000.5401000976562,
+              1002.4818725585938,
+              1006.8784790039062,
+              1006.7013549804688,
+              1030.4283447265625,
+              1017.10546875,
+              1019.0562744140625,
+              1008.966796875,
+              1019.0723876953125,
+              1010.2391967773438,
+              1006.36474609375,
+              1015.52392578125,
+              1008.787109375,
+              1012.8743896484375,
+              1012.4732055664062,
+              1008.9983520507812,
+              1012.177490234375,
+              1003.5198974609375,
+              1010.4075927734375,
+              1015.9566650390625,
+              1007.2501831054688,
+              1002.7249755859375,
+              1010.14794921875,
+              1019.6387329101562,
+              1009.78515625,
+              1008.2906494140625,
+              1011.1638793945312,
+              1014.47314453125,
+              1011.1627807617188,
+              1009.8314208984375,
+              1012.9071655273438,
+              1073.6446533203125,
+              1020.0319213867188,
+              1002.962158203125,
+              1083.0418701171875,
+              1378.13671875
+            ],
+            "blocks_ms": 51012.08203125,
+            "embed_ms": 3.8466238975524902,
+            "h2d_ms": 121.1393928527832,
+            "head_ms": 9.122079849243164,
+            "lease_wall_ms": 2304.13415,
+            "phase": "eager",
+            "sampler_ms": 1.2707840204238892,
+            "status": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 0,
+            "video_head_ms": 7.726912021636963,
+            "wall_ms": 51025.125233
+          }
+        ],
+        "text_rows": 91,
+        "total_bytes": 34072559616,
+        "total_steps": 8,
+        "video_rows": 30240,
+        "wall_ms": 51025.249347,
+        "weight_bytes": 19050148096,
+        "weight_upload_ms": 2084.12109375
+      }
+    }
+  ],
+  "scope": "one real full50-block step with exact original initial latent, 47resident,2slots; instrumented, not full8step timing",
+  "comparison": "full8step staged result in trajectory artifact; no speedup inferred from overlap ratio"
+}

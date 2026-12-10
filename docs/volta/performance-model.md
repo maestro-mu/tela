@@ -1,5 +1,13 @@
 # Phase 1.5 — V100 PCIe 初期性能モデル
 
+## Phase 3A — 実DiTへの置換（2026-12-11 JST）
+
+[3A報告](phase-3a-report.md)、[再計算](benchmarks/phase-3a-model.json)、[collector](../../scripts/volta/benchmarks/trajectory/collect.py)。通常50resident実50×8 DiT wall409.707816秒で旧推定430.515645秒を置換し、旧fixed projection21.122187秒を別加算しない。refinerは実0.041599秒で置換する。
+
+今回未実測の旧load/TE/VAE/output proxy78.320733秒を別項に残すと条件付き全生成488.070148秒（旧508.844496秒）。native実生成・同品質速度・全engine容量の合格ではない。同一checkpoint/input/scheduleのComfy DiT1537.297396秒はsparse hook費用と異なるactivation precisionを含む。算術比3.752×を同品質speedupとはしない。旧1569.344秒の生成baselineとは範囲が違う。
+
+実fast22237/22400、all-fast376/400。未知Comfy bucketのモデルから実trajectory時間へ進めた。graph410.593秒、47resident staged409.318秒との差はclock等の変動を含む。CUPTI overlapをlatency gainへ換算しない。未実装fallback/W4/Sparkや退役1.2/1.3係数は追加しない。以下は履歴。
+
 ## Phase 2D — 実caller・転送・容量の更新（2026-12-10 JST）
 
 [報告](phase-2d-report.md)、[入力](../../scripts/volta/phase-2d-input.json)、[計算](../../scripts/volta/phase2d_model.py)、[出力](benchmarks/phase-2d-model.json)。旧522.429秒のpractical141標準を出発点とし、non-Attention caller実測389.633ms×400を採用した。同じ実装の費用感度は**500.759 / 508.844 / 526.428秒**。標準600秒との差−91.156秒、500秒との差+8.844秒、同品質を仮定したComfy1569.344秒との算術比3.084×。全engine・全trajectory・品質の実測値ではない。

@@ -1,5 +1,15 @@
 # Volta Prior Art 台帳
 
+## Phase 3A — full fixed-input DiT（2026-12-10/11 JST）
+
+開始時の公開metadataをGitHub connectorでread-only確認した。upstream main [`281db8b924423e0029c4c15f5a81ea80ae748857`](https://github.com/sfumato-ai/tela/commit/281db8b924423e0029c4c15f5a81ea80ae748857) は2D終了1210246の次で、差はWindows codec_gazer buildのみ。DiT/sampler/loader方式の再選定を要する差ではない。PR235はopen/head `99b976103656b84790ab405c3598e399ec191043`、tlsneo featureは `b61a7fbb425650accaa0a1021a055ed4b0e5dd17`、1Cat mainは `d04898a6d08f47b35424c79612845780c9133550` で既知revisionを維持。upstream merge/rebaseはしない。
+
+現checkoutの `dit.cpp`、`dit_sampler.cpp`、`dit_weights.cpp`、`dit_graph.h`、`sampler.cu` と、既存ComfyUI `model.py`/`model_sampling.py`/`samplers.py`/LCM sourceを実際に追跡した。採用点は一度だけのrefiner、time×modality mapping、text/audio/video packed order、audio carry/scale、独立video/audio final head、exact step-noise LCM、時系列Slots、Ring consumer fence。model-agnosticなSlotsとAdaLN/checkpoint primitiveを既存ownerから共有し、別engineを移植しない。
+
+終了前の再確認でmainが[`2a4c37f6116aa1f9122abae6b385699cd616bc7a`](https://github.com/sfumato-ai/tela/commit/2a4c37f6116aa1f9122abae6b385699cd616bc7a)へ1commit進んだ。比較24fileと`core/check.cpp`、`core/os/proc.cpp`、`core/parse.h`、`models/h3/pipeline.cpp`を読み、Win32 ACP→UTF8のprocess名、wide env/NVML API、canonical UTF8 path、OOM queryの変更と確認した。DiT/GEMM/Attention/sampler方式の差は無い。自動mergeせず、Windows実機/Unicode pathの検証は残gateとする。PR235はopen/head99b9761、tlsneo b61a7fb、1Cat main d04898aのまま。固定production2rootは再度cleanを確認した。
+
+`hf datasets info sfumato-ai/tela-showcase --format json` はcanonical dataset SHA `fdb8cf7b07ecf2451a39a364c461d5e6b4abc86a` を返した。主fixtureは依頼書が許可する既存CC0 toy boat/Eros8stepと明示する。私的output/workflow/history/chatや認証情報にアクセスしない。固定1Cat d02a050/CUTLASS da5e086のclean root・noticeとnativeのTorch/ATen非依存を維持する。終了前確認・実測はPhase3A manifest/報告へ記録する。
+
 ## Phase 2D — caller / residency / graph（2026-12-10 JST）
 
 開始upstream main=`d329cc32bbda3ed6bfe16c08a99b9af927209a80`、採用中再確認=`63b97785cdfe28b7f312f81649cd8a60c03e54ca`、終了前再確認=[`1210246cb48f50a7d24c2b3cb9001fd1392fdbe8`](https://github.com/sfumato-ai/tela/commit/1210246cb48f50a7d24c2b3cb9001fd1392fdbe8)。開始時にはPR252 residency planner/host RAM health経路を読み、既存 `vram::Option/pick`、Ring、PinnedUploader、Ctx/Arenaを再利用した。以降の差はprofile_nsys引数検査、v0.5.19 version、MSVC LoRA testのarray includeで、GEMM/Attentionの再選定を要する変更は無い。upstreamをmerge/rebaseしていない。

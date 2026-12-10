@@ -1,0 +1,22 @@
+{
+  "measured_native_dit_s": 409.70781612400003,
+  "measured_native_refiner_s": 0.041599122,
+  "phase2d_standard_dit_estimate_s": 430.51564505906606,
+  "actual_minus_phase2d_dit_s": -20.807828935066027,
+  "phase2d_total_estimate_s": 508.8444957632976,
+  "unmeasured_in_phase3a_proxy_stages_s": {
+    "load_configure_s": 26.63992576599121,
+    "text_encode_s": 5.728864990524016,
+    "input_encode_s": 0,
+    "video_vae_s": 41.737337771992316,
+    "audio_vae_s": 0.4317666074784938,
+    "output_s": 3.782837656501215
+  },
+  "conditional_total_s": 488.0701480384873,
+  "measured_same_checkpoint_reference_dit_s": 1537.2973961649695,
+  "diagnostic_reference_time_ratio": 3.752179811233328,
+  "generated_timing": false,
+  "quality_validated": false,
+  "scope": "replace entire old DiT/fixed-projection estimate and old refiner; retain old load/TE/VAE/output proxies separately; no double counting of native upload/output; reference includes different activation precision and hook cost; no same-quality speedup claim",
+  "phase2d_source_sha256": "099b470050d7e26a2c006d0424cea5d40313d2ec2c471a65f55532e76c85b6fd"
+}

@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "branch": "feature/volta-sm70",
+  "initial_sha": "a95e86921ddf92207c3d1c7090209c80d958cb94",
+  "synchronized_sha": "5a43f0f753320f5c8e004c862550cc54c6e4e80a",
+  "upstream_start": "281db8b924423e0029c4c15f5a81ea80ae748857",
+  "upstream_end": "2a4c37f6116aa1f9122abae6b385699cd616bc7a",
+  "hardware": "sweet V100-PCIE-32GB; CUDA12.9/GCC14; unlocked clocks; dedicated worktree and /tmp/tela-volta-phase2a.lock",
+  "sources_sha256": {
+    "native/src/nn/linear.h": "625618ac5eee18b32f56d8fce28eaa2dbcb8b7cce04b5451aec0f9895e3ea50a",
+    "native/src/nn/mlp.cpp": "c4f8421fa1d8f2edfbf961a165d377bc7109acbb98777962b686b4e33071c566",
+    "native/src/nn/bounds.cpp": "48e990183f24ddd2b84033647fe4a6d63de6dc316feb84b5dbaefa36e76cc934",
+    "native/src/nn/linear.cpp": "41619b3b52322a8654514833099ca2fffa8366493edaa32cbdad3fec89b57fdf",
+    "native/src/nn/flash.h": "7a68f8c76d339eee6d83b0930642959b9a37dd9fc6a274ba5581f4244c82114e",
+    "native/src/nn/ctx.h": "5b08be1886d93d5ebb97a627e608c5ac74a6392b1154ae5fd22201bd78445a9d",
+    "native/src/nn/norm.cpp": "db3addd47a274253812d05de397ee311aec5e69835de661a6a9abc4f7ab4788a",
+    "native/src/nn/mlp.h": "9b03280435fa3fcfbc069da2861470545d398152003545adbf496272841e8a93",
+    "native/src/nn/tensor.h": "7657b04576362d85d22bb061bbb624a7c331d9a1dbd13ecd500fc7ba51ff6a17",
+    "native/src/nn/norm.h": "71944ed482944eeec67dc3fce271f59fedf6e976fde88a3cd23c084e262ee5dc",
+    "native/src/plan/spark.cpp": "3acf3ff7ae2430b1e88b57b4507ea96f8f33be77c9253d10ef4a58499bd54aa8",
+    "native/src/plan/make.cpp": "47fb3a9ee236187edc247605e2dc019b657af698aed34c5677af1309b35ea79f",
+    "native/src/plan/layout.h": "5f0e04e903c2f6942d3f46ef1e29ce50ad41ee0728f8791ff6b671571a8018d1",
+    "native/src/plan/dense.cpp": "b79171ccfc71136c74643e735ead243708d7089ac0b15ef1cd939c9ac50d7c51",
+    "native/src/plan/plan.h": "cb7713aa03fc42f078dc72970460bdc417952d3e46248918d9f2eb34a8d4d765",
+    "native/src/plan/cache.cu": "2561b2a6e68669933d74e7e7f84c8c61e7fe2d3554cb1820c9796a6e2af3220a",
+    "native/src/plan/cache.h": "e27b05d665c39ecb524b877b6c554408103025a340a8706775172552d69fe5d9",
+    "native/src/gpu/profile.h": "466c9b27e27597d685d4f71d8a4bac1bae9690b3b50ee678b57d036f48bde2d2",
+    "native/src/gpu/capability.h": "2d7336db265c6462efc0fc264db562f65e8e04f295f500325448536b5e92720b",
+    "native/src/gpu/profile.cpp": "884e46f6e9639b567a894371b362b17fa31df6219b79198884660e6fc22f3ef9",
+    "native/src/gpu/capability.cpp": "10e501d8f1dba179b546c38dc30c3bba586ba22a6ef1b797a89ed2d5cb416975",
+    "native/src/lora/fold.cu": "ba355161b879a5f180c7fffee1df3f3c6f57e473a88cd3a4ab1e7579a8a68151",
+    "native/src/lora/branch.cu": "4e64a343d14c1909610d43e03ffa3f56ad147dd5131cd84c187ab0d33697afbf",
+    "native/src/lora/stack.cpp": "979211f5f18869afd2060d25567356c7c804b8731f1a48f18964fb5c700e7a09",
+    "native/src/lora/ref_branch.cu": "9fe11ee40dbee27460e30d9928f2e48eb0e2353de256caeba1a5da482506d020",
+    "native/src/lora/lora.h": "168a82d193ec2c59fdd000afa53e7128923b9f5b4dde01337a3c132b10330c5f",
+    "native/src/lora/ref_branch.h": "5450046eb0ace964eb999c0e1c2d9ac957e5251d8e7554e3a0217832dd02963b",
+    "native/src/engine/inpaint.h": "0273c699270844d7db7059004b4094022fa00c6010d9345acb272c5185387787",
+    "native/src/engine/banner.h": "4668d19073f8200ae2ccb30f269ccca4d1e8d223b000d6a4890bfe0b57e0556f",
+    "native/src/engine/options.h": "9f9fb7eaddede42d6ab82a8a726b9dbb9185113b583544598302597819d87224",
+    "native/src/engine/engine.cpp": "e2bd106ba9cafbb9955e86f5d6edbfe2bfe5060871c5b334b18e95f3fc1e9b3e",
+    "native/src/engine/c_api.cpp": "0f4bd71b2e15699192f7859e0a222cbe1e1154c61a376b02b8f335cf6c2b366d",
+    "native/src/engine/options.cpp": "38bb4b1f9e984c481a684bee5a43ba464faea1beda91fb9c4ca00bcd61d7d729",
+    "native/src/engine/media.h": "4062a7e15c07ae342f739401ff1008446b444c0ac6926eb116c06dfda3c26033",
+    "native/src/engine/engine_internal.h": "7a46440c476a7195527c67494f10e2c903ff115e08a2db7487ce6196546fae62",
+    "native/src/engine/banner.cpp": "044665490a123f608c47283fe38f3c777050f2584dc0b5ce6f45d9628f4b8959",
+    "native/src/engine/pipeline.h": "599807e262e78e0a1882e365296b3957e7734214ab0a145f9ed2f2061b0054ee",
+    "native/src/engine/registry.cpp": "d8e19c6261cf542d5705fdd9b7f648c764a3d1c3a8aa7e66d147314d0cdd64e3",
+    "native/src/engine/media.cpp": "ec6dba2413311ec3b5ad6eaea2cba6c2f7ec4e52514879dc89f92b9ceb4861ca",
+    "native/src/engine/inpaint.cpp": "b68accf5b5cce21e7d24a2960d65a956a127502111130a2c063e9589dc7ae35a",
+    "native/src/core/log.cpp": "b0506fb050af337047f264337bdb7e95f9cceedf3666eb5da18eb13db29b74f4",
+    "native/src/core/sha256.h": "1b1d5ebbd800880890fdcd323e57659c27e12c457a2c59960c825c6e26900e16",
+    "native/src/core/pinned_uploader.h": "c4789794c173fe340fa7b3dc23704301ab3b9799319301b7793a6d6c4dc492d2",
+    "native/src/core/bump.h": "0f69d3c3821ba381eb980c02d820ce30b20f0d175fe19325c13814567d63e38a",
+    "native/src/core/spill_file.cpp": "99180b11074708341fe273da3035db7a8a380f23315fd806efd4a4d8ea2f7b8d",
+    "native/src/core/check.h": "73fe4daad62e6949261d55f31be6cfb48d7afca95b13ede195ed2ee7353330e3",
+    "native/src/core/cuda_raii.h": "59cc434a4b41365f99f52f9ba63e05b992540c54a2ed19d9f6a9e9bb3fffcf2e",
+    "native/src/core/arena.h": "975a122383fa8b96398e6c32729f79578e32a3d00d3e565895696e2c2e031184",
+    "native/src/core/arena.cpp": "619b7570a3e5244082f124feb03ce05497d6fd3af2fe988a3b16be05595f429c",
+    "native/src/core/math.h": "b84307f0a727e0e1aa79eac216ac5402eb8b7035f77dfe70ea51f4e7e1f56ed1",
+    "native/src/core/perf.cpp": "db36d3017b6288efbf8726233550b1704cfbb5463447bb28401ba72082c3292f",
+    "native/src/core/perf.h": "d91318c6a7b71a14956f73fe5ef4ebf072c6d88e0a6bfa418197edca2f315d4d",
+    "native/src/core/parse.h": "ae92e6f6fe08071b1ba9bda74da41ea53491d937189cd9ef18b4f00e258da71e",
+    "native/src/core/heap.h": "65605f8ee10350ca9c723ae2435344759da77d5880e99d497504d76107e2218b",
+    "native/src/core/ring.h": "3c961dd4149287f725d78f4a1bef0dc0af962800104282a4bddf5e59b0d99552",
+    "native/src/core/pinned_uploader.cpp": "d58af8f5cb060ef8e558221b42f0c8790599d557c093e9550908050ee020df11",
+    "native/src/core/check.cpp": "204e2865912ff2344aaa2ad93c33c0d65966eb53d87d17a3dbe67d2c2e8a4663",
+    "native/src/core/heap.cpp": "72957b101cdd8affbf10f9ce776d7a07b393b1bab407ac15de36f0ffd0c74f39",
+    "native/src/core/duty.h": "ef22a6a260a1bbd5e59a6cdd78e1fd854eab153cc897fcf3928fa63a28dc8c80",
+    "native/src/core/safetensors.cpp": "cdd9b17506b67ea3fa5fa722ae6a457bdc3e54d5bef0d5803ab9b4de49ac6f52",
+    "native/src/core/spill_file.h": "8dd1db7f157444997d376571d6bf850d49bb5f62859e652705e431a312e66b59",
+    "native/src/core/safetensors.h": "f459d8fd12446ed589a01fc1e1736ef726067761c662b56c362543fc876f8172",
+    "native/src/core/ring.cpp": "9361d903f40ee58a6a61774a066c04d6a727da5a87127ffb8331d4080c950aa3",
+    "native/src/core/log.h": "c8d380c8b50d5108c04aec9fd4b50859b778ae5cc82b13c8c655427e5629cfdb",
+    "native/src/core/os.h": "4e2eed126822ee7c1ee4093239b5770b17ce7d6e850693a071ac47bbe15682f6",
+    "native/src/core/os/proc.cpp": "7c772b482c4ff08b9e49ad13d766df1d1c2736564510acafd89f8b2017c575cd",
+    "native/src/core/os/fs.cpp": "a1a5461ae870bc6bdd724b17822bc352c9ffd954d0d1eba80d8a1e499a54e147",
+    "native/src/core/os/term.cpp": "d308e5ce0a97d183baf396bc0d491f3f1dd328a318b33ff36d56aed5b93c9e56",
+    "native/src/core/os/mem.cpp": "ebc6c67d01c111bb9ddea7e66b4d2655dd14391362a23cc1948c78364a84b6c5",
+    "native/src/kernels/linear/linear.h": "49c36cb15744a02183eee055f682a71439f8af1ac7cfc23036d7740d9c9578ff",
+    "native/src/kernels/linear/w4a4_c.cu": "dc03cf9bab96fcfd363abe565602abc95d6e39be55983d0f22af34eda5fa2138",
+    "native/src/kernels/linear/int4_swiglu.cu": "c60a5cf56032b39c1e9634ef37b3f38e74358643da7253a48b48a9215915055c",
+    "native/src/kernels/linear/calibrate_int4.cu": "47909f44d72b98ff6c005d8c221007eb219899403ba30b027d983f449a71431c",
+    "native/src/kernels/linear/int8.cu": "ac87f9fe4c8706be746ab05da54abaa1d63471ade53f56350d7df6b07fceb326",
+    "native/src/kernels/linear/w4a8_gemm.cu": "49ce953c5e5d998990ca865ff79b05103156f9a84224e6e60eab33aa293f0423",
+    "native/src/kernels/linear/blas.h": "a19ba43766b44fd8fc04f08b1ee5504aef6d94e356983c4036c96cb803ee6e26",
+    "native/src/kernels/linear/hessian_gptq.cu": "5a79cc4aca8bd91591eeefc9400712f70d9ea9c96518481b27d7821aa8b59dbd",
+    "native/src/kernels/linear/int4_quant.cu": "6b8cf91c0feee6b7b3f19f6a432541d541caa585318a62bc7f51f9d69ff10ada",
+    "native/src/kernels/linear/linear.cpp": "eef9d6b95f0224ce3f8bdbb2f8e01546b55017d2a4a5b83bad30e8ce25e54937",
+    "native/src/kernels/linear/nvfp4_quant_120a.cu": "adf7b0a0fad49ec8667bab7848a97eaf1d56ef68b7df2cbdeca40db8bd8e6da7",
+    "native/src/kernels/linear/int4_gemm.cu": "69ff4fb21e46f0dc3e212be0829d024b8f2763c2785117ff0df04c4d22c1fd07",
+    "native/src/kernels/linear/bf16.cu": "d2721baf1743a2bc58b8c712b7f6342fb8477e14999f7dea989bacf42fe5aa13",
+    "native/src/kernels/linear/calibrate_int4.h": "24b1be0f5bfd9fcec14daa0978f4753c2feea58eb0c217e4c0b7dcf6b0b3c49d",
+    "native/src/kernels/linear/nvfp4_gemm_120a.cu": "ca619a8326e1dd088379b4b07d782632736f70fa21f5d1baa5dfbba396f3bb6d",
+    "native/src/kernels/linear/compat.cpp": "7a811fe0c726e7c6e750ed14de6a0e1a221b63b383994305cbfa018ea4e6c02e",
+    "native/src/kernels/linear/compat.cu": "c7bec1142f7a7c29eccb34eafecb0ac935abaa72c48b4b808e7a2976ad9c2fa5",
+    "native/src/kernels/linear/compat.h": "16005bb09902ad5b01f50deafac491f6aca19636c72cdd3a473d0c942a2bfbbe",
+    "native/src/kernels/linear/nvfp4_internal.h": "674c5a87fe38bdaa6d57feaa32a5a643c47c5fd313febb066f5315c454f75c9a",
+    "native/src/kernels/linear/blas.cpp": "aa5637dd22531ca576df5019da0eb75e47c64a80ed2badabd27b5770ad60ee6f",
+    "native/src/kernels/linear/hessian_gptq.h": "aa3b732ccbfdabc24c6726d0d96827dc4a8be2f619f0bbb9e7a90d59af690d08",
+    "native/src/kernels/linear/nvfp4_quant.cu": "e50d4234300afa163948c249ac1caf1c92d8f9e59b9c93807f93925afe987956",
+    "native/src/kernels/linear/nvfp4_format.h": "d74ca81f635bda2d3a4b6b15b6ff60ffab65047063d9dfbd6d981dc97f3b1830",
+    "native/src/kernels/linear/w4a8_swiglu.cu": "ca0acfc43b7d2caa011178bdbb4819c353d146c8d4001083a5d584020fe6ab3f",
+    "native/src/kernels/flash/flash.cu": "bf8cbc7526806fdf414edeb7adb38b2231767ba3e85eee0508b91b7af8a6991f",
+    "native/src/kernels/flash/flash.h": "c7fe07b84a010644471c10e78277f383c576210660b783ac2a4663c361dd50c0",
+    "native/src/kernels/conv/conv.h": "0c4de5519cf018c622bcaa7cd1aba9c074e0d2556e42975dc7c98a413bf9a68a",
+    "native/src/kernels/conv/convolve.cu": "a39f851f27f7f7f47811a14e257118b10e009a9cb01cfc0a64c5ad3bcd7306ae",
+    "native/src/kernels/conv/prepare.cu": "9133f900d5e2183a54553b771f7faf1f801c804273265dceb9b6f475e5169ef1",
+    "native/src/kernels/attn/fp4_dense_120a.cu": "b3cd305a240ae058af4a752aeef4b1e513580d31ebbb514ef03fb1855b1e65cf",
+    "native/src/kernels/attn/dense.cu": "cd025e79495a8e1241e6e6048ccf4e29a444dd5319630ec9391ed052efdc5edb",
+    "native/src/kernels/attn/reuse.cu": "5c58d23468b7b14c3eeb87a4a7d0f106650ca81e43f8a158905d4ccbc929405c",
+    "native/src/kernels/attn/attn.cu": "1fda2f73ea6d7540241d75be3fe863face8ba97a63b06a11028386c47ab96a4c",
+    "native/src/kernels/attn/reuse.h": "d9ac4ddc3b05c04567ac60dc0d7a092a200ea2dc6d45738f8090b37b84787e8d",
+    "native/src/kernels/attn/chunked.cu": "7dfa8ceb7bdbf7ad3a9f0f614bd3a1f67de12e4cc21358761ef357c35f7a50db",
+    "native/src/kernels/attn/compat.cpp": "1ff90de286fecd596230dd007a37e85a8827cd383f09dace05e7e5cc2d53478b",
+    "native/src/kernels/attn/compat.cu": "aa0acccea1d7dbb0d6a37a882eb0a4a398b5ac75a1895ef4b63224fd7256065f",
+    "native/src/kernels/attn/compat.h": "74d85d1d7009c903c16ce4d34618e4666b7e8a90f7217f0393fd8d34ab059f6f",
+    "native/src/kernels/attn/prepare.cu": "4b1552775c81c66ae9e94a2a8707a83a19e150508fcdc27b4aaa0fd3c1032c5e",
+    "native/src/kernels/attn/phases.h": "57b1a4b1c99260ee24d4489346fdc612ec613ed04e8afb67afd2efc1e16422c7",
+    "native/src/kernels/attn/attn.h": "23a24f66120fbd381e11e810278cc48f4cffbe57b7111fa5d69b49b3c19431f3",
+    "native/src/kernels/attn/chunked.h": "139b5f4db0cda6268d00824034f05f52898805bd83f8c8875b7876990c2cd6fd",
+    "native/src/kernels/norm/adaln.cu": "d939aa34ecfb7f14b76f35409f0d94753a05dd63f1775a873f235760897ef2eb",
+    "native/src/kernels/norm/f32.h": "50a85d40b86c02e41c2c88351a6d8ccd313b156b655cd914aae66e31ce81dd71",
+    "native/src/kernels/norm/norm.cu": "98c6c885d6917137e5f6d2b784f70171cb45fe1946f2a272a9e2e3bebccb50b6",
+    "native/src/kernels/norm/f32.cu": "f131f71beaa1f70afcf32d77c74261884535e46bec3c12db2d4333ac9767a31f",
+    "native/src/kernels/norm/norm.h": "7e0a7634155498fd6d4ec8c94c71d95aaedaf7348887028ccbe0dad08415a2fa",
+    "native/src/kernels/common/numeric.h": "3fbdcad0c591fc2e77cd45fa88f0c6880eb989d5d02c647db56f6d5cb47ecc79",
+    "native/src/kernels/common/l2.h": "02bdcc9e22da4aeba7c2d7383777184a8bc9976ee075adf89a0ad251e759bc5b",
+    "native/src/kernels/common/l2.cu": "c36e21f468a6c29ebc1668db858ae6ed1bf30f107fcba5bf1c8903ebd52f2fb1",
+    "native/src/kernels/attn/compat/layout.h": "373b1e6c244c57c847fc9c73ad07c851b0fdcdc6e2615065e6c9a2190e42e57a",
+    "native/src/kernels/attn/compat/leaf.cu": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+    "native/src/kernels/attn/compat/prepare.cu": "24c0843e9b21c1e64da4577ff87f96daa90981170c400bf1c8430a0ee5ef2882",
+    "native/src/kernels/attn/compat/component.cpp": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+    "native/src/kernels/attn/compat/component.h": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+    "native/src/kernels/attn/spark/spark.cu": "be2b503311674a3c9f798d2eeb2dd2e9312e031bd6b93621aa6635f20fbc4538",
+    "native/src/kernels/attn/spark/route.cu": "a11a934c60bcc7fde8422238c15a69bf566951ef47087f1d9b0c8dd645cd61c7",
+    "native/src/kernels/attn/spark/reblock.h": "968cd8c79904e154c78c81c17229fad115a8892bcc9f4c1b410c4c356f3f7ab6",
+    "native/src/kernels/attn/spark/summarize.cu": "3b12a4ff8e9c410701d98d0a6d0a549e565c1eb70cc8eb4ac71401b6e87f0b3c",
+    "native/src/kernels/attn/spark/quantize.cu": "d3af194cd5381dbf9e981f32b504fd3da266f8e64223ec4dc2bbb7c15fb63fb2",
+    "native/src/kernels/attn/spark/fp4_exact_120a.cu": "74569d88590123bd1ab4aad8247308155df97f228ecaac5f7201b135b46e45e7",
+    "native/src/kernels/attn/spark/exact.cu": "794fe377e3c92b6bb8e8d7bbe39f4049b743d6188f5947b3ba994bfc99598bcf",
+    "native/src/kernels/attn/spark/reblock.cu": "6f12e3551127dd286a0bda007aa5763c197548b74fe602d97571ff25cc30e84c",
+    "native/src/kernels/attn/spark/buffers.h": "6822a2cdb7e40be0dc8326d7319ea661a7480d5adb62f05dae6c0fc3324546df",
+    "native/src/kernels/linear/compat/a16.h": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+    "native/src/kernels/linear/compat/regions.h": "285664dd4aec926c15632a61d2be6e1141d7effe89ccae6ef63e0b33f28f891f",
+    "native/src/kernels/linear/compat/layout.h": "44acd670ee7867deaef554b541d9872c08f5327b612f1a72eb4da39f5564faaa",
+    "native/src/kernels/linear/compat/a16.cu": "7edd614e94f777751061edda7d5a2c56d6bd6b3cc3baa30e91830f9905d806e7",
+    "native/src/models/qwen3vl/qwen3vl_tokens.h": "460f95a826476e5138ead2ab53a4d705f102555679c7e613a22968fb321ad405",
+    "native/src/models/qwen3vl/qwen3vl_tokens.cpp": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+    "native/src/models/qwen3vl/qwen3vl.h": "a5f205719d3fc854d8ff58474e91db2337251e504f8533e61fd2e10577a875cf",
+    "native/src/models/qwen3vl/qwen3vl.cpp": "d1b2365189a4cdfee05d0bea496d295d26e283ed5ebabaa79f436dc8e96b9c2d",
+    "native/src/models/qwen3vl/qwen3vl_weights.cpp": "48cf1a1b1502cc241e4465ca52b6feedd94ac00f428e3b87f3a0bc9584f8cdc1",
+    "native/src/models/h3/refmod_build.cpp": "4b18965e5ece9113e4a1a60c6ed08520760c1f22baa054c060f324c5505a033c",
+    "native/src/models/h3/dit_sampler.h": "0e483359a5a5b4579d32a72834ff2733a59a501bd0033d38785df6777b76b4dd",
+    "native/src/models/h3/dwd_head.cpp": "232383432e81b7d5b937d47f6d35c0a4eac5d1fedd9d70c95f5380c5190682fa",
+    "native/src/models/h3/dit_windowed.cpp": "eb40ce4e112ca78e84b1f2aa8e1c429ecdf2ef7587207b65a96e4572ad53a642",
+    "native/src/models/h3/pack.h": "fb1935561218c2d0ec843fa251f8c82e442d13acd01d2547cdabb4f63ad13e10",
+    "native/src/models/h3/step_head.cpp": "2ede12e7e6733a96f91ec3a1125272969100be3aa16f8bb990fe0414b7ca56bc",
+    "native/src/models/h3/dit_graph.h": "6710305ba81ffe74b48726ab0925f1b1cf5115243221186ae92ac4ff12917abc",
+    "native/src/models/h3/video_vae_config.h": "e94738a7e1fb79fb673f6d85a97d9e1cd6bc075a3a02a9d8c432eda8413cc2dc",
+    "native/src/models/h3/lora_policy.h": "951f2393e47efb863ce9e0bccfc1de67d7359e7159221ddf34eeef869f289eaa",
+    "native/src/models/h3/checkpoint.h": "05ca79c756fc624241f81c4baffce0e8079204150c4d1aa278ec9150b6917dcf",
+    "native/src/models/h3/options.h": "0320f2c953164be0a464df50ed9eeed3ddafcf88b6c0797d73af6fd0b68b9c9a",
+    "native/src/models/h3/codecs.cpp": "02d188f1378aa21d593be57393584ae1460712e5e5c11dc5781e674e963d39d4",
+    "native/src/models/h3/lora_policy.cpp": "f247b9e75994f40af9a64676f6084cf3270aa60e6aa681149870bfddc9406d18",
+    "native/src/models/h3/dit_graph.cpp": "1a9ccfccd55815187fc4ce838f3b208da2051132d9c8200264b8c80797b6adae",
+    "native/src/models/h3/prompt_format.h": "97863d5f9c6b3a6ceb0c60a351ea18d972b85873d6631968b1858647798dc508",
+    "native/src/models/h3/dit.cpp": "4784b380043678ddfc0dfce16437d6c4cd8660ccd5ded9f97c9ab2dc2796735d",
+    "native/src/models/h3/image_vae.h": "bf661a6af4afc02646bf4407a8d930be050a665673f6504c2c3273b0cbb70b1e",
+    "native/src/models/h3/dwd_head.h": "e899ca818bda8a1affee56bce20716299672cef5179493398be5ea2cd1d540a1",
+    "native/src/models/h3/layout.cpp": "a731b712716fb3742668661e650e207fa5987f7a6cd63d1883c8579f753809c4",
+    "native/src/models/h3/prompt_format.cpp": "e5c3f2fd73c930187295737dc3686b36b2f91740760c80e956be9fbc3e59221f",
+    "native/src/models/h3/step_head.h": "6ee24a7c4330eeaddf4f3505e6e9c90ea3ec8f23f272dc7858352866f8c2c3b5",
+    "native/src/models/h3/video_vae_encode.cpp": "2170baa1aacb0dd16f145b61820876278ed94170b000d790b0529da1578cac5b",
+    "native/src/models/h3/pack.cpp": "c467f83aeacc5dfe9b96c751cffd5d26c63f099bcbf20e62c1e8a820c90f01aa",
+    "native/src/models/h3/options.cpp": "0b185fc58a75f671fd346f860f5b0dba804779d46c71007269e00d4d7df8982f",
+    "native/src/models/h3/config.h": "0afdd3bf2abbb4b524bb51bdd2f024954338055fcb3fee5d717e79d4a3814c0e",
+    "native/src/models/h3/layout.h": "5930d511a66fbdd3a9d6e4872c31c923dfa826c4cea6f04951af587000c92fa6",
+    "native/src/models/h3/dit_quantize.cpp": "33f0dbc37028b3577e79ec4696e5e4fe1198ad52106de956b5495a1353298b71",
+    "native/src/models/h3/hessian_h3.h": "703e2c9752be5ece326bbfbe7e7ece9f80b8dc43701b3ed778dde46ae71cbd81",
+    "native/src/models/h3/trajectory.cpp": "572bcfb016b4f01480c5c32195bcb841d765e8ce7e54f22261bfc7d0e50f9e89",
+    "native/src/models/h3/image_vae.cpp": "369653e876379a944cd5bb8e2f83c00fa3e508ee1385a26de4bb42b7cffa370c",
+    "native/src/models/h3/request.h": "7d3c522c9526e58ab2455b74beec087cbbbd6b735f3d99891989d93dfaa97f76",
+    "native/src/models/h3/stages.h": "762e4a7cff7a79bbd86527a159ce16e5294cd742aa9031a98d6cbc04ada831f4",
+    "native/src/models/h3/audio_vae.h": "7ae4dfab3c5505b53333b4411676d7e486eff015c283559794be2755459efd7f",
+    "native/src/models/h3/dense.h": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+    "native/src/models/h3/video_vae.cpp": "f22c48f7ee32aea80d515353443b33ae90d450b3b41a20919805f5c70c7b918f",
+    "native/src/models/h3/geometry.cpp": "27fc20d33cc95818d3d90dac1193f98c91324d3c8f924a4c1b13d463687651b3",
+    "native/src/models/h3/cache.cpp": "95efc10ea8d7e7b46df4908151b4a571ea3381f15d7f1d48ff47b3c6aea4f8d4",
+    "native/src/models/h3/dense.cpp": "8106ca9cd9deab19dfbff0d8b71d667bcd15aee424d2170a8638c09da600d986",
+    "native/src/models/h3/dit_sampler.cpp": "2c9cdcb5386e4bafac34c679ee57aeffc7c0488233c198d29c22e85de5c90ac1",
+    "native/src/models/h3/refmod.cpp": "db229c471fcb6c6aa34cd773cf39c93f9d9e470cc33bea9154139809ea3f069f",
+    "native/src/models/h3/video_vae.h": "5b28348b64b088d1cde1087ef5f5daacf172a28501226202ae3eac73666c57c2",
+    "native/src/models/h3/dit_weights.cpp": "a5af0cc38f6df9074c340b70d808a031c15982c3323d9bbe69ce0ee891b93bcd",
+    "native/src/models/h3/dit_weights_internal.h": "aa5acf79f6a97ee453c4e49d4f0c3bdbeddc717be4415eae1d1da5f8836d6c3f",
+    "native/src/models/h3/audio_vae.cpp": "c51d73fdeddd5a267f748b26282d20ecfcc7344eec0c2ca0f60b1f7916ab19a7",
+    "native/src/models/h3/codecopsd.h": "ae188d399e4dfa6ffeb5b0441d74190d453f9253de783926584168e0893f8939",
+    "native/src/models/h3/pipeline.cpp": "cfab71b6385e4946c9cd52ea27a51ec64c3f080e8504871de00e58096d2f3565",
+    "native/src/models/h3/audio_vae_weights.cpp": "8747bab2842fe3c23211121bee8661e379bdd3cb66dcb3fd1642398321c23198",
+    "native/src/models/h3/refmod.h": "34728505e262da4cbe7ee597236b0ee95ee8053f5bc25ecd9dd88f0c6a8ddcf6",
+    "native/src/models/h3/pipeline.h": "7a07a6694c2cf2d8aa55bcae324307b106a88554aea720f0b1a78d6d487d5902",
+    "native/src/models/h3/codecopsd.cpp": "50b1509786403a552cd063c0fadad0eaadd141f2bbddb4355b2ddfc30355a24b",
+    "native/src/models/h3/request.cpp": "719e6f87b599a43fedfee5abd9b715514c69a087be9da58182311d94dfa4e24e",
+    "native/src/models/h3/cache.h": "6c0880ec3dd681f6b0186b05b367d0b7a54ebf754895473d675cd84fc7d56245",
+    "native/src/models/h3/dit_sampler_internal.h": "73485d92d9458964cbc7c56ec3cc9c8a335ed404b778ccd52065306c805dd00c",
+    "native/src/models/h3/dit.h": "c667bc5cb4e279beea3731dd7b8d5a942d7d21a2c99a337d613680f19f5d7f9b",
+    "native/src/models/h3/checkpoint.cpp": "5d05447a4c665807f88148a31f4a21b9fb9b60d1c7a259048add1553d3f159d0",
+    "native/src/models/h3/trajectory.h": "8a79a5ceb1faa74cbcf23c92445583916a6393377e615c6c5e3970fe6be2d79c",
+    "native/src/models/common/quantize.cpp": "539bc9b2fb8e5710f212aedb3c026c8a1260971c288eb8a49bef493a17a4dbc9",
+    "native/src/models/common/sampler.cu": "7c478fab62f5cab06d05c6362d2f15222a72c1fa8bb7650ebfe528b3625dbb48",
+    "native/src/models/common/hessian.cu": "9608be92e29b9c96c5370f9f3e9e3c3ab84edd392e14ca4bece056a4aa824d9b",
+    "native/src/models/common/tile.cpp": "7925bedd15cb1cf1056e7232814e283b9e2e08f8305ac0b21753fded9a8e6f67",
+    "native/src/models/common/horizon_basis.h": "638eafbca55305590e7de5713c45fbb4280ca92e87233ace8e626ba3f753d9d7",
+    "native/src/models/common/tokenizer.h": "d125addbde1426afa74557702316152a864f91d4dbb88f9d58ef371a7471e233",
+    "native/src/models/common/resample.h": "c056e1b751e32a78f46ee07ddb78bacdbf66114910f7675759258fdafd7981a3",
+    "native/src/models/common/blob_store.cpp": "0f978b2b1324b7413d5b215e1aa37013ca65bb27b54e121d30715b9193e95da6",
+    "native/src/models/common/blob_store.h": "36fbcdb66bda63429b4a5c74e77817472084d6c44e984693092db3135749fbfc",
+    "native/src/models/common/plato_key.cpp": "56374238438f014a93ca106122b8973db0b14621530e19f82da1f97e80863595",
+    "native/src/models/common/hessian.h": "30e2c800db7d1065c6b30dbf5a83c318eba8d16b3194f187cce37b645e48e10c",
+    "native/src/models/common/plato_key.h": "4f55637959ec2ed9d0a3a53ed0d06a88c06ea6bf6a5efc93d7d08df68e7b0547",
+    "native/src/models/common/resample.cpp": "97cd417df9a8fdff8707cf580b5da9b5a82755c9a38dfc1a5562f3d77df565c9",
+    "native/src/models/common/quantize.h": "c3edd12496660be6669bc4eea3d825a5716b303b7689e29a49396ba377a01c42",
+    "native/src/models/common/horizon_basis.cu": "e6a99f3ea44ccc596d04e5dd1df98c2c52b944f78b1133f967f5f3a375f9043e",
+    "native/src/models/common/vram.cpp": "300084a907d840663730231fdd62ca899fb9299640572af57b8ac5a2a94fa201",
+    "native/src/models/common/sampler.h": "2153b577aee211ded08c6de735d139efb292c7ff19daaae06e8c3128682a04a7",
+    "native/src/models/common/fit.cpp": "c9bf55c30b6f8bcd6a10fd14b26917a09f3039f97ea62be1f46fb9712ba4a7f6",
+    "native/src/models/common/tokenizer.cpp": "60599db5750a52a873b7b15e7dd940e9fda2911f74e544828afda74f89dd178e",
+    "native/src/models/common/vram.h": "e8a0c5e9934fd56c6fa7fbb5bb13e4bfacb484dc6ee9d20e886aeec2087db0dc",
+    "native/src/models/common/graph.cpp": "2218e6a9128a3e2dc579cc51596cfbbb1cd430b506b54099b1dd76fc63130831",
+    "native/src/models/common/fit.h": "fc0e577269bfe5e701ad02fa555d0e2a721b66adf7b4c0c42e4280cb5801c213",
+    "native/src/models/common/graph.h": "adfe99807eaa2bea77cbe3404293fea8139860cfd64da8105de08596ca35027d",
+    "native/src/models/h3/pipeline/internal.h": "7ed5097e66166dc79d500b5fea4d5514d63931d381ac9c15c287f91a7ed38d85",
+    "native/src/models/h3/pipeline/encode.cpp": "d61b00bb0c9f14a1d03616812f589beb25a86c097cd42ffa8200c6d1fb5ce847",
+    "native/src/models/h3/pipeline/inpaint.cpp": "bec14b71fe39eb31020fcbdb54cabf2fbe83a13fd431e8bf8baff0a596bceced",
+    "native/src/models/h3/kernels/image_vae_kernels.h": "27dd0436204965bb438e596204cb926808ba4ffffdeae789ff7f9cc26d2afc5e",
+    "native/src/models/h3/kernels/dwd_kernels.cu": "6aaa18765dabf08a27eab37b3a34a6248eb5849c580779b894a64ca718f4735c",
+    "native/src/models/h3/kernels/video_vae_attn.cu": "f000eb0ffdeb6593abb9a6145a7464a22ab9476bb8ea6e364733ca5c1464c1a1",
+    "native/src/models/h3/kernels/video_vae_kernels.h": "1b301945d88490ffddebcb45f95378ebaef4d84a584294950e957b63a8a036c2",
+    "native/src/models/h3/kernels/video_vae_w4a4.cu": "b9426d65d8afe2835cf93769e270576165ac9e0d7c4f3b78b655460e31ce09d5",
+    "native/src/models/h3/kernels/video_vae_patch.cu": "987909c82188a01b592601f912ad29073c6ccfa75cc09da072a45a8b0e63afd8",
+    "native/src/models/h3/kernels/image_vae_kernels.cu": "e6494e0d2c5c04ef8d3f0b2d100c940fe27946f44c09da9ec7ae8357852537dd",
+    "native/src/models/h3/kernels/video_vae_quant.cu": "a234e335a28e1081b940baefcd69f448206dae8c571c3ab65fe2f2efd340ef99",
+    "native/src/models/h3/kernels/dit_embed.h": "38e56c14ed257dd8e540160c2faf847cb8e172802406827f9dd3603b525fc15c",
+    "native/src/models/h3/kernels/dwd_kernels.h": "44002deb1863099152e2730ad44f5ad950bbf6a73b242529245a275d6b885a8f",
+    "native/src/models/h3/kernels/audio_vae_kernels.cu": "7d1d8d856dab64266f04f1497c7521a2869bfa184c0aa7516a09a70431559968",
+    "native/src/models/h3/kernels/dit_embed.cu": "e615b22c28f21197175082170931139817c3122a9f0a115a2bbda1ee08e6af83",
+    "native/src/models/qwen3vl/kernels/qwen3vl_kernels.cu": "ed4a984f9504ae90cf63e031b85bd7a7458d43617dfef29898f24854ab518b79",
+    "native/src/models/qwen3vl/kernels/qwen3vl_kernels.h": "e4636cf2f31cbad36a3c4a6a24acc155189c6ffadddf50abb870936cb3823ee5",
+    "native/src/nn/f32/linear.h": "c66a553a55748b5436cc813f21176663667345452c9a13c22a451b75cfb87235",
+    "native/src/nn/f32/mlp.cpp": "dcb0e60894f4f589aa113a2d58ee82c43c44cd3b904a9d61b15e88cb5c0978b7",
+    "native/src/nn/f32/linear.cpp": "2c4815c7f315c8cabf1684fac02eca10c3b33d87efdf9ace6563802c9fec9066",
+    "native/src/nn/f32/norm.cpp": "95179a99c794d15dc6f087586c7e211d5e36a4ca867cf0544f0df7ed98b99b6c",
+    "native/src/nn/f32/mlp.h": "04a3389173b1fd40366042730745eb584ac430a44dbfb53a6fe82ba4ea17d633",
+    "native/src/nn/f32/norm.h": "0a06d5600419851e330a999ca6334a762b38dce567c4ba4dae0ca68a2bb474c2",
+    "native/apps/volta/trajectory.cpp": "090642585b3f2d35d1473166b35e29c13c3547a138cf44c945055ba0dd8f4ef7",
+    "native/apps/volta/stream.cpp": "44f888c0ee660ab660ec2e76bd0be448d1622418a3499cdb518e8be97d06631d",
+    "native/apps/volta/main.cpp": "be88624a3455466bda972ac885c1f2829df2e7c8c607e400f4f4ee350c16e49d",
+    "native/tests/volta/contract.cpp": "3bc74c8aa45e2821c8821ac226d6543f2fdc14cf6dc9ed062b85e4db77394773",
+    "native/tests/volta/trajectory_repeat.cpp": "5c02f3fe8a125c97190f85535782a9976a063d7b0f7045c1d86b0848e82da1e6",
+    "native/tests/volta/leaf.cpp": "9c69a42e4b7f9572876ff34725ed1fe37d85076fe4279eed3018793a09d6f38e",
+    "native/tests/volta/a16.cpp": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+    "native/tests/volta/trajectory.cpp": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+    "native/tests/volta/component.cpp": "64f0dd04dcbe6270029f21e68ca15d0ed09478160464dd0e5e6b7f34fcc9e30c",
+    "native/tests/volta/dense.cpp": "c7851e976024ee7a29fbf9c6916ae004382ff88950ac17690b25801a3b103f16",
+    "native/tests/volta/integration.cpp": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+    "native/tests/volta/trajectory_api.cpp": "0da6c62c8ff833b9009eabdfd6b05df3fc793280ea5292fa5860df5ccb4769fe",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/reference.py": "0b1aeda7609e4b9222a77e1f126b774d1ba038a843d345236cb8f8e9ada6fe4b",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/run_plans.sh": "7408183590ac4fd5fe8ac936281867bc9a9d0a53f200cd9bf66532396a0e9a4a",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/test_fixture.py": "7713c207cbdefd3d4a2016d120f717aaead283b2d3c33d7fc4400e032c8cba09",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/negative.py": "64b9fdaf7973bc4cb37d390373ebf8aa92c99609360177926a5508a8a14d25a1",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/compare.py": "7f6c218828229b1a0395443eb5811efa432a416ea539299aa8bbb0752ae50737",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/finish_safety.sh": "a8c8825e304ada473409ae1cc7affecc5da96ff8a6e11f4abbb5da7e4c2fb712",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/build_profile.sh": "d5abc0dbc840cef5c471c3c7405fb22d641887f8767cc3c8005d4dd9064fcd82",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/start_reference.sh": "8cdd7fe3dbfc9da02051a2d3b170d800cbff31fc1af8bcc749285a305270e4aa",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/run.py": "d32eacdacbe18dbba11594af8903a515af5b8f894dc4ad464c940164f9fe4408",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/__init__.py": "ce35a05c2b11c5aa5762a905cfca7aa86e9419c407bf4e8a2b7553b60c8a132c",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/run_safety.sh": "0fe7b2c9068b80ee7ae66aa2260c0fcb090401975db614105fa5cbbcf4f51586",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/safety_fixture.py": "be957c80ad14944b311ed471e3a6f46e8381d2f9764fd79a14508eb28d9413aa",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/collect.py": "6bdde2eed516ce54534b4ffab463a2d0d6ed79dbb8e2a211e663c7d782472f15",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/assemble.py": "8ded2090d433930b4cdb1976abc8bddd72f5c941095f66479681298171e0e7d6",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/mutate_slots.py": "d9f5071f54875e8168d58777ae66b81f4846bbfa08320e31c901f84237fd8ff2",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/test_python.py": "0c1d617a8413b0c3e02eaf917ebe0ad3ff7357640f872883fbdce372305008c9",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/api_memory.sh": "8c255c5af6e453adead4865750615163ff142ec81f3911e0f1a8d092192ae32e",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/profile.py": "b173986f1267d5736b98a563dbb470ab2b1bef206e761f03ffa60dd33ca7f584",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/refiner_oracle.py": "423b0cf69b6b54a858ccd117625b320b002cfa4aad2dd07d7f487086eff0d751",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/local_oracle.py": "950b75b902bc1d4be06c1a4164a6a3d7da5f02c38dfc5149795d2a0a5dd2044e",
+    "/home/mune/tela-phase3a/scripts/volta/benchmarks/trajectory/mutate.py": "3196d34f732f49d131b41cad1988f5f91c5721b6f5573b559cad284c052d979a"
+  },
+  "logs": {
+    "api-v3.log": {
+      "sha256": "338054d60ee1d93f5b37703e7255017e9c545529bcb7313d2af39846f6728cbb",
+      "bytes": 384
+    },
+    "asan-review-build.log": {
+      "sha256": "dcdcaf1a7cd31a5d6e6448b73867685c20aec5e4f1d1e9cc4b00cf70159baad6",
+      "bytes": 592
+    },
+    "asan-review-final.log": {
+      "sha256": "56977171b3e20ff35d276e345add7a324aec0988e09106a750d2d0039cefd968",
+      "bytes": 941
+    },
+    "asan.log": {
+      "sha256": "cc95f5d40a5cf172e37919198049af04dd1142340f82218abb2ffba1beb6b7a7",
+      "bytes": 941
+    },
+    "ctest-final.log": {
+      "sha256": "0f4f79d4ebd28f3828de0a4d61c282566dcd613a92f28284a6866bd9164c2d6c",
+      "bytes": 936
+    },
+    "ctest-review-final.log": {
+      "sha256": "37ddd4e03f882ce49883f89665babe2876ca35ed10e3bc707ce703e92a4a4c36",
+      "bytes": 936
+    },
+    "ctest-wide.log": {
+      "sha256": "9dbf76800638930afb9e2b6cb821f83c788bdf8b02e7bc63c1ba8b5ac10fdd5f",
+      "bytes": 936
+    },
+    "ctest.log": {
+      "sha256": "2a782e37a2dfdf64aac0a65d708831558a86d2c61414d57e3bbb29a72888c77f",
+      "bytes": 936
+    },
+    "memcheck-a16.log": {
+      "sha256": "2f788edf647b5d5a2bf0d7d05be90d5239e60215429ec911af847705397c82d4",
+      "bytes": 3396
+    },
+    "memcheck-component.log": {
+      "sha256": "ce3dbe283affab40468551fc4a724bb00eab96844176aac4c80715d237b98e72",
+      "bytes": 95872
+    },
+    "memcheck-dense.log": {
+      "sha256": "afc06d2b515f11f08a5d9224d6b65691831d928bd71d15b6b9e4d333b5fedeff",
+      "bytes": 1358
+    },
+    "memcheck-integration.log": {
+      "sha256": "106720bf071721d268d96cd02d9868c2253c2fdfa16890e7f61d2fa45d8c768c",
+      "bytes": 860
+    },
+    "memcheck-trajectory.log": {
+      "sha256": "99214a457237fa98547f17ecdae7761feec650b09f0d9e220028d14f20de7e58",
+      "bytes": 82
+    },
+    "memory-api.log": {
+      "sha256": "499194491e6bd4872f8b33a2604ad93c1c892f39506fea6b7005584f404ccce6",
+      "bytes": 2499
+    },
+    "memory-full-repeat.log": {
+      "sha256": "3a69904e47058d80621c780759be14a6f28829f0ee02e8731fd3392e389cc269",
+      "bytes": 1228
+    },
+    "mutation-a16-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mutation-a16.log": {
+      "sha256": "8e0c435f5b8da85b78a4a65aaf5d6250f94e1fd180c75a0292deba4915426408",
+      "bytes": 1678
+    },
+    "mutation-component-build.log": {
+      "sha256": "be33c71d0076a78dc857d8bf233c575420c29f91e3cb7adf6a047e8b8c62ef94",
+      "bytes": 965
+    },
+    "mutation-component.log": {
+      "sha256": "19e3c66dbce679933d03ba9566ec9801aed77cc185a41716c4ca8ee950f549ae",
+      "bytes": 4337
+    },
+    "mutation-final-review-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mutation-integration-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mutation-integration-final-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mutation-integration-final2-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mutation-integration-last-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mutation-integration.log": {
+      "sha256": "431f17d0115e683a51e3b35c2e85614b2853a17b2ed01100e96f004da0a181a4",
+      "bytes": 2709
+    },
+    "mutation-rms-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mutation-trajectory-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mutation-trajectory-final-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mutation-trajectory-final.log": {
+      "sha256": "1e3340c5cfa91dfd0422cfcce58cebdd4d85d987239104b711f71aa780e282c7",
+      "bytes": 4061
+    },
+    "mutation-trajectory.log": {
+      "sha256": "f4e3f87e7ed90281c1030d901b0bd5f302bdc7c836e7eecc79963ffc940ee7c1",
+      "bytes": 911
+    },
+    "negative-final.log": {
+      "sha256": "44a6d395d86e2e49034acc0b600f544881c7f2476785e462c096d76ea0bad4b6",
+      "bytes": 28
+    },
+    "python-benchmarks-final.log": {
+      "sha256": "6c51fb71b929896d8e738098c69c66beddabf7b52d3be28acfbb1de1dcabd13e",
+      "bytes": 121
+    },
+    "python-benchmarks.log": {
+      "sha256": "791afa445ec1fdb0d838d414dc669955087746210e91340fb5bf457c0fee3503",
+      "bytes": 1598
+    },
+    "python-final.log": {
+      "sha256": "148629f9db58f65dd5f28ffcaf29eee95b8260ef808220e5838cd38d4dc5a2ba",
+      "bytes": 168
+    },
+    "python-fixture-final.log": {
+      "sha256": "2299339565fdc7c4fedeb54e99b181ba53b821f77194926422cc7df3301ba0ee",
+      "bytes": 98
+    },
+    "python-fixture.log": {
+      "sha256": "65d3a21d9a25d3449538a550bbf07742cec0a72ecf37d6271c24c8db70978275",
+      "bytes": 98
+    },
+    "python-suite-final.log": {
+      "sha256": "4753c8a3196bf58f96b0f8246f1e8ea9adb22cf5cc95c25667c64f0d60c56321",
+      "bytes": 191
+    },
+    "python.log": {
+      "sha256": "60be80b8df54142567ea990194d239ea11717721d070c41a28385cf948523c42",
+      "bytes": 905
+    },
+    "racecheck.log": {
+      "sha256": "17acd5d0ea2b0a05aedfe75bfeab710b83e6b8144e738896ada73b4252ace9e5",
+      "bytes": 1242
+    },
+    "spills-final.log": {
+      "sha256": "c834e2675e8d9b6977d98f6b7bfc8374fae17312a69bf0d0e7ec7116747143eb",
+      "bytes": 259
+    },
+    "spills-review-final.log": {
+      "sha256": "c834e2675e8d9b6977d98f6b7bfc8374fae17312a69bf0d0e7ec7116747143eb",
+      "bytes": 259
+    },
+    "spills-wide.log": {
+      "sha256": "c834e2675e8d9b6977d98f6b7bfc8374fae17312a69bf0d0e7ec7116747143eb",
+      "bytes": 259
+    },
+    "spills.log": {
+      "sha256": "3a0080642133cbd7e44bc9b4061d1706f1d44d9a1ec40288d30739fd42a5a29b",
+      "bytes": 855
+    },
+    "spills2.log": {
+      "sha256": "952ca07e8eeb5768edfad419e55d1a5c6a5b7acb1a0de106286e52f5da159127",
+      "bytes": 506
+    },
+    "spills3.log": {
+      "sha256": "c834e2675e8d9b6977d98f6b7bfc8374fae17312a69bf0d0e7ec7116747143eb",
+      "bytes": 259
+    }
+  },
+  "cmake_configuration": {
+    "CMAKE_BUILD_TYPE:STRING": "Release",
+    "CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED": "70",
+    "CMAKE_CUDA_COMPILER:FILEPATH": "/usr/local/cuda-12.9/bin/nvcc",
+    "CMAKE_CXX_COMPILER:FILEPATH": "/usr/bin/g++-14",
+    "H3_VOLTA_CUTLASS_ROOT:PATH": "/home/mune/tela-phase2c-cutlass",
+    "H3_VOLTA_FMHA_ROOT:PATH": "/home/mune/tela-phase2c-1cat"
+  },
+  "complete_collection": true,
+  "executed_reference_hook": {
+    "executed-sources/capture-reference-v2.py": "640ef649aaa786a2286e9982cd3f906a5b141aaaec7cd9c7ac3ddff5464cbd0e"
+  },
+  "binaries": {
+    "tela-volta-trajectory": "e182250b08eb881c5615070612ffeac379dddadd03910cff35d2bfa8c2c92a04",
+    "libtrajectory.so": "968359cb15b926eb2e4c5b96629c9f9dc579f2cc3a59b2be650259e34b0e9d97",
+    "test_volta_trajectory_api": "dbff9c8f8d6f0e049d0040fdfa7479778d0ca5c10992425d02507e222946743e",
+    "test_volta_trajectory_repeat": "aa967905d7d3fe976fd2dc9cdb9e6afbb6653c62a4fda58e0da400c0e734b8af"
+  },
+  "external_roots": {
+    "onecat": "d02a050666497ba88c9c048f656f46ae544fc170",
+    "cutlass": "da5e086dab31d63815acafdac9a9c5893b1c69e2"
+  },
+  "artifacts": {
+    "phase-3a-input.json": {
+      "sha256": "6095cf3a1d0c0e1f1d70e5283847b6a53e06be44061c5303b67fb173ce504a51",
+      "bytes": 12604
+    },
+    "phase-3a-memory.json": {
+      "sha256": "3d6ba126f1e66d9678404c241b2dccc9663ac756a60a1d30f23ac65f3aec8cd2",
+      "bytes": 6467
+    },
+    "phase-3a-model.json": {
+      "sha256": "d27aab6f97d8f21c4345e7877d304ec2502bd4f78bfbf1f358b48f00554e9279",
+      "bytes": 1111
+    },
+    "phase-3a-numerics.json": {
+      "sha256": "a4824bc0241a525f1000da218644058b7f443d3737cc94b5219c56bd044a407e",
+      "bytes": 48670
+    },
+    "phase-3a-reference.json": {
+      "sha256": "c2fed13fd587ba091ea56174ce9bc087a2a07c89d4c2eb64881518add97a7205",
+      "bytes": 1428
+    },
+    "phase-3a-streaming.json": {
+      "sha256": "c21d1442b26db786b4383e687f55bf8a679b3cab9226561df0b68a84b4e16c3f",
+      "bytes": 19580
+    },
+    "phase-3a-trajectory.json": {
+      "sha256": "932b50849d37aa71edff71ad62e3c8d43fc771e7f4a94b97b18fc694bb77930a",
+      "bytes": 184614
+    },
+    "phase-3a-verification.json": {
+      "sha256": "48059de6d4b49ac5033930dae277da6b50c38ca6f27012666d10b88fb659025c",
+      "bytes": 21127
+    }
+  },
+  "provenance": "per-run source+binary hashes distinguish measured builds from final source; late host validation/staging rejection, modal timing, CLI cap exposure and unused metadata removal do not change numerical kernels; no tensor/source-vendor/binary/raw profiler trace published"
+}

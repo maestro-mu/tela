@@ -1,5 +1,11 @@
 # Phase 2以降の実装計画
 
+## Phase 3A 完了範囲と3B境界（2026-12-11 JST）
+
+[3A報告](phase-3a-report.md)と[trajectory契約](dit-trajectory.md)を現行状態とする。以下の「3A未着手」は履歴。正しい同一Eros conditioning/initial latent/schedule、共有Slots/Workspace、2refiner・固定projection・全50block×8step・video/audio head・LCM、resident/streaming/graph接続を完了した。全step出力のbit一致、実reference比較、実dispatch/時間/peakをartifactへ保存した。
+
+別承認の3Bでは、保持した同一fixtureの両latentを同条件decodeしVideo15.75%/Audio12.16% relL2差の品質影響を優先評価する。precision差の分離、native TE/VAE/通常full-model接続、LoRA/CFG2、modern/Windows hardware gatesを残す。3Bは未着手。旧独自bar保留と本家必須gateは維持し、同品質速度目標は未認定。W4/Spark/上流PRも未着手。
+
 ## Phase 2D 完了範囲と3A前の残gate（2026-12-10 JST）
 
 [報告](phase-2d-report.md)、[build/caller](backend-integration.md)、[memory](memory-performance.md)。限定 `h3_volta_dit` の実caller、FP32 state、中央policy、実重み代表block/0→1短列、全50圧縮重みRing schedule、graph/status/lifetime/recoveryを追加した。`model=false`、通常 full engine/CLI は未対応。Phase2C.3独自bar保留は承認済み。以下の過去の2D未着手表記は履歴である。

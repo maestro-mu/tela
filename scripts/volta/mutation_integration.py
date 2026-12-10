@@ -8,6 +8,8 @@ import shlex
 import subprocess
 
 CASES = {
+    "shared_status_reset": ("models/h3/dense.cpp", "  impl_ = std::move(state);\n}\n\nBlock::~Block()", "  impl_ = std::move(state); reset();\n}\n\nBlock::~Block()"),
+    "scale_trace_status": ("models/h3/dense.cpp", "linear::compat::disjoint(destination, {s.workspace->impl_->arena.at(0), s.workspace->allocated_bytes()});", "(void)destination;"),
     "backend": ("models/h3/dense.cpp", "selected != backend", "false"),
     "row_mod": ("kernels/norm/f32.cu", "begin + int(i / cols)", "0"),
     "gate_offset": ("models/h3/dense.cpp", "input.modulation + 2 * s.hidden", "input.modulation + 5 * s.hidden"),

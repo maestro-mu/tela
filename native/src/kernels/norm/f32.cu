@@ -38,6 +38,11 @@ __global__ void activate(const float* __restrict__ dual, float* __restrict__ out
   }
 }
 
+__global__ void finite_values(const float* __restrict__ values, std::size_t count, unsigned* status) {
+  for (auto i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x; i < count; i += std::size_t(gridDim.x) * blockDim.x)
+    if (!isfinite(values[i])) atomicOr(status, 2u);
+}
+
 __global__ void merge(unsigned* destination, const unsigned* source) { *destination |= *source; }
 
 void validate(Rows map, int rows, int cols, unsigned* status) {
@@ -66,6 +71,12 @@ void gate(float* h, const float* y, const float* scale, Rows map, int begin,
 void swiglu(const float* dual, float* out, int rows, int cols, unsigned* status, cudaStream_t stream) {
   if (!dual || !out || !status || rows <= 0 || cols <= 0) throw std::runtime_error("FP32 SwiGLU: invalid binding");
   activate<<<grid(std::size_t(rows) * cols), k_threads, 0, stream>>>(dual, out, rows, cols, status);
+  CUDA_CHECK(cudaGetLastError());
+}
+
+void check_finite(const float* values, std::size_t count, unsigned* status, cudaStream_t stream) {
+  if (!values || !count || !status) throw std::runtime_error("FP32 finite scan: invalid binding");
+  finite_values<<<grid(count), k_threads, 0, stream>>>(values, count, status);
   CUDA_CHECK(cudaGetLastError());
 }
 

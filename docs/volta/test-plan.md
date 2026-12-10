@@ -1,5 +1,15 @@
 # テスト・性能・品質評価計画
 
+## Phase 3A — 全trajectoryと失敗復帰（2026-12-11 JST）
+
+[3A報告](phase-3a-report.md)、[manifest](benchmarks/phase-3a-manifest.json)。既存CPU54/Volta6/Python91/mutation62に、Volta trajectory oracle1、Python exact-positive/noise fixture1、共有status/trace mutation2、実caller mutation8、Slots原子性mutation1を追加する。sanitizer/小fixtureと長L全8stepを区別し、skip/未実施をPassへ変えない。
+
+新検査は独立FP64 fixed/head/AdaLN、広dynamic range・partial rows、実LCM、共有Workspace/全域alias/sticky status、block順序、実API queued/stream cancel→retry、graph/stream切替、cap不足、malformed times/modality/noise/positions、pin不足、warm exact free/pin復帰。API/repeatは実weightが要るopt-inでdefault CTestへ外部依存skipを足さない。Slotsのallocation faultは両vector reserve失敗を検査し、既存concurrency suiteをTSanで5回実行する。
+
+最終結果はCPU54/54、Volta Release/ASan各7/7、Python92/92、mutation73/73、negative11/11、memcheck5実行0errors、race/synccheck10/10・0skip/0hazards、TSan5/5。実全8step×2の同一process graph→stream反復と、小fixture API外側repeat2はVRAM leak0、orphans0。API warm SSD write0MB、exact free/pins復帰。sm70 64entries/0spill。modern narrow sm86は旧4hot spill Fail・新規増分0。個別証拠は[verification](benchmarks/phase-3a-verification.json)。
+
+50×8が4planで完走し、18出力fileのSHAがすべて一致した。実head16件+embedding2件は元A16 gateを検査。step/modality別reference差とLCM FP64 recurrenceを保存し、新barで最終latent差を合格にしない。最終件数・失敗履歴は3A報告/manifestを参照。公式Sage/modern golden、dual sm86/89、Windows、full-model CFG1/2、decode/品質はNot run。
+
 ## Phase 2D — 実caller・lifetime・streaming gate（2026-12-10 JST）
 
 [報告](phase-2d-report.md)、[manifest](benchmarks/phase-2d-manifest.json)。基準CPU54/Volta5/Python85/mutation46を保持し、実APIのVolta integration1とモデルPython6、mutation16を追加。結果はCPU54/54、Volta6/6、Python91/91、mutation62/62検出。独自旧raw/row/LSE未達は承認済み保留、本家必須oracle/semantic/overflow/strict/diagnosticを緩めない。

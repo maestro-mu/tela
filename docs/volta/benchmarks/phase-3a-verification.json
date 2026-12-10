@@ -1,0 +1,662 @@
+{
+  "mutation-component.log": [
+    {
+      "kind": "causal",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: LSE oracle bar"
+    },
+    {
+      "kind": "prefix",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: LSE oracle bar"
+    },
+    {
+      "kind": "segments",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: LSE oracle bar"
+    },
+    {
+      "kind": "weight",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: LSE oracle bar"
+    },
+    {
+      "kind": "qk_scale",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: LSE oracle bar"
+    },
+    {
+      "kind": "pv_scale",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: per-head per-row relative/near-zero FP64 bar"
+    },
+    {
+      "kind": "lse",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: LSE oracle bar"
+    },
+    {
+      "kind": "empty",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: all-masked LSE=-Inf"
+    },
+    {
+      "kind": "tail",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: per-head per-row relative/near-zero FP64 bar"
+    },
+    {
+      "kind": "half_p",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: reject QK/PV cancellation, FP32 accumulation or half-P loss: kind=4 code=0"
+    },
+    {
+      "kind": "output_amplification",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: reject QK/PV cancellation, FP32 accumulation or half-P loss: kind=5 code=0"
+    },
+    {
+      "kind": "epsilon",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: every transformed Q/K channel versus FP64 (epsilon, RoPE, padding)"
+    },
+    {
+      "kind": "aliases",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: invalid API binding rejected"
+    },
+    {
+      "kind": "graph",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: graph resets admission"
+    },
+    {
+      "kind": "warning_fatal",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: finite adversarial approximation remains executable"
+    },
+    {
+      "kind": "warning_reset",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: normal/strict reset unused warnings"
+    },
+    {
+      "kind": "hard_conversion",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: finite source rounded beyond FP32 range remains fatal"
+    },
+    {
+      "kind": "warning_output_check",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: diagnostic fast output matches normal"
+    },
+    {
+      "kind": "visible_logit_overflow",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: positive and negative visible logit overflow are fatal"
+    },
+    {
+      "kind": "fast_v_restore",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: BF16 output overflow is an explicit failure"
+    },
+    {
+      "kind": "fast_ignores_qk",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: unique full LSE owner"
+    },
+    {
+      "kind": "fast_wrong_batch",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: unique full LSE owner"
+    },
+    {
+      "kind": "fast_ignores_k",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: unique full LSE owner"
+    },
+    {
+      "kind": "semantic_double_output",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: diagnostic fast output matches normal"
+    },
+    {
+      "kind": "semantic_double_lse",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: diagnostic fast LSE matches normal"
+    },
+    {
+      "kind": "head_flag_reset",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: independent batch Q/K head flags"
+    },
+    {
+      "kind": "v_selects_semantic",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: independent batch Q/K head flags"
+    },
+    {
+      "kind": "legacy_p_diagnostic",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: legacy P-half diagnostic warning"
+    },
+    {
+      "kind": "legacy_trigger_reset",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: any Q/K summary matches head flags"
+    },
+    {
+      "kind": "qk_summary",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: any Q/K summary matches head flags"
+    },
+    {
+      "kind": "v_summary",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: BF16 output overflow is an explicit failure"
+    },
+    {
+      "kind": "all_full_admission",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: unique full LSE owner"
+    },
+    {
+      "kind": "mixed_summary",
+      "detected": true,
+      "returncode": 1,
+      "error": "volta_component FAILED: head replay fatal-success-fatal status"
+    }
+  ],
+  "mutation-a16.log": [
+    {
+      "mutation": "tiny",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: finite ordinary/tiny rows admitted"
+    },
+    {
+      "mutation": "rotation",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: finite ordinary/tiny rows admitted"
+    },
+    {
+      "mutation": "bias",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: all-output FP64 canonical rotation/dot/bias bound"
+    },
+    {
+      "mutation": "scale",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: invalid scale classified"
+    },
+    {
+      "mutation": "range",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: wide dynamic row cannot silently lose tiny terms"
+    },
+    {
+      "mutation": "version",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: stale source rejected"
+    },
+    {
+      "mutation": "reset",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: finite ordinary/tiny rows admitted"
+    },
+    {
+      "mutation": "epsilon",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: peak RMSNorm FP64 oracle"
+    },
+    {
+      "mutation": "warning_fatal",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: only strict rejects ordinary half rounding"
+    },
+    {
+      "mutation": "warning_reset",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: A16 warning resets across graph failure/success"
+    },
+    {
+      "mutation": "snapshot_quality_fatal",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: only strict rejects ordinary half rounding"
+    },
+    {
+      "mutation": "warning_output_overflow",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: A16 BF16 output overflow remains fatal despite quality warning"
+    },
+    {
+      "mutation": "overflow",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_a16 FAILED: A16 nonfinite packed operand is unconditionally fatal"
+    }
+  ],
+  "mutation-integration.log": [
+    {
+      "mutation": "shared_status_reset",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: constructing a descriptor cannot reset earlier fatal"
+    },
+    {
+      "mutation": "scale_trace_status",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: scale trace cannot alias any reused Linear scratch span"
+    },
+    {
+      "mutation": "backend",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: wrong backend rejected before allocation"
+    },
+    {
+      "mutation": "row_mod",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: FP64 row_mod AdaNorm oracle"
+    },
+    {
+      "mutation": "gate_offset",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+    },
+    {
+      "mutation": "norm_twice",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+    },
+    {
+      "mutation": "rope_omitted",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+    },
+    {
+      "mutation": "rope_twice",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+    },
+    {
+      "mutation": "qkv_stride",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+    },
+    {
+      "mutation": "scale_restore",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+    },
+    {
+      "mutation": "arena_short",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: bump: scratch overflow (need 1545216 bytes, have 1544960)"
+    },
+    {
+      "mutation": "ring_reuse",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: Ring wrap retains every consumer input"
+    },
+    {
+      "mutation": "graph_stale",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: stale same-address source version rejected"
+    },
+    {
+      "mutation": "fatal_overwrite",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: later successful block cannot erase any earlier fatal status channel"
+    },
+    {
+      "mutation": "cache_generation",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: stale allocation generation rejected"
+    },
+    {
+      "mutation": "trace_bounds",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: undersized trace output rejected before launch"
+    },
+    {
+      "mutation": "trace_alias",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: trace cannot alias residual input"
+    },
+    {
+      "mutation": "metadata",
+      "killed": true,
+      "exit_code": 1,
+      "error": "volta_integration FAILED: unsupported metadata or aliased mandatory norm rejected before execution"
+    }
+  ],
+  "mutation-trajectory-final.log": [
+    {
+      "case": "rms_overflow",
+      "killed": true,
+      "returncode": 1,
+      "error": "volta_trajectory FAILED: FP64 W16 full-K final head independent oracle",
+      "command": [
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/rms_overflow/test_api"
+      ]
+    },
+    {
+      "case": "block_skip",
+      "killed": true,
+      "returncode": 1,
+      "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+      "command": [
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/block_skip/test_api",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "build-phase3a/safety-fixture",
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/block_skip/run-cevjg25o/output",
+        "build-phase3a/api-results-v3/baseline"
+      ]
+    },
+    {
+      "case": "sigma",
+      "killed": true,
+      "returncode": 1,
+      "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+      "command": [
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/sigma/test_api",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "build-phase3a/safety-fixture",
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/sigma/run-36bn9owj/output",
+        "build-phase3a/api-results-v3/baseline"
+      ]
+    },
+    {
+      "case": "latent_update",
+      "killed": true,
+      "returncode": 1,
+      "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+      "command": [
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/latent_update/test_api",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "build-phase3a/safety-fixture",
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/latent_update/run-epmfwrie/output",
+        "build-phase3a/api-results-v3/baseline"
+      ]
+    },
+    {
+      "case": "audio_head",
+      "killed": true,
+      "returncode": 1,
+      "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+      "command": [
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/audio_head/test_api",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "build-phase3a/safety-fixture",
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/audio_head/run-dcwaukec/output",
+        "build-phase3a/api-results-v3/baseline"
+      ]
+    },
+    {
+      "case": "row_mod",
+      "killed": true,
+      "returncode": 1,
+      "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+      "command": [
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/row_mod/test_api",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "build-phase3a/safety-fixture",
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/row_mod/run-zn95goko/output",
+        "build-phase3a/api-results-v3/baseline"
+      ]
+    },
+    {
+      "case": "fixed_projection",
+      "killed": true,
+      "returncode": 1,
+      "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+      "command": [
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/fixed_projection/test_api",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "build-phase3a/safety-fixture",
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/fixed_projection/run-nnr__gyr/output",
+        "build-phase3a/api-results-v3/baseline"
+      ]
+    },
+    {
+      "case": "audio_export",
+      "killed": true,
+      "returncode": 1,
+      "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+      "command": [
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/audio_export/test_api",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "build-phase3a/safety-fixture",
+        "/home/mune/tela-phase3a/build-phase3a/mutation_trajectory/audio_export/run-0p8ipjiv/output",
+        "build-phase3a/api-results-v3/baseline"
+      ]
+    }
+  ],
+  "negative_fixtures": [
+    {
+      "case": "nan_time",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: invalid conditioning time"
+    },
+    {
+      "case": "out_of_range_time",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: invalid conditioning time"
+    },
+    {
+      "case": "sigma_time_mismatch",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: timestep disagrees with sigma/shift"
+    },
+    {
+      "case": "sigma_order",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: explicit full sigma schedule required"
+    },
+    {
+      "case": "nan_sigma",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: explicit full sigma schedule required"
+    },
+    {
+      "case": "negative_mod",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: unsupported modality or per-row timestep mapping"
+    },
+    {
+      "case": "wrong_modality",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: unsupported modality or per-row timestep mapping"
+    },
+    {
+      "case": "nan_position",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: nonfinite position"
+    },
+    {
+      "case": "wrong_noise_dtype",
+      "passed": true,
+      "exit_code": 1,
+      "error": "build-phase3a/negative-fixtures-final/wrong_noise_dtype/inputs.safetensors: step_noise has dtype BF16, expected F32"
+    },
+    {
+      "case": "mixed_audio_times",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: unsupported modality or per-row timestep mapping"
+    },
+    {
+      "case": "staging_pin_budget",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: requested pinned staging is unavailable"
+    }
+  ],
+  "local_checks": {
+    "modern_build": {
+      "command": "cmake --build build-phase3a-modern -j4",
+      "sha256": "fef730f536a24d956a28bbc11d8b11f82b2f2c8dff530c02e7eef185d45a03f7",
+      "bytes": 3374,
+      "warnings": 0
+    },
+    "modern_cpu": {
+      "command": "ctest --test-dir build-phase3a-modern --output-on-failure -L cpu",
+      "sha256": "0d57b7218e7022c4627c282ae7dd31b5a2f910482a22a908a92fc79469a5d113",
+      "bytes": 6121,
+      "passed": 54,
+      "skipped": 0
+    },
+    "modern_spills": {
+      "command": "python3 scripts/check_spills.py build-phase3a-modern --strict-hot",
+      "sha256": "a52d361afe31659892c2ec224453600f20adb2432a733d89edf86923a487084c",
+      "bytes": 4532,
+      "hot": 4,
+      "cold": 6,
+      "entries": 1029,
+      "status": "FAIL historical4 hot; new increment0"
+    },
+    "style": {
+      "command": "python3 scripts/style_scan.py . --include-tests --strict",
+      "sha256": "bee7ab468fc246930a9256f3cca2c2ceaf7de536667e96e2d5728624bbba928c",
+      "bytes": 2184
+    },
+    "perf": {
+      "command": "python3 scripts/perf_lint.py --strict",
+      "sha256": "cb8213ae6b13f175a7c7493b0deb874071828bbb2fa415754a813d4bf4c78637",
+      "bytes": 161
+    },
+    "slots_mutation": {
+      "command": "python3 scripts/volta/benchmarks/trajectory/mutate_slots.py --build build-phase3a-modern",
+      "sha256": "032843713b3ee1cd89389a30e5e224490cc383e75b80883b8d123b6ecd7432c7",
+      "bytes": 145,
+      "killed": 1
+    },
+    "python_root": {
+      "command": "python3 -m unittest discover -s scripts/volta -p test_*.py",
+      "sha256": "41dd1356c09795d176d1c8831b994bf28e814ab4413255482c26490aa75d4a13",
+      "bytes": 168,
+      "passed": 69
+    },
+    "tsan1": {
+      "command": "build-phase3a-tsan/test_concurrency",
+      "sha256": "490ab48aa99f4d8a7b2a06d13075883f2aabdb73a1b173869d3f2ccb945711d5",
+      "bytes": 115688,
+      "status": "pass; concurrency ok; no TSan warning"
+    },
+    "tsan2": {
+      "command": "build-phase3a-tsan/test_concurrency",
+      "sha256": "5c3770f8d70f81f2b167a8d7ac8a3ffd0c93539e10948d39ec032202eb81afb9",
+      "bytes": 79407,
+      "status": "pass; concurrency ok; no TSan warning"
+    },
+    "tsan3": {
+      "command": "build-phase3a-tsan/test_concurrency",
+      "sha256": "07f703f3f93ce7b7f16866a8b07930ff4e475bcd1faae82e784f77632becdb08",
+      "bytes": 79355,
+      "status": "pass; concurrency ok; no TSan warning"
+    },
+    "tsan4": {
+      "command": "build-phase3a-tsan/test_concurrency",
+      "sha256": "bd4ea163ab790b59151937405bd8a6c54966626648908f5d0173691672594c21",
+      "bytes": 79317,
+      "status": "pass; concurrency ok; no TSan warning"
+    },
+    "tsan5": {
+      "command": "build-phase3a-tsan/test_concurrency",
+      "sha256": "5cd8e7ccc42ebd3b9078e62c4e1a52e915e1e2cb0878e19a35ba55758335e245",
+      "bytes": 76608,
+      "status": "pass; concurrency ok; no TSan warning"
+    }
+  },
+  "sm70_spills": {
+    "targets": 9,
+    "arches": [
+      "sm_70"
+    ],
+    "total_entries": 64,
+    "hot_spill_count": 0,
+    "cold_spill_count": 0,
+    "spills": [],
+    "all": null
+  },
+  "summary": {
+    "cpu": 54,
+    "volta_release": 7,
+    "volta_sanitizers": 7,
+    "memcheck": 5,
+    "race_synccheck": 10,
+    "python": 92,
+    "mutation": 73,
+    "negative": 11,
+    "tsan": 5,
+    "skipped": 0,
+    "scope": "sanitizers use small/representative shapes; actual model API and full repeat are separate opt-in tests; modern strict spill remains historical fail"
+  }
+}

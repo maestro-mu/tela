@@ -1,5 +1,11 @@
 # Volta Phase 2D backend integration
 
+## Phase 3A — fixed-input全DiT（2026-12-11 JST）
+
+[3A報告](phase-3a-report.md)、[stage/fixture契約](dit-trajectory.md)、[実測](benchmarks/phase-3a-trajectory.json)を現行状態とする。以下の2D未接続表は履歴。`h3_volta_dit`に既存embedding/sampler/AdaLNとtyped checkpoint helperを最小閉包として接続し、`model::dense::denoise` / `tela-volta-trajectory`から同一Eros入力で2refiner＋50異なるblock×8step＋独立video/audio head/LCMを実行した。通常full engineのmodel capabilityはfalseのまま。
+
+`dense::Workspace`がstatusとscratchを一つ所有し、immutable descriptorが借用する。sampler Slotsとblock scratch sub-Ctxを分離する。既存Slotsをcoreへ昇格し、Ringのpiece番号を全stepで連続させる。staged指定でpin確保に失敗した場合は明示拒否。resident graph、eager streaming、cancel/drain/replanを検証する。C ABI、modern既定precision、未対応CFG2/LoRA/Spark/TE/VAEの拒否は保持する。FP32固定投影/headは実入力全Kの独立FP64 oracleで検査し、head RMS energyの有限値二乗overflowを防ぐ。元BF16入口の丸めは保持する。
+
 対象は固定入力の **Dense CFG1 DiT block と短い block 列**。全モデル load、全50 block の実 forward、全 denoise trajectory、TE/VAE、生成品質は未対応である。[依頼書](phase-2d-task.md)、[結果](phase-2d-report.md)を参照。
 
 ## Build と precision policy

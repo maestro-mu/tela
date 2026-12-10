@@ -184,8 +184,38 @@ void attend(const Component& component, void* scratch, std::size_t bytes, cudaSt
   gpu::require_device_pointer(scratch, b.device);
   if (stream != b.stream) throw std::runtime_error("Volta attention: stream binding changed");
   auto bump = Bump::over(scratch, bytes);
-  execute_component(b, carve_buffers(bump, b.shape, b.total_keys, b.request.reuse_staged_q,
-      b.request.policy != NumericPolicy::normal), stream, trace);
+  if (!trace.scales.empty()) {
+    const auto count = std::size_t(b.shape.batches) * (b.shape.heads + 2 * b.shape.kv_heads);
+    if (trace.scales.size() < count) throw std::runtime_error("Volta attention: undersized scale trace");
+    gpu::require_device_pointer(trace.scales.data(), b.device);
+    if (overlaps(trace.scales.data(), trace.scales.size_bytes(), scratch, bytes))
+      throw std::runtime_error("Volta attention: scale trace aliases scratch");
+    for (const auto& regions : {std::span(b.reads), std::span(b.writes)})
+      for (const auto r : regions)
+        if (overlaps(trace.scales.data(), trace.scales.size_bytes(), r.data, r.bytes))
+          throw std::runtime_error("Volta attention: scale trace aliases binding");
+  }
+  const auto memory = carve_buffers(bump, b.shape, b.total_keys, b.request.reuse_staged_q,
+      b.request.policy != NumericPolicy::normal);
+  execute_component(b, memory, stream, trace);
+  if (!trace.scales.empty()) {
+    const auto flags = std::size_t(b.shape.batches) * (b.shape.heads + b.shape.kv_heads);
+    CUDA_CHECK(cudaMemcpyAsync(trace.scales.data(), memory.scaled, flags * sizeof(int), cudaMemcpyDeviceToDevice, stream));
+    CUDA_CHECK(cudaMemcpyAsync(trace.scales.data() + flags, memory.ve,
+                               std::size_t(b.shape.batches) * b.shape.kv_heads * sizeof(int), cudaMemcpyDeviceToDevice, stream));
+    if (b.shape.heads == b.shape.kv_heads && b.shape.queries > 0 && b.total_keys > 0 &&
+        trace.scales.size() >= std::size_t(b.shape.batches) * 9 * b.shape.heads) {
+      for (int batch = 0; batch < b.shape.batches; ++batch) for (int sample = 0; sample < 3; ++sample) {
+        const auto h = std::size_t(b.shape.heads), all = h * b.shape.batches;
+        const auto q = (std::size_t(batch) * b.shape.queries + std::size_t(sample) * (b.shape.queries - 1) / 2) * h;
+        const auto k = (std::size_t(batch) * b.total_keys + std::size_t(sample) * (b.total_keys - 1) / 2) * h;
+        CUDA_CHECK(cudaMemcpyAsync(trace.scales.data() + (3 + sample) * all + batch * h,
+                                   memory.qe + q, h * sizeof(int), cudaMemcpyDeviceToDevice, stream));
+        CUDA_CHECK(cudaMemcpyAsync(trace.scales.data() + (6 + sample) * all + batch * h,
+                                   memory.ke + k, h * sizeof(int), cudaMemcpyDeviceToDevice, stream));
+      }
+    }
+  }
 }
 
 }

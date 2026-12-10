@@ -69,7 +69,7 @@ void forward(nn::Ctx& c, Shape s, const model::Block& w, gpu::BlockPolicy backen
     c.alloc<float>(s.rows, s.heads);
     auto scratch = c.alloc_ws(attention::scratch_bytes(attn_shape(s), policy));
     if (!c.is_measuring()) {
-      attention::attend(*component, scratch.data, scratch.bytes, c.stream);
+      attention::attend(*component, scratch.data, scratch.bytes, c.stream, {.scales = trace.scales});
       norm::f32::accumulate(status + 1, status + 4, c.stream);
       norm::f32::accumulate(status + 3, status + 5, c.stream);
       snapshot(trace.values[2], out, c.stream);
@@ -111,6 +111,51 @@ std::size_t scratch_bytes(Shape shape, Policy policy) {
   return c.total_bytes();
 }
 
+struct Workspace::Impl {
+  Arena arena;
+  Policy policy;
+  int device;
+  cudaStream_t stream;
+  ~Impl() {
+    int previous = -1;
+    const bool switched = cudaGetDevice(&previous) == cudaSuccess && previous != device;
+    if (switched) (void)cudaSetDevice(device);
+    gpu::drain_stream(stream);
+    arena.release();
+    if (switched) (void)cudaSetDevice(previous);
+  }
+};
+
+Workspace::Workspace(Shape shape, Policy policy, int device, cudaStream_t stream, std::size_t budget_bytes) {
+  gpu::DeviceGuard guard(device);
+  const auto bytes = 256 + scratch_bytes(shape, policy);
+  const auto available = vram::usable_bytes(device, 0, 0);
+  const auto limit = budget_bytes ? std::min(available, budget_bytes) : available;
+  if (bytes > limit) throw std::runtime_error("Dense DiT workspace: insufficient budget before execution");
+  auto state = std::make_unique<Impl>();
+  state->policy = policy; state->device = device; state->stream = stream;
+  state->arena.resize(bytes);
+  impl_ = std::move(state);
+  reset();
+}
+Workspace::~Workspace() = default;
+void Workspace::reset() {
+  gpu::DeviceGuard guard(impl_->device);
+  CUDA_CHECK(cudaMemsetAsync(status(), 0, 6 * sizeof(unsigned), impl_->stream));
+}
+Status Workspace::finish() {
+  gpu::DeviceGuard guard(impl_->device);
+  Status result;
+  CUDA_CHECK(cudaMemcpyAsync(&result, status(), sizeof(result), cudaMemcpyDeviceToHost, impl_->stream));
+  gpu::sync_download(impl_->stream);
+  return result;
+}
+std::size_t Workspace::allocated_bytes() const noexcept { return impl_->arena.capacity(); }
+nn::Ctx Workspace::context() const {
+  return nn::Ctx::over(impl_->arena.at(256), impl_->arena.capacity() - 256, impl_->stream);
+}
+unsigned* Workspace::status() const noexcept { return reinterpret_cast<unsigned*>(impl_->arena.at(0)); }
+
 struct Block::Impl {
   Shape shape;
   model::Block weights;
@@ -119,7 +164,7 @@ struct Block::Impl {
   Input input;
   int device;
   cudaStream_t stream;
-  Arena arena;
+  std::shared_ptr<Workspace> workspace;
   unsigned* status = nullptr;
   std::optional<attention::Component> attention;
   std::vector<linear::compat::Region> reads;
@@ -132,19 +177,26 @@ struct Block::Impl {
     if (switched) (void)cudaSetDevice(device);
     gpu::drain_stream(stream);
     graphs.clear();
-    arena.release();
     if (switched) (void)cudaSetDevice(previous);
   }
 
   void forward(Trace trace) {
-    auto c = nn::Ctx::over(arena.at(256), arena.capacity() - 256, stream);
+    auto c = workspace->context();
     dense::forward(c, shape, weights, backend, policy, input, device, status, &*attention, trace);
   }
 };
 
 Block::Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend, Policy policy,
-              Input input, int device, cudaStream_t stream, std::size_t budget_bytes) {
+              Input input, int device, cudaStream_t stream, std::size_t budget_bytes)
+    : Block(shape, weights, backend, policy, input, device, stream,
+            std::make_shared<Workspace>(shape, policy, device, stream, budget_bytes)) {}
+
+Block::Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend, Policy policy,
+              Input input, int device, cudaStream_t stream, std::shared_ptr<Workspace> workspace) {
   validate(shape);
+  if (!workspace || workspace->impl_->device != device || workspace->impl_->stream != stream ||
+      workspace->impl_->policy != policy || workspace->allocated_bytes() < 256 + scratch_bytes(shape, policy))
+    throw std::runtime_error("Dense DiT block: incompatible workspace lease");
   gpu::DeviceGuard guard(device);
   const auto selected = gpu::pick_block(gpu::read(device), gpu::compiled_backends(), {.storage = backend.storage});
   if (selected != backend || !input.hidden || !input.modulation || !input.source || !input.version || !input.generation ||
@@ -181,18 +233,16 @@ Block::Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend,
     if (backend.storage == linear::Format::int8) read(actual[i].scale, std::size_t(actual[i].rows) * sizeof(float));
     if (actual[i].bias) read(actual[i].bias, std::size_t(actual[i].rows) * sizeof(__nv_bfloat16));
   }
-  const auto bytes = 256 + scratch_bytes(shape, policy);
-  const auto available = vram::usable_bytes(device, 0, 0);
-  const auto limit = budget_bytes ? std::min(available, budget_bytes) : available;
-  if (bytes > limit) throw std::runtime_error("Dense DiT block: required=" + std::to_string(bytes) +
-                                             " available=" + std::to_string(limit) + " bytes before execution");
+  const linear::compat::Region scratch{workspace->impl_->arena.at(0), workspace->allocated_bytes()};
+  linear::compat::disjoint(scratch, hidden);
+  for (const auto region : reads) linear::compat::disjoint(scratch, region);
   auto state = std::make_unique<Impl>();
   state->shape = shape; state->weights = weights; state->backend = backend; state->policy = policy;
   state->input = input; state->device = device; state->stream = stream;
   state->reads = std::move(reads);
-  state->arena.resize(bytes);
-  state->status = reinterpret_cast<unsigned*>(state->arena.at(0));
-  auto c = nn::Ctx::over(state->arena.at(256), bytes - 256, stream);
+  state->workspace = std::move(workspace);
+  state->status = state->workspace->status();
+  auto c = state->workspace->context();
   const auto buffers = carve_attention(c, shape);
   const int width = shape.heads * head_dim;
   const auto raw = [&](int offset) { return attention::View<const float>{buffers.qkv.data + offset, 3LL * width,
@@ -209,7 +259,6 @@ Block::Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend,
   request.scale = 1.f / std::sqrt(float(head_dim)); request.policy = policy;
   state->attention.emplace(attention::plan(attn_shape(shape), request, device, stream));
   impl_ = std::move(state);
-  reset();
 }
 
 Block::~Block() = default;
@@ -217,8 +266,7 @@ Block::Block(Block&&) noexcept = default;
 Block& Block::operator=(Block&&) noexcept = default;
 
 void Block::reset() {
-  gpu::DeviceGuard guard(impl_->device);
-  CUDA_CHECK(cudaMemsetAsync(impl_->status, 0, 6 * sizeof(unsigned), impl_->stream));
+  impl_->workspace->reset();
 }
 
 GraphReplay Block::run(std::uint64_t source, std::uint64_t version, std::uint64_t generation, bool graph, Trace trace) {
@@ -235,13 +283,24 @@ GraphReplay Block::run(std::uint64_t source, std::uint64_t version, std::uint64_
     gpu::require_device_pointer(output.data, s.device);
     const linear::compat::Region destination{output.data, output.bytes};
     linear::compat::disjoint(destination, {s.input.hidden, std::size_t(s.shape.rows) * s.shape.hidden * sizeof(float)});
-    linear::compat::disjoint(destination, {s.arena.at(0), s.arena.capacity()});
+    linear::compat::disjoint(destination, {s.workspace->impl_->arena.at(0), s.workspace->allocated_bytes()});
     for (const auto read : s.reads) linear::compat::disjoint(destination, read);
     for (std::size_t j = 0; j < i; ++j)
       if (trace.values[j].data) linear::compat::disjoint(destination, {trace.values[j].data, trace.values[j].bytes});
   }
+  if (!trace.scales.empty()) {
+    if (trace.scales.size() < std::size_t(3 * s.shape.heads))
+      throw std::runtime_error("Dense DiT trace: undersized scale output");
+    const linear::compat::Region destination{trace.scales.data(), trace.scales.size_bytes()};
+    gpu::require_device_pointer(trace.scales.data(), s.device);
+    linear::compat::disjoint(destination, {s.workspace->impl_->arena.at(0), s.workspace->allocated_bytes()});
+    linear::compat::disjoint(destination, {s.input.hidden, std::size_t(s.shape.rows) * s.shape.hidden * sizeof(float)});
+    for (const auto region : s.reads) linear::compat::disjoint(destination, region);
+    for (const auto value : trace.values)
+      if (value.data) linear::compat::disjoint(destination, {value.data, value.bytes});
+  }
   if (!graph) { s.forward(trace); s.warmed = true; return GraphReplay::fallback; }
-  if (trace.normalized || trace.qkv || trace.attention || trace.out || trace.mlp ||
+  if (!trace.scales.empty() || trace.normalized || trace.qkv || trace.attention || trace.out || trace.mlp ||
       std::any_of(trace.values.begin(), trace.values.end(), [](auto value) { return value.data != nullptr; }))
     throw std::runtime_error("Dense DiT block: stage traces are available in eager execution only");
   if (!s.stream) throw std::runtime_error("Dense DiT block: capture requires an explicit non-default stream");
@@ -252,15 +311,8 @@ GraphReplay Block::run(std::uint64_t source, std::uint64_t version, std::uint64_
   return result.status;
 }
 
-Status Block::finish() {
-  auto& s = *impl_;
-  gpu::DeviceGuard guard(s.device);
-  Status result;
-  CUDA_CHECK(cudaMemcpyAsync(&result, s.status, sizeof(result), cudaMemcpyDeviceToHost, s.stream));
-  gpu::sync_download(s.stream);
-  return result;
-}
+Status Block::finish() { return impl_->workspace->finish(); }
 
-std::size_t Block::allocated_bytes() const noexcept { return impl_->arena.capacity(); }
+std::size_t Block::allocated_bytes() const noexcept { return impl_->workspace->allocated_bytes(); }
 
 }

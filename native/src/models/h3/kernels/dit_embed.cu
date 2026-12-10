@@ -1,6 +1,7 @@
 #include "models/h3/kernels/dit_embed.h"
 
 #include "core/check.h"
+#include "core/cast.cuh"
 #include "core/math.h"
 #include "models/h3/config.h"
 
@@ -24,33 +25,36 @@ void require(bool is_ok, const std::string& message) {
   if (!is_ok) throw std::invalid_argument("embed: " + message);
 }
 
-__global__ void patchify_kernel(const float* latent, int t, int h, int w, float* rows) {
+__global__ void patchify_kernel(const float* latent, int t, int h, int w, float* rows, bool rounded) {
   const std::size_t i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x;
   if (i >= std::size_t(t) * (h / 2) * (w / 2) * video_in) return;
   const int column = int(i % video_in);
   const std::size_t row = i / video_in;
   const int c = column / 4, dy = column / 2 % 2, dx = column % 2;
   const int x = int(row % (w / 2)), y = int(row / (w / 2) % (h / 2)), frame = int(row / (std::size_t(w / 2) * (h / 2)));
-  rows[i] = round_bf16(latent[((std::size_t(c) * t + frame) * h + 2 * y + dy) * w + 2 * x + dx]);
+  const float value = latent[((std::size_t(c) * t + frame) * h + 2 * y + dy) * w + 2 * x + dx];
+  rows[i] = rounded ? round_bf16(value) : value;
 }
 
-__global__ void pack_audio_kernel(const float* latent, int a, float scale, float* rows) {
+__global__ void pack_audio_kernel(const float* latent, int a, float scale, float* rows, bool rounded) {
   const std::size_t i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x;
   if (i >= std::size_t(2) * a * audio_in) return;
   const int c = int(i % audio_in);
   const std::size_t row = i / audio_in;
   const int pair = int(row / a), step = int(row % a);
-  rows[i] = round_bf16(round_bf16(latent[(std::size_t(c) * 2 + pair) * a + step]) * round_bf16(scale));
+  const float value = latent[(std::size_t(c) * 2 + pair) * a + step];
+  rows[i] = rounded ? round_bf16(round_bf16(value) * round_bf16(scale)) : value * scale;
 }
 
 __global__ void denoise_kernel(const float* rows, int t, int h, int w, const float* x, float sigma,
-                               const float* mask, float* out) {
+                               const float* mask, float* out, bool rounded) {
   const std::size_t i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x;
   if (i >= std::size_t(latent_channels) * t * h * w) return;
   const int px = int(i % w), py = int(i / w % h);
   const int frame = int(i / (std::size_t(w) * h) % t), c = int(i / (std::size_t(w) * h * t));
   const std::size_t row = (std::size_t(frame) * (h / 2) + py / 2) * (w / 2) + px / 2;
-  float velocity = round_bf16(rows[row * video_in + c * 4 + py % 2 * 2 + px % 2]);
+  float velocity = rows[row * video_in + c * 4 + py % 2 * 2 + px % 2];
+  if (rounded) velocity = round_bf16(velocity);
   if (mask) {
     const float m = mask[i];
     if (m < 1.f) velocity = __fmul_rn(velocity, fmaxf(m, 0.f));
@@ -62,7 +66,7 @@ constexpr int k_step_k = 16;
 
 // 16x16 thread tile maps (tx, ty) to rows ty+16i / cols tx+16j with a_tile[k_step_k][BM+4] padding for bank-conflict-free smem reads.
 template <int BM, int BN, class LoadA>
-__device__ void multiply_tile(LoadA a, const __nv_bfloat16* w, int row0, int col0, int k, float (&acc)[BM / 16][BN / 16]) {
+__device__ __forceinline__ void multiply_tile(LoadA a, const __nv_bfloat16* w, int row0, int col0, int k, float (&acc)[BM / 16][BN / 16]) {
   __shared__ float a_tile[k_step_k][BM + 4];
   __shared__ float w_tile[k_step_k][BN];
   const int tx = threadIdx.x % 16, ty = threadIdx.x / 16;
@@ -73,9 +77,13 @@ __device__ void multiply_tile(LoadA a, const __nv_bfloat16* w, int row0, int col
     __syncthreads();
     for (int kk = 0; kk < k_step_k; ++kk) {
       float left[BM / 16], right[BN / 16];
+      #pragma unroll
       for (int i = 0; i < BM / 16; ++i) left[i] = a_tile[kk][ty + 16 * i];
+      #pragma unroll
       for (int j = 0; j < BN / 16; ++j) right[j] = w_tile[kk][tx + 16 * j];
+      #pragma unroll
       for (int i = 0; i < BM / 16; ++i)
+        #pragma unroll
         for (int j = 0; j < BN / 16; ++j) acc[i][j] = fmaf(left[i], right[j], acc[i][j]);
     }
     __syncthreads();
@@ -90,25 +98,29 @@ struct PlainRows {
   __device__ float operator()(int row, int column) const { return row < m ? rows[std::size_t(row) * k + column] : 0.f; }
 };
 
-__global__ void __launch_bounds__(k_block) project_kernel(PlainRows a, const __nv_bfloat16* w, const float* bias, __nv_bfloat16* y) {
+template<class T>
+__global__ void __launch_bounds__(k_block) project_kernel(PlainRows a, const __nv_bfloat16* w, const float* bias, T* y) {
   const int row0 = blockIdx.y * k_project_tile, col0 = blockIdx.x * k_project_tile;
   float acc[k_project_tile / 16][k_project_tile / 16] = {};
   multiply_tile<k_project_tile, k_project_tile>(a, w, row0, col0, a.k, acc);
+  #pragma unroll
   for (int i = 0; i < k_project_tile / 16; ++i) {
     const int row = row0 + threadIdx.x / 16 + 16 * i;
     if (row >= a.m) continue;
+    #pragma unroll
     for (int j = 0; j < k_project_tile / 16; ++j) {
       const int col = col0 + threadIdx.x % 16 + 16 * j;
 
-      y[std::size_t(row) * hidden + col] = __float2bfloat16(acc[i][j] + round_bf16(bias[col]));
+      y[std::size_t(row) * hidden + col] = from_f32<T>(acc[i][j] + (std::is_same_v<T, float> ? bias[col] : round_bf16(bias[col])));
     }
   }
 }
 
 constexpr int k_head_rows = 64;
 
+template<class T>
 struct ModulatedRows {
-  const __nv_bfloat16* x;
+  const T* x;
   const __nv_bfloat16* norm_weight;
   const float* shift;
   const float* scale;
@@ -118,15 +130,16 @@ struct ModulatedRows {
   __device__ float operator()(int row, int column) const {
     if (row >= m) return 0.f;
     const std::size_t off = s_row_t ? std::size_t(s_row_t[row - row0]) * (2 * hidden) : 0;
-    const float normed = round_bf16(__fmul_rn(__fmul_rn(__bfloat162float(x[std::size_t(row) * hidden + column]), rstd[row - row0]),
-                                              __bfloat162float(norm_weight[column])));
+    const float raw = __fmul_rn(__fmul_rn(to_f32(x[std::size_t(row) * hidden + column]), rstd[row - row0]),
+                               __bfloat162float(norm_weight[column]));
+    const float normed = to_f32(from_f32<T>(raw));
     return __fadd_rn(__fmul_rn(normed, __fadd_rn(1.f, scale[off + column])), shift[off + column]);
   }
 };
 
-template <int OutDim>
-__global__ void __launch_bounds__(k_block)
-    head_kernel(const __nv_bfloat16* x, int m, const __nv_bfloat16* norm_weight, float eps, const float* shift, const float* scale,
+template <int OutDim, class T>
+__global__ void __launch_bounds__(k_block, 2)
+    head_kernel(const T* x, int m, const __nv_bfloat16* norm_weight, float eps, const float* shift, const float* scale,
                 const __nv_bfloat16* w, const float* bias, const std::int32_t* row_t, float* y) {
   __shared__ float rstd[k_head_rows];
   __shared__ int s_row_t[k_head_rows];
@@ -137,22 +150,29 @@ __global__ void __launch_bounds__(k_block)
       s_row_t[r] = (row0 + r < m) ? int(row_t[row0 + r]) : 0;
   }
   for (int r = threadIdx.x / 32; r < k_head_rows; r += k_block / 32) {
-    float sum = 0.f;
+    using Acc = std::conditional_t<std::is_same_v<T, float>, double, float>;
+    Acc sum = 0;
     if (row0 + r < m)
       for (int c = threadIdx.x % 32; c < hidden; c += 32) {
-        const float v = __bfloat162float(x[std::size_t(row0 + r) * hidden + c]);
-        sum = fmaf(v, v, sum);
+        const Acc v = to_f32(x[std::size_t(row0 + r) * hidden + c]);
+        if constexpr (std::is_same_v<T, float>) sum = fma(v, v, sum);
+        else sum = fmaf(v, v, sum);
       }
     for (int offset = 16; offset > 0; offset /= 2) sum += __shfl_xor_sync(0xffffffffu, sum, offset);
-    if (threadIdx.x % 32 == 0) rstd[r] = rsqrtf(sum / hidden + eps);
+    if (threadIdx.x % 32 == 0) {
+      if constexpr (std::is_same_v<T, float>) rstd[r] = float(rsqrt(sum / hidden + double(eps)));
+      else rstd[r] = rsqrtf(sum / hidden + eps);
+    }
   }
   __syncthreads();
   float acc[k_head_rows / 16][OutDim / 16] = {};
-  multiply_tile<k_head_rows, OutDim>(ModulatedRows{x, norm_weight, shift, scale, rstd, row_t ? s_row_t : nullptr, m, row0},
+  multiply_tile<k_head_rows, OutDim>(ModulatedRows<T>{x, norm_weight, shift, scale, rstd, row_t ? s_row_t : nullptr, m, row0},
                                      w, row0, 0, hidden, acc);
+  #pragma unroll
   for (int i = 0; i < k_head_rows / 16; ++i) {
     const int row = row0 + threadIdx.x / 16 + 16 * i;
     if (row >= m) continue;
+    #pragma unroll
     for (int j = 0; j < OutDim / 16; ++j) {
       const int col = threadIdx.x % 16 + 16 * j;
       y[std::size_t(row) * OutDim + col] = acc[i][j] + bias[col];
@@ -167,7 +187,12 @@ __global__ void rope_kernel(const double* positions, int rows, const float* inv_
   if (i >= std::size_t(rows) * k_rope_pairs) return;
   const int pair = int(i % k_rope_pairs);
   const float angle = float(positions[i / k_rope_pairs * 3 + pair / 16]) * inv_freq[pair % 16];
+#if __CUDA_ARCH__ < 800
+  float c, s;
+  sincosf(angle, &s, &c);
+#else
   const float c = cosf(angle), s = sinf(angle);
+#endif
   __nv_bfloat16* matrix = out + i * 4;
   matrix[0] = __float2bfloat16(c);
   matrix[1] = __float2bfloat16(-s);
@@ -189,7 +214,7 @@ __global__ void curve_kernel(const float* table, const float* t, int n, float* o
 }
 
 __global__ void denoise_audio_kernel(const float* rows, int audio_t, const float* x_audio, float sigma_v, float sigma_a,
-                                     float audio_scale, float* out) {
+                                     float audio_scale, float* out, bool rounded) {
   const std::size_t total = std::size_t(audio_in) * 2 * audio_t;
   const std::size_t i = std::size_t(blockIdx.x) * k_block + threadIdx.x;
   if (i >= total) return;
@@ -197,13 +222,14 @@ __global__ void denoise_audio_kernel(const float* rows, int audio_t, const float
   const int pair = int(i / audio_t % 2);
   const int c = int(i / (std::size_t(audio_t) * 2));
   const std::size_t row = std::size_t(pair) * audio_t + step;
-  const float raw_out = -round_bf16(rows[row * audio_in + c]);
+  const float raw_out = -(rounded ? round_bf16(rows[row * audio_in + c]) : rows[row * audio_in + c]);
   const float x_src = x_audio[i];
   float vel = raw_out;
   if (audio_scale != 1.f) {
     const float carry = sigma_a / fmaxf(sigma_v, 1e-6f);
-    const float x_real = round_bf16(round_bf16(x_src) * round_bf16(carry));
-    const float vel_scale = round_bf16(1.f + (audio_scale - 1.f) * sigma_a);
+    const float x_real = rounded ? round_bf16(round_bf16(x_src) * round_bf16(carry)) : x_src * carry;
+    const float raw_scale = 1.f + (audio_scale - 1.f) * sigma_a;
+    const float vel_scale = rounded ? round_bf16(raw_scale) : raw_scale;
     vel = __fadd_rn(__fmul_rn(1.f - audio_scale, x_real), __fmul_rn(vel_scale, raw_out));
   }
   out[i] = __fadd_rn(x_src, __fmul_rn(-sigma_v, vel));
@@ -229,21 +255,28 @@ __global__ void blend_pdd_kernel(const T* bank, std::size_t stride, int start, P
 
 }
 
-void patchify(const float* latent, int t, int h, int w, float* rows, cudaStream_t stream) {
+void patchify(const float* latent, int t, int h, int w, float* rows, cudaStream_t stream, bool rounded) {
   require(t > 0 && h > 0 && w > 0 && h % 2 == 0 && w % 2 == 0, "patchify needs a positive latent with even height and width");
-  patchify_kernel<<<blocks_for(std::size_t(t) * (h / 2) * (w / 2) * video_in, k_block), k_block, 0, stream>>>(latent, t, h, w, rows);
+  patchify_kernel<<<blocks_for(std::size_t(t) * (h / 2) * (w / 2) * video_in, k_block), k_block, 0, stream>>>(latent, t, h, w, rows, rounded);
   CUDA_CHECK(cudaGetLastError());
 }
 
-void pack_audio(const float* latent, int a, float scale, float* rows, cudaStream_t stream) {
+void pack_audio(const float* latent, int a, float scale, float* rows, cudaStream_t stream, bool rounded) {
   require(a > 0, "pack_audio needs a positive length");
-  pack_audio_kernel<<<blocks_for(std::size_t(2) * a * audio_in, k_block), k_block, 0, stream>>>(latent, a, scale, rows);
+  pack_audio_kernel<<<blocks_for(std::size_t(2) * a * audio_in, k_block), k_block, 0, stream>>>(latent, a, scale, rows, rounded);
   CUDA_CHECK(cudaGetLastError());
 }
 
 void project(const float* rows, int n, int k, const __nv_bfloat16* w, const float* b, __nv_bfloat16* y,
              cudaStream_t stream) {
   require(n > 0 && k > 0 && k % k_step_k == 0, "project needs k a multiple of " + std::to_string(k_step_k));
+  project_kernel<<<dim3(hidden / k_project_tile, blocks_for(n, k_project_tile)), k_block, 0, stream>>>(PlainRows{rows, n, k}, w, b, y);
+  CUDA_CHECK(cudaGetLastError());
+}
+
+void project(const float* rows, int n, int k, const __nv_bfloat16* w, const float* b, float* y,
+             cudaStream_t stream) {
+  require(n > 0 && (k == video_in || k == audio_in), "project needs legal input width");
   project_kernel<<<dim3(hidden / k_project_tile, blocks_for(n, k_project_tile)), k_block, 0, stream>>>(PlainRows{rows, n, k}, w, b, y);
   CUDA_CHECK(cudaGetLastError());
 }
@@ -260,7 +293,8 @@ void sample_curve(const float* table, const float* t, int n, float* out, cudaStr
   CUDA_CHECK(cudaGetLastError());
 }
 
-void run_head(const __nv_bfloat16* x, int n, const __nv_bfloat16* norm_weight, float eps, const float* shift,
+template<class T>
+void launch_head(const T* x, int n, const __nv_bfloat16* norm_weight, float eps, const float* shift,
               const float* scale, const __nv_bfloat16* w, const float* b, int outputs, float* y, cudaStream_t stream,
               const std::int32_t* row_t) {
   require(n > 0 && (outputs == video_in || outputs == audio_in),
@@ -273,19 +307,29 @@ void run_head(const __nv_bfloat16* x, int n, const __nv_bfloat16* norm_weight, f
   CUDA_CHECK(cudaGetLastError());
 }
 
+void run_head(const __nv_bfloat16* x, int n, const __nv_bfloat16* norm_weight, float eps, const float* shift,
+              const float* scale, const __nv_bfloat16* w, const float* b, int outputs, float* y, cudaStream_t stream,
+              const std::int32_t* row_t) {
+  launch_head(x, n, norm_weight, eps, shift, scale, w, b, outputs, y, stream, row_t);
+}
+void run_head(const float* x, int n, const __nv_bfloat16* norm_weight, float eps, const float* shift,
+              const float* scale, const __nv_bfloat16* w, const float* b, int outputs, float* y, cudaStream_t stream) {
+  launch_head(x, n, norm_weight, eps, shift, scale, w, b, outputs, y, stream, nullptr);
+}
+
 void denoise(const float* rows, int t, int h, int w, const float* x, float sigma, float* out, cudaStream_t stream,
-             const float* mask) {
+             const float* mask, bool rounded) {
   require(t > 0 && h > 0 && w > 0 && h % 2 == 0 && w % 2 == 0, "denoise needs a positive latent with even height and width");
   denoise_kernel<<<blocks_for(std::size_t(latent_channels) * t * h * w, k_block), k_block, 0, stream>>>(
-      rows, t, h, w, x, sigma, mask, out);
+      rows, t, h, w, x, sigma, mask, out, rounded);
   CUDA_CHECK(cudaGetLastError());
 }
 
 void denoise_audio(const float* rows, int audio_t, const float* x_audio, float sigma_v, float sigma_a,
-                   float audio_scale, float* out, cudaStream_t stream) {
+                   float audio_scale, float* out, cudaStream_t stream, bool rounded) {
   require(audio_t > 0, "denoise_audio needs a positive audio length");
   denoise_audio_kernel<<<blocks_for(std::size_t(audio_in) * 2 * audio_t, k_block), k_block, 0, stream>>>(
-      rows, audio_t, x_audio, sigma_v, sigma_a, audio_scale, out);
+      rows, audio_t, x_audio, sigma_v, sigma_a, audio_scale, out, rounded);
   CUDA_CHECK(cudaGetLastError());
 }
 

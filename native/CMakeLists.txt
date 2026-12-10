@@ -183,6 +183,11 @@ if(H3_VOLTA_FOUNDATION)
       src/models/common/graph.cpp
       src/models/common/vram.cpp
       src/models/h3/dense.cpp
+      src/models/h3/trajectory.cpp
+      src/models/h3/checkpoint.cpp
+      src/kernels/norm/adaln.cu
+      src/models/h3/kernels/dit_embed.cu
+      src/models/common/sampler.cu
     )
     target_link_libraries(h3_volta_dit PUBLIC h3_volta)
     h3_apply_warnings(h3_volta_dit)
@@ -192,6 +197,10 @@ if(H3_VOLTA_FOUNDATION)
   target_link_libraries(tela-volta PRIVATE h3_volta)
   if(TARGET h3_volta_dit)
     target_link_libraries(tela-volta PRIVATE h3_volta_dit)
+    add_executable(tela-volta-trajectory apps/volta/trajectory.cpp)
+    target_link_libraries(tela-volta-trajectory PRIVATE h3_volta_dit)
+    target_include_directories(tela-volta-trajectory SYSTEM PRIVATE third_party)
+    h3_apply_warnings(tela-volta-trajectory)
     add_executable(tela-volta-stream apps/volta/stream.cpp)
     target_link_libraries(tela-volta-stream PRIVATE h3_volta_dit)
     target_include_directories(tela-volta-stream SYSTEM PRIVATE third_party)
@@ -224,6 +233,20 @@ if(H3_VOLTA_FOUNDATION)
       h3_apply_warnings(test_volta_component)
       add_test(NAME volta_component COMMAND test_volta_component)
       set_tests_properties(volta_component PROPERTIES LABELS "l0;volta" RESOURCE_LOCK gpu)
+      add_executable(test_volta_trajectory_repeat tests/volta/trajectory_repeat.cpp)
+      target_include_directories(test_volta_trajectory_repeat PRIVATE tests)
+      target_link_libraries(test_volta_trajectory_repeat PRIVATE h3_volta_dit)
+      h3_apply_warnings(test_volta_trajectory_repeat)
+      add_executable(test_volta_trajectory_api tests/volta/trajectory_api.cpp)
+      target_include_directories(test_volta_trajectory_api PRIVATE tests)
+      target_link_libraries(test_volta_trajectory_api PRIVATE h3_volta_dit)
+      h3_apply_warnings(test_volta_trajectory_api)
+      add_executable(test_volta_trajectory tests/volta/trajectory.cpp)
+      target_include_directories(test_volta_trajectory PRIVATE tests)
+      target_link_libraries(test_volta_trajectory PRIVATE h3_volta_dit)
+      h3_apply_warnings(test_volta_trajectory)
+      add_test(NAME volta_trajectory COMMAND test_volta_trajectory)
+      set_tests_properties(volta_trajectory PROPERTIES LABELS "l0;volta" RESOURCE_LOCK gpu)
       add_executable(test_volta_integration tests/volta/integration.cpp)
       target_include_directories(test_volta_integration PRIVATE tests)
       target_link_libraries(test_volta_integration PRIVATE h3_volta_dit)
@@ -375,6 +398,7 @@ add_library(h3_dit STATIC
   src/models/h3/dit_graph.cpp
   src/models/h3/dit_quantize.cpp
   src/models/h3/dit_weights.cpp
+  src/models/h3/checkpoint.cpp
   src/models/h3/dit_sampler.cpp
   src/models/h3/dit_windowed.cpp
   src/models/h3/dwd_head.cpp

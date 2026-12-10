@@ -122,6 +122,7 @@ struct Request {
 struct Trace {
   cudaEvent_t transformed = nullptr, prepared = nullptr, attended = nullptr, finished = nullptr;
   unsigned flags = 0;
+  std::span<int> scales;
 };
 
 struct Binding;

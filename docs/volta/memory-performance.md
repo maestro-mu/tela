@@ -1,5 +1,11 @@
 # Volta Memory–Performance Co-optimization
 
+## Phase 3A — 実sampler live set（2026-12-11 JST）
+
+[3A報告](phase-3a-report.md)、[実trajectory](benchmarks/phase-3a-trajectory.json)、[memory](benchmarks/phase-3a-memory.json)、[CUPTI](benchmarks/phase-3a-streaming.json)。以下は旧段階の履歴。L30801/50block/8stepで一つのscratch7.010664GiBとSlots0.674902GiBを共有し、H/refiner/rope/modulation/latent/noise/headを時系列で配置する。50owner分のscratchを確保しない。通常resident50は実DiT409.708秒、CUDA観測使用27.453GiB/free4.280GiB。47resident/2slot bounded stagingは409.318秒、使用27.094GiB/free4.639GiB、pin128.016MiB。全step出力はbit-exact。clock/少数runの変動を含むため速度優位とはしない。
+
+free起点でmarginを一度控除する。total capは`cap - (total-free) - margin`とfree起点予算の小さい方でexternal/context二重控除を防ぐ。host physical/commit/pin headroomを大きな変換/確保前に確認。Slotsの二つのreserve後commitはallocation故障試験で状態保持を検証する。初回graph context reserve20MiB、warm exact free/pin復帰と長L全step repeatを区別する。追加margin/cap/CUPTI値はartifactへ記録し、単stepを全step実測へ外挿しない。明示stagedで確保失敗ならpageableへ暗黙fallbackせず拒否する。CUPTI overlapはcopy/kernel区間の交差でありlatency短縮率ではない。全engine/TE/VAE容量保証は3B以降。
+
 ## Phase 2D — 実caller live setと実weight streaming（2026-12-10 JST）
 
 [報告](phase-2d-report.md)、[binding契約](backend-integration.md)、[実測/容量モデル](benchmarks/phase-2d-model.json)。以下の旧Phase2C以前の式は履歴。今回も容量と必須数値・安全性を満たす候補内で性能を比較する。

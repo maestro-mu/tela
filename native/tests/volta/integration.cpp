@@ -153,6 +153,66 @@ void blocks(int rows) {
     check::require(std::memcmp(sequence_output.data(), replay_output.data(), replay_output.size() * sizeof(float)) == 0,
                    "two-block sequence eager/replay bit exact including strict poison");
   }
+  {
+    auto memory = std::make_shared<dense::Workspace>(shape, kernels::numeric::Policy::normal, 0, stream);
+    auto second_values = matrix(256, 256);
+    for (auto& value : second_values) value = __float2bfloat16_rn(-2.f * __bfloat162float(value));
+    oracle::Buffer<__nv_bfloat16> second_out(second_values);
+    auto second_weights = weights; second_weights.out.codes = second_out.pointer;
+    dense::Block first(shape, weights, policy, kernels::numeric::Policy::normal, input, 0, stream, memory);
+    dense::Block second(shape, second_weights, policy, kernels::numeric::Policy::normal, input, 0, stream, memory);
+    const auto restore = [&] { CUDA_CHECK(cudaMemcpyAsync(h.pointer, hidden.data(), hidden.size() * sizeof(float), cudaMemcpyHostToDevice, stream)); };
+    restore(); memory->reset(); first.run(1, 2, 3); second.run(1, 2, 3);
+    check::require(memory->finish().ok(), "shared arena distinct sequential blocks clean");
+    const auto shared_result = h.download();
+    restore(); memory->reset(); second.run(1, 2, 3); first.run(1, 2, 3);
+    check::require(memory->finish().ok() && h.download() != shared_result, "distinct block order affects production output");
+    {
+      dense::Block own_first(shape, weights, policy, kernels::numeric::Policy::normal, input, 0, stream);
+      dense::Block own_second(shape, second_weights, policy, kernels::numeric::Policy::normal, input, 0, stream);
+      restore(); own_first.run(1, 2, 3); own_second.run(1, 2, 3);
+      check::require(own_second.finish().ok() && h.download() == shared_result, "shared scratch matches independent owners bit exactly");
+    }
+    restore(); memory->reset(); first.run(1, 2, 3, true); second.run(1, 2, 3, true);
+    check::require(memory->finish().ok() && h.download() == shared_result, "shared scratch graph preserves two distinct block bindings");
+    hidden[0] = std::numeric_limits<float>::infinity();
+    restore(); memory->reset(); first.run(1, 2, 3);
+    hidden[0] = -.984375f; restore(); second.run(1, 2, 3);
+    dense::Block after_fault(shape, weights, policy, kernels::numeric::Policy::normal, input, 0, stream, memory);
+    check::require(!memory->finish().ok(), "constructing a descriptor cannot reset earlier fatal");
+    check::require(!memory->finish().ok(), "second descriptor cannot reset first descriptor fatal");
+    restore(); memory->reset(); first.run(1, 2, 3); second.run(1, 2, 3);
+    check::require(memory->finish().ok() && h.download() == shared_result, "shared owner reset recovers original sequence");
+    auto alias = input;
+    auto context = memory->context(); alias.hidden = static_cast<float*>(static_cast<void*>(context.scratch.base));
+    check::require(!check::error_of([&] { dense::Block b(shape, weights, policy, kernels::numeric::Policy::normal, alias, 0, stream, memory); }).empty(),
+                   "shared scratch cannot alias live residual");
+    oracle::Buffer<int> exponent_trace(9 * shape.heads);
+    dense::Trace traced; traced.scales = {exponent_trace.pointer, std::size_t(9 * shape.heads)};
+    restore(); memory->reset(); first.run(1, 2, 3, false, traced);
+    check::require(memory->finish().ok(), "bounded scale trace preserves status");
+    const auto exponents = exponent_trace.download();
+    for (int head = 0; head < shape.heads; ++head) {
+      check::require(exponents[head] == 0 && exponents[shape.heads + head] == 0, "known unscaled Q/K head flags");
+      for (int sample = 0; sample < 6; ++sample)
+        check::require(exponents[(3 + sample) * shape.heads + head] == 0, "actual first/middle/last row exponent trace");
+    }
+    dense::Trace corrupt_trace;
+    corrupt_trace.scales = {reinterpret_cast<int*>(memory->status()), 6};
+    check::require(!check::error_of([&] { first.run(1, 2, 3, false, corrupt_trace); }).empty(),
+                   "scale trace cannot overwrite sticky shared status");
+    corrupt_trace.scales = {reinterpret_cast<int*>(context.scratch.base + context.scratch.limit - 6 * sizeof(int)), 6};
+    check::require(!check::error_of([&] { first.run(1, 2, 3, false, corrupt_trace); }).empty(),
+                   "scale trace cannot alias any reused Linear scratch span");
+    gpu::Stream wrong_stream = gpu::Stream::create(true, true);
+    check::require(!check::error_of([&] { dense::Block b(shape, weights, policy, kernels::numeric::Policy::normal, input, 0, wrong_stream, memory); }).empty(),
+                   "workspace lease rejects different stream");
+    check::require(!check::error_of([&] { dense::Block b(shape, weights, policy, kernels::numeric::Policy::strict, input, 0, stream, memory); }).empty(),
+                   "workspace lease rejects different numerical policy");
+    auto larger = shape; larger.rows = 10000;
+    check::require(!check::error_of([&] { dense::Block b(larger, weights, policy, kernels::numeric::Policy::normal, input, 0, stream, memory); }).empty(),
+                   "workspace lease rejects capacity overflow before reading bindings");
+  }
   check::require(!check::error_of([&] { dense::Block b(shape, weights, policy, kernels::numeric::Policy::normal, input, 0, stream, 1); }).empty(),
                  "budget cap rejects before execution");
   const auto reject = [&] {

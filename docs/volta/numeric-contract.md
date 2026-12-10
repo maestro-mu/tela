@@ -1,5 +1,13 @@
 # Volta 数値契約 — Phase 2C.2
 
+## Phase 3A — 同一checkpoint全trajectory（2026-12-11 JST）
+
+[3A報告](phase-3a-report.md)、[実数値](benchmarks/phase-3a-numerics.json)、[入力契約](dit-trajectory.md)を現行状態とする。2Dのcheckpoint混在/reinterpreted residualは今回のgoldenに使用しない。実Erosの同じpositive text、initial latent/noise、exact sigmas/times/row_mod/positionsから50block×8を実行した。取得textのnegative上書きを修復し、positiveを元Comfy refinerへ通して実参照境界とbit-exact確認した。
+
+全step両modalityはfinite、status全0。元A16 gateを変更せず、実head16件・fixed embedding2件の独立FP64全K/全column検査を通過。最大head relL2は1.971e-6未満。実LCMの独立FP64との差はrelL2 3.740e-8未満でerror recurrenceも検査する。巨大finite RMS overflow、nonfinite、modality/sigma/time不整合、pin/cap不足は成功出力にしない。
+
+同一Comfy最終latentとの差はVideo15.754896%/Audio12.158109% relL2で、trajectory一致・品質合格とは認定しない。native W8A16/FP32/BF16 RoPEとComfy activation INT8/FP32 manual castの精度差を局所oracleで区別したが、最終差の原因すべてを解明済みとはしない。旧Block49 raw/row/LSE Failは承認済み保留のまま。bar/公式gateは緩和しない。公式Sage/modern golden、dual sm86/89 canonical、full-model CFG1/2、Windows、decode/品質はNot run。
+
 ## Phase 2D — caller 数値契約（2026-12-10 JST）
 
 [統合報告](phase-2d-report.md)、[block証拠](benchmarks/phase-2d-blocks.json)、[短列](benchmarks/phase-2d-sequence.json)。Phase2C.3 の独自 raw/row/LSE 未達は**承認済み保留**。以下の過去の「承認待ち／2D停止」は履歴であり、本節を現行状態とする。本家必須 oracle・semantic・overflow・strict/diagnostic の基準は変更していない。

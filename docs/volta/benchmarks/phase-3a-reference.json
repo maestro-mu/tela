@@ -1,0 +1,53 @@
+{
+  "checkpoint_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+  "input_sha256": "66a656b6d9bfc394c8929aef4e382464295f9e121eef18ab368d8abf8fe4cbed",
+  "comfy_sha": "9e7bef501473f86a55fa6a2a6b8eb651e0f1ceac",
+  "request": "fe481e68-a8f2-4fd6-a162-4a032fe224bd",
+  "forwards": [
+    {
+      "event": "forward",
+      "step": 0,
+      "wall_s": 195.8295328610111
+    },
+    {
+      "event": "forward",
+      "step": 1,
+      "wall_s": 191.58030838298146
+    },
+    {
+      "event": "forward",
+      "step": 2,
+      "wall_s": 191.62370219599688
+    },
+    {
+      "event": "forward",
+      "step": 3,
+      "wall_s": 191.63192272995366
+    },
+    {
+      "event": "forward",
+      "step": 4,
+      "wall_s": 191.6503306700033
+    },
+    {
+      "event": "forward",
+      "step": 5,
+      "wall_s": 191.64506026398158
+    },
+    {
+      "event": "forward",
+      "step": 6,
+      "wall_s": 191.70242939901073
+    },
+    {
+      "event": "forward",
+      "step": 7,
+      "wall_s": 191.63410966203082
+    }
+  ],
+  "forward_wall_s": 1537.2973961649695,
+  "request_wall_s": 1542.279,
+  "scope": "8 real DiT forwards including sparse capture hook cost; request includes TE/load/refiner; no VAE/decode; clocks not locked",
+  "source_capture_sha256": "834910d09d9289153eed142a3f45a8a3c79e632cd61994e818b8ee573ea89b09",
+  "request_sha256": "1b01c2930cf40d06e80181377889e37a95ee0f28aeb79347c98f5dc667f8b81d"
+}

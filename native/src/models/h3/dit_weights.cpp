@@ -1,4 +1,5 @@
 #include "models/h3/dit_graph.h"
+#include "models/h3/checkpoint.h"
 #include "models/h3/dit_weights_internal.h"
 #include "models/h3/dit_sampler_internal.h"
 
@@ -31,7 +32,6 @@ namespace {
 
 using linear::Format;
 
-constexpr std::string_view k_quant_text = R"({"format": "int8_tensorwise", "convrot": true, "convrot_groupsize": 256})";
 constexpr std::int64_t k_adaln_rows = 6 * modalities * hidden;
 
 void upload_linear_stored(const Load& l, const lora::Linear& linear, Format stored, linear::Weight& dst) {
@@ -349,10 +349,7 @@ void drain_uploader(const Load& l) {
 
 const float* upload_adaln_bias(const Load& l, const std::string& name, std::int64_t count) {
   const ResolvedTensor res = resolve_tensor(l, name);
-  ::h3::expect_float(*res.file, res.name, {count});
-  std::vector<float> values(static_cast<std::size_t>(count));
-  read_into(*res.file, res.name, values.data(), static_cast<std::size_t>(count));
-  for (std::int64_t i = 0; i < count; ++i) values[i] = __bfloat162float(__float2bfloat16_rn(values[i]));
+  const auto values = checkpoint::adaln_bias(*res.file, res.name, count);
   void* to = l.alloc(static_cast<std::size_t>(count) * sizeof(float));
   upload(l, to, values.data(), static_cast<std::size_t>(count) * sizeof(float));
   return static_cast<const float*>(to);
@@ -369,18 +366,7 @@ Format check_linear(const Load& l, const lora::Linear& linear) {
   const std::string rel = strip_diffusion_prefix(linear.key);
   const ResolvedTensor res = resolve_tensor(l, rel + ".weight", false);
   const std::string stem = res.name.substr(0, res.name.size() - std::string_view(".weight").size());
-  const std::int64_t shape[2] = {linear.rows, linear.cols};
-  const Dtype dtype = res.file->at(res.name).dtype;
-  if (dtype == Dtype::bf16 || dtype == Dtype::f16 || dtype == Dtype::f32) {
-    ::h3::expect_float(*res.file, res.name, shape);
-    return Format::bf16;
-  }
-  ::h3::expect_tensor(*res.file, res.name, Dtype::i8, shape);
-  ::h3::expect_tensor(*res.file, stem + ".weight_scale", Dtype::f32, {linear.rows, 1});
-  const TensorView& quant = res.file->at(stem + ".comfy_quant");
-  if (std::string_view(reinterpret_cast<const char*>(quant.data), quant.bytes) != k_quant_text)
-    throw std::runtime_error(res.path->string() + ": " + stem + ".comfy_quant is not " + std::string(k_quant_text));
-  return Format::int8;
+  return checkpoint::check_linear(*res.file, stem, linear.rows, linear.cols);
 }
 
 void check_counts(const Load& l) {

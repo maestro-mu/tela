@@ -1,5 +1,11 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
+## Phase 3A — 実50block×全8step
+
+2026-12-11 JST。[報告](phase-3a-report.md)、[trajectory契約](dit-trajectory.md)、[入力](benchmarks/phase-3a-input.json)、[実行](benchmarks/phase-3a-trajectory.json)、[数値](benchmarks/phase-3a-numerics.json)、[manifest](benchmarks/phase-3a-manifest.json)。同一Eros checkpointと実conditioning/initial latent/LCM scheduleで共有arena・refiner・embedding・固定projection・50異なるblock・final head・samplerを接続し、Video/Audio Latentを生成した。
+
+通常DiT409.708秒。normal/trace/graph/47resident streamingの全step出力はbit一致。実fast head22237/22400、通常CUDA観測使用27.453GiB。Comfy最終latent差はVideo15.75%/Audio12.16% relL2で、最終品質・同品質速度は未認定。旧独自barの承認済み保留と本家必須gateを維持する。3BのTE/VAE/decode・動画音声生成には未着手。以下の未対応/未着手記述は各過去段階の履歴であり、現行範囲は本節と3A報告を参照。
+
 ## Phase 2D — 限定 DiT caller 統合
 
 [完了報告](phase-2d-report.md)、[接続とfeature matrix](backend-integration.md)、[メモリ/転送](memory-performance.md)、[再計算モデル](benchmarks/phase-2d-model.json)。W8A16/W16A16、FP32状態、Dense Attentionを実H3 block callerへ接続し、実重み代表block・短列、全50圧縮重みschedule、CUDA Graph/status/lifetimeを検証した。通常full engine/model capabilityはfalseで、全50block実forward・全step・TE/VAE・生成品質は未検証。

@@ -33,15 +33,38 @@ struct Trace {
   struct Output { float* data = nullptr; std::size_t bytes = 0; };
   cudaEvent_t normalized = nullptr, qkv = nullptr, attention = nullptr, out = nullptr, mlp = nullptr;
   std::array<Output, 5> values{};
+  std::span<int> scales;
 };
 
 std::size_t scratch_bytes(Shape shape, kernels::numeric::Policy policy);
+
+class Workspace {
+ public:
+  Workspace(Shape shape, kernels::numeric::Policy policy, int device, cudaStream_t stream,
+            std::size_t budget_bytes = 0);
+  ~Workspace();
+  Workspace(const Workspace&) = delete;
+  Workspace& operator=(const Workspace&) = delete;
+  void reset();
+  Status finish();
+  std::size_t allocated_bytes() const noexcept;
+  nn::Ctx context() const;
+  unsigned* status() const noexcept;
+
+ private:
+  friend class Block;
+  struct Impl;
+  std::unique_ptr<Impl> impl_;
+};
 
 class Block {
  public:
   Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend,
         kernels::numeric::Policy policy, Input input, int device, cudaStream_t stream,
         std::size_t budget_bytes = 0);
+  Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend,
+        kernels::numeric::Policy policy, Input input, int device, cudaStream_t stream,
+        std::shared_ptr<Workspace> workspace);
   ~Block();
   Block(Block&&) noexcept;
   Block& operator=(Block&&) noexcept;
