@@ -26,6 +26,15 @@ def timed(fn,warm,repeats):
     return result
 
 
+def finite_all(tensor,limit=4*1024**2):
+    if limit<=0:raise ValueError("positive scan limit required")
+    if tensor.numel()<=limit:return bool(tensor.isfinite().all())
+    axis=max(range(tensor.ndim),key=lambda i:tensor.shape[i])
+    blocks=(tensor.numel()+limit-1)//limit
+    rows=max(1,tensor.shape[axis]//blocks)
+    return all(finite_all(part,limit) for part in tensor.split(rows,dim=axis))
+
+
 def snapshot(output):
     root=Path(output).parent/(Path(output).stem+"-sources")
     files=[Path(p) for p in ["native/CMakeLists.txt","native/cmake/VoltaDense.cmake",
@@ -185,7 +194,7 @@ def case(q,k,v,causal,layouts,rounds,timing=True,cat=False,cat32=False,only=None
             y,log=fn()
             err=error(y[selected].transpose(0,1),reference)
             contract=lse_contract(log[:,selected],lse_ref) if log is not None else dict(lse_passed=None)
-            finite=bool(y.isfinite().all() and (log is None or log.isfinite().all()))
+            finite=finite_all(y) and (log is None or finite_all(log))
             passed=finite and err["max_abs"]<.002 and err["relative_l2"]<.003 and contract["lse_passed"] is not False
             record=dict(backend=name,input_layout=["BHLD","BLHD","QKV-strided"][layout],
                 passed=passed,finite_all=finite,error=err,**contract,output_dtype=str(y.dtype),
@@ -247,8 +256,14 @@ def case(q,k,v,causal,layouts,rounds,timing=True,cat=False,cat32=False,only=None
             if layout:
                 report["results"].append(dict(backend="copy_only_to_BHLD",input_layout=layout,
                     timing=measure(copy,warm,repeats),traffic_bytes=sum(t.numel()*4 for t in inputs)))
+            del targets,cast_target
         del inputs,output,lse,half,fa_lse
-        if native is not None:native.dense_destroy(handle)
+        if native is not None:
+            native.dense_destroy(handle)
+            del workspace,native_out,native_lse
+        if cat and dim==128 and heads==kv_heads and not causal:
+            del cat_inputs,cat_output
+            if cat32:del cat_float,cat_lse
     return report
 
 

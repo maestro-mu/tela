@@ -1,5 +1,23 @@
 # Phase 2Cへ渡すDense Attention境界
 
+## Phase 2Cの実装済み境界（2026-12-10 JST）
+
+Phase 2B.5のW8A16＋FP32状態は承認済みの主候補。[今回の報告](phase-2c-report.md)が現状であり、以下の2B/2B.5節は設計履歴である。全semantic adapterの完成とは区別する。
+
+`kernels/attn/compat.h` は **finite prepared half / full noncausal / D=Dv128 / MHA** に限定した内部API。`Shape{queries,keys,heads,batches,kv_heads,dim,value_dim}`（後3値を省略すると拒否）、要素単位int64 `View<T>{data,row_stride,head_stride,batch_stride}`、FP32 outputと自然対数LSE `[B,H,Lq]` を受ける。QK/PV、online max/sum/output状態はFP32、PV operand Pはhalf丸め。FP16出力のcastではない。入力scaleは有限・正のFP32値。FP32 QK自体のoverflowを防ぐrange admissionはまだない。
+
+- BLHD、BHLD、fused QKV-strided、head/row方向のpadding、batch、rectangular fullを処理する。重ならないrow-major/head-major viewだけを受け、それ以外のstrideはhostで拒否する。strideの型はint64だが、選択CUTLASS kernelのint32 index上限も検査する。
+- 16-byte aligned contiguous BLHDは直接実行する。その他はcaller-owned scratchへpackし、必要ならFP32出力をunpackする。`DensePlan`がdevice・shape・pack policy・scratch bytesを持つ。measure/executeは同じ`carve`を使う。scratch上限の保守的問い合わせは`bytes(shape)`、実際の必要量は`plan(...).scratch_bytes`。directの場合は0。非contiguous QKV・contiguous outputのsquare形では `6*B*L*H*128` bytes（256-byte carve alignmentを加算）。
+- plan時だけdevice/architecture照合とkernel attributeを設定する。executeはDeviceGuard、入力/出力/LSE/scratchのspan・alignment・alias検査とlaunchのみ。hot allocation、host sync/download、ATen/Python runtimeは0。任意streamでの同時使用には各呼出専用のscratch/output/LSEが必要。
+- payloadのfinite/admitted-rangeはcaller前提であり、GPU値をhostへ戻して検査しない。`scale`のNaN/Inf/0/負値はhostで拒否する。null/misaligned LSE、入力/出力alias、scratch alias、不足scratch、plan作成後のalignment/pack-policy変更も拒否する。
+- zero keys/queriesは明示エラー。all-maskedの0/−Inf、causal、GQA、D64/72、異なるDv、segments、prefix、weighted-keyはこの型では提供しない。呼出adapterをまだ接続していないため、既存modelをfull計算へ黙って置き換えない。FP32/BF16 raw QKV→weighted RMSNorm→RoPE→range guard→half、head共通V scaleと復元も **C1未完了gate**。
+
+固定外部sourceは1Cat H3 `d02a050666497ba88c9c048f656f46ae544fc170` とCUTLASS `da5e086dab31d63815acafdac9a9c5893b1c69e2`。CMakeの明示した2 rootが一致・cleanのときだけsm70 allowlistへ追加する。外部コードはrepositoryへ転載しない。必要BSD noticeはbuildの`notices/`へコピーする。modern targetから新TUを除外し、sm70 model capabilityはfalseのまま。
+
+Phase 2Dのcache/graph keyは固定backend＋外部revision、B/Lq/Lk/H/D/Dv、stride/alignment/pack policy、operand/state/output precision、mask topology、device、全binding/scratch addressを含める必要がある。値を書き換えるbufferはaddress/lifetimeを固定する。今回のplanはcacheやmodel graphを実装しない。
+
+## Phase 2B/2B.5の設計履歴
+
 **Phase 2B.5追記:** [同一sweet比較](phase-2b.5-report.md)で長Lの先行WMMAと既存Sm70 CUTLASSを評価した。下記の現行設計契約は保持し、production leaf/adapterは未追加。新しいhalf→FP32 outputとQKV/V lifetimeの提案は末尾へ区別して追記する。[Prior Art](prior-art.md)を2C開始・方式確定の必須gateにする。
 
 2026-12-10 JST、Phase 2Bの設計成果。**この文書は実装契約であり、Phase 2Cのkernel・adapterは追加していない。** sm70 capabilityは全Attentionを未実装として拒否する。

@@ -1,5 +1,15 @@
 # テスト・性能・品質評価計画
 
+## Phase 2Cの試験範囲（2026-12-10 JST）
+
+[2C報告](phase-2c-report.md)、[最終比較](benchmarks/phase-2c-native32.json)、[gate manifest](benchmarks/phase-2c-build.json)を参照。
+
+native APIはfull D128/MHAの12ケースで全出力FP64、B1/2、rectangular/tail、direct/pack/unpack、非default scale、alias/stride/span overflow/dim/GQA/scale/LSE/scratch不正を検査する。Graphはpoison後3replayでbit-exact、scale/LSE/graphの実mutationを検出する。3 sanitizer、strict sm70 spill、2回memory profileはこの範囲のgate。通常CPU54/54、先行fork11/11、Python38/38＋Torch policy/scan6/6を確認する。
+
+実日常L30801/34457/31222/34878とL75626、H56/D128は全出力finite＋3query×全K×全head FP64/LSE。短L128/512/1024は全query oracle。BHLD/BLHD/QKV-stridedとLSE付きの比較、2round交互測定を行う。small dim64/72、GQA、square causalはC0外部候補の別系列であり、新native leafの合格に含めない。
+
+**未完了:** native raw FP32/BF16 prepareの±200000/1e30/微小値/相殺/NaN/Infとscale復元、causal/GQA/他dim/別Dv、segments/prefix/weighted/all-masked。full model CUDA Graph CFG1/2、sm86/89 canonical A/B、Windows、real activation/品質もNot run。モデルはFP32 fallback率と使用可能VRAMを感度として置くが、fallback allocator fitを合格としない。
+
 ## Phase 2B.5の比較gate
 
 [台帳](prior-art.md)、[報告](phase-2b.5-report.md)、[実測](benchmarks/phase-2b.5-comparison.json)を参照。外部原版と独立prototypeを同一sweetで比較し、source/license/入力hashと測定境界を固定する。比較済みのleafはfull engine品質合格を意味しない。

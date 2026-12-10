@@ -1,5 +1,26 @@
 # Volta Prior Art 台帳
 
+## Phase 2Cの追加確認（2026-12-10 JST）
+
+Phase 2B.5成果とW8A16＋FP32状態は承認済み。[2C報告](phase-2c-report.md)、[最終比較](benchmarks/phase-2c-native32.json)を現在の根拠とし、以下の2B.5節は履歴として保持する。
+
+- upstream mainは開始時・方式選択前とも`6e629214acb5a4af14f38e0318350225467aea68`。2B.5終了`88fe0a5`との差はCLA署名のみで、Attention/QKV/norm/LoRAの追加差分はない。PR235はopen、head`99b976103656b84790ab405c3598e399ec191043`、正式review/inline commentなし。[maintainerの要求](https://github.com/sfumato-ai/tela/pull/235#issuecomment-7560683729)と[投稿者のSOL回答](https://github.com/sfumato-ai/tela/pull/235#issuecomment-7571001560)を読み、本家ROOFLINE_WARLORDのempirical ceiling、cold-L2、0-spillを評価へ反映した。RTX2060の値をV100へ移さない。
+- 最新100 tela forkの公開metadataを再確認した。該当名/説明の追加候補は既知の`loktoto/tela-turing`（HEAD`02fb420`、sm75）。GitHub connectorがfork一覧endpointを拒否したため公開APIをread-onlyで使用した。fork全履歴・非公開実装の網羅とはしない。
+- peisuke `v100-sm70-support` の最新HEADは指定どおり`b12f7a818695b6d94b66a327387533822e76670d`、CUTLASS submodule`7127592069c2fe01b041e174ba4345ef9b279671`。sweetのCUDA12.9/GCC14/既存torch headerでforward限定build/runが成功した。Sm70 MMA、非ldmatrix load、P shared bufferを実コードで確認。通常FP32 state→half output、rectangular causalはbottom-right、非split空行LSEは+Inf。全機能同一ではない。18 sm70 entry中8 hot spillがあり、長Lの速度でも優位でないため第一候補にしない。root/CUTLASSはBSD-3-Clause、C0のATen/c10依存をtelaへ導入しない。
+- tlsneoの`feature/ac922-sm70`は`b61a7fbb425650accaa0a1021a055ed4b0e5dd17`のまま。別clone/build/adapterを再利用し、同じ値とLSEで追加daily/short測定を実施した。旧source-available codeのcopy/cherry-pickは0。
+
+| 追加候補 | 固定source・実コード | 今回の採否 |
+|---|---|---|
+| [1Cat H3 FlashAttention-V100](https://github.com/1CatAI/1Cat-vLLM/tree/d02a050666497ba88c9c048f656f46ae544fc170/flash-attention-v100/kernel/h3) | release v1.6.0 `d02a050666497ba88c9c048f656f46ae544fc170`、現main`d04898a6d08f47b35424c79612845780c9133550`とH3 header差分0。`default_fmha.h/fmha.h/prefetch_mma.h`、Q64/K64またはK128、Sm70 FP32 QK/PV/softmax/output state。元APIはcontiguous MHA D128、half output、LSEなし。`UPSTREAM.md`はCUTLASS v4.4.2 `da5e086dab31d63815acafdac9a9c5893b1c69e2`を固定 | sweetで原版halfとnative FP32＋LSE適応版を比較。長L第一候補。263 external header closureを外部rootから参照し、dropout/Philox/ATen/Torchをnative runtimeへ持ち込まない。全semantic採用ではない |
+| [xormal/FA2 Sm70](https://github.com/xormal/V100-SM_70-Flash-Attn-2-v1/tree/7df63f63ebf5ef59dadd1924bf3ae224e45010f4) | MIT、`7df63f63ebf5ef59dadd1924bf3ae224e45010f4`。D<=128はCUTLASS Sm70、長KはQ64/K128。reverse/split-Kの主な改善はcausal専用。D256別kernel | ソース比較。独立速度は未測定、遅いとはしない。1Cat H3の同系有望tileを優先してnative測定。package導入なし |
+| [llama.cpp Volta](https://github.com/ggml-org/llama.cpp/tree/0bc838c75ca2daedab8791077f954a0b8eff0c15/ggml/src/ggml-cuda) | 指定`0bc838c`。D128 maskless MHAはQ64/K64、128thread、同期KV、Q register。PVは`m8n8k4...f16.f16.f16.f16`、half2再scale。最終FP32 pointerだけではFP32 output stateではない。D72はMMA外 | scheduling参考。数値契約を変更した独立probeなし。LLM decode・他GPUの時間をH3 fullへ外挿しない |
+
+1Cat H3三headerはNVIDIA BSD-3 notice、project追加分もBSD-3。CUTLASS root BSD-3を確認し、不要なCuTeDSL EULA部分は使わない。外部sourceを公開forkへ転載せず、2つの固定・clean checkoutをCMakeで検査する。ビルドbinary用のnoticeを`build-volta-dense/notices/`へコピーする。CLA署名・外部連絡はしていない。
+
+方式を確定できたのはprepared-half full D128 MHAの狭いleaf。FP32/BF16 prepare、scale、mask/prefix/weighted/GQA/他dimは未完了。速い先行より遅いgeneral backendを承認なしで採用せず、sm70 model/full semantic availabilityをfalseのままにする。
+
+## Phase 2B.5の記録
+
 調査日: **2026-12-10 JST**。Phase 2B.5開始 `3f34517469d18dd4e145662f12e7fb217dd8f3f6`。採用判断は[比較報告](phase-2b.5-report.md)、数値・性能は[比較manifest](benchmarks/phase-2b.5-comparison.json)。ここにある推奨は依頼者の最終承認前であり、production仕様ではない。
 
 ## 継続gateと検索範囲

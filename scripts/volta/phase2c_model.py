@@ -120,6 +120,7 @@ def calculate(config,report,old_config,comparison,base):
             result["stages"]["load_configure_s"]+=resident_delta*base_row["memory"]["main_weights_gib"]*pm.GIB/(scenario["pcie_gbs"]*pm.GB)
             total=sum(result["stages"].values())
             result.update(total_s=total,delta_s=total-before["total_s"],attention_kind="matched C0 native FP32 output + LSE; median of round medians",
+                comparison_baseline_s=before["total_s"],comparison_baseline_kind="recomputed Phase2B.5 with Attention gain1; not its published optimized total",
                 target_600_gap_s=total-600,target_500_gap_s=total-500,
                 target_2x_gap_s=total-workload["comfy_total_s"]/2 if workload["comfy_total_s"] else None,
                 target_3x_gap_s=total-workload["comfy_total_s"]/3 if workload["comfy_total_s"] else None,

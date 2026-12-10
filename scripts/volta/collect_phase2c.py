@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 from phase2c_model import duration
+from collect_phase2b5 import prior_summary
 
 
 def digest(path):
@@ -84,7 +85,16 @@ def gates(root):
     memory=json.loads((root/"profile-mem.json").read_text())
     if not memory["passed"] or len(memory["runs"])!=2 or any(r["exit_code"] or r["vram_leak_mb"] or r["orphan_count"] for r in memory["runs"]):
         raise ValueError("memory gate failed")
+    cpu=(root/"cpu-tests.log").read_text()
+    cpu_tests=re.findall(r'Test\s+#\d+:\s+(\S+)\s+\.+\s+(Passed|\*\*\*Failed|\*\*\*Skipped)',cpu)
+    if len(cpu_tests)!=54 or len({name for name,status in cpu_tests})!=54 or any(status!="Passed" for _,status in cpu_tests):
+        raise ValueError("CPU suite incomplete/failed/skipped")
+    for name,count in [("python-tests.log",38),("numeric-policy-tests.log",6)]:
+        text=(root/name).read_text()
+        if f"Ran {count} tests" not in text or "OK" not in text or "FAILED" in text or "Traceback" in text:
+            raise ValueError("Python policy/regression suite failed")
     return dict(native_ctest=dict(passed=3,failed=0,skipped=0,dense_cases=12),mutation=mutations,
+                cpu=dict(passed=54,failed=0,skipped=0),python=dict(regression=38,numeric_policy_and_scan=6),
                 memcheck="0 errors",racecheck="0 hazards",synccheck="0 errors",spills=spills,memory_profile=memory)
 
 
@@ -94,14 +104,21 @@ def collect(root):
     for name,expected in data["executed_sources"]["root_source_sha256"].items():
         if digest(Path(name))!=expected:raise ValueError("source changed after measurement: "+name)
     proof=gates(root)
+    proof["prior_regression"]=prior_summary(root/"prior-LastTest.log")
     fa2=json.loads((root/"spills-fa2.json").read_text())
+    inventory=json.loads((root/"native-inventory.json").read_text())
+    if (inventory["external_header_count"]!=len(inventory["header_closure"]) or not inventory["sass_hmma_lines"] or
+        inventory["sass_ldmatrix_lines"] or inventory["sass_cp_async_lines"] or
+        any(name in inventory["native_ldd"].lower() for name in ["libtorch","libc10"])):
+        raise ValueError("native dependency/ISA gate failed")
     hashes={p.name:digest(p) for p in root.iterdir() if p.suffix in {".json",".log",".d",".csv"} and p.is_file()}
     return data,dict(status="passed_for_narrow_full128_leaf; complete C1 semantic/prepare gate unfinished",
         branch_start_sha="d2034738e273ea60c0da05b0fd5cd0618714286e",upstream_sha="6e629214acb5a4af14f38e0318350225467aea68",
         external=dict(peisuke="b12f7a818695b6d94b66a327387533822e76670d",tlsneo="b61a7fbb425650accaa0a1021a055ed4b0e5dd17",
             cat="d02a050666497ba88c9c048f656f46ae544fc170",cat_cutlass="da5e086dab31d63815acafdac9a9c5893b1c69e2",
             torch="449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",torch_cutlass="f88806b1e31dfa579842638740216dd41fc6c588"),
-        gates=proof,peisuke_spills=fa2,raw_sha256=hashes,
+        implementation_commit="c57346d1fd1988019ad0b119b015ebb4c9d28151",gates=proof,peisuke_spills=fa2,
+        native_inventory=inventory,raw_sha256=hashes,
         uncompleted=["FP32/BF16 norm/RoPE/range prepare","scale restore/admission","causal/GQA/D64/72/other Dv",
             "prefix/segments/weighted/valid/all-masked keys","full model/graph/real activations","sm86+89 canonical A/B","Windows"],
         hardware_counters="not run: ncu/nsys not installed; HBM traffic model is an estimate, not counter utilization")

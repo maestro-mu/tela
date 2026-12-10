@@ -1,3 +1,80 @@
+# Phase 2C比較・full D128 leafの再現手順
+
+[2C報告](../phase-2c-report.md)、[最終比較](phase-2c-native32.json)、[gate manifest](phase-2c-build.json)、[モデル](phase-2c-model.json)。以下はsweetの既存環境と専用GPU lockを使う。全C1 semantic/prepareやfull engine対応ではない。外部sourceをこのrepositoryへコピーしない。
+
+```bash
+cd ~/tela
+source ~/.config/tela/env.sh
+git clone --filter=blob:none --depth 1 --branch v100-sm70-support \
+  https://github.com/peisuke/flash-attention.git ~/tela-phase2c-fa2
+git -C ~/tela-phase2c-fa2 checkout --detach b12f7a818695b6d94b66a327387533822e76670d
+git -C ~/tela-phase2c-fa2 submodule update --init --depth 1 csrc/cutlass
+git clone --filter=blob:none --depth 1 --branch v1.6.0 --sparse \
+  https://github.com/1CatAI/1Cat-vLLM.git ~/tela-phase2c-1cat
+git -C ~/tela-phase2c-1cat sparse-checkout set flash-attention-v100/kernel/h3
+git clone --filter=blob:none --depth 1 --branch v4.4.2 --sparse \
+  https://github.com/NVIDIA/cutlass.git ~/tela-phase2c-cutlass
+git -C ~/tela-phase2c-cutlass sparse-checkout set include examples/41_fused_multi_head_attention
+export TELA_FA2_ROOT="$HOME/tela-phase2c-fa2"
+export TELA_CAT_ROOT="$HOME/tela-phase2c-1cat"
+export TELA_CAT_CUTLASS="$HOME/tela-phase2c-cutlass"
+mkdir -p build-volta-phase2c/results
+bash scripts/volta/benchmarks/build_fa2.sh > build-volta-phase2c/results/fa2-build.log 2>&1
+bash scripts/volta/benchmarks/build_cat.sh > build-volta-phase2c/results/cat-build.log 2>&1
+python3 scripts/volta/benchmarks/build_roofline.py > build-volta-phase2c/results/roofline-build.log 2>&1
+cmake -S native -B build-volta-dense -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES=70 -DH3_WARNINGS_AS_ERRORS=ON \
+  -DH3_VOLTA_FMHA_ROOT="$TELA_CAT_ROOT" -DH3_VOLTA_CUTLASS_ROOT="$TELA_CAT_CUTLASS"
+cmake --build build-volta-dense --parallel 4
+"$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -fPIC -shared \
+  -Inative/src -I/usr/local/cuda/include scripts/volta/benchmarks/dense_adapter.cpp \
+  -o build-volta-phase2c/libdense.so -Wl,--start-group \
+  build-volta-dense/libh3_volta.a build-volta-dense/libh3_core.a -Wl,--end-group \
+  -L/usr/local/cuda/lib64 -Wl,-rpath,/usr/local/cuda/lib64 -lcublasLt -lcudart -ldl -pthread
+python3 scripts/volta/mutation_dense.py --compile-only
+PYTHONPATH=scripts/volta/benchmarks ~/venvs/comfy-v100/bin/python \
+  -m unittest test_candidates test_phase2c_scan -v \
+  > build-volta-phase2c/results/numeric-policy-tests.log 2>&1
+flock /tmp/tela-volta-phase2a.lock bash scripts/volta/benchmarks/run_phase2c_native.sh
+export H3_REF2VA_CHECKPOINT="$HOME/ComfyUI/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+flock /tmp/tela-volta-phase2a.lock ctest --test-dir "$HOME/tela-prior-tlsneo/build" \
+  --output-on-failure -R '^(kernels_|nn_)' -E nn_a16_qwen_checkpoint \
+  > build-volta-phase2c/results/prior-tests.log 2>&1
+cp "$HOME/tela-prior-tlsneo/build/Testing/Temporary/LastTest.log" build-volta-phase2c/results/prior-LastTest.log
+```
+
+2Cは既存`~/tela-prior-tlsneo`固定`b61a7fb`と`build-volta-prior/libprior.so`も使う。そのclone/buildは下記2B.5手順で再現できる。大容量package/modelを取得せず、既存venvを更新しない。`build_roofline.py`はrepoの実ceiling関数を抽出し、独自のGEMMを実装しない。native binaryにはbuildの`notices/`を付属する。
+
+実行source snapshot、source/binary SHA256は`native32.json`へ入る。L75626でbackendの出力を同時保持した初期harnessはfinite scan時にOOMした。修正版はchunked scanとlayout毎のbuffer解放を行い、その失敗runを採用データに混ぜず全比較を再実行する。GPU値全体をCPUへdownloadして判定しない。
+
+header closureの取得とinventoryは次のとおり。raw `.d`/SASS/巨大logを公開しない。
+
+```bash
+nvcc -std=c++20 -arch=sm_70 -Wno-deprecated-gpu-targets \
+  --expt-relaxed-constexpr --expt-extended-lambda -Inative/src \
+  -I"$TELA_CAT_ROOT/flash-attention-v100/kernel/h3" -I"$TELA_CAT_CUTLASS/include" \
+  -I"$TELA_CAT_CUTLASS/examples/41_fused_multi_head_attention" \
+  -M native/src/kernels/attn/compat.cu > build-volta-phase2c/results/dense-headers.d
+python3 scripts/volta/inventory_phase2c.py --cat-root "$TELA_CAT_ROOT" --cutlass-root "$TELA_CAT_CUTLASS"
+python3 scripts/check_spills.py build-volta-phase2c/libfa2.so --strict-all \
+  --json build-volta-phase2c/results/spills-fa2.json
+```
+
+FA2のstrict-allは8 hot spillで非0終了が期待値。native strict-hotは0を要求する。native suite/3 mutation/memcheck/racecheck.sh/2回profile_memをwrapperで実行し、その後ceiling＋全候補のLSE付き比較を行う。2roundの順序を反転し、median/min/maxと各round前後telemetryを保存する。短Lのcold graphは64MiB超のbinding pool、warm graphは同じbindingを反復する。結果の`nodes`はlogical binding slot数で、packを含む実CUDA node数ではない。
+
+mandarinで旧CPU/モデル回帰を実行し、sweetの専用resultsを同名directoryへcopyした後に集計する。collectorは現在の実行sourceとのhash一致を要求する。
+
+```bash
+ctest --test-dir build --output-on-failure -L cpu > build-volta-phase2c/results/cpu-tests.log 2>&1
+python3 -m unittest discover -s scripts/volta -p 'test_*.py' > build-volta-phase2c/results/python-tests.log 2>&1
+python3 scripts/style_scan.py . --include-tests --strict
+python3 scripts/perf_lint.py --strict
+python3 scripts/volta/collect_phase2c.py --results build-volta-phase2c/results
+python3 scripts/volta/phase2c_model.py
+```
+
+旧2A/2B/2B.5入力と結果は以下の履歴として保持する。
+
 # Phase 2B.5比較の再現手順
 
 [報告](../phase-2b.5-report.md)、[先行技術台帳](../prior-art.md)、[比較manifest](phase-2b.5-comparison.json)、[モデル](phase-2b.5-model.json)。以下はsweet既存CUDA12.9/GCC14・venvでの独立比較。productionへ接続しない。下部のPhase2A/2Bの保存手順・結果はそのまま保持する。

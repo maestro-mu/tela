@@ -118,6 +118,9 @@ class Collection(unittest.TestCase):
         with self.assertRaises(ValueError):collector.measurements(report)
 
     def gate_files(self,root):
+        (root/"cpu-tests.log").write_text("\n".join(f"Test #{i}: cpu-{i} ........ Passed" for i in range(54)))
+        (root/"python-tests.log").write_text("Ran 38 tests\nOK\n")
+        (root/"numeric-policy-tests.log").write_text("Ran 6 tests\nOK\n")
         (root/"native-tests.log").write_text("100% tests passed, 0 tests failed out of 3\n")
         (root/"native-LastTest.log").write_text("".join("Test: "+name+"\nTest time =0\nTest Passed.\n" for name in ["volta_contract","volta_leaf","volta_dense"])+
             "dense q=64 graph_diff=0\n"*12)

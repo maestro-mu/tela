@@ -1,5 +1,14 @@
 # Phase 2以降の実装計画
 
+## Phase 2Cの到達点（2026-12-10 JST）
+
+W8A16＋FP32内部状態を承認済みの主候補とする。[2C報告](phase-2c-report.md)と[境界](dense-attention-interface.md)が現在の状態。以下の2B.5「未承認」は履歴である。
+
+- C0: peisuke FA2をsweetで隔離build/runし、WMMA/CUTLASS/1Cat H3を同一値・LSE・layoutで比較。最新source/権利と本家SOL基準を再確認。
+- P2-04の最小leaf: optional prepared-half/full/D128/MHA/batch/stride/native FP32 output＋LSE。固定外部BSD header、shared carve、Graph/0-spill/sanitizer、load前のmodel拒否を維持。
+- **P2-04/C1全体は未完了。** FP32/BF16 weighted norm→RoPE→range guard、scale復元、causal/GQA/D64/72/別Dv、prefix/segments/weighted/valid/all-maskedを次のgateに残す。現leafの成功を全Denseやfull modelの成功としない。
+- GEMMの再設計、FasterTransformer型fused decode、PR235のwarp scaling、Phase2D/3Aは自動開始しない。旧FP32/INT64 referenceと旧モデル結果を保持。残C1の方式選択で先行より遅い方式を要する場合は、数値と根拠を示して承認を求める。
+
 ## Phase 2B.5による再選択（2026-12-10 JST、提案）
 
 [Prior Art台帳](prior-art.md)と[比較報告](phase-2b.5-report.md)を以後の開始・方式決定gateにする。新しい依頼書もこのgate、固定SHA、同一sweetの性能/精度/容量/権利比較、未測定事項を参照する。以下のPhase 2Bの判断は履歴であり、最終演算方式の承認ではない。今回production変更と2C本実装は0。
