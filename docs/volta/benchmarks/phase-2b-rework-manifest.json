@@ -1,0 +1,372 @@
+{
+  "git_head": "47775916b991b04933fec4f7c63f145c3bbcf504",
+  "measurement_scope": "dirty implementation identified by source hashes; no inference integration",
+  "raw_files": {
+    "activation.json": {
+      "bytes": 31037,
+      "sha256": "5e77ca043380166b2a8b71704543ce7a637433d986d83b506aae1bf913627d86"
+    },
+    "activation.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "adapter-build-final.log": {
+      "bytes": 4032,
+      "sha256": "7d87d9ccd6e8055480c24860686614ae92e583779c1fde3cb2fbd804d239b611"
+    },
+    "adapter-build.log": {
+      "bytes": 4032,
+      "sha256": "265f68c782ea6917a68f5e9b25b80454869c36b77c4f1af4f0bf7cc140ba781b"
+    },
+    "asan-build-final.log": {
+      "bytes": 1443,
+      "sha256": "2f715b2cf3f591906b84720a74580a4e0d084beef709a212f4da3bd9ac9db81f"
+    },
+    "asan-build.log": {
+      "bytes": 485,
+      "sha256": "e870004192c5586fba2b13451dcda1d52ded2614fcc9557280e3b444bf4d0bdc"
+    },
+    "asan.log": {
+      "bytes": 742,
+      "sha256": "5f5dc2b489eab7c6e2f2a6251190d9fcba71b4de712c71b71bf74c43afebb08a"
+    },
+    "attention.json": {
+      "bytes": 531556,
+      "sha256": "0fd54ccc78d535066227dd1f454506b0dc40b60571d5f271539089b7b747191b"
+    },
+    "attention.log": {
+      "bytes": 144,
+      "sha256": "7012df336d6964f1a1cc3e77e9100174180b793de28b4562fd5a3e10b82a2d08"
+    },
+    "bitexact.json": {
+      "bytes": 7376,
+      "sha256": "6cebc911f1d398123660be1e8153ca214b62f924a712f2b235ebbdaefdb13232"
+    },
+    "bitexact.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-final.log": {
+      "bytes": 1443,
+      "sha256": "2a52c171ca8545b0c90584ef1b42d5af4f5c9cb51534af953ee266e88081df40"
+    },
+    "build.log": {
+      "bytes": 7654,
+      "sha256": "78e429da343ca560198c2d4196bb3863055452e43e268004210f543a5b83d44c"
+    },
+    "capture-client.log": {
+      "bytes": 429,
+      "sha256": "f62c9feaf0563175ce7e1ee456af151c822f9b68c74d9ef77fa1d16e4e2e334e"
+    },
+    "capture-metrics.jsonl": {
+      "bytes": 8334,
+      "sha256": "f0d7c81e8b4a7bfc3ec302332a3b9d7aa697f1b2fda105a0f8e1d2fe02837385"
+    },
+    "capture-request.json": {
+      "bytes": 9338,
+      "sha256": "8350a2fe733c970eaf47a782753fa9f3c4e446a3d4b564d8c6c3882be0f6c7b2"
+    },
+    "capture-server.log": {
+      "bytes": 10745,
+      "sha256": "955f3b5ddf5fd1e063fa3429913bcfdbab1ea0a3e52cfc592851a0a2cf73b8b7"
+    },
+    "capture-source.json": {
+      "bytes": 468,
+      "sha256": "7945415d27b19d54287b741185d8b893de6061db12a365e4c43dce177b5fbf89"
+    },
+    "config.log": {
+      "bytes": 1039,
+      "sha256": "ea8597dec6a0485b3362be038e780b3b767f1c0535b6d6759968a31e224235a7"
+    },
+    "ctest.log": {
+      "bytes": 734,
+      "sha256": "2a51dadc6be123513a11157c39e19533c219d3629dda850a92157b398272c04b"
+    },
+    "ft-sass.log": {
+      "bytes": 546376,
+      "sha256": "df0cbb38308687489e124a8777b9fb54b0bffe203237614cb52c63d5d7b9f651"
+    },
+    "ft-spills.json": {
+      "bytes": 152,
+      "sha256": "2b79304afe5353ae1ab718f9a7a9bd9762d9feb8333ae74b79c5a8d55ad5790f"
+    },
+    "ft-spills.log": {
+      "bytes": 257,
+      "sha256": "c304dca59ab34957059bbb83eb2b4ac14d6bcdfe757db91a7ade2d6590ca5455"
+    },
+    "gemm-aborted.json": {
+      "bytes": 158649,
+      "sha256": "9cd4c89c38dfd78a95a9594680f706e2cb12b8f1857bba5c1da98d4fa4cb38f4"
+    },
+    "gemm-aborted.log": {
+      "bytes": 1537,
+      "sha256": "3cb8bd9655e07f7ab25ed8accbbb6fc9cb34b3557da09f7826d962102e559105"
+    },
+    "gemm-before-optimization.json": {
+      "bytes": 826804,
+      "sha256": "bec07d0cf9594abd31a9da496a83be4059aeec92830b46c19296f3b16d294a9d"
+    },
+    "gemm-before-optimization.log": {
+      "bytes": 2200,
+      "sha256": "10aca6c3d56e1fa20e5db3f101d7175b1edad27733f61986f3c170f375d15794"
+    },
+    "gemm-smoke.json": {
+      "bytes": 75127,
+      "sha256": "0e998b448533b2c9e41000e807c4bfd79a64be7c8441fd5e1a44dddc69f7b892"
+    },
+    "gemm-smoke.log": {
+      "bytes": 104,
+      "sha256": "9091ed57c006351c65cf456d738407513e40e6ee0e21b9ca9e6787dd2b762f32"
+    },
+    "gemm.json": {
+      "bytes": 1060869,
+      "sha256": "b2914be41fd2085314fc5f5164385c91d8f72952046a17ec18653261b75957dc"
+    },
+    "gemm.log": {
+      "bytes": 2200,
+      "sha256": "10aca6c3d56e1fa20e5db3f101d7175b1edad27733f61986f3c170f375d15794"
+    },
+    "idle-inventory.csv": {
+      "bytes": 192,
+      "sha256": "e707e86eb7c75e6a69b7c8c6033e7ef8e745cd1a0ca3a4d2a3af1cee6533f431"
+    },
+    "memcheck-a16.log": {
+      "bytes": 1232,
+      "sha256": "bb67b6a2fd72235165c9dedd6308f1c850e9b30b80da3d140dfe8f3aeacf0406"
+    },
+    "memcheck-component.log": {
+      "bytes": 82251,
+      "sha256": "01d0123506fa78e4062f979b3547bce2018f8fb406ea7f20e290fcdc423cd0bd"
+    },
+    "memory.json": {
+      "bytes": 2539,
+      "sha256": "a112e22631ecd2b36e4f754c69d1a66e8261e17f6d8b344bd0218af1079db01c"
+    },
+    "memory.log": {
+      "bytes": 4013,
+      "sha256": "1aa03f2b3a465ff824949186a49cc93c3ce27d27f62e1e1f238cfc6cbcf9a717"
+    },
+    "mutation-a16.jsonl": {
+      "bytes": 953,
+      "sha256": "8b91c0928d09f094cebd96e37b43988c5d22bbd787161bc3006c65fda9fdd23c"
+    },
+    "mutation-build-final.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mutation-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-LastTest.log": {
+      "bytes": 91966,
+      "sha256": "307decabdbe551919d9d7eb1b315830dc64a59f6d675e2802263abe6064805bc"
+    },
+    "oracles.json": {
+      "bytes": 189754,
+      "sha256": "1ea4c5969c17bf4d5ae3a9f6f179e9cb6f3460229857543993a480518ee58137"
+    },
+    "oracles.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "python-bench.log": {
+      "bytes": 104,
+      "sha256": "35e173770e8b2ae664bb6a561f29ed51afa8d5f7cc9761dbdfa594317be439b2"
+    },
+    "racecheck.log": {
+      "bytes": 768,
+      "sha256": "c8f16a37d7774cb687344ae05b8c7fc77d1874fb42e5f2528c6a126928e49795"
+    },
+    "scaling.json": {
+      "bytes": 91076,
+      "sha256": "ffddef000e6c800a47ca849d2b50e7fe944807f53c4f1607502eda821e532172"
+    },
+    "scaling.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "spills.json": {
+      "bytes": 153,
+      "sha256": "4bddef38d536cca1a5ce227110cbc912d54cc299cfc443987fc9904e9145101b"
+    },
+    "spills.log": {
+      "bytes": 259,
+      "sha256": "c9d54aee0d9271d3bb4c907129be71c5ad82fdba17fdb1a1a6fa33b44b059ed9"
+    },
+    "startup.json": {
+      "bytes": 8938,
+      "sha256": "a7be84eed7ac55a073afccebd82b9160998a4d5b30b1c2dbf41b817044744ded"
+    },
+    "startup.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tela-rework-cpu.log": {
+      "bytes": 6106,
+      "sha256": "7949e9354c417676305ef6fbc133110ebb5eee3655057f9b52d031e0927ec87a"
+    },
+    "tela-rework-modern-a16-spills.json": {
+      "bytes": 181,
+      "sha256": "6ee7b22ebdf29465f5e84f3ab75368ea5485ce72643ddf028dad7b549ad0e6cd"
+    },
+    "tela-rework-modern-a16-spills.log": {
+      "bytes": 275,
+      "sha256": "faa64ff9f6de1ead6175f4ca65a8fe07f7bcfe9b7e8133aae27b33f741645036"
+    },
+    "tela-rework-modern-final.log": {
+      "bytes": 346,
+      "sha256": "c5084e6929fd0521299600908c09b9041266cd6f6c8a2e78a445667beca18768"
+    },
+    "tela-rework-modern-spills.json": {
+      "bytes": 15051,
+      "sha256": "a57476f78107535b2a2c363130e86bc19680aee8f993790abfc9763c4c926a4e"
+    },
+    "tela-rework-perf-lint.log": {
+      "bytes": 160,
+      "sha256": "87ed23f240d581b7d9529d4df5c7b0c665fbad9ac8fe5169c3ecfd37751150f2"
+    },
+    "tela-rework-python.log": {
+      "bytes": 148,
+      "sha256": "2d1736d1f0f6c2adf2c1cb1b54a9890291a788771b63a0d5a8d26e83b29c2eb9"
+    },
+    "tela-rework-style.log": {
+      "bytes": 2162,
+      "sha256": "38c9b7a87cb082106a9c180d3c28a0329cf3d6b7ef1443f8376e8da37e2003a7"
+    },
+    "telemetry-final.csv": {
+      "bytes": 36516,
+      "sha256": "87c5b329f78fd8a04223723f37b258f77b1cf213cff59dce563a78f65812f83b"
+    },
+    "telemetry.csv": {
+      "bytes": 68951,
+      "sha256": "1920aeaef9399f787f59b3e0be2359daf1951363ead5491068db1d38d9ded168"
+    },
+    "transfer.json": {
+      "bytes": 8349,
+      "sha256": "0504f3a2a8e03b8afebc49939f91904f9db59f13d646438735019feaeee8e8f1"
+    },
+    "transfer.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "source_sha256": {
+    "native/CMakeLists.txt": "a7172ab1bf68cf3a4ceefe6f35b042b6c69af3f4496def636d87c351206cf9cd",
+    "native/src/core/check.h": "73fe4daad62e6949261d55f31be6cfb48d7afca95b13ede195ed2ee7353330e3",
+    "native/src/kernels/linear/compat.cu": "c7bec1142f7a7c29eccb34eafecb0ac935abaa72c48b4b808e7a2976ad9c2fa5",
+    "native/src/kernels/linear/compat.h": "16005bb09902ad5b01f50deafac491f6aca19636c72cdd3a473d0c942a2bfbbe",
+    "native/src/kernels/attn/compat.h": "07af440332d97d926b5e3555ecab39e98ce9145fbf8b949d369df419c94aeb82",
+    "scripts/racecheck.sh": "9521a314f7a346d1393ffd23f7eb9ccd10c58d957aa5df6c6546b847c324ebf6",
+    "native/tests/volta/a16.cpp": "e6cc3ae5b459d6431c0b25c8065a7f6e3f6134a32ee9577d1dba7c57a56dc735",
+    "native/tests/volta/component.cpp": "ca5fab3d433aad3ae261a5cbcd79783db956cdfe3a98593db0707ce1620af05f",
+    "native/src/kernels/linear/compat/a16.h": "b69b88e8ff8cdb6bb628432ec4af1269a370c7b399d3dacbc39321884692c85f",
+    "native/src/kernels/linear/compat/regions.h": "285664dd4aec926c15632a61d2be6e1141d7effe89ccae6ef63e0b33f28f891f",
+    "native/src/kernels/linear/compat/layout.h": "44acd670ee7867deaef554b541d9872c08f5327b612f1a72eb4da39f5564faaa",
+    "native/src/kernels/linear/compat/a16.cu": "89adcd423415850cf4764265443b7e91d70c1077ce4268dc1f01765ea20f1a75",
+    "native/src/kernels/attn/compat/kernel.cuh": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+    "native/src/kernels/attn/compat/layout.h": "373b1e6c244c57c847fc9c73ad07c851b0fdcdc6e2615065e6c9a2190e42e57a",
+    "native/src/kernels/attn/compat/leaf.cu": "768acd4e7746e200d1eb396f85ea14e8d4da89cd6d42dcbc2f2ffd6294441b3c",
+    "native/src/kernels/attn/compat/prepare.cu": "bb784ecdb39ca57459319dbe07cb932f0b2bf18644a93e935d405927d8917d21",
+    "native/src/kernels/attn/compat/component.cpp": "96aa57be28c5e6b18bd64e4b3fd6b4174ae38278fd0415ac988275a2a9ea66a7",
+    "native/src/kernels/attn/compat/component.h": "0d048defd56e9a1c8839b7ee26eed2437257827e48c7b3c3333b24e983b17f97",
+    "scripts/volta/benchmarks/test_phase2c_scan.py": "e348c63bdbdf363548a66e491766f9b74a1300cbc930ccd8fa57e1d1cd3237ed",
+    "scripts/volta/benchmarks/rework_bitexact.py": "88e1dcdc8e417887a6b2d2ed45bc97242a895654d57430ce43a3c2cd271dd046",
+    "scripts/volta/benchmarks/rework_scaling.py": "7706147829ef91489ddef6aab635c0d5cb0ce729fbe082d8274252db27d86987",
+    "scripts/volta/benchmarks/compare_storage.py": "47e7f86be10b1a444cf3323645e56970977d24a099c0c4cefd37673dec282fb9",
+    "scripts/volta/benchmarks/common.py": "038ebcde31db389ee05c5dbfa0913fa92293158f18e3f5b6f593a4f8eb567a38",
+    "scripts/volta/benchmarks/component_adapter.cpp": "23c13f6dc321dd25e5dd60bb35d8ec5f64e9a62aa1c89520283d2ad65d514d26",
+    "scripts/volta/benchmarks/probe.cu": "21bc69e890ee00056fbaa6d87976da484d89051b2bfeef4e92eb39927b746df6",
+    "scripts/volta/benchmarks/attention.py": "6a0ee8b79f65b72e567f22a112b15dc52977ed691d4dd13ba7cd182a88abd78e",
+    "scripts/volta/benchmarks/candidates.py": "57ed3d20df3755dd1c97da649f0ccb3040ac9a838ed889b9a45f85f78b05bb1b",
+    "scripts/volta/benchmarks/rework_activation.py": "1e6194e5af14c51e454dd68903262c7b4347b391c2e57f7d14dcdb543f2e0707",
+    "scripts/volta/benchmarks/update_model.py": "fac4e81874b9c8bca798d1a2f8153212418725b3bf3cc409999c25c8f9d4e1b1",
+    "scripts/volta/benchmarks/fa2_adapter.cu": "ab72e07fdcbedc5fdbfa7024f4a8f9903b7e44189f76867004acb3f30a1b9727",
+    "scripts/volta/benchmarks/rework_oracles.py": "31ada015fb9b78c6b38d5ca206a3672b3269348d7bbdc2f4dcb394c3e8081e68",
+    "scripts/volta/benchmarks/gemm.py": "93d5ab3acec559d628343ea0f4da09621d3a695c4c5e3ed7a9074f9142e086e2",
+    "scripts/volta/benchmarks/memory.py": "3ed3ca0cf0d93d474c7357529d29c898939132642c2eb585b4a46ff06a99ecd5",
+    "scripts/volta/benchmarks/run_comparison.sh": "d01b431a00e837151d9c35f6957bed7d3c2a1a679607d47be1c4d526b4016837",
+    "scripts/volta/benchmarks/cat_adapter.cu": "9197100d0374695dbc9a100d3ea32a6c0f8e2ce7240194f5bdfc88cdbbb877b4",
+    "scripts/volta/benchmarks/paired_leaf.py": "9e41660c967ce24d7c3cdfe604d8b77b9c66d0400d32030cab406412306522f7",
+    "scripts/volta/benchmarks/prior_adapter.cpp": "fde191baacba3bf00aa61674c92a239e257af6871035234814ee2743b643d625",
+    "scripts/volta/benchmarks/rework_startup.py": "b8a72da9d87ce45acecfaaf75dc9d174fe4f04ae07cd737eab110479a91b1edc",
+    "scripts/volta/benchmarks/build.sh": "80c7ac0b16e82ef0e2a0e28fbfe21ab221aa00d0fe4bede21456a022be8e33e4",
+    "scripts/volta/benchmarks/run_native.sh": "d7ffffe70e93be84b5f5f069012db19b64c88b52d320efd771b6523e8e4e7b3b",
+    "scripts/volta/benchmarks/compare_gemm.py": "87af7391c00a0978b0893be21e97ca5eedf4bd59e07f417062b04539f3458f3f",
+    "scripts/volta/benchmarks/rework_gemm.py": "714035aec4ee424f9e2c809a438dd0c6a894170745efc659430ddae1872b3b89",
+    "scripts/volta/benchmarks/rework_transfer.py": "0f8e60e72fb19f5b19932d7511b61a9a476bcde28b8d9129ce3e73676a4b9fa7",
+    "scripts/volta/benchmarks/test_candidates.py": "642741593ae3a44db3c3fe8ca3cd2e3ac0d734671673f1674d7bbd1b06552bb7",
+    "scripts/volta/benchmarks/spark_model.py": "6e156f7c63a555914282350a9ac9f53f1f9fd56dd792206b0de6e44cdbd6e19e",
+    "scripts/volta/benchmarks/sanitize.sh": "1ea3ba16f98285e9d17bce59d245e4da753370895e3ac56efb763306d98b0032",
+    "scripts/volta/benchmarks/phase2c1.py": "6b39532dee39b26dd255520c59371496f2b34ea114a05dd856a8508a5f42202d",
+    "scripts/volta/benchmarks/baseline_adapter.cpp": "5b2f5ed6246b2f3ad5db24e5a8e3ee2bda1e1b8b30deb390178117f19765523a",
+    "scripts/volta/benchmarks/build_roofline.py": "147e2abc75f075535dd51e8153890c89aed6c3def33b2bd5dbe8f0f753957ebb",
+    "scripts/volta/benchmarks/decision.py": "a2f63cd94f1a1142b5d58214a2190a0cdde41c93356ca03f224a0c43b2632935",
+    "scripts/volta/benchmarks/collect_comfy.py": "464dd4da5dd7ac82b6919058ec5561bc4cf394a585c7ca64325cb8a717b555e3",
+    "scripts/volta/benchmarks/component_attention.py": "4bb363705f0e3d47ef49d53847b248303f9f04eb7b27c44d52d1142cd3a88b08",
+    "scripts/volta/benchmarks/compare_phase2c.py": "b787eed5915c01b02838d16187a1e9b332d93c24648ab37296aa6b2771e2e658",
+    "scripts/volta/benchmarks/build_rework.sh": "3121d84b9354161d6d6409082d75bf90dc95e0a1a80c286fadbb33ac589465db",
+    "scripts/volta/benchmarks/build_candidates.sh": "c6eaaaf7b11b6b57d8d742d59b7d79c00e5b910c690f4c6a8b2b9a08b6378854",
+    "scripts/volta/benchmarks/summarize.py": "c3b05c8dfe9ac2455f2615773f01b0185d9b804c195e9c85441fd7cbe1298c9a",
+    "scripts/volta/benchmarks/a16_adapter.cpp": "a252d5fe2ce65112652cafe11b1b16455a6055913d38dd23264fdd8074225caf",
+    "scripts/volta/benchmarks/dense_adapter.cpp": "d6be82b75d945bc88a31eb363fd911322f4854f04c69f194792b388d1e07ec49",
+    "scripts/volta/benchmarks/ft_adapter.cu": "ac7f109ad403b13925c2e20008db61523bbf38b0cba0ebaa601c029073a11e24",
+    "scripts/volta/benchmarks/compare_norm.py": "d9936bf4b40fe7df33f4a8e44d8b021d04cac6d1085f978d7b3e77d9fea47d67",
+    "scripts/volta/benchmarks/start_comfy.sh": "652c9da6af05c2d2760281ef2a0091b64ef89eb57ba30577c910ee2bfe2233e6",
+    "scripts/volta/benchmarks/native.py": "2e11388a635e80afd91faf2040625eaf03859be0f72ac4a6d8a06e965c4bd771",
+    "scripts/volta/benchmarks/build_component.sh": "761dabf51ef80d032a767ff2f4ed2ce7df40ea719ab6e1136ab13abde10778a6",
+    "scripts/volta/benchmarks/build_fa2.sh": "fff95fec84734a9f6d04e2d29dd4ac2424b52fcfc5db927616adad216bf2068d",
+    "scripts/volta/benchmarks/build_cat.sh": "264d112443a0add5146beebdc95cf494faae4549881ef1be91b0dce9fd19e7ee",
+    "scripts/volta/benchmarks/comfy_baseline.py": "24fa0f562d6d5bc1a6c88bce54c025ee67425d8c5ce10c6233d55a8c68b47b37",
+    "scripts/volta/benchmarks/rework_attention.py": "18400a7dc6239009fc939f64c4b3557859ecad5542c32f32cb729ed92e030af1",
+    "scripts/volta/benchmarks/capture_activation.py": "c6e1a1e09998f91b9b597ecb65d25d9dee571ac522a3b176c84c0114dafd3613",
+    "scripts/volta/benchmarks/candidate.cu": "200feba310cd65a68fba850d0d1db7afa5347f829a6564dcb172d4d13e59041e",
+    "scripts/volta/benchmarks/phase2c_roofline.py": "5bf99dbe72635e0c354917c834bcd997ddb379548e49bf74e56f060c54ab7b41",
+    "scripts/volta/benchmarks/compare_attention.py": "29bbbcceb0044113d8c5a49890b31d67bb1dc2d6b693590c31036670bb07007d",
+    "scripts/volta/benchmarks/run_rework.sh": "207da9ae67549b25edbe72cae8f2f26fe09c198ceb1d22393bcefa346e4608cc",
+    "scripts/volta/benchmarks/run_phase2c_native.sh": "6683f04102e189ea9699b2ba0e4cf7dee27a670d8ee96bd55b34461bb15a23c5",
+    "scripts/volta/phase2b_rework_model.py": "da27c850d256be780af9a23807ce1d4c71c1c0ad3863a56fe731fd5722724f44",
+    "scripts/volta/test_phase2b_rework.py": "05c6018d5dda862dae2a79b381e6e20c0ec79f22cc6aed43f7dc40b6065e30f6",
+    "scripts/volta/phase-2b-rework-input.json": "9de13fcd9003bcbed4b0e53a6606ea2b535cec0ce60d19751423e4bc336b554d",
+    "scripts/volta/collect_rework.py": "150a528b055bfb0430a9edb195b51fd5b629d427dbdb83903399801e0a277b26",
+    "scripts/volta/report_io.py": "3bd742fdfbbd3e2dfb57194403e7e555c89c96d4ee4f16b8516f5b6b709baa03",
+    "scripts/volta/mutation_a16.py": "0e55dbb9961dc95f8ba383a04e51af08e7a6e6bcc2696052c3f770d1a535e94e",
+    "scripts/volta/benchmarks/comfy_metrics/__init__.py": "3c7df32588a0c80f86e23fe7eaebefabd662fc430ddf489e15d90df29c5ec78a"
+  },
+  "reports": {
+    "gemm": "a4a9ef5c3432605217241d770271facf661ba902bb352aea7f9238078dd5fb60",
+    "attention": "ca05b88dc58a72fad21a510855ea48b1527016a68b78e8cad3ac23a07e64b341",
+    "scaling": "3594c4dff352f68d5bc1b3d6132871fd57414bb1d02408974c9568b5c693295c",
+    "activation": "b654b724652dd2da3f3f806e08c064edbfd3d65e4d45c946779e777bdfb7a81e",
+    "oracles": "22b91ee35e9cc534f4526cb07e3e088384ccc796419b798885206e0d01b6db91",
+    "memory": "971f527fb543f2bb0336f9c24a9a97d1b9b35307a721a637e1f6ea9a1e68dfe8",
+    "transfer": "ebfcfeda7d182d9e236abbf07422edbc457fe0f5ed76aaa09ce9443f9fc928cc",
+    "startup": "46501e149c3ffbbe210b07a41bce696a0ded0653a24865cc1a6c12636e5a7041",
+    "bitexact": "6deecec14e32f5ce3e4903c6626898adc8258ebbb3ebbab55082a4219fe0949a"
+  },
+  "implementation_commit": "77de96d7c6aba61bc92ba97b1f29a20bfcfa0c58",
+  "binaries": {
+    "build-volta-rework/liba16.so": "4385bc62e67aff6b6a9b02b249b2c23a6fbc3d963cb48c90dba74ce69e96e5c5",
+    "build-volta-rework/test_volta_contract": "c51c8442efc2849e888c00729720d8c7808dc8a6bc0afd9b1fb3db29c063ab03",
+    "build-volta-rework/test_volta_dense": "2ef255de7feebb650314b719f72798b4fe77477423efc92fef8ba37fecfa99f6",
+    "build-volta-rework/libft.so": "bdb71762f049382ea3a496f0d820915ed02198a028c333860a01404028c02e11",
+    "build-volta-rework/test_volta_leaf": "a2ebf876928f3f8d079b9c9c4145b7cf1ac468cc3e23a326635653c277f29fb7",
+    "build-volta-rework/libh3_volta.a": "105f3d23773b99f83749e6e88a245b9e20efcd2006c085081ce7cd5e08b7c6ac",
+    "build-volta-rework/libdense.so": "fcbda903ec3e865af54129538f5acaaaeb0643b265fd56156d4bcccdb1d892f9",
+    "build-volta-rework/test_volta_component": "3b7d60af7419206bfc00d8d54a9f0db28be67693ff3acd54018029145895f39e",
+    "build-volta-rework/liba16-before.so": "582edeb88f75a239f9d78e71870f14efc5e2fd13a181e18db5933bd879e194d4",
+    "build-volta-rework/ft-debug-output.so": "35cb64f3d73ad6b38def55a61cd628066c8309353b45639fcd79fe0f900c0db3",
+    "build-volta-rework/ft-debug-tile64.so": "e3a059a4f338cd7fef274905fbf0cf7c0c15fa992b01c3c48020a2b4105297a1",
+    "build-volta-rework/libcomponent.so": "c4d30780ac210555dfd6889888cc53af3f5a56ea93d41ab83ab75068a5cd0588",
+    "build-volta-rework/test_volta_a16": "ae186e5c4fdbd04c90ec4680b4d67eb2f637c6faed5e207aec5d97da368f7756",
+    "build-volta-rework/ft-debug-vectors.so": "8f9bbf34d71bd97a0359f6e9d70e086814c84a57cc059b8814a006d17bed78b0",
+    "build-volta-rework/libh3_core.a": "d5a894605a9730ade5f8d5ad4301e1daf0d0c4042acf23d51eeed368551fa94f"
+  },
+  "supplemental_reports": {
+    "model": "545451e50918dfc049c32f0ada56e304b2a5c0b1c0626a99bf6686a64f4a632f",
+    "ft-validation": "8e15ab741d9fadabed6f16cc1fd11322b2a72046dc7869ff88f1e14238ab77fc",
+    "capture-source": "4ba0d68a8cf4bdd3f4e12ada9b652fb863537eb26af944ebc62d76a3d33b931d",
+    "modern-baseline": "80dd4eea2d58e879aeaf8a1b14a7cc0c28438d39269bd810e77e143618e3c95d"
+  },
+  "publication_note": "Supplemental model regenerated after collection; native/performance measurements retain their original environment and binary hashes. Collector source hashes identify the reviewed implementation."
+}

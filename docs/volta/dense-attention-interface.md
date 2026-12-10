@@ -1,5 +1,11 @@
 # Phase 2Cへ渡すDense Attention境界
 
+## Phase 2B改の容量検証と実activation
+
+`Request.reuse_staged_q`で両配置をplan時に選べる。既定trueではstaged FP32 Qがhalf Qとerror budget確定後にdeadとなるため、packed FP32 outputと同一arena領域へ再利用する。falseでは別outputを確保する。measure/executeは同じpolicyを使い、高負荷の最速候補はfalseを選ぶ。`4*batches*queries*heads*128` bytesを削減し、外部alias禁止、V head共通scale、既存admission/leaf/output丸めは維持する。TraceはCUDA event record flagsを明示でき、test-only graph snapshotで変換済みQの全channel FP64 oracleを保持する。通常traceのflags=0と実行経路は同じである。
+
+公開toy boatの新規Eros/ComfyUI forwardから得たpost Norm/RoPE QKVを早期試験した結果、V変換の絶対誤差0.001やQK/output amplification等のguardで拒否した。[実API結果](phase-2b-rework-report.md)を参照。synthetic half-representable長L合格を実モデル通過率に読み替えない。閾値・guardは変更しない。FP32 fallbackとその容量/時間、全head・全query・tela trajectoryは後続の承認gateであり、fallbackが必ず成功する計画を仮定しない。
+
 ## Phase 2C.1の確定契約（2026-12-10 JST）
 
 [2C.1報告](phase-2c.1-report.md)が現在の実装範囲である。以降の2C/2B節は履歴として保持する。1Cat由来Q64/K128を長Lの主方式として採用し、短Lの性能上の保留は解除済み。sm70 full model inferenceの早期拒否とmodern既定値は維持する。

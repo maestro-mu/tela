@@ -1,5 +1,13 @@
 # テスト・性能・品質評価計画
 
+## Phase 2B改 — production API、容量とadmission
+
+[報告](phase-2b-rework-report.md)のgate表と[manifest](benchmarks/phase-2b-rework-manifest.json)を正とする。新しい `volta_a16` は全出力FP64小shape、H256、W16 K tail、FP32/BF16両入力と両出力、tiny/±200000、nonfinite/wide range、不正scale、alias/scratch/version/generation/device/stream、graph poison/replay、allocation境界注入・再実行・shape往復・owned fragmentation・event完了を対象とする。A16 mutationは実production objectを置換して同じC++ testで検出する。
+
+Attention scratch再利用後も変換済みQ/K全channelとpacked/最終output、LSE、admission、graphの旧oracleを維持する。新規公開fixtureのblock0/24/49×step0/3/7を取得し、head0 first17query×全keyを実component APIで検査する。これは外部モデルactivationの部分検証であり、telaの全head/全step品質や通過率ではない。
+
+比較harnessもcapacity管理の対象とする。case終了後のlive allocation差を0で検査し、finite scanはbounded chunkを使う。初回reference cuBLAS workspaceは明示warmし、allocator reservedとlive tensorを混同しない。失敗した測定のログ/hashは保持し、未合格候補の速度をParetoへ入れない。fullモデルのOOM安全性、driver context破損からの回復、sm86/89 canonical、Windowsは残gate。
+
 ## Phase 2C.1 — 実行済みgate
 
 詳細は[報告](phase-2c.1-report.md)と[manifest](benchmarks/phase-2c.1-build.json)。実APIのsmall/tail/128/512/1024、D64/72/128/Dv、B2、GQA、packed/interleaved/BHLD、top-left offset、full segments/multiple BF16 prefix、weights/lengths/empty/LSEを検証した。

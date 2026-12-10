@@ -346,3 +346,52 @@ python3 scripts/volta/benchmarks/summarize.py
 旧1200/3600秒は仮の比較予算で、今回のbaselineには使用しない。Eros/LCMと標準H3/Eulerを別系列にし、quality=unverifiedの間は計算ツールもmatched speedupを出さない。
 
 初期更新の[保存入力](inputs/)も再計算できる。各snapshotの`input_file`とSHA256を確認する。raw GEMM採取後、sanitizer用のsmoke縮小とprofiler無効化を追加した。raw採取時の`gemm.py`を厳密に復元する場合は使い捨てcopyの対象ファイルを明示し、GNU `patch`で[差分](raw-gemm-source.patch)を適用する。復元後SHA256は`65ddf61f58e31b8613def618139fa9599544c3992e7f4fd241b6aff806ee073f`でraw manifestと一致する。通常のproduction計測経路の数学は変更していない。
+
+## Phase 2B改 production再現
+
+[完了報告](../phase-2b-rework-report.md)と[memory/performance契約](../memory-performance.md)に採用条件を記録した。sweetの既存CUDA12.9/GCC14、venv、公開モデル、固定外部checkoutを利用する。以下はrepo rootから実行する。package/toolkit/modelの追加取得は含まない。FT/1Cat/CUTLASSの固定SHA・licenseは[台帳](../prior-art.md)にある。
+
+```bash
+source "$HOME/.config/tela/env.sh"
+cmake -S native -B build-volta-rework -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DH3_VOLTA_FOUNDATION=ON -DH3_TESTS=ON \
+  -DCMAKE_CUDA_ARCHITECTURES=70 \
+  -DH3_VOLTA_FMHA_ROOT="$HOME/tela-phase2c-1cat" \
+  -DH3_VOLTA_CUTLASS_ROOT="$HOME/tela-phase2c-cutlass"
+cmake --build build-volta-rework -j8
+mkdir -p build-volta-rework/results
+TELA_FT_ROOT="$HOME/tela-fastertransformer-rework" \
+  bash scripts/volta/benchmarks/build_rework.sh
+bash scripts/volta/benchmarks/build_component.sh build-volta-rework
+python3 scripts/volta/mutation_a16.py --build build-volta-rework --compile-only
+cmake -S native -B build-volta-component-asan -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DH3_VOLTA_FOUNDATION=ON -DH3_TESTS=ON \
+  -DCMAKE_CUDA_ARCHITECTURES=70 \
+  -DH3_VOLTA_FMHA_ROOT="$HOME/tela-phase2c-1cat" \
+  -DH3_VOLTA_CUTLASS_ROOT="$HOME/tela-phase2c-cutlass" \
+  -DCMAKE_CXX_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer' \
+  -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined'
+cmake --build build-volta-component-asan -j8
+```
+
+`rework_bitexact.py`の`liba16-before.so`は今回のpower-scale/frexp最適化前production componentである。自作sourceだけの[復元差分](a16-reference.patch)を使い捨てcheckoutに`patch -p1`で適用し、同じCMake設定で別buildする。変更対象は`a16.h/cu`の2fileだけ。そこで`a16_adapter.cpp`を`build_rework.sh`と同じlink commandでcompileし、その`liba16.so`を元buildの`liba16-before.so`へコピーする。現行runtimeを逆patchしない。小shape 12caseのbit一致証明であり、旧prototypeの比較とは別である。
+
+実activationのraw sampleはcommitに含めない。再採取時はGPU lock下で`VOLTA_ACTIVATION_DIR="$PWD/build-volta-rework/activation"`、`VOLTA_METRICS_LOG="$PWD/build-volta-rework/results/capture-metrics.jsonl"`を専用`start_comfy.sh` processにだけ渡す。port8289が未使用であることを確認し、起動したPIDだけを終了trapで回収する。`comfy_baseline.py --width 640 --height 1152 --frames 141 --steps 8 --sampler lcm --scheduler simple --output build-volta-rework/results/capture-request.json`で、既存CC0 toy boat・seed702026の新規requestを送る。prompt/conditioningを発明しない。server readiness後に送信し、そのrequest IDだけをpollする。既存serviceやhistoryを使わない。取得境界はblock0/24/49×step0/3/7、post Norm/RoPEのhead0・最初17query×全keyである。
+
+Phase 2B.5の`build-volta-prior/{libprior,libcandidate,libbaseline}.so`と`build-volta-probe/libprobe.so`も既存固定sourceから準備済みであることを確認する（比較用`candidates.py`の`Libraries`が使用する。既存`build_candidates.sh` / `build.sh`に手順がある）。基準oracleのAPIとproduction APIは分離している。モデルは既存`$HOME/ComfyUI/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors`で、再downloadしない。
+
+```bash
+flock /tmp/tela-volta-phase2a.lock bash scripts/volta/benchmarks/run_rework.sh
+python3 scripts/check_spills.py build-volta-rework --strict-hot
+python3 scripts/check_spills.py build-volta-rework/libft.so --strict-hot
+cuobjdump --dump-sass build-volta-rework/libft.so > build-volta-rework/results/ft-sass.log
+python3 scripts/volta/collect_rework.py
+python3 scripts/volta/phase2b_rework_model.py
+python3 -m unittest discover -s scripts/volta -p 'test_*.py'
+"$HOME/venvs/comfy-v100/bin/python" -m unittest discover \
+  -s scripts/volta/benchmarks -p 'test_*.py'
+python3 scripts/style_scan.py . --include-tests --strict
+python3 scripts/perf_lint.py --strict
+```
+
+GPU比較は同一CUDA stream・dtype・M/N/K・chunk・sourceで、2 roundの順序を反転する。Attentionは`--same-build`で両buffer policyを同じbinaryから選ぶ。ASanにはrepo既存の`protect_shadow_gap=0`をprocess-local指定し、LSanを有効にする。FT SASSはHMMA512行、LDSM/LDGSTS0行を確認した。全測定source/binaryと失敗を含むraw logは[manifest](phase-2b-rework-manifest.json)のhashで識別する。生tensor・model・外部source・binaryは公開物へ含めない。

@@ -1,5 +1,13 @@
 # Phase 2以降の実装計画
 
+## Phase 2B改 — isolated production GEMMと容量・性能
+
+[成果物](phase-2b-rework-report.md)と[memory契約](memory-performance.md)を追加した。A16 typed component、FP32 RMSNorm/epilogue、1行列snapshot、chunkとdirect FP32 output、staged-Q再利用を実装し、Prior Art FirstでFT fused decodeとPR235 K-tile scalingを評価した。選択目的は数値品質・容量・安全なlifetimeを満たす最短時間である。
+
+2Dへの移行判断では実activationのAttention拒否を先に解決する。全nn/model接続、full DiT/TE/VAE、全scheduler/VRAM planner、Sparkは今回実装しない。次回のbinding/graph keyにはchunk/workspace/output precision/admission policyとsnapshot version/generation/address/device/streamを含め、source変更・shape/residency切替でgraphを無効化する。単一streamに制限したnon-owning契約を、既存Ctx/Arena/Ring/event leaseへ接続する。
+
+TE/DiT/VAE stage最大と非同期overlap live set、fallback reserve、actual allocation probe、失敗時empty状態と再plan、連続動画のcancel→cleanup→再実行、host pinned/commit budget、50/50residentとstreaming、canonical/Windowsを2D/3で閉じる。既存vram option0優先を一般的な最速選択の証明にしない。重大なquality/容量/時間tradeoffは実測GiBと秒で提示し、全面統合の承認範囲を広げない。
+
 ## Phase 2C.1 — component完了と後続境界
 
 [報告](phase-2c.1-report.md)を現在の進捗とする。C1 semantic/typed Prepare/admission/graph/sanitizer/実測lifetimeを閉じ、1Cat Q64/K128のprepared full長L leafを保持した。追加semanticsは同じprimitivesのQ64/K64 leafで扱い、短L高速化backendを増設しない。

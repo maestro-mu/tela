@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "command": [
+    "build-volta-rework/test_volta_a16"
+  ],
+  "ram_cap": "2G",
+  "vram_leave_mib": null,
+  "gpu_available": true,
+  "gpu_index": 0,
+  "passed": true,
+  "failures": [],
+  "raw_sha256": "a112e22631ecd2b36e4f754c69d1a66e8261e17f6d8b344bd0218af1079db01c",
+  "runs": [
+    {"run_index":1,"label":"cold","exit_code":0,"signal_name":null,"status":"OK","timed_out":false,"oom_killed":false,"cgroup_oom_kills":0,"wall_s":0.5951,"cpu_user_s":0.1087,"cpu_sys_s":0.4174,"peak_rss_mb":546.67,"peak_pss_mb":488.24,"peak_private_dirty_mb":276.52,"peak_swap_mb":0.0,"peak_vm_mb":6766.25,"cgroup_peak_mb":274.68,"major_faults":0,"minor_faults":98546,"read_mb":0.0,"write_mb":0.0,"cancelled_write_mb":0.0,"rchar_mb":0.06,"wchar_mb":0.0,"syscr":109,"syscw":21,"fs_in_mb":0.0,"fs_out_mb":0.0,"cgroup_io_read_mb":null,"cgroup_io_write_mb":null,"peak_fds":45,"peak_vmas":233,"peak_threads":5,"orphan_pids":[],"orphan_count":0,"gpu_available":true,"gpu_index":0,"baseline_vram_mb":931.8,"peak_vram_mb":312.0,"peak_gpu_delta_mb":312.0,"peak_gpu_total_mb":1243.8,"vram_leak_mb":0,"failures":[]},
+    {"run_index":2,"label":"warm-1","exit_code":0,"signal_name":null,"status":"OK","timed_out":false,"oom_killed":false,"cgroup_oom_kills":0,"wall_s":0.5587,"cpu_user_s":0.0995,"cpu_sys_s":0.4017,"peak_rss_mb":514.03,"peak_pss_mb":414.2,"peak_private_dirty_mb":274.34,"peak_swap_mb":0.0,"peak_vm_mb":6685.53,"cgroup_peak_mb":274.67,"major_faults":0,"minor_faults":98548,"read_mb":0.0,"write_mb":0.0,"cancelled_write_mb":0.0,"rchar_mb":0.06,"wchar_mb":0.0,"syscr":107,"syscw":19,"fs_in_mb":0.0,"fs_out_mb":0.0,"cgroup_io_read_mb":null,"cgroup_io_write_mb":null,"peak_fds":45,"peak_vmas":227,"peak_threads":4,"orphan_pids":[],"orphan_count":0,"gpu_available":true,"gpu_index":0,"baseline_vram_mb":931.8,"peak_vram_mb":312.0,"peak_gpu_delta_mb":312.0,"peak_gpu_total_mb":1243.8,"vram_leak_mb":0,"failures":[]}
+  ]
+}

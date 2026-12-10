@@ -1,5 +1,13 @@
 # Phase 1.5 — V100 PCIe 初期性能モデル
 
+## Phase 2B改 — Memory–Performance Co-optimization
+
+[新入力](../../scripts/volta/phase-2b-rework-input.json)、[計算コード](../../scripts/volta/phase2b_rework_model.py)、[新結果](benchmarks/phase-2b-rework-model.json)、[容量・Pareto](memory-performance.md)。旧2A/2B/2B.5/2C/2C.1入力・結果は保持する。production cold W8A16にはactivation prepare、weight decode、GEMM、FP32 epilogueを含み、旧conversion費用や既達成1.2倍を二重計上しない。
+
+Attentionは完全invocation timing vectorからstageを採用し、staged-Q再利用の実carveを反映する。memoryはstage別最大を取り、one-snapshot FC1→SwiGLU→FC2 lifetime、out projection、norm/state再利用を明示する。削減後にresidentを増やせる式で再選択し、50/50時はRingを退役する。旧512MiB safetyを0.5/1/2GiB marginに置換し、total/freeとexternal/reservedを二重控除しない。
+
+品質・容量条件が同じ候補のParetoと最短合法planを出す。悲観TE/VAE peak＋2GiB margin等で合法planがない組合せは不成立として保存する。fixed projection3%、高精度fallback0/1/10%、TE/VAE・overlapは仮定のままである。fallbackは未実装、実activationはAttention guardに拒否されるため、全予算はadmitted条件付き。Comfy ErosとRef2VA/合成activationの違いを維持し、500～600秒や2倍を達成済みとはしない。
+
 ## Phase 2C.1の実測置換（2026-12-10 JST）
 
 [報告](phase-2c.1-report.md)、[新入力](../../scripts/volta/phase-2c.1-input.json)、[結果](benchmarks/phase-2c.1-model.json)。FP32/W8A16/full QKVを保持し、raw Norm/RoPE/range/pack/finishの実測で旧prepare/cast proxyを置換した。hidden norm2回は残す。追加Attention gainは1、optimized GEMM1.2倍と固定投影3%は依然未測定仮定である。

@@ -96,6 +96,18 @@ tlsneo A16はConvRot W4、group INT4、FP8 E4M3/E5M2、NVFP4 software decode、W
 
 [FlashAttention論文](https://arxiv.org/abs/2205.14135)のHBM/SRAMを意識したtile化・online softmaxを基準に、N² score materializationは避ける。論文のA100等の速度をsweetへ換算しない。Sparkはexact枝、summary、routing、reblock、dense warmupを含む別の品質/性能問題である。今回の探索範囲で公開sm70実装を確認できないことは、存在しない証明ではない。
 
-## 権利と再現性
+## Phase 2B改の固定sourceと方式判断（2026-12-10 JST）
+
+開始時・方式判断時にGitHub connector/gitで再確認した。upstream mainは`6e629214acb5a4af14f38e0318350225467aea68`、[PR235](https://github.com/wawo-123/tela/blob/99b976103656b84790ab405c3598e399ec191043/native/src/kernels/linear/blas_sm75.cu)はopen/head`99b976103656b84790ab405c3598e399ec191043`。当該blobは`021e471373adef137d90cdb208be7a605e6e01f3`、BUSL-1.1。CTA K32 stagingとoverflow判定、16384/amax、K tileごとのFP32 partial復元、common MMAのwarp scalingを確認した。`ldmatrix/m16n8k8`をSm70へ直接使わない。row versus K32の限定独立probeを行い、同一tileのwide rangeは別問題とする。source copy/cherry-pickなし。
+
+[tlsneo](https://github.com/tlsneo/tela-v100/tree/b61a7fbb425650accaa0a1021a055ed4b0e5dd17)の対象branchは既知SHAから更新なし（mainは`c032807c53bf0157a551e53007405aa0be8c554e`）。旧source-available licenseを再確認し、既存別cloneを無変更で比較した。[1Cat](https://github.com/1CatAI/1Cat-vLLM/tree/d04898a6d08f47b35424c79612845780c9133550) mainは`d04898a6d08f47b35424c79612845780c9133550`、使用固定版は`d02a050666497ba88c9c048f656f46ae544fc170`。`default_fmha.h`は同一blob`3036058d46bfe309e0ecd4e472a35878e824d141`、使用subtreeはBSD-3-Clause。承認済みleafを更新しない。
+
+[FasterTransformer](https://github.com/NVIDIA/FasterTransformer/blob/df4a7534860137e060e18d2ebf019906120ea204/src/fastertransformer/kernels/cutlass_kernels/fpA_intB_gemm/fpA_intB_gemm_template.h)は`df4a7534860137e060e18d2ebf019906120ea204`、当該blob`625536344c6a37510c97f6d477bae7dbb5c488e5`、Apache-2.0。CUTLASS submoduleは`cc85b64cf676c45f98a17e3a47c0aafcf817f088`、BSD-3-Clause。Sm70 fpA_intBはLDG後STS前のdecode、row-major K×N、+128と4byte内1/2交換、half scale適用、元half outputを確認した。外部headerを変更せず独立FP32 epilogueをinstantiateし、half scale1＋外部FP32 scale/bias境界で実機probeを行う。**compile成功だけをFP32出力の精度合格としない。** 未合格probeの時間は方式選択に使わない。確定結果は[比較報告](phase-2b-rework-report.md)。外部kernel/header/binaryは本repoへ転載せず、benchmark adapterだけを保存する。
+
+[llama.cpp](https://github.com/ggml-org/llama.cpp/tree/40bf3642bf08b0d5ce1fed293178cdd9bb65b0b3) current masterは`40bf3642bf08b0d5ce1fed293178cdd9bb65b0b3`、MIT。以前の固定版と比較して今回関連する`mmq.cuh`（blob`009ac67907a1006dd389ef044d14f38c826171a8`）、`mmvq.cu`（`b5ad3f5bbabcc7ab193cd75b772e3ac861ff37bf`）、`ggml-cuda.cu`（`eeb6d076f7d92dda6aa60681a3d28c1bb372ea22`）は変化なし。Volta half compute→FP32直接出力を参照した。MMVQのQ8_1 activation量子化/GGUF block quantはW8A16/ConvRot同等置換にしない。Stream-Kの条件付きscratchと同一stream順序、OOM時cache/graph invalidationはlifetime設計の参考とし、global device syncをhot pathへ持ち込まない。
+
+採用した共通原則は、immutable compressed sourceと1行列snapshotの分離、同一streamでのdead buffer再利用、直接FP32 output、事前capacity候補比較である。旧forkの狭いAPIへrow_mod/LoRA/CFG/window契約を戻さない。外部依存のproduction配布、notice/CLA、upstreamへの投稿は今回実施していない。
+
+### 権利と再現性の継続
 
 コードの参照、アルゴリズムの独立prototype、コードの再配布は分ける。今回の外部forkは変更せず別cloneで実行し、repo内adapterはその公開関数を呼ぶだけである。外部kernel/source/binary/重みを本branchへcopy/cherry-pickしていない。依存をproductionへ入れる段階では該当固定treeのLICENSE/noticeと追加部分の権利を再確認する。疑義のあるコードを転載できないことを、アルゴリズムを比較から外す理由にしない。

@@ -1,0 +1,44 @@
+--- a/native/src/kernels/linear/compat/a16.h
++++ b/native/src/kernels/linear/compat/a16.h
+@@ -18 +18 @@
+-  std::size_t workspace_bytes = compat::workspace_bytes;
++  std::size_t workspace_bytes = 32 * 1024 * 1024;
+@@ -26 +26 @@
+-  const float *mantissa = nullptr, *bias = nullptr;
++  const float *scale = nullptr, *bias = nullptr;
+--- a/native/src/kernels/linear/compat/a16.cu
++++ b/native/src/kernels/linear/compat/a16.cu
+@@ -22 +22 @@
+-  float *mantissa, *bias;
++  float *scale, *bias;
+@@ -61,6 +60,0 @@
+-
+-__device__ float power_scale(float value, int exponent) {
+-  if (exponent >= -126 && exponent <= 127)
+-    return __fmul_rn(value, __uint_as_float(std::uint32_t(exponent + 127) << 23));
+-  return scalbnf(value, exponent);
+-}
+@@ -95 +89 @@
+-        v[j] = power_scale(original, -exp);
++        v[j] = scalbnf(original, -exp);
+@@ -111 +105 @@
+-      const float v = power_scale(original, -exp);
++      const float v = scalbnf(original, -exp);
+@@ -140,2 +134 @@
+-    int exponent = 0;
+-    out.mantissa[c] = frexpf(s, &exponent);
++    out.scale[c] = s;
+@@ -143 +136 @@
+-    out.exponent[c] = (coded ? 0 : out.exponent[c]) + exponent;
++    if (coded) out.exponent[c] = 0;
+@@ -154 +147,3 @@
+-    float z = __fadd_rn(power_scale(__fmul_rn(product[i], w.mantissa[c]), xe[r] + w.exponent[c]), w.bias[c]);
++    int e = 0;
++    const float mantissa = frexpf(w.scale[c], &e);
++    float z = scalbnf(product[i] * mantissa, xe[r] + w.exponent[c] + e) + w.bias[c];
+@@ -166 +161 @@
+-  return {w.codes, w.exponent, w.status, w.mantissa, w.bias, n, k, rotate, b, memory, bytes};
++  return {w.codes, w.exponent, w.status, w.scale, w.bias, n, k, rotate, b, memory, bytes};
+@@ -183 +178 @@
+-      w.mantissa != expected.mantissa || w.bias != expected.bias)
++      w.scale != expected.scale || w.bias != expected.bias)

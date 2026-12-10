@@ -1,0 +1,142 @@
+{
+  "base_commit": "47775916b991b04933fec4f7c63f145c3bbcf504",
+  "current_hot": 15,
+  "baseline_hot": 15,
+  "added_hot": 0,
+  "signatures_equal": true,
+  "scope": "same six unchanged translation units rebuilt with base core/check.h; whole-modern gate retains pre-existing hot spills",
+  "source_sha256": {
+    "native/src/models/h3/kernels/dit_embed.cu": "c418b3f6c27281530a6d05efe03aa2ec959dbff0ccae39948c71a90ac688951d",
+    "native/src/kernels/attn/spark/exact.cu": "794fe377e3c92b6bb8e8d7bbe39f4049b743d6188f5947b3ba994bfc99598bcf",
+    "native/src/kernels/conv/prepare.cu": "9133f900d5e2183a54553b771f7faf1f801c804273265dceb9b6f475e5169ef1",
+    "native/src/kernels/flash/flash.cu": "bf8cbc7526806fdf414edeb7adb38b2231767ba3e85eee0508b91b7af8a6991f",
+    "native/src/kernels/linear/int4_swiglu.cu": "c60a5cf56032b39c1e9634ef37b3f38e74358643da7253a48b48a9215915055c",
+    "native/src/kernels/linear/nvfp4_quant.cu": "e50d4234300afa163948c249ac1caf1c92d8f9e59b9c93807f93925afe987956"
+  },
+  "hot_signatures": [
+    [
+      "sm_120",
+      "_ZN2h34attn5spark40_GLOBAL__N__0dc896f9_8_exact_cu_e5c6369523exact_dense_int8_kernelILi12ELb0EEEvNS2_11ExactParamsE",
+      8,
+      0,
+      5,
+      3
+    ],
+    [
+      "sm_120",
+      "_ZN2h34conv43_GLOBAL__N__a2eab12c_10_prepare_cu_5dc3fd0e16magnitude_kernelILb1ELi1EEEvNS1_3JobEPK6__halfPK6float2S6_S6_Pj",
+      8,
+      0,
+      2,
+      2
+    ],
+    [
+      "sm_120",
+      "_ZN2h34conv43_GLOBAL__N__a2eab12c_10_prepare_cu_5dc3fd0e16magnitude_kernelILb1ELi4EEEvNS1_3JobEPK6__halfPK6float2S6_S6_Pj",
+      8,
+      0,
+      2,
+      2
+    ],
+    [
+      "sm_120",
+      "_ZN2h35flash40_GLOBAL__N__2426b383_8_flash_cu_575bf52013attend_kernelILi128ELi4ELb0E13__nv_bfloat16EEvNS0_4ArgsEi",
+      8,
+      0,
+      2,
+      2
+    ],
+    [
+      "sm_120",
+      "_ZN2h35flash40_GLOBAL__N__2426b383_8_flash_cu_575bf52013attend_kernelILi128ELi4ELb0E6__halfEEvNS0_4ArgsEi",
+      8,
+      0,
+      2,
+      2
+    ],
+    [
+      "sm_120",
+      "_ZN2h35flash40_GLOBAL__N__2426b383_8_flash_cu_575bf52013attend_kernelILi64ELi8ELb0E13__nv_bfloat16EEvNS0_4ArgsEi",
+      32,
+      0,
+      8,
+      8
+    ],
+    [
+      "sm_120",
+      "_ZN2h35flash40_GLOBAL__N__2426b383_8_flash_cu_575bf52013attend_kernelILi64ELi8ELb0E6__halfEEvNS0_4ArgsEi",
+      32,
+      0,
+      8,
+      8
+    ],
+    [
+      "sm_86",
+      "_ZN2h35embed45_GLOBAL__N__58b29f76_12_dit_embed_cu_5547e78b11rope_kernelEPKdiPKfP13__nv_bfloat16",
+      32,
+      0,
+      4,
+      6
+    ],
+    [
+      "sm_86",
+      "_ZN2h36linear4int447_GLOBAL__N__49dcfc27_14_int4_swiglu_cu_2f9aba5b27gemm_swiglu_quant128_kernelENS1_6detail15SwiGLUQuantArgsIhEE",
+      8,
+      0,
+      2,
+      2
+    ],
+    [
+      "sm_86",
+      "_ZN2h36linear5calib24fill_gaussian_f32_kernelEPfmm",
+      32,
+      0,
+      4,
+      6
+    ],
+    [
+      "sm_86",
+      "_ZN2h36linear5nvfp447_GLOBAL__N__7b519c4b_14_nvfp4_quant_cu_dc323e0227fill_gaussian_philox_kernelEPfmjj",
+      32,
+      0,
+      8,
+      12
+    ],
+    [
+      "sm_89",
+      "_ZN2h35embed45_GLOBAL__N__58b29f76_12_dit_embed_cu_5547e78b11rope_kernelEPKdiPKfP13__nv_bfloat16",
+      32,
+      0,
+      4,
+      6
+    ],
+    [
+      "sm_89",
+      "_ZN2h36linear4int447_GLOBAL__N__49dcfc27_14_int4_swiglu_cu_2f9aba5b27gemm_swiglu_quant128_kernelENS1_6detail15SwiGLUQuantArgsIhEE",
+      8,
+      0,
+      2,
+      2
+    ],
+    [
+      "sm_89",
+      "_ZN2h36linear5calib24fill_gaussian_f32_kernelEPfmm",
+      32,
+      0,
+      4,
+      6
+    ],
+    [
+      "sm_89",
+      "_ZN2h36linear5nvfp447_GLOBAL__N__7b519c4b_14_nvfp4_quant_cu_dc323e0227fill_gaussian_philox_kernelEPfmjj",
+      32,
+      0,
+      8,
+      12
+    ]
+  ],
+  "input_sha256": {
+    "/tmp/tela-rework-modern-spills.json": "a57476f78107535b2a2c363130e86bc19680aee8f993790abfc9763c4c926a4e",
+    "/tmp/tela-rework-baseline-spills/result.json": "173f75b1d962292e0cdd46e9e33e4c9ca0d51d269873f6afcf7050c0abda5104"
+  }
+}

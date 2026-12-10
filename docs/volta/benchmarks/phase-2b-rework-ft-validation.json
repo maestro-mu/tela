@@ -1,0 +1,60 @@
+{
+  "scope": "independent numerical audit, synthetic half A and INT8 codes, CPU FP64 oracle; no timing or model-quality claim",
+  "seed": 702026,
+  "m": 128,
+  "n": 256,
+  "k": 256,
+  "a_gains": [
+    1,
+    16,
+    128,
+    1024
+  ],
+  "gpu_tensor_peak_bytes": 459264,
+  "lock": "/tmp/tela-volta-phase2a.lock",
+  "FT_SHA": "df4a7534860137e060e18d2ebf019906120ea204",
+  "CUTLASS_SHA": "cc85b64cf676c45f98a17e3a47c0aafcf817f088",
+  "files": {
+    "ft-debug-rows.py": "ccf3c41dca34fd7e9c82e18a589585e8331565abed40d19a12ecee5ff6ddbafd",
+    "ft-debug-rows.log": "ce878c1d570a188fa29ea0cdc3b4986c1a66906613293455eb477d56a9a583db",
+    "ft-debug-output.py": "2077c4e4dc90df8c65bb72c6a65b517d0f26166e6b1ee339895ea1f3d9e3eab0",
+    "ft-debug-output.log": "cd52f2045cabeee871af9101f5a1784b499e7205e14f8ab705f097127dd15f09",
+    "ft-debug-vectors.cu": "f4955f3176cf5355cdcbdbcf0541a5bc0826b2dfe901a96a7696219967cf0e53",
+    "ft-debug-vectors.so": "8f9bbf34d71bd97a0359f6e9d70e086814c84a57cc059b8814a006d17bed78b0",
+    "ft-debug-tile64.cu": "a6898a16af4bc8c3fd5678e90b536e5a376811f109950e28c8b12d2db3f72d3e",
+    "ft-debug-tile64.so": "e3a059a4f338cd7fef274905fbf0cf7c0c15fa992b01c3c48020a2b4105297a1",
+    "ft-debug-tile64.py": "fc64e3ea80628c9a9775da5ba548525da3f4bed3eb6862b3b55c9957411d17c1"
+  },
+  "row_duplication": {
+    "warp_m": 128,
+    "weight_codes": "uniform integers [-128,127]",
+    "first64_relative_l2": 1.441453181399095e-07,
+    "last64_against_first64_reference_relative_l2": 1.441453181399095e-07,
+    "worst_intended_row_relative_l2": 1.5947196690929684,
+    "all_four_gains_same": true
+  },
+  "output_comparison": {
+    "weight_codes": "uniform integers [-4,4]",
+    "warp128_fp32_max_row_relative_l2": 1.5517020891817306,
+    "warp128_half_max_row_relative_l2": 1.551697701952057,
+    "fp32_vector_widths_tested": [
+      2,
+      4,
+      8
+    ],
+    "warp64_fp32_max_row_relative_l2": 8.505190586511767e-08,
+    "warp64_half_max_row_relative_l2": 0.0002429830512326321,
+    "half_output_gain1024": "Inf: expected output dtype range limitation; FP32 remains finite and accurate"
+  },
+  "cause": {
+    "file": "include/cutlass/epilogue/warp/fragment_iterator_volta_tensor_op.h",
+    "blob": "9ca1e1218060a4e9d2ac2ed2e13e3d21a81cca18",
+    "line": 247,
+    "formula": "mma_idx uses index_ & 1 and index_ & 2, repeating at index4",
+    "policy_file": "include/cutlass/epilogue/warp/volta_tensor_op_policy.h",
+    "policy_blob": "8aef282e022d97696798c6da9a9462a82df71431",
+    "policy_line": 169,
+    "policy": "kIterations=(WarpM/32)*2; WarpM128 yields8"
+  },
+  "decision": "restrict own independent Sm70 adapter to CTA64x128x64/Warp64x32x64; do not characterize all FasterTransformer configurations as broken"
+}
