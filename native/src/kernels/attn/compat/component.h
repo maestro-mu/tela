@@ -46,7 +46,6 @@ struct Buffers {
   double2* q_error;
   double2* k_error;
   float* v_peak;
-  unsigned* diagnostic_scaled;
 };
 
 struct Execution {
@@ -69,11 +68,10 @@ inline Buffers carve_buffers(Bump& bump, Shape s, int keys, bool reuse_q = true,
       bump.alloc<__half>(q * 128), bump.alloc<__half>(k * 128), bump.alloc<__half>(k * 128),
       reuse_q ? staged_q : bump.alloc<float>(q * 128), bump.alloc<float>(std::size_t(s.batches) * keys),
       bump.alloc<int>(q), bump.alloc<int>(k), bump.alloc<int>(std::size_t(s.batches) * s.kv_heads),
-      bump.alloc<unsigned>(std::size_t(s.batches) * (s.heads + s.kv_heads)), bump.alloc<unsigned>(std::size_t(s.batches) * s.queries),
+      bump.alloc<unsigned>(std::size_t(s.batches) * (s.heads + s.kv_heads) + 2), bump.alloc<unsigned>(std::size_t(s.batches) * s.queries),
       bump.alloc<unsigned>(std::size_t(s.batches) * keys), diagnostics ? bump.alloc<double2>(q) : nullptr,
       diagnostics ? bump.alloc<double2>(k) : nullptr,
-      diagnostics ? bump.alloc<float>(std::size_t(s.batches) * s.kv_heads) : nullptr,
-      diagnostics ? bump.alloc<unsigned>(1) : nullptr};
+      diagnostics ? bump.alloc<float>(std::size_t(s.batches) * s.kv_heads) : nullptr};
 }
 
 void initialize_component(const Binding& binding);

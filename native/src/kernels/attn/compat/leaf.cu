@@ -80,8 +80,16 @@ __device__ void softmax(QK::Mma::FragmentC& score, PV::Mma::FragmentC& output,
 }
 
 __global__ __launch_bounds__(128, 1) void full(Kernel::DirectParams params, float* __restrict__ lse,
-    const unsigned* admission, const unsigned* query_scaled, const unsigned* key_scaled) {
-  if (*admission || query_scaled[blockIdx.y] || key_scaled[blockIdx.y]) return;
+                                             const unsigned* admission, const unsigned* scaled) {
+  if (*admission || *scaled) return;
+  extern __shared__ __align__(16) unsigned char storage[];
+  auto& shared = *reinterpret_cast<Kernel::SharedStorage*>(storage);
+  full_attention(params, lse, shared);
+}
+
+__global__ __launch_bounds__(128, 1) void mixed_full(Kernel::DirectParams params, float* __restrict__ lse,
+    const unsigned* admission, const unsigned* query_scaled, const unsigned* key_scaled, const unsigned* any_scaled) {
+  if (*admission || !*any_scaled || query_scaled[blockIdx.y] || key_scaled[blockIdx.y]) return;
   extern __shared__ __align__(16) unsigned char storage[];
   auto& shared = *reinterpret_cast<Kernel::SharedStorage*>(storage);
   full_attention(params, lse, shared);
@@ -91,7 +99,7 @@ template<bool diagnostics>
 __global__ __launch_bounds__(128, 1) void semantic(Execution e, Segment segment, int prefix, int prefix_rows, bool causal) {
   const int head = blockIdx.y % e.shape.heads, batch = blockIdx.y / e.shape.heads;
   const bool fast_head = e.fast && !scaled(e, batch, head);
-  const bool diagnose = diagnostics && *e.memory.diagnostic_scaled;
+  const bool diagnose = diagnostics && (scale_summary(e)[0] || scale_summary(e)[1]);
   if (__syncthreads_or(*e.admission || (fast_head && !diagnose))) return;
   extern __shared__ __align__(16) unsigned char storage[];
   auto& shared = *reinterpret_cast<Storage*>(storage);
@@ -173,6 +181,7 @@ __global__ __launch_bounds__(128, 1) void semantic(Execution e, Segment segment,
 
 void configure() {
   CUDA_CHECK(cudaFuncSetAttribute(full, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
+  CUDA_CHECK(cudaFuncSetAttribute(mixed_full, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
   CUDA_CHECK(cudaFuncSetAttribute(semantic<false>, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
   CUDA_CHECK(cudaFuncSetAttribute(semantic<true>, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
 }
@@ -184,8 +193,11 @@ void dispatch(Execution e, Segment segment, int prefix, int prefix_rows, bool ca
     Kernel::DirectParams params{reinterpret_cast<cutlass::half_t*>(e.memory.half_q),
         reinterpret_cast<cutlass::half_t*>(e.memory.half_k), reinterpret_cast<cutlass::half_t*>(e.memory.half_v),
         e.memory.out, e.shape.queries, e.shape.keys, e.shape.heads, e.scale};
-    full<<<grid, 128, sizeof(Kernel::SharedStorage), stream>>>(params, e.lse, e.admission,
-        e.memory.scaled, e.memory.scaled + e.shape.batches * e.shape.heads);
+    const auto* any_scaled = e.memory.scaled + e.shape.batches * (e.shape.heads + e.shape.kv_heads);
+    full<<<grid, 128, sizeof(Kernel::SharedStorage), stream>>>(params, e.lse, e.admission, any_scaled);
+    CUDA_CHECK(cudaGetLastError());
+    mixed_full<<<grid, 128, sizeof(Kernel::SharedStorage), stream>>>(params, e.lse, e.admission,
+        e.memory.scaled, e.memory.scaled + e.shape.batches * e.shape.heads, any_scaled);
     CUDA_CHECK(cudaGetLastError());
   }
   if (e.policy == NumericPolicy::normal)

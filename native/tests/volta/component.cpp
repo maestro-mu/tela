@@ -234,7 +234,7 @@ struct Graph {
 };
 
 void snapshot_transform(Graph& graph, cudaEvent_t event, const float* source, float* target, std::size_t count,
-                        bool after_kernel = false) {
+                        int kernels = 0) {
   if (!count) return;
   std::size_t size = 0;
   CUDA_CHECK(cudaGraphGetNodes(graph.graph, nullptr, &size));
@@ -251,11 +251,11 @@ void snapshot_transform(Graph& graph, cudaEvent_t event, const float* source, fl
     CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, nullptr, &successors));
     std::vector<cudaGraphNode_t> next(successors);
     CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, next.data(), &successors));
-    if (after_kernel) {
-      check::require(next.size() == 1, "prepared event has one full-kernel successor");
+    for (int i = 0; i < kernels; ++i) {
+      check::require(next.size() == 1, "prepared event has one kernel successor");
       node = next[0];
       CUDA_CHECK(cudaGraphNodeGetType(node, &type));
-      check::require(type == cudaGraphNodeTypeKernel, "full snapshot follows kernel");
+      check::require(type == cudaGraphNodeTypeKernel, "snapshot follows kernel");
       CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, nullptr, &successors));
       next.resize(successors);
       CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, next.data(), &successors));
@@ -705,10 +705,11 @@ void policy_replay(dense::NumericPolicy policy) {
     if (policy != dense::NumericPolicy::normal) {
       auto bump = Bump::over(scratch.at(0), scratch.capacity());
       const auto m = dense::carve_buffers(bump, f.s, f.s.keys);
-      unsigned trigger = 0;
-      CUDA_CHECK(cudaMemcpyAsync(&trigger, m.diagnostic_scaled, sizeof(trigger), cudaMemcpyDeviceToHost, f.stream));
+      std::array<unsigned, 2> summary{};
+      CUDA_CHECK(cudaMemcpyAsync(summary.data(), m.scaled + f.s.batches * (f.s.heads + f.s.kv_heads),
+          sizeof(summary), cudaMemcpyDeviceToHost, f.stream));
       gpu::sync_download(f.stream);
-      check::require((trigger != 0) == (contents != Contents::clean), "legacy diagnostic trigger reset");
+      check::require(summary[0] == 0 && (summary[1] != 0) == (contents != Contents::clean), "legacy diagnostic trigger reset");
     }
     const bool failed = contents == Contents::invalid || (policy == dense::NumericPolicy::strict && contents == Contents::rounded);
     check::require((code != 0) == failed, "replay separates strict approximation from hard failure");
@@ -754,8 +755,8 @@ void head_selection_replay() {
   dense::attend(component, scratch.at(0), scratch.capacity(), f.stream,
                 {nullptr, prepared.get(), nullptr, nullptr, cudaEventRecordExternal});
   CUDA_CHECK(cudaStreamEndCapture(f.stream, &graph.graph));
-  snapshot_transform(graph, prepared, m.out, snapshot.data, snapshot.count, true);
-  snapshot_transform(graph, prepared, f.lse.data, log_snapshot.data, log_snapshot.count, true);
+  snapshot_transform(graph, prepared, m.out, snapshot.data, snapshot.count, 2);
+  snapshot_transform(graph, prepared, f.lse.data, log_snapshot.data, log_snapshot.count, 2);
   CUDA_CHECK(cudaGraphInstantiate(&graph.exec, graph.graph, 0));
   const auto original = f.input;
   for (int mode : {0, 1, 2, 3, 4, 1, 0, 4}) {
@@ -784,11 +785,13 @@ void head_selection_replay() {
       continue;
     }
     const auto partial = snapshot.download(f.stream), logs = log_snapshot.download(f.stream);
-    std::array<unsigned, 16> flags{};
+    std::array<unsigned, 18> flags{};
     CUDA_CHECK(cudaMemcpyAsync(flags.data(), m.scaled, sizeof(flags), cudaMemcpyDeviceToHost, f.stream));
     gpu::sync_download(f.stream);
     for (int i = 0; i < 16; ++i)
       check::require((flags[i] != 0) == ((mode >= 2 && i == 5) || (mode >= 3 && (i == 7 || i == 10 || i == 15))), "independent batch Q/K head flags");
+    check::require((flags[16] != 0) == (mode >= 2), "any Q/K summary matches head flags");
+    check::require((flags[17] != 0) == (mode != 0), "any V summary matches exponents");
     for (int b = 0; b < 2; ++b) for (int h = 0; h < 4; ++h) for (int row = 0; row < 129; ++row) {
       const bool fast = !((mode >= 2 && b == 1 && h == 1) || (mode >= 3 && ((b == 0 && h == 2) || (b == 1 && h == 3))));
       const auto item = (std::size_t(b) * 129 + row) * 4 + h;

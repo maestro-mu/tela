@@ -4,6 +4,10 @@
 
 namespace h3::attn::compat {
 
+__device__ inline unsigned* scale_summary(Execution e) {
+  return e.memory.scaled + e.shape.batches * (e.shape.heads + e.shape.kv_heads);
+}
+
 __device__ inline bool scaled(Execution e, int batch, int head) {
   const int kv = head / (e.shape.heads / e.shape.kv_heads);
   return e.memory.scaled[batch * e.shape.heads + head] ||
