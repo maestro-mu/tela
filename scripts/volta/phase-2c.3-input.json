@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "policy_model_input": "scripts/volta/phase-2c.2-input.json",
+  "synthetic": "docs/volta/benchmarks/phase-2c.3-performance.json",
+  "native": "docs/volta/benchmarks/phase-2c.3-attention.json",
+  "trajectory": "docs/volta/benchmarks/phase-2c.3-trajectory.json",
+  "scalar_semantic": "docs/volta/benchmarks/phase-2c.3-a1.json",
+  "invocations": 400,
+  "mixed_invocation_sensitivity": [0, 0.1, 0.5, 1],
+  "assumptions": "Reuse existing measured GEMM/capacity/residency solver, fresh synthetic Attention workspace and timings. Real L30801 costs replace attention/range/finish only; retain measured synthetic Norm/RoPE transform because public captures are postNorm. No real cost extrapolation to other lengths. Whole invocation head-mixture costs are measured, never scaled linearly with head fraction. All nine finite admitted cases contribute including old raw/LSE failures. Trajectory candidate scale statistics are Eros/Comfy W8A8, not future tela W8A16 quality or frequency proof; unknown head-count buckets remain sensitivities, not bounds. Additional per-head flags and two invocation summaries are included in actual carved workspace. Existing margin0.5/1/2GiB and fallback/residency assumptions retained; no high-precision fallback reserve or successful fallback is credited. No Spark gain, main/upstream integration, Phase2D or generated-quality claim."
+}

@@ -30,6 +30,7 @@ class CaptureTests(unittest.TestCase):
         ldm.minimax, minimax.model = minimax, model
         modules = {"comfy": package, "comfy.ldm": ldm, "comfy.ldm.minimax": minimax,
                    "comfy.ldm.minimax.model": model, "comfy.ops": ops}
+        self.modules = modules
         with patch.dict(sys.modules, modules), patch.dict(os.environ,
                 VOLTA_NUMERIC_DIR=self.directory.name, VOLTA_NUMERIC_FULL_GEMM="1"):
             self.hook = runpy.run_path(str(Path(__file__).with_name("capture_numeric.py")))
@@ -73,6 +74,25 @@ class CaptureTests(unittest.TestCase):
         self.hook["capture_gemm"]("qkv", x)
         with self.assertRaisesRegex(RuntimeError, "overwrite"):
             self.hook["capture_gemm"]("qkv", x)
+
+    def test_trajectory_ignores_refiner_attention(self):
+        with patch.dict(sys.modules, self.modules), patch.dict(os.environ, VOLTA_SCALING_DIR=self.directory.name):
+            hook = runpy.run_path(str(Path(__file__).with_name("capture_scaling.py")))
+        hook["attention_forward"](types.SimpleNamespace(), torch.ones(1, 128))
+        hook["optimized"](*[torch.ones(1, 2, 3, 128) for _ in range(3)])
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_trajectory_scans_full_rows_across_chunk_boundaries(self):
+        with patch.dict(sys.modules, self.modules), patch.dict(os.environ, VOLTA_SCALING_DIR=self.directory.name):
+            hook = runpy.run_path(str(Path(__file__).with_name("capture_scaling.py")))
+        tensor = torch.ones(1, 2, 2051, 128)
+        tensor[0, 0, -1, 0] = 64
+        tensor[0, 1] = 2**-20
+        record = hook["summarize"](tensor)
+        self.assertEqual(record["full_head_peak"], [64, 2**-20])
+        self.assertEqual(record["scaled_rows"], [1, 2051])
+        self.assertEqual(record["head_common_exponent"], [2, -24])
+        self.assertTrue(record["finite"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,24 @@
+--- a/native/src/kernels/attn/compat/prepare.cu
++++ b/native/src/kernels/attn/compat/prepare.cu
+@@ -172,7 +172,6 @@
+   if (threadIdx.x == 0) {
+     e.memory.ve[blockIdx.x] = shift;
+     if constexpr (diagnostics) e.memory.v_peak[blockIdx.x] = peak;
+-    if (shift) atomicOr(e.memory.scaled, 1u);
+   }
+   double loss = 0;
+   for (int row = 0; row < e.keys; ++row) {
+@@ -216,7 +215,12 @@
+   if (*e.admission) return;
+   const auto total = std::size_t(e.shape.batches) * e.shape.queries * e.shape.heads;
+   for (auto i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x; i < total * 128; i += std::size_t(gridDim.x) * blockDim.x) {
+-    const float value = e.memory.out[i];
++    const auto item = i / 128, head = item % e.shape.heads;
++    const auto batch = item / e.shape.heads / e.shape.queries;
++    const int kv = head / (e.shape.heads / e.shape.kv_heads);
++    const float value = e.fast && !*e.memory.scaled ?
++        ldexpf(e.memory.out[i], e.memory.ve[batch * e.shape.kv_heads + kv]) : e.memory.out[i];
++    e.memory.out[i] = value;
+     if (!isfinite(value)) atomicOr(e.admission, unsigned(arithmetic_overflow));
+     if constexpr (std::is_same_v<T, __nv_bfloat16>)
+       if (!isfinite(__bfloat162float(__float2bfloat16_rn(value)))) atomicOr(e.admission, unsigned(arithmetic_overflow));
