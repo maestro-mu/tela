@@ -1,5 +1,14 @@
 # Phase 1.5 — V100 PCIe 初期性能モデル
 
+## Phase 3B.2 — proxyから実全生成へ（2026-12-11 JST）
+
+[報告](phase-3b.2-report.md) / [実測](benchmarks/phase-3b.2-performance.json)。最終通常CLIの全native process wall450.6637秒、TE2.699182/DiT413.815436/Video+Audio decode31.974964秒、clip（render＋mux）450.103821秒（初回CLI451.50秒も履歴保存）。3B.1参考473.227962秒のstage和/proxyと区別する。単体TE weight upload込み4.415732秒、同一latent stock-overlap Video31.965302秒/Audio.757324秒。上記はwarm OS cacheで冷disk測定ではない。
+
+C APIの最初の連続2本は検査/mux込み451.072/447.952秒、cache TE .00051469秒、全体CUDA total-used peak約27.455GiB、終了NVML leak0。最終harnessはrenderとmuxを分けprofile外側repeat2を保存する。旧Comfy1569.344秒との算術比約3.48は同条件/同品質の認定ではなく、新native視聴・canonical・新Comfy比較を残す。500～600秒の時間目標は満たした。
+
+DiT3A409.707816秒比+約.85%だがcondition/noise/run差を含む。stage peakを加算しない。24GiB全生成、margin/partial/full候補の測定、158f/text512/high、冷load/転送/非隠蔽wait/pin高水位は未完。W4/Sparkの仮想高速化を足さず、初回PRを追加高速化の完了待ちにしない。
+
+
 ## Phase 3B.1 — 外部VAE/output実測への置換（2026-12-11 JST）
 
 [報告](phase-3b.1-report.md)、[再計算](benchmarks/phase-3b.1-performance.json)。tela入力の既存ComfyUI Video28.064156秒＋Audio0.282865秒＋CreateVideo0.000065秒＋mux2.762670秒で旧VAE/output proxy45.951942秒を置換し、旧全生成488.070148秒→参考473.227962秒。load26.639926/TE5.728865秒はproxyのまま。DiT409.707816秒＋外部VAE/output31.109756秒＝440.817572秒は独立stage実測の和で、一続きのfull-native wallではない。

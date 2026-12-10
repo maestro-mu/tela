@@ -1,5 +1,7 @@
 # Phase 3B.1 — 同一ComfyUI VAEによる映像・音声比較
 
+2026-12-11 JST追記: 依頼者がreference/telaの映像・音声を実際に視聴・試聴し、今回toy boatの品質に問題がないと承認した。Q6は承認済み。以下の数値・当時の保留記載は履歴として保持し、新native TE/VAEや公式canonical全件への承認には転用しない。
+
 2026-12-11 JST。対象 `feature/volta-sm70`、[依頼書](phase-3b.1-task.md)。
 
 1. **生成成功:** Phase 3Aの既存全8step最終Video/Audio Latentを同一の既存ComfyUI VAEで復元した。参照・telaの元解像度MP4、比較動画2種、代表5フレームの比較画像、float32 WAVを用意した。DiTの再実行は0回。

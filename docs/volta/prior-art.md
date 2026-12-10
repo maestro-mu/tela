@@ -1,5 +1,16 @@
 # Volta Prior Art 台帳
 
+## Phase 3B.2 — native TE/VAE/engine（2026-12-11 JST）
+
+開始時read-only照合: [upstream main](https://github.com/sfumato-ai/tela/commit/2a4c37f6116aa1f9122abae6b385699cd616bc7a)、[PR235](https://github.com/sfumato-ai/tela/pull/235) open/head99b976103656b84790ab405c3598e399ec191043（両BUSL1.1）、tlsneo main c032807c53bf0157a551e53007405aa0be8c554e / feature b61a7fbb425650accaa0a1021a055ed4b0e5dd17（Sfumato Source-Available）、1Cat main d04898a6d08f47b35424c79612845780c9133550。TE/VAEに採用方式を覆す更新なし。production1Cat fixed d02a050666497ba88c9c048f656f46ae544fc170の関連BSD3 subtreeとCUTLASS da5e086dab31d63815acafdac9a9c5893b1c69e2を維持。fork source-available実装の新copy/cherry-pickなし。upstream自動merge/rebaseなし。
+
+固定Comfy9e7bef501473f86a55fa6a2a6b8eb651e0f1ceacのQwen TE/stock `vae.py` / `audio_vae.py` / node/postprocessと、native canonical Tokenizer・Config・RMS/linear/attn・Audio VAE・engine lifecycleを実callerまで追跡した。LMは既存W8/W16 FP32 state leaf、VideoはFP16 TC/cuBLASLt FP32 accumulation、Audioは既存FP32 decoderを再利用する。stock Video overlap64とmodern32を区別し、同一latent oracleで74.13dB/SSIM.9999875を実測した。
+
+Native runtimeへPython/Torch/ATenを入れず、既存allocator/format/tiling/tokenizer探索を共通ownerへ抽出。vision D72/prefix/Video encode/ref/LoRAは未実装のblockerとして残し、Prior Art未確認の独自adapterで迂回しない。詳細は[報告](phase-3b.2-report.md)、[identity](benchmarks/phase-3b.2-identity.json)。3B.1人間品質承認を反映し、初回PR準備をNative統合後へ前倒し。W4/Sparkは別PR、今回投稿なし。
+
+
+終了前のread-only確認ではmainが [`46952b79fe5d3be242ed2567910352296fda29db`](https://github.com/sfumato-ai/tela/commit/46952b79fe5d3be242ed2567910352296fda29db) へ1commit進んだ（#263）。GitHub compare/commit diffを読み、変更はHouse Builderのmulti-canonical-render・5-frame strip/1:1 detail crop視認gate追加14行のみ。native/TE/VAE/ABI/loader変更は0で、実装方式を変更せずmergeもしない。初回PR前にmultiple canonicalとstrip/crop視認を残す。今回toy boatの5frame/detail素材も用意し、単clipで全canonical合格とはしない。PR235/tlsneo/1CatのSHAは不変。
+
 ## Phase 3B.1 — decoder境界のみ（2026-12-11 JST）
 
 既存ComfyUI `9e7bef501473f86a55fa6a2a6b8eb651e0f1ceac` の実 `nodes.py::VAEDecode/VAELoader`、`nodes_audio.py::vae_decode_audio`、`nodes_video.py::CreateVideo/SaveVideo`、`comfy/sd.py::VAE`、`ldm/minimax/{vae,audio_vae}.py`、`model_base.py::MiniMaxH3.process_latent_in/out`、`latent_formats.py::MiniMaxH3AV`、`samplers.py`、`video_types.py::VideoFromComponents.save_to` を確認した。対象12fileが固定HEADと一致することとSHA256を[identity](benchmarks/phase-3b.1-identity.json)に記録した。

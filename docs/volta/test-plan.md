@@ -1,5 +1,16 @@
 # テスト・性能・品質評価計画
 
+## Phase 3B.2 — native実APIとoracle（2026-12-11 JST）
+
+[報告](phase-3b.2-report.md) / [最終検証](benchmarks/phase-3b.2-verification.json)。CPU54/54、SM70 Release10/10（既存7＋Video plan/Video ops/TE）、Python92/92＋品質5/5。実stock tokenizerとのtoy boat91 IDs/native positionsはstock pure-text arange契約に全一致も確認。新TEは実小型W8/W16 checkpoint・独立FP64全出力・非自明3-axis/GQA/融合順/再load。Video opsはFP64→halfのpostquant/embed/channel/batch/register/zero suffix、SwiGLU/residual、alignment/alias、NaNを検査する。Raw half Attentionのpartial/segmented出力と狭型overflowも追加した。
+
+実共有libraryの全長2本は400block/8X0/progress metadata、owned出力、spec、失敗set rollback、queued cancel後retry、host prompt cache hit、RGB/PCM/latent exact一致、warm freeを検査。cap拒否やblank/frozen/silent PCM検査を加えた最終harnessとprofile外側repeat2はmanifestへ分離。sanitizerは小shape/代表integrationであり、全50×8をsanitizer検証したとは称さない。
+
+既存mutation/negativeはtyped runner抽出に追従し、新TE/VAE semantic mutationを追加。最終sanitizer/TSan/mutation件数はmanifestで区別する。modern既存hot spill4はFail維持。新native視聴は未承認、3B.1視聴のみ承認済み。公式VAE/golden/dual sm86+89 canonical/full CFG1/2 graph/WindowsはNot run。次承認単位は初回PR準備、W4/Sparkは別PR。
+
+
+最終mutation85/85、native ASan10/10、memcheck6件・race/synccheck14件、TSan5/5。CPU ASan/UBSan/LSanはWSL driverの最小再現付き300byte leakにより44Pass/10Fail/0skip。Failを抑制・Pass化しない。詳細は最終検証manifest。
+
 ## Phase 3B.1 — 同一VAE品質比較（2026-12-11 JST）
 
 [報告](phase-3b.1-report.md)、[検証](benchmarks/phase-3b.1-verification.json)、[harness](../../scripts/volta/benchmarks/quality/collect.py)。実process_in/out roundtrip、同一VAE config、全141frame/PCMのfinite/非blank/非frozen/非clipping、ffprobe、mandarinの全12file hashを検証した。同じ参照latentの再decodeは全frame/PCM file bit一致。全Video decode後のharness例外→cleanup→次の全decode成功、終了時GPU baseline復帰も確認した。5件のCPU metric/identity/startupテストと既存専用buildのvolta_contract 1件が成功、skip0。

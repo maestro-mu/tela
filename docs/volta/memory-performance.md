@@ -1,5 +1,12 @@
 # Volta Memory–Performance Co-optimization
 
+## Phase 3B.2 — native全stageのlive set（2026-12-11 JST）
+
+[報告](phase-3b.2-report.md) / [実測manifest](benchmarks/phase-3b.2-performance.json)。TEの圧縮全LMを常駐し、encode完了drain後にGPU weight/work/pinをrelease。conditioningのみを保持して50resident DiTへ進み、DiT resourcesを破棄してVAEを順次実行する。peakをstageごとに加算しない。実全長2本・queued cancel・cache retryはwarm CUDA free一致、NVML終了leak0、swap0/orphans0。32GiBで全nativeが成立し、観測全体CUDA total-used peak約27.455GiB、process NVML27456MiB。
+
+TE/Videoはvram::usable_bytesと単一合法planのweight+scratch事前検査、既存DiTはSlots/Workspace/Ring/pickを維持。TE部分常駐・統合複数候補/margin sweep・24GiB全生成は未完。旧24GiB DiT成功を全pipelineへ一般化しない。stage別NVML/pin高水位/転送実byte・非隠蔽wait/冷diskロードは未実測。W4/Sparkの仮想gainを追加しない。次段は初回PR準備の範囲/gate整理である。
+
+
 ## Phase 3A — 実sampler live set（2026-12-11 JST）
 
 [3A報告](phase-3a-report.md)、[実trajectory](benchmarks/phase-3a-trajectory.json)、[memory](benchmarks/phase-3a-memory.json)、[CUPTI](benchmarks/phase-3a-streaming.json)。以下は旧段階の履歴。L30801/50block/8stepで一つのscratch7.010664GiBとSlots0.674902GiBを共有し、H/refiner/rope/modulation/latent/noise/headを時系列で配置する。50owner分のscratchを確保しない。通常resident50は実DiT409.708秒、CUDA観測使用27.453GiB/free4.280GiB。47resident/2slot bounded stagingは409.318秒、使用27.094GiB/free4.639GiB、pin128.016MiB。全step出力はbit-exact。clock/少数runの変動を含むため速度優位とはしない。

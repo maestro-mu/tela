@@ -1,5 +1,14 @@
 # Volta 数値契約 — Phase 2C.2
 
+## Phase 3B.2 — TE/VAE境界（2026-12-11 JST）
+
+[同一入力oracle](benchmarks/phase-3b.2-quality.json) / [報告](phase-3b.2-report.md)。W8A16/W16A16＋FP32 state・現Volta full/semantic Attention・DiT演算順を維持。TEの確定positive91×5120はrelL2.0001254834/cos.99999999257。実stock MiniMaxH3Tokenizerとの91 IDs/native positionsもpure-text arange契約に全一致。新tiny2-layer real TEはW8/W16・QKV/MLP融合・GQA・3-axis RoPEを独立FP64全出力で検査する。prefix無しをprefix対応と称さない。
+
+Videoは固定FP16 storage/activation・FP32 GEMM accumulation、D64 interleaved QKV/partial24RoPE・stock overlap64。modern既定32は維持。同一3A native latentで全141frame PSNR74.13dB/SSIM.9999875、FP32 audio relL2約1.13e-6。clamp前finiteとhalf実overflowをfatalにする。既存Audio /4はDiT exportで一回、既存保存latentに二重適用しない。
+
+これらは新公式barではない。公式VAE/Sage/golden/canonical/dualGPUと新native人間視聴は未完。依頼者が3B.1 toy boatの映像/音声を承認したため旧独自Block49 raw/row/LSE改造は保留維持、全model品質や新nativeへ承認を転用しない。
+
+
 ## Phase 3B.1 — latent差と生成品質の分離（2026-12-11 JST）
 
 [報告](phase-3b.1-report.md)、[全量比較](benchmarks/phase-3b.1-comparison.json)、[実VAE境界](benchmarks/phase-3b.1-boundary.json)。既存全8step最終latentを同一stock ComfyUI VAEへscale1で渡した。audio carry4はexportで除去済み。実process_latent_out/inの保存carried/final roundtripと、同一latentの再decodeがbit一致した。数値合わせのscale/crop/gain調整はない。

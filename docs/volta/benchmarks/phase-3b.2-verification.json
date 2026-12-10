@@ -1,0 +1,946 @@
+{
+  "mutations": {
+    "mutation-component.log": [
+      {
+        "kind": "causal",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "prefix",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "segments",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "weight",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "qk_scale",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "pv_scale",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: per-head per-row relative/near-zero FP64 bar"
+      },
+      {
+        "kind": "lse",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: LSE oracle bar"
+      },
+      {
+        "kind": "empty",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: all-masked LSE=-Inf"
+      },
+      {
+        "kind": "tail",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: per-head per-row relative/near-zero FP64 bar"
+      },
+      {
+        "kind": "half_p",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: reject QK/PV cancellation, FP32 accumulation or half-P loss: kind=4 code=0"
+      },
+      {
+        "kind": "output_amplification",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: reject QK/PV cancellation, FP32 accumulation or half-P loss: kind=5 code=0"
+      },
+      {
+        "kind": "epsilon",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: every transformed Q/K channel versus FP64 (epsilon, RoPE, padding)"
+      },
+      {
+        "kind": "aliases",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: invalid API binding rejected"
+      },
+      {
+        "kind": "graph",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: graph resets admission"
+      },
+      {
+        "kind": "warning_fatal",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: finite adversarial approximation remains executable"
+      },
+      {
+        "kind": "warning_reset",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: normal/strict reset unused warnings"
+      },
+      {
+        "kind": "hard_conversion",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: finite source rounded beyond FP32 range remains fatal"
+      },
+      {
+        "kind": "warning_output_check",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: diagnostic fast output matches normal"
+      },
+      {
+        "kind": "visible_logit_overflow",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: positive and negative visible logit overflow are fatal"
+      },
+      {
+        "kind": "fast_v_restore",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: half narrowing overflow is fatal"
+      },
+      {
+        "kind": "fast_ignores_qk",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: unique full LSE owner"
+      },
+      {
+        "kind": "fast_wrong_batch",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: unique full LSE owner"
+      },
+      {
+        "kind": "fast_ignores_k",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: unique full LSE owner"
+      },
+      {
+        "kind": "semantic_double_output",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: diagnostic fast output matches normal"
+      },
+      {
+        "kind": "semantic_double_lse",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: diagnostic fast LSE matches normal"
+      },
+      {
+        "kind": "head_flag_reset",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: independent batch Q/K head flags"
+      },
+      {
+        "kind": "v_selects_semantic",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: independent batch Q/K head flags"
+      },
+      {
+        "kind": "legacy_p_diagnostic",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: legacy P-half diagnostic warning"
+      },
+      {
+        "kind": "legacy_trigger_reset",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: any Q/K summary matches head flags"
+      },
+      {
+        "kind": "qk_summary",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: any Q/K summary matches head flags"
+      },
+      {
+        "kind": "v_summary",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: half narrowing overflow is fatal"
+      },
+      {
+        "kind": "all_full_admission",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: unique full LSE owner"
+      },
+      {
+        "kind": "mixed_summary",
+        "detected": true,
+        "returncode": 1,
+        "error": "volta_component FAILED: head replay fatal-success-fatal status"
+      }
+    ],
+    "mutation-a16.log": [
+      {
+        "mutation": "tiny",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: finite ordinary/tiny rows admitted"
+      },
+      {
+        "mutation": "rotation",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: finite ordinary/tiny rows admitted"
+      },
+      {
+        "mutation": "bias",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: all-output FP64 canonical rotation/dot/bias bound"
+      },
+      {
+        "mutation": "scale",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: invalid scale classified"
+      },
+      {
+        "mutation": "range",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: wide dynamic row cannot silently lose tiny terms"
+      },
+      {
+        "mutation": "version",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: stale source rejected"
+      },
+      {
+        "mutation": "reset",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: finite ordinary/tiny rows admitted"
+      },
+      {
+        "mutation": "epsilon",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: peak RMSNorm FP64 oracle"
+      },
+      {
+        "mutation": "warning_fatal",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: only strict rejects ordinary half rounding"
+      },
+      {
+        "mutation": "warning_reset",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: A16 warning resets across graph failure/success"
+      },
+      {
+        "mutation": "snapshot_quality_fatal",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: only strict rejects ordinary half rounding"
+      },
+      {
+        "mutation": "warning_output_overflow",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: A16 BF16 output overflow remains fatal despite quality warning"
+      },
+      {
+        "mutation": "overflow",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_a16 FAILED: A16 nonfinite packed operand is unconditionally fatal"
+      }
+    ],
+    "mutation-integration.log": [
+      {
+        "mutation": "shared_status_reset",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: constructing a descriptor cannot reset earlier fatal"
+      },
+      {
+        "mutation": "scale_trace_status",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: scale trace cannot alias any reused Linear scratch span"
+      },
+      {
+        "mutation": "backend",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: wrong backend rejected before allocation"
+      },
+      {
+        "mutation": "row_mod",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: FP64 row_mod AdaNorm oracle"
+      },
+      {
+        "mutation": "gate_offset",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+      },
+      {
+        "mutation": "norm_twice",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+      },
+      {
+        "mutation": "rope_omitted",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+      },
+      {
+        "mutation": "rope_twice",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+      },
+      {
+        "mutation": "qkv_stride",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+      },
+      {
+        "mutation": "scale_restore",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle"
+      },
+      {
+        "mutation": "arena_short",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: bump: scratch overflow (need 1545216 bytes, have 1544960)"
+      },
+      {
+        "mutation": "ring_reuse",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: Ring wrap retains every consumer input"
+      },
+      {
+        "mutation": "graph_stale",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: stale same-address source version rejected"
+      },
+      {
+        "mutation": "fatal_overwrite",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: later successful block cannot erase any earlier fatal status channel"
+      },
+      {
+        "mutation": "cache_generation",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: stale allocation generation rejected"
+      },
+      {
+        "mutation": "trace_bounds",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: undersized trace output rejected before launch"
+      },
+      {
+        "mutation": "trace_alias",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: trace cannot alias residual input"
+      },
+      {
+        "mutation": "metadata",
+        "killed": true,
+        "exit_code": 1,
+        "error": "volta_integration FAILED: unsupported metadata or aliased mandatory norm rejected before execution"
+      }
+    ],
+    "mutation-trajectory.log": [
+      {
+        "case": "rms_overflow",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_trajectory FAILED: FP64 W16 full-K final head independent oracle",
+        "command": [
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/rms_overflow/test_api"
+        ]
+      },
+      {
+        "case": "block_skip",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+        "command": [
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/block_skip/test_api",
+          "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+          "/home/mune/tela-phase3a/build-phase3a/safety-fixture",
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/block_skip/run-7h7lzdwe/output",
+          "/home/mune/tela-phase3a/build-phase3a/api-results-v3/baseline"
+        ]
+      },
+      {
+        "case": "sigma",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+        "command": [
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/sigma/test_api",
+          "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+          "/home/mune/tela-phase3a/build-phase3a/safety-fixture",
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/sigma/run-jxrcng06/output",
+          "/home/mune/tela-phase3a/build-phase3a/api-results-v3/baseline"
+        ]
+      },
+      {
+        "case": "latent_update",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+        "command": [
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/latent_update/test_api",
+          "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+          "/home/mune/tela-phase3a/build-phase3a/safety-fixture",
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/latent_update/run-q98t6zgj/output",
+          "/home/mune/tela-phase3a/build-phase3a/api-results-v3/baseline"
+        ]
+      },
+      {
+        "case": "audio_head",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+        "command": [
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/audio_head/test_api",
+          "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+          "/home/mune/tela-phase3a/build-phase3a/safety-fixture",
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/audio_head/run-_kk0qb1v/output",
+          "/home/mune/tela-phase3a/build-phase3a/api-results-v3/baseline"
+        ]
+      },
+      {
+        "case": "row_mod",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+        "command": [
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/row_mod/test_api",
+          "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+          "/home/mune/tela-phase3a/build-phase3a/safety-fixture",
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/row_mod/run-x5csim_f/output",
+          "/home/mune/tela-phase3a/build-phase3a/api-results-v3/baseline"
+        ]
+      },
+      {
+        "case": "fixed_projection",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+        "command": [
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/fixed_projection/test_api",
+          "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+          "/home/mune/tela-phase3a/build-phase3a/safety-fixture",
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/fixed_projection/run-coio2pc_/output",
+          "/home/mune/tela-phase3a/build-phase3a/api-results-v3/baseline"
+        ]
+      },
+      {
+        "case": "audio_export",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_trajectory_api FAILED: full caller detects changed blocks, sigma, update, projection or modality semantics",
+        "command": [
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/audio_export/test_api",
+          "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+          "/home/mune/tela-phase3a/build-phase3a/safety-fixture",
+          "/home/mune/tela-phase3b2/build/mutation_trajectory/audio_export/run-4fazoj6w/output",
+          "/home/mune/tela-phase3a/build-phase3a/api-results-v3/baseline"
+        ]
+      }
+    ],
+    "mutation-native-final.log": [
+      {
+        "case": "text_kv_order",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_text FAILED: all-output two-layer FP64 TE oracle (A16/half attention boundaries)"
+      },
+      {
+        "case": "text_gate_order",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_text FAILED: all-output two-layer FP64 TE oracle (A16/half attention boundaries)"
+      },
+      {
+        "case": "text_norm",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_text FAILED: all-output two-layer FP64 TE oracle (A16/half attention boundaries)"
+      },
+      {
+        "case": "text_rope_axis",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_text FAILED: all-output two-layer FP64 TE oracle (A16/half attention boundaries)"
+      },
+      {
+        "case": "video_postquant",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_video_ops FAILED: FP64 embedding postquant/channel axis/batch/register/zero suffix oracle"
+      },
+      {
+        "case": "video_scale_axis",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_video_ops FAILED: scaled residual channel index and RNE"
+      },
+      {
+        "case": "video_gate_half",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_video_ops FAILED: SwiGLU halves/tails versus FP64 RNE"
+      },
+      {
+        "case": "video_finite",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_video_ops FAILED: nonfinite before clamp is fatal"
+      }
+    ],
+    "mutation-request.log": [
+      {
+        "case": "video_schema",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_pipeline FAILED: wrong codec schema refused at configure before TE/DiT"
+      },
+      {
+        "case": "audio_schema",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_pipeline FAILED: wrong codec schema refused at configure before TE/DiT"
+      },
+      {
+        "case": "tokenizer_root",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_pipeline FAILED: bare tokenizer name resolves under explicit model root"
+      },
+      {
+        "case": "final_cancel",
+        "killed": true,
+        "returncode": 1,
+        "error": "volta_pipeline FAILED: final diagnostic X0 cancellation prevents latent publication"
+      }
+    ],
+    "mutation-slots.log": [
+      {
+        "case": "slots_atomic",
+        "killed": true,
+        "returncode": 1,
+        "error": "core_arena FAILED: typed slots preserve state on either allocation failure"
+      }
+    ]
+  },
+  "mutation_count": 85,
+  "tokens": {
+    "tokens": 91,
+    "all_ids_exact": true,
+    "all_positions_exact": true,
+    "native_file": "outputs/tokens.safetensors",
+    "reference": "actual comfy.text_encoders.minimax.MiniMaxH3Tokenizer; --cpu, no TE weights/CUDA/model; pure-text positions arange each axis",
+    "ids": [
+      11501,
+      84881,
+      25,
+      362,
+      6303,
+      22360,
+      21357,
+      15328,
+      389,
+      2797,
+      3015,
+      304,
+      264,
+      4158,
+      57209,
+      624,
+      1708,
+      25,
+      576,
+      15328,
+      33638,
+      82,
+      13970,
+      3941,
+      279,
+      57209,
+      624,
+      2122,
+      2939,
+      42682,
+      25,
+      13655,
+      279,
+      1852,
+      15328,
+      323,
+      57209,
+      6814,
+      279,
+      6552,
+      624,
+      67,
+      10111,
+      11448,
+      25,
+      362,
+      8356,
+      6249,
+      4933,
+      279,
+      4361,
+      57209,
+      304,
+      10063,
+      916,
+      3829,
+      52021,
+      448,
+      5538,
+      5244,
+      13,
+      14994,
+      435,
+      50560,
+      3271,
+      2163,
+      279,
+      15328,
+      624,
+      74455,
+      643,
+      3095,
+      5330,
+      25,
+      73469,
+      3015,
+      435,
+      50560,
+      13,
+      2308,
+      8806,
+      476,
+      25083,
+      624,
+      6280,
+      61588,
+      35224,
+      61863,
+      25,
+      2240,
+      13
+    ]
+  },
+  "ctest": "Test project /home/mune/tela-phase3b2/build-final\n      Start  1: volta_contract\n 1/10 Test  #1: volta_contract ...................   Passed    0.10 sec\n      Start  2: volta_leaf\n 2/10 Test  #2: volta_leaf .......................   Passed    0.47 sec\n      Start  3: volta_a16\n 3/10 Test  #3: volta_a16 ........................   Passed    0.40 sec\n      Start  4: volta_text\n 4/10 Test  #4: volta_text .......................   Passed    0.42 sec\n      Start  5: volta_video_ops\n 5/10 Test  #5: volta_video_ops ..................   Passed    0.18 sec\n      Start  6: volta_video_plan\n 6/10 Test  #6: volta_video_plan .................   Passed    0.10 sec\n      Start  7: volta_dense\n 7/10 Test  #7: volta_dense ......................   Passed    0.30 sec\n      Start  8: volta_component\n 8/10 Test  #8: volta_component ..................   Passed    4.17 sec\n      Start  9: volta_trajectory\n 9/10 Test  #9: volta_trajectory .................   Passed    0.21 sec\n      Start 10: volta_integration\n10/10 Test #10: volta_integration ................   Passed    0.64 sec\n\n100% tests passed, 0 tests failed out of 10\n\nLabel Time Summary:\ncpu      =   0.20 sec*proc (2 tests)\nl0       =   6.78 sec*proc (8 tests)\nvolta    =   6.78 sec*proc (8 tests)\n\nTotal Test time (real) =   7.01 sec\n",
+  "asan_sm70": "Test project /home/mune/tela-phase3b2/build-asan\n      Start  1: volta_contract\n 1/10 Test  #1: volta_contract ...................   Passed    0.24 sec\n      Start  2: volta_leaf\n 2/10 Test  #2: volta_leaf .......................   Passed    0.99 sec\n      Start  3: volta_a16\n 3/10 Test  #3: volta_a16 ........................   Passed    0.76 sec\n      Start  4: volta_text\n 4/10 Test  #4: volta_text .......................   Passed    0.92 sec\n      Start  5: volta_video_ops\n 5/10 Test  #5: volta_video_ops ..................   Passed    0.51 sec\n      Start  6: volta_video_plan\n 6/10 Test  #6: volta_video_plan .................   Passed    0.28 sec\n      Start  7: volta_dense\n 7/10 Test  #7: volta_dense ......................   Passed    1.14 sec\n      Start  8: volta_component\n 8/10 Test  #8: volta_component ..................   Passed   16.56 sec\n      Start  9: volta_trajectory\n 9/10 Test  #9: volta_trajectory .................   Passed    0.66 sec\n      Start 10: volta_integration\n10/10 Test #10: volta_integration ................   Passed    1.52 sec\n\n100% tests passed, 0 tests failed out of 10\n\nLabel Time Summary:\ncpu      =   0.52 sec*proc (2 tests)\nl0       =  23.07 sec*proc (8 tests)\nvolta    =  23.07 sec*proc (8 tests)\n\nTotal Test time (real) =  23.59 sec\n",
+  "cpu_modern": "Test project /home/mune/tela/build-phase3a-modern\n      Start  1: audio_vae_resample\n 1/54 Test  #1: audio_vae_resample .....................   Passed    0.01 sec\n      Start  2: bench_samples\n 2/54 Test  #2: bench_samples ..........................   Passed    0.00 sec\n      Start  3: cli_combinations\n 3/54 Test  #3: cli_combinations .......................   Passed    1.64 sec\n      Start  4: concurrency\n 4/54 Test  #4: concurrency ............................   Passed    0.52 sec\n      Start  5: core_arena\n 5/54 Test  #5: core_arena .............................   Passed    0.04 sec\n      Start  6: core_duty\n 6/54 Test  #6: core_duty ..............................   Passed    0.00 sec\n      Start  7: core_oom_report\n 7/54 Test  #7: core_oom_report ........................   Passed    0.09 sec\n      Start  8: core_os\n 8/54 Test  #8: core_os ................................   Passed    0.04 sec\n      Start 10: core_safetensors\n 9/54 Test #10: core_safetensors .......................   Passed    0.01 sec\n      Start 11: engine_banner\n10/54 Test #11: engine_banner ..........................   Passed    0.00 sec\n      Start 12: engine_cache\n11/54 Test #12: engine_cache ...........................   Passed    0.38 sec\n      Start 13: engine_codecopsd\n12/54 Test #13: engine_codecopsd .......................   Passed    0.04 sec\n      Start 14: engine_failfast_guards\n13/54 Test #14: engine_failfast_guards .................   Passed    0.18 sec\n      Start 15: engine_geometry\n14/54 Test #15: engine_geometry ........................   Passed    0.14 sec\n      Start 16: engine_inpaint\n15/54 Test #16: engine_inpaint .........................   Passed    0.09 sec\n      Start 17: engine_interactions\n16/54 Test #17: engine_interactions ....................   Passed    0.08 sec\n      Start 18: engine_media\n17/54 Test #18: engine_media ...........................   Passed    1.06 sec\n      Start 19: engine_modalities_samplers\n18/54 Test #19: engine_modalities_samplers .............   Passed    0.43 sec\n      Start 20: engine_options\n19/54 Test #20: engine_options .........................   Passed    5.94 sec\n      Start 21: engine_output_name\n20/54 Test #21: engine_output_name .....................   Passed    0.06 sec\n      Start 22: engine_pack\n21/54 Test #22: engine_pack ............................   Passed    3.98 sec\n      Start 23: engine_preview\n22/54 Test #23: engine_preview .........................   Passed    0.24 sec\n      Start 24: engine_registry\n23/54 Test #24: engine_registry ........................   Passed    0.06 sec\n      Start 25: engine_request\n24/54 Test #25: engine_request .........................   Passed    0.04 sec\n      Start 26: engine_serve\n25/54 Test #26: engine_serve ...........................   Passed    0.37 sec\n      Start 27: engine_switch_cpu\n26/54 Test #27: engine_switch_cpu ......................   Passed    0.00 sec\n      Start 28: gpu_pick\n27/54 Test #28: gpu_pick ...............................   Passed    0.06 sec\n      Start 29: volta_contract\n28/54 Test #29: volta_contract .........................   Passed    0.06 sec\n      Start 30: kernels_linear_int4_hsvd\n29/54 Test #30: kernels_linear_int4_hsvd ...............   Passed    0.06 sec\n      Start 31: kernels_nvfp4_format\n30/54 Test #31: kernels_nvfp4_format ...................   Passed    0.06 sec\n      Start 32: kernels_w4a4_c\n31/54 Test #32: kernels_w4a4_c .........................   Passed    0.05 sec\n      Start 33: layout_regroup\n32/54 Test #33: layout_regroup .........................   Passed    0.00 sec\n      Start 34: lora_kohya\n33/54 Test #34: lora_kohya .............................   Passed    0.07 sec\n      Start 35: model_anyflow2\n34/54 Test #35: model_anyflow2 .........................   Passed    0.09 sec\n      Start 36: model_blob_store\n35/54 Test #36: model_blob_store .......................   Passed    0.07 sec\n      Start 37: model_linears\n36/54 Test #37: model_linears ..........................   Passed    0.06 sec\n      Start 38: model_modulation\n37/54 Test #38: model_modulation .......................   Passed    0.07 sec\n      Start 39: model_nvfp4_cache\n38/54 Test #39: model_nvfp4_cache ......................   Passed    0.07 sec\n      Start 40: model_pdd\n39/54 Test #40: model_pdd ..............................   Passed    0.15 sec\n      Start 41: model_pih3_adapter\n40/54 Test #41: model_pih3_adapter .....................   Passed    0.06 sec\n      Start 42: model_refmod\n41/54 Test #42: model_refmod ...........................   Passed    0.01 sec\n      Start 43: model_w4a4_checkpoint\n42/54 Test #43: model_w4a4_checkpoint ..................   Passed    0.06 sec\n      Start 44: plan_make\n43/54 Test #44: plan_make ..............................   Passed    0.01 sec\n      Start 45: plan_ratios\n44/54 Test #45: plan_ratios ............................   Passed    0.00 sec\n      Start 46: plato_key\n45/54 Test #46: plato_key ..............................   Passed    0.06 sec\n      Start 47: text_encoder_nvfp4\n46/54 Test #47: text_encoder_nvfp4 .....................   Passed    0.26 sec\n      Start 48: text_encoder_tokenizer\n47/54 Test #48: text_encoder_tokenizer .................   Passed    0.16 sec\n      Start 49: text_encoder_tokens\n48/54 Test #49: text_encoder_tokens ....................   Passed    1.03 sec\n      Start 50: text_encoder_w4a8\n49/54 Test #50: text_encoder_w4a8 ......................   Passed    0.70 sec\n      Start 51: vae_fit\n50/54 Test #51: vae_fit ................................   Passed    0.24 sec\n      Start 52: vae_image\n51/54 Test #52: vae_image ..............................   Passed    0.07 sec\n      Start 53: vram_pick\n52/54 Test #53: vram_pick ..............................   Passed    0.07 sec\n      Start 54: spill_file_lifecycle_and_stale_sweep\n53/54 Test #54: spill_file_lifecycle_and_stale_sweep ...   Passed    0.10 sec\n      Start 55: regressions_v0518\n54/54 Test #55: regressions_v0518 ......................   Passed    0.46 sec\n\n100% tests passed, 0 tests failed out of 54\n\nLabel Time Summary:\ncpu    =  19.63 sec*proc (54 tests)\n\nTotal Test time (real) =  19.65 sec\n",
+  "asan_cpu_modern": {
+    "status": "FAIL",
+    "passed": 44,
+    "failed": 10,
+    "skipped": 0,
+    "reason": "WSL libcuda startup leak300B in2allocations, reproduced by standalone cudaGetDeviceCount; no suppression applied",
+    "summary": [
+      " 1/54 Test  #1: audio_vae_resample .....................   Passed    0.27 sec",
+      " 2/54 Test  #2: bench_samples ..........................   Passed    0.18 sec",
+      " 3/54 Test  #3: cli_combinations .......................   Passed    6.39 sec",
+      " 4/54 Test  #4: concurrency ............................***Failed    1.60 sec",
+      " 5/54 Test  #5: core_arena .............................   Passed    0.74 sec",
+      " 6/54 Test  #6: core_duty ..............................   Passed    0.15 sec",
+      " 7/54 Test  #7: core_oom_report ........................***Failed    0.30 sec",
+      " 8/54 Test  #8: core_os ................................   Passed    0.23 sec",
+      " 9/54 Test #10: core_safetensors .......................   Passed    0.21 sec",
+      "10/54 Test #11: engine_banner ..........................   Passed    0.14 sec",
+      "11/54 Test #12: engine_cache ...........................   Passed    1.69 sec",
+      "12/54 Test #13: engine_codecopsd .......................   Passed    0.39 sec",
+      "13/54 Test #14: engine_failfast_guards .................   Passed    0.75 sec",
+      "14/54 Test #15: engine_geometry ........................   Passed    0.67 sec",
+      "15/54 Test #16: engine_inpaint .........................   Passed    0.57 sec",
+      "16/54 Test #17: engine_interactions ....................   Passed    0.40 sec",
+      "17/54 Test #18: engine_media ...........................   Passed    1.27 sec",
+      "18/54 Test #19: engine_modalities_samplers .............   Passed    0.96 sec",
+      "19/54 Test #20: engine_options .........................***Failed   17.21 sec",
+      "20/54 Test #21: engine_output_name .....................   Passed    0.25 sec",
+      "21/54 Test #22: engine_pack ............................   Passed   18.66 sec",
+      "22/54 Test #23: engine_preview .........................***Failed    0.51 sec",
+      "23/54 Test #24: engine_registry ........................   Passed    0.24 sec",
+      "24/54 Test #25: engine_request .........................   Passed    0.39 sec",
+      "25/54 Test #26: engine_serve ...........................   Passed    0.65 sec",
+      "26/54 Test #27: engine_switch_cpu ......................   Passed    0.15 sec",
+      "27/54 Test #28: gpu_pick ...............................   Passed    0.20 sec",
+      "28/54 Test #29: volta_contract .........................   Passed    0.14 sec",
+      "29/54 Test #30: kernels_linear_int4_hsvd ...............   Passed    0.15 sec",
+      "30/54 Test #31: kernels_nvfp4_format ...................   Passed    0.18 sec",
+      "31/54 Test #32: kernels_w4a4_c .........................   Passed    0.14 sec",
+      "32/54 Test #33: layout_regroup .........................   Passed    0.14 sec",
+      "33/54 Test #34: lora_kohya .............................   Passed    0.23 sec",
+      "34/54 Test #35: model_anyflow2 .........................   Passed    0.29 sec",
+      "35/54 Test #36: model_blob_store .......................   Passed    0.19 sec",
+      "36/54 Test #37: model_linears ..........................   Passed    0.18 sec",
+      "37/54 Test #38: model_modulation .......................   Passed    0.23 sec",
+      "38/54 Test #39: model_nvfp4_cache ......................   Passed    0.31 sec",
+      "39/54 Test #40: model_pdd ..............................   Passed    0.73 sec",
+      "40/54 Test #41: model_pih3_adapter .....................   Passed    0.27 sec",
+      "41/54 Test #42: model_refmod ...........................   Passed    0.22 sec",
+      "42/54 Test #43: model_w4a4_checkpoint ..................   Passed    0.17 sec",
+      "43/54 Test #44: plan_make ..............................   Passed    0.23 sec",
+      "44/54 Test #45: plan_ratios ............................   Passed    0.14 sec",
+      "45/54 Test #46: plato_key ..............................   Passed    0.20 sec",
+      "46/54 Test #47: text_encoder_nvfp4 .....................***Failed    0.61 sec",
+      "47/54 Test #48: text_encoder_tokenizer .................   Passed    1.33 sec",
+      "48/54 Test #49: text_encoder_tokens ....................   Passed    1.98 sec",
+      "49/54 Test #50: text_encoder_w4a8 ......................***Failed    3.01 sec",
+      "50/54 Test #51: vae_fit ................................***Failed    0.52 sec",
+      "51/54 Test #52: vae_image ..............................   Passed    0.23 sec",
+      "52/54 Test #53: vram_pick ..............................***Failed    0.29 sec",
+      "53/54 Test #54: spill_file_lifecycle_and_stale_sweep ...***Failed    0.39 sec",
+      "54/54 Test #55: regressions_v0518 ......................***Failed    1.44 sec",
+      "81% tests passed, 10 tests failed out of 54",
+      "The following tests FAILED:",
+      "\t  4 - concurrency (Failed)                              cpu",
+      "\t  7 - core_oom_report (Failed)                          cpu",
+      "\t 20 - engine_options (Failed)                           cpu",
+      "\t 23 - engine_preview (Failed)                           cpu",
+      "\t 47 - text_encoder_nvfp4 (Failed)                       cpu",
+      "\t 50 - text_encoder_w4a8 (Failed)                        cpu",
+      "\t 51 - vae_fit (Failed)                                  cpu",
+      "\t 53 - vram_pick (Failed)                                cpu",
+      "\t 54 - spill_file_lifecycle_and_stale_sweep (Failed)     cpu",
+      "\t 55 - regressions_v0518 (Failed)                        cpu"
+    ],
+    "minimal_reproducer": [
+      "",
+      "=================================================================",
+      "==423129==ERROR: LeakSanitizer: detected memory leaks",
+      "",
+      "Direct leak of 260 byte(s) in 1 object(s) allocated from:",
+      "    #0 0x77b85e52b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67",
+      "    #1 0x73b859a0d87a  (/usr/lib/wsl/lib/libcuda.so.1+0xd87a) (BuildId: 27bacff77fe66ecf21a3ab645847b1e667444b98)",
+      "    #2 0x77b85d0a9668 in ___pthread_once nptl/pthread_once.c:143",
+      "    #3 0x73b859a22ac9 in cuGetProcAddress_v2 (/usr/lib/wsl/lib/libcuda.so.1+0x22ac9) (BuildId: 27bacff77fe66ecf21a3ab645847b1e667444b98)",
+      "",
+      "Direct leak of 40 byte(s) in 1 object(s) allocated from:",
+      "    #0 0x77b85e52b40f in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:74",
+      "    #1 0x73b859a1e55d  (/usr/lib/wsl/lib/libcuda.so.1+0x1e55d) (BuildId: 27bacff77fe66ecf21a3ab645847b1e667444b98)",
+      "",
+      "SUMMARY: AddressSanitizer: 300 byte(s) leaked in 2 allocation(s)."
+    ]
+  },
+  "python": "............................................................................................\n----------------------------------------------------------------------\nRan 92 tests in 1.779s\n\nOK\n",
+  "quality_tests": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.149s\n\nOK\n",
+  "racecheck": "PASS  test_volta_dense                       synccheck    0.52s  ========= ERROR SUMMARY: 0 errors\nPASS  test_volta_dense                       racecheck    4.88s  ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\nPASS  test_volta_component                   synccheck    5.21s  ========= ERROR SUMMARY: 0 errors\nPASS  test_volta_component                   racecheck   60.76s  ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\nPASS  test_volta_a16                         synccheck    0.75s  ========= ERROR SUMMARY: 0 errors\nPASS  test_volta_a16                         racecheck   10.28s  ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\nPASS  test_volta_integration                 synccheck    5.92s  ========= ERROR SUMMARY: 0 errors\nPASS  test_volta_integration                 racecheck  536.22s  ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\nPASS  test_volta_text                        synccheck    0.73s  ========= ERROR SUMMARY: 0 errors\nPASS  test_volta_text                        racecheck    4.15s  ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\nPASS  test_volta_video_ops                   synccheck    0.36s  ========= ERROR SUMMARY: 0 errors\nPASS  test_volta_video_ops                   racecheck    0.99s  ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\nPASS  test_volta_trajectory                  synccheck    0.44s  ========= ERROR SUMMARY: 0 errors\nPASS  test_volta_trajectory                  racecheck   38.33s  ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n\nracecheck summary: 14 passed, 0 skipped, 0 failed in 669.80s\n",
+  "memcheck": {
+    "memcheck-a16.log": [
+      "a16 policy_graph coded=1 policy=1 transitions=5 status_warning_reset=pass poison_isolation=pass",
+      "a16 policy_graph coded=0 policy=2 transitions=5 status_warning_reset=pass poison_isolation=pass",
+      "a16 policy_graph coded=1 policy=2 transitions=5 status_warning_reset=pass poison_isolation=pass",
+      "memory_recovery injected=32 retries=32 delta_free=0 total=34072559616",
+      "volta_a16 ok",
+      "========= ERROR SUMMARY: 0 errors"
+    ],
+    "memcheck-text.log": [
+      "========= COMPUTE-SANITIZER",
+      "text coded=0 relative_l2=0.000103820422 max_abs=0.000410474623",
+      "text coded=1 relative_l2=0.000105904396 max_abs=0.000552819727",
+      "volta_text ok",
+      "========= ERROR SUMMARY: 0 errors"
+    ],
+    "memcheck-trajectory.log": [
+      "========= COMPUTE-SANITIZER",
+      "volta_trajectory ok",
+      "========= ERROR SUMMARY: 0 errors"
+    ],
+    "memcheck-video_ops.log": [
+      "========= COMPUTE-SANITIZER",
+      "volta_video_ops ok",
+      "========= ERROR SUMMARY: 0 errors"
+    ],
+    "memcheck-integration.log": [
+      "block oracle rows=17 rel_l2=7.32494534e-06",
+      "block oracle rows=17 rel_l2=0.000249192676",
+      "block oracle rows=17 rel_l2=7.32494534e-06",
+      "block oracle rows=17 rel_l2=0.000249192676",
+      "volta_integration ok",
+      "========= ERROR SUMMARY: 0 errors"
+    ],
+    "memcheck-component.log": [
+      "component range_errors policy=2 nonfinite=pass mixed_range_underflow=pass fp32_overflow=pass transform_overflow=pass bf16_cast_overflow=pass",
+      "component policy_replay policy=0 transitions=5 warning_fatal_mix=pass reset=pass oracle=pass",
+      "component policy_replay policy=1 transitions=5 warning_fatal_mix=pass reset=pass oracle=pass",
+      "component policy_replay policy=2 transitions=5 warning_fatal_mix=pass reset=pass oracle=pass",
+      "volta_component ok",
+      "========= ERROR SUMMARY: 0 errors"
+    ]
+  },
+  "trajectory_api": [
+    "baseline free=33057669120 pins=0",
+    "warm-graph free=33036697600 pins=0",
+    "warm-stream free=33036697600 pins=0",
+    "retry free=33036697600 pins=0",
+    "graph free=33036697600 pins=0",
+    "stream free=33036697600 pins=0",
+    "stream-retry free=33036697600 pins=0",
+    "memory before=33036697600 after=33036697600 pins_before=0 pins_after=0",
+    "resident/stream/graph/cancel/retry/VRAM/pin gates passed",
+    "volta_trajectory_api ok"
+  ],
+  "negative": [
+    {
+      "case": "nan_time",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: invalid conditioning time"
+    },
+    {
+      "case": "out_of_range_time",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: invalid conditioning time"
+    },
+    {
+      "case": "sigma_time_mismatch",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: timestep disagrees with sigma/shift"
+    },
+    {
+      "case": "sigma_order",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: explicit full sigma schedule required"
+    },
+    {
+      "case": "nan_sigma",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: explicit full sigma schedule required"
+    },
+    {
+      "case": "negative_mod",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: unsupported modality or per-row timestep mapping"
+    },
+    {
+      "case": "wrong_modality",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: unsupported modality or per-row timestep mapping"
+    },
+    {
+      "case": "nan_position",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: nonfinite position"
+    },
+    {
+      "case": "wrong_noise_dtype",
+      "passed": true,
+      "exit_code": 1,
+      "error": "outputs/negative/wrong_noise_dtype/inputs.safetensors: step_noise has dtype BF16, expected F32"
+    },
+    {
+      "case": "mixed_audio_times",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: unsupported modality or per-row timestep mapping"
+    },
+    {
+      "case": "staging_pin_budget",
+      "passed": true,
+      "exit_code": 1,
+      "error": "trajectory: requested pinned staging is unavailable"
+    }
+  ],
+  "tsan_passes": 5,
+  "final_request": [
+    "model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [path]",
+    "model tokenizer=/home/mune/tela-phase3b2/outputs/request-final/tokenizer-root/text_encoders/local-tokenizer [explicit]",
+    "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32",
+    "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32",
+    "volta_pipeline ok"
+  ],
+  "sm70_spills": "Summary: **0** hot spill(s), **1** allowlisted cold spill(s), **186** total kernel-arch entries checked.",
+  "modern_spills": "Summary: **4** hot spill(s), **6** allowlisted cold spill(s), **1033** total kernel-arch entries checked.",
+  "style": [
+    "=== TELA 0-TOKEN STYLE & DUPLICATE PRE-SCAN ===",
+    "  1_kernels           :   0 /  86 dirty files (skip 86 clean files!)",
+    "  2_models_nn         :   0 / 148 dirty files (skip 148 clean files!)",
+    "  3_core_engine_cli   :   0 /  74 dirty files (skip 74 clean files!)",
+    "  4_tests_build_docs  :   0 / 524 dirty files (skip 524 clean files!)",
+    "",
+    "Rule hit counts:",
+    "",
+    "Cross-file same-name duplicate helpers: 29",
+    "  bf16_bytes: native/src/kernels/linear/compat.cpp:5, native/src/lora/stack.cpp:177"
+  ],
+  "perf_lint": "perf-lint OK (0 violations; {'h3_dit_files': 11, 'nn_files': 17, 'kernel_files': 86, 'common_files': 25, 'hot_files': 234, 'pin_files': 150, 'codecs_files': 1})",
+  "not_run": [
+    "official Sage/modern golden",
+    "dual sm86/sm89 canonical quality/performance",
+    "full-model CFG1/2 graph",
+    "official VAE fixtures",
+    "Windows/MSVC/UTF8 runtime",
+    "ref/vision/prefix/video encode/LoRA integration",
+    "new native human approval"
+  ],
+  "request_api_regression": {
+    "release": {
+      "passed": true,
+      "log": "request-final.log",
+      "scope": "approved input crop,50blocks\u00d72steps; final X0 cancel/publication/retry, latent-only, actual steps/geometry/time, early codec rejection, model-root tokenizer lookup"
+    },
+    "asan_ubsan_lsan": {
+      "passed": true,
+      "log": "request-asan-final.log",
+      "scope": "approved input crop,50blocks\u00d72steps; final X0 cancel/publication/retry, latent-only, actual steps/geometry/time, early codec rejection, model-root tokenizer lookup"
+    }
+  }
+}

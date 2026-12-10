@@ -1,5 +1,12 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
+## Phase 3B.2 現在地（2026-12-11 JST）
+
+[報告](phase-3b.2-report.md) / [native pipeline](native-pipeline.md)。通常CLI/C APIでraw T2VAのTE→DiT→Video/Audio VAE全native生成が成立した（toy boat640×1152/141f、最終CLI450.66秒（初回451.50秒））。同一latent VAEはPSNR74.13dB/SSIM.9999875、Audio relL2約1.13e-6。依頼者の3B.1映像・音声視聴承認をQ6へ反映するが、新native視聴・公式canonicalは別gate。
+
+vision/prefix/Video encode/ref adapters/LoRA/CFG2は未対応で早期拒否。modern実機非劣化・公式golden/dualGPU/Windows等は未完。Native TE/VAE/統合coreを保存し、初回Volta PR準備を次の承認単位へ前倒しする。W4A16・Sparkは各別PR、今回PR投稿は行わない。以下の「未着手」「視聴待ち」等は各過去Phase時点の履歴である。
+
+
 ## Phase 3B.1 — 同一VAE比較素材を生成（2026-12-11 JST）
 
 [報告・視聴場所](phase-3b.1-report.md)、[数値比較](benchmarks/phase-3b.1-comparison.json)、[配送manifest](benchmarks/phase-3b.1-manifest.json)。Phase3Aの既存両latentを同一の既存ComfyUI Video/Audio VAEで全量decodeした。mandarinの `/home/mune/tela/work/volta/phase-3b.1/review/` に元動画2本・音声を分離した比較動画・代表5frame比較・WAVを配置し、hashを確認した。

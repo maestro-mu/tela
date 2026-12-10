@@ -1,0 +1,322 @@
+{
+  "probes": {
+    "dit3a-stock-vae.mp4": {
+      "video": {
+        "width": 640,
+        "height": 1152,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "141",
+        "duration": "5.875000",
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "color_range": "tv"
+      },
+      "audio": [
+        {
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000",
+          "codec_name": "aac"
+        }
+      ],
+      "all_adjacent_decoded_frames_differ": true
+    },
+    "full-native-c-api-final.mp4": {
+      "video": {
+        "width": 640,
+        "height": 1152,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "141",
+        "duration": "5.875000",
+        "pix_fmt": "yuv420p",
+        "color_space": null,
+        "color_range": null
+      },
+      "audio": [
+        {
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000",
+          "codec_name": "aac"
+        }
+      ],
+      "all_adjacent_decoded_frames_differ": true
+    },
+    "full-native-c-api.mp4": {
+      "video": {
+        "width": 640,
+        "height": 1152,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "141",
+        "duration": "5.875000",
+        "pix_fmt": "yuv420p",
+        "color_space": null,
+        "color_range": null
+      },
+      "audio": [
+        {
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000",
+          "codec_name": "aac"
+        }
+      ],
+      "all_adjacent_decoded_frames_differ": true
+    },
+    "full-native-cli-final.mp4": {
+      "video": {
+        "width": 640,
+        "height": 1152,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "141",
+        "duration": "5.875000",
+        "pix_fmt": "yuv420p",
+        "color_space": null,
+        "color_range": null
+      },
+      "audio": [
+        {
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000",
+          "codec_name": "aac"
+        }
+      ],
+      "all_adjacent_decoded_frames_differ": true
+    },
+    "full-native-cli.mp4": {
+      "video": {
+        "width": 640,
+        "height": 1152,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "141",
+        "duration": "5.875000",
+        "pix_fmt": "yuv420p",
+        "color_space": null,
+        "color_range": null
+      },
+      "audio": [
+        {
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000",
+          "codec_name": "aac"
+        }
+      ],
+      "all_adjacent_decoded_frames_differ": true
+    },
+    "reference.mp4": {
+      "video": {
+        "width": 640,
+        "height": 1152,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "141",
+        "duration": "5.875000",
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "color_range": "tv"
+      },
+      "audio": [
+        {
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000",
+          "codec_name": "aac"
+        }
+      ],
+      "all_adjacent_decoded_frames_differ": true
+    },
+    "same-latent-native.mp4": {
+      "video": {
+        "width": 640,
+        "height": 1152,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "141",
+        "duration": "5.875000",
+        "pix_fmt": "yuv420p",
+        "color_space": null,
+        "color_range": null
+      },
+      "audio": [
+        {
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000",
+          "codec_name": "aac"
+        }
+      ],
+      "all_adjacent_decoded_frames_differ": true
+    },
+    "same-latent-side-by-side.mp4": {
+      "video": {
+        "width": 1280,
+        "height": 1152,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "141",
+        "duration": "5.875000",
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "color_range": "tv"
+      },
+      "audio": [
+        {
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000",
+          "codec_name": "aac"
+        },
+        {
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000",
+          "codec_name": "aac"
+        }
+      ],
+      "all_adjacent_decoded_frames_differ": true
+    }
+  },
+  "root": "/home/mune/tela/work/volta/phase-3b.2/review",
+  "artifacts": {
+    "dit3a-stock-vae-aac-gain10.wav": {
+      "bytes": 1507420,
+      "sha256": "f4471eae80a2f51bb5de42c71c992304bf2382435d2a81efb2f117cff5592253"
+    },
+    "dit3a-stock-vae-detail.png": {
+      "bytes": 203334,
+      "sha256": "cf4266841a5cddd2794ab3f7381d14264743b76d630a3469b7840e0eb5853c90"
+    },
+    "dit3a-stock-vae-strip.png": {
+      "bytes": 3437718,
+      "sha256": "06822af1eabe66c214498c74fd7ff4bd19daab8021936e9ad22200ab0061142e"
+    },
+    "dit3a-stock-vae.mp4": {
+      "bytes": 2363357,
+      "sha256": "e717b50f68b7ad0238f30d16c4bf91e0181baf79ed3ed0eaf367f1a875cc11b5"
+    },
+    "full-native-c-api-detail.png": {
+      "bytes": 217775,
+      "sha256": "19dc153bc0b11053a2295ea4ce9d6b1eba839b21530e813e406111a7c37d95d7"
+    },
+    "full-native-c-api-final-detail.png": {
+      "bytes": 217775,
+      "sha256": "19dc153bc0b11053a2295ea4ce9d6b1eba839b21530e813e406111a7c37d95d7"
+    },
+    "full-native-c-api-final-strip.png": {
+      "bytes": 3336511,
+      "sha256": "d785b07a0b52af340e8a06023241617c70b2548bd27d89dea248ee54da3272be"
+    },
+    "full-native-c-api-final.mp4": {
+      "bytes": 3420016,
+      "sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92"
+    },
+    "full-native-c-api-strip.png": {
+      "bytes": 3336511,
+      "sha256": "d785b07a0b52af340e8a06023241617c70b2548bd27d89dea248ee54da3272be"
+    },
+    "full-native-c-api.mp4": {
+      "bytes": 3420016,
+      "sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92"
+    },
+    "full-native-cli-aac-decoded.wav": {
+      "bytes": 1507420,
+      "sha256": "86d3633059eb30a7ed229832332aa68899c4f3c07d1da24b11ed8670a9cfc763"
+    },
+    "full-native-cli-aac-gain10.wav": {
+      "bytes": 1507420,
+      "sha256": "b45d2f25d4d3b8d4099193ea24c91f2ce4507d1b9bc265e7e3f6e3e27f69af41"
+    },
+    "full-native-cli-detail.png": {
+      "bytes": 217775,
+      "sha256": "19dc153bc0b11053a2295ea4ce9d6b1eba839b21530e813e406111a7c37d95d7"
+    },
+    "full-native-cli-final-detail.png": {
+      "bytes": 217775,
+      "sha256": "19dc153bc0b11053a2295ea4ce9d6b1eba839b21530e813e406111a7c37d95d7"
+    },
+    "full-native-cli-final-strip.png": {
+      "bytes": 3336511,
+      "sha256": "d785b07a0b52af340e8a06023241617c70b2548bd27d89dea248ee54da3272be"
+    },
+    "full-native-cli-final.mp4": {
+      "bytes": 3420016,
+      "sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92"
+    },
+    "full-native-cli-strip.png": {
+      "bytes": 3336511,
+      "sha256": "d785b07a0b52af340e8a06023241617c70b2548bd27d89dea248ee54da3272be"
+    },
+    "full-native-cli.mp4": {
+      "bytes": 3420016,
+      "sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92"
+    },
+    "full-native-frame-070.png": {
+      "bytes": 667819,
+      "sha256": "e4b146f98553f27f280e0d6e26b17319a61a3e6db115dfe43085bc658be12c25"
+    },
+    "index.html": {
+      "bytes": 5348,
+      "sha256": "e7153c40fab7167c53a7834195286cf3b18ee4a629edbecab420dccf597856a2"
+    },
+    "reference-aac-gain10.wav": {
+      "bytes": 1507420,
+      "sha256": "ca3dfbca68ebb117978a893569f20f0efa52c1e6693c33609420a44c0aa422bb"
+    },
+    "reference-detail.png": {
+      "bytes": 204164,
+      "sha256": "997b4a4f6da52278c7cb7106dd2be7ff942425e87b5faa3550e52fe28c495ca9"
+    },
+    "reference-strip.png": {
+      "bytes": 3425010,
+      "sha256": "d4e9d0306092ba95d6eeb6a47b43911eeb92f32df76bf4b8f2cb9e2716e55025"
+    },
+    "reference.mp4": {
+      "bytes": 2319306,
+      "sha256": "34a9d9e024c5f8ca724e6edf262f5cef02e115237b7b0e5ca2f61cbb2cf0d32c"
+    },
+    "same-latent-000.png": {
+      "bytes": 1427932,
+      "sha256": "5a8f4c66bc1582a0018b1774ff5b7acc12d495fac4b3924f2ebfc07a399ddf7e"
+    },
+    "same-latent-035.png": {
+      "bytes": 1389525,
+      "sha256": "e864f97ce26f65fbdc1621f687a704d2d8c63b7c0599791c84bdbc1593e4b7fb"
+    },
+    "same-latent-070.png": {
+      "bytes": 1354770,
+      "sha256": "572f8a4b887229b777b6302572e58663c3db92c4f4ddc9db36514c590547c9e4"
+    },
+    "same-latent-105.png": {
+      "bytes": 1384855,
+      "sha256": "085219e8f56432d29b984302180607432599769e2f95ea1d41eb51ec538de4cf"
+    },
+    "same-latent-140.png": {
+      "bytes": 1400350,
+      "sha256": "a0ffe8add1dd17b3d0961a4d39185e55b36c56f53091cd4dae013421f8e5a336"
+    },
+    "same-latent-native-detail.png": {
+      "bytes": 205280,
+      "sha256": "7833f87ab2cd41ef92a824744fdb8639bbf46356637da38d731259633154d5a9"
+    },
+    "same-latent-native-strip.png": {
+      "bytes": 3462323,
+      "sha256": "2c9d2dfaa8dfcd9de514933a7248f87312f9cde0fb7e41680d2affb2630bbaba"
+    },
+    "same-latent-native.mp4": {
+      "bytes": 2270763,
+      "sha256": "932f6a4968139ab1398981821a462010d9457a4ec968b0c39f463e12f8bffb1f"
+    },
+    "same-latent-native.wav": {
+      "bytes": 1504058,
+      "sha256": "c2508aba6c99569903c6dbf6fb91d29e79d67ee60b77562f15681137909d2c42"
+    },
+    "same-latent-side-by-side.mp4": {
+      "bytes": 4213480,
+      "sha256": "fd1b0eaeaf52bb212a4d11deef2d49f08e1cedfe87bcf3ac58c619d19c7739be"
+    },
+    "same-latent-stock.wav": {
+      "bytes": 1504058,
+      "sha256": "f2df59aabcab1076d4379913b5d056b343cd7ff8e6ba1dd105418225e977840a"
+    }
+  },
+  "scope": "new native pending human review; original volume. Same-latent raw WAVs separate from AAC-decoded full-native WAV. Raw tensors/binaries/media remain ignored, not Git."
+}

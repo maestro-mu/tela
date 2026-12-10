@@ -1,5 +1,12 @@
 # Phase 2以降の実装計画
 
+## Phase 3B.2とPR順序改訂（2026-12-11 JST）
+
+依頼者は3B.1 toy boatの映像・音声を視聴/試聴し承認済み。[3B.2報告](phase-3b.2-report.md) / [native pipeline](native-pipeline.md)。raw textから通常CLI/C APIの全native T2VA coreを実装・実生成した。vision/prefix/Video encode/ref/LoRA/CFG2と公式・modern/Windows gateは未完で、全Phase完了/merge-readyとしない。
+
+新順序は **Native TE/VAE＋全stage統合core → 初回Volta PR準備**。従来Phase4のW4A16/INT4とSpark全面移植を初回PRの前提から外し、それぞれ別PRとする。今回W4/Spark開発・upstream PR投稿に進まない。次段で限定T2VA PRかref対応込みかを確定し、必要adapterと必須gateを閉じる。既存W8/W16/Attentionを維持し、追加高速化やBlock49再設計で範囲を膨らませない。以下は旧ロードマップの履歴。
+
+
 ## Phase 3B.1 完了と次段判断（2026-12-11 JST）
 
 [3B.1報告](phase-3b.1-report.md)。既存最終latentのhash・実VAE入口を確認し、同一ComfyUI VAEで両側動画/PCMと比較素材を作成した。Q1〜Q5 Pass。依頼者が動画・音声品質を確認するまでQ6は保留し、native TE/VAE/full pipelineは開始しない。視聴で十分なら現在のW8A16/Attentionを維持して次段を検討し、問題があればVAE入口を確認した上で同一inputの限定精度調査を提案する。latent relL2を減らすこと自体を実装目標にしない。

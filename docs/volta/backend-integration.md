@@ -1,5 +1,12 @@
 # Volta Phase 2D backend integration
 
+## Phase 3B.2 — 通常native接続（2026-12-11 JST）
+
+[stage/feature contract](native-pipeline.md) / [実測報告](phase-3b.2-report.md)。SM70 full buildはcanonical engine/C API v5/mediaを使い、DensePipeline familyへnative TE・typed DiT・FP16 Video/FP32 Audioを接続する。未接続段階の旧capability拒否を、全prerequisiteがcompiled時だけraw T2VA可へ進めた。fixture runnerのみをfull model対応と扱わない。20export/struct ABIを維持し、caller device/stream・progress・cancel・原子的configure/cacheを検証する。
+
+`h3_inputs.request`は従来のlatent-only診断で、encode/decodeを省略。通常raw生成はcapture不要。refs/LoRA/CFG2/vision/prefix/特殊modeは拒否し、Spark/W4は別PR。modernの既定precision/overlap/tuningを維持する。3B.1の人間品質承認は旧toy boatのみ。初回PR準備へ前倒しするが、modern/Windows/canonical gateは未完。
+
+
 ## Phase 3A — fixed-input全DiT（2026-12-11 JST）
 
 [3A報告](phase-3a-report.md)、[stage/fixture契約](dit-trajectory.md)、[実測](benchmarks/phase-3a-trajectory.json)を現行状態とする。以下の2D未接続表は履歴。`h3_volta_dit`に既存embedding/sampler/AdaLNとtyped checkpoint helperを最小閉包として接続し、`model::dense::denoise` / `tela-volta-trajectory`から同一Eros入力で2refiner＋50異なるblock×8step＋独立video/audio head/LCMを実行した。通常full engineのmodel capabilityはfalseのまま。
