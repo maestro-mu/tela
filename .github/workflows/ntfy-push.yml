@@ -1,0 +1,28 @@
+name: Notify on Volta push
+
+on:
+  push:
+    branches:
+      - feature/volta-sm70
+
+permissions: {}
+
+jobs:
+  notify:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send ntfy notification
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_VOLTA_SM70_TOPIC }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${NTFY_TOPIC:?Configure the NTFY_VOLTA_SM70_TOPIC repository secret}"
+          curl --fail --silent --show-error --retry 2 --max-time 15 \
+            --header "Title: tela: volta-sm70 push" \
+            --header "Tags: github" \
+            --header "Click: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}" \
+            --data-binary "${GITHUB_REPOSITORY} / ${GITHUB_REF_NAME} @ ${GITHUB_SHA:0:12}" \
+            "https://ntfy.sh/${NTFY_TOPIC}" >/dev/null
