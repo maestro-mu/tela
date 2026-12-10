@@ -1,6 +1,6 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
-**現在（Phase 2B、2026-12-10 JST）:** [Phase 2B報告](phase-2b-report.md)、[BF16契約・実測](bf16-bridge.md)、[Dense Attention境界](dense-attention-interface.md)、[更新モデル](benchmarks/phase-2b-model.json)。sm70 foundationのcompile/linkとV100 leaf oracleを実証した。full engine/CLIは未対応で、Phase 2C以降の実装は開始していない。以下のPhase 1/1.5/2Aの判断は履歴として保持する。
+**現在（Phase 2B.5、2026-12-10 JST）:** [Prior Art台帳](prior-art.md)、[比較報告と方式変更案](phase-2b.5-report.md)、[実測manifest](benchmarks/phase-2b.5-comparison.json)、[候補別モデル](benchmarks/phase-2b.5-model.json)。先行forkそのものと独立W8A16・FP32 norm・Dense候補をsweetで比較した。W8A16＋FP32状態を有力候補に変更する提案であり、最終採用は未承認。productionソース、full engine/CLI、Phase 2C以降の本実装は変更していない。[Phase 2B](phase-2b-report.md)と以下の判断は履歴として保持する。以後は各Phase開始・方式決定前にPrior Art gateを再実行する。
 
 調査日・環境構築日: **2026-12-09 JST**。ソース調査対象は upstream / fork 共通の **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**（`fix(cli): use UTF-8 path probing ... (#216)`）。本書群のソース参照はこのコミットに固定する。その後の環境構築・ビルド検証は **`e3be1f60a0b2f0a281239a9def8def998f2d838f`** で実施した。ソース調査と導入後の実測を区別する。
 

@@ -1,3 +1,87 @@
+# Phase 2B.5比較の再現手順
+
+[報告](../phase-2b.5-report.md)、[先行技術台帳](../prior-art.md)、[比較manifest](phase-2b.5-comparison.json)、[モデル](phase-2b.5-model.json)。以下はsweet既存CUDA12.9/GCC14・venvでの独立比較。productionへ接続しない。下部のPhase2A/2Bの保存手順・結果はそのまま保持する。
+
+実測sourceは`45dbe8ccf7b5dd3ebd89d86e6ec8578c9263b703`（初回prototypeは`e82ac9c`）。後続のroot補助scriptはmanifestの`additional_source_sha256`で実行内容を固定した。externalは`b61a7fbb425650accaa0a1021a055ed4b0e5dd17`、改変なし。raw JSON/log/CSVはsweetの`build-volta-prior/results/`、初期cuBLASLt12.6のprojection結果は`cu126-results/`へ保存した。公開集計のGEMM/storageは12.9.2再実行分である。
+
+## Buildと同一条件の測定
+
+初回の外部cloneは専用directoryを使う。checkpointは既存公開INT8 ConvRotファイルをread-onlyで使う。`compare_gemm.py`が全ファイルのSHA256を検証する。全重みの同時half展開、package更新、renderは不要。
+
+```bash
+cd ~/tela
+source ~/.config/tela/env.sh
+export TELA_PRIOR_ROOT="$HOME/tela-prior-tlsneo"
+git clone --branch feature/ac922-sm70 https://github.com/tlsneo/tela-v100.git "$TELA_PRIOR_ROOT"
+git -C "$TELA_PRIOR_ROOT" checkout --detach b61a7fbb425650accaa0a1021a055ed4b0e5dd17
+cmake -S "$TELA_PRIOR_ROOT/native" -B "$TELA_PRIOR_ROOT/build" -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=70 -DH3_TESTS=ON
+cmake --build "$TELA_PRIOR_ROOT/build" -j 4
+cmake -S native -B build-volta -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES=70 -DH3_TESTS=ON
+cmake --build build-volta -j 4
+bash scripts/volta/benchmarks/build.sh
+mkdir -p build-volta-prior/results
+bash scripts/volta/benchmarks/build_candidates.sh > build-volta-prior/build.log 2>&1
+flock /tmp/tela-volta-phase2a.lock bash scripts/volta/benchmarks/run_comparison.sh
+```
+
+`run_comparison.sh`はprocess内だけToolkitのcuBLASLtをpreloadし、4本のGEMM/Attention/norm/storageを直列実行する。既存serviceを変更しない。GEMMは4行列×10M×2入力dtype＋W16 square4件、storageは4×6M×2dtype。全M/tailを実行し、oracleは層別24行以下×16列×全K。Attentionは5L×3layout、全56head、production oracleは3query×全K。先行と候補は同じ値を使う。イベント/同期込みwall、warm/cold、段階別median/range、PyTorch peak、row別誤差をraw JSONに保持する。全tensor FP64 oracleではない。
+
+castと**修正版同士**のhidden norm bridgeは別scriptで測る。元fork11試験は実重み200行列・12800点とweighted norm/RoPE/LoRA/限定NNを確認する。公開checkpointがないQwen試験は選択せず、11試験の範囲をmanifestへ固定する。
+
+```bash
+export LD_PRELOAD="/usr/local/cuda/lib64/libcublasLt.so.12${LD_PRELOAD:+:$LD_PRELOAD}"
+export H3_REF2VA_CHECKPOINT="$HOME/ComfyUI/models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+flock /tmp/tela-volta-phase2a.lock ~/venvs/comfy-v100/bin/python \
+  scripts/volta/measure_output_conversion.py --output build-volta-prior/results/output_conversion.json
+flock /tmp/tela-volta-phase2a.lock ctest --test-dir "$TELA_PRIOR_ROOT/build" \
+  --output-on-failure -R '^(kernels_|nn_)' -E nn_a16_qwen_checkpoint \
+  > build-volta-prior/results/prior-tests.log 2>&1
+cp "$TELA_PRIOR_ROOT/build/Testing/Temporary/LastTest.log" build-volta-prior/results/prior-LastTest.log
+flock /tmp/tela-volta-phase2a.lock ~/venvs/comfy-v100/bin/python \
+  scripts/volta/measure_inventory.py --prior-root "$TELA_PRIOR_ROOT" \
+  --output build-volta-prior/results/inventory.json
+```
+
+上の新規inventory出力では`loaded_probe_facts.cublaslt_version`と実load pathを確認する。公開manifestは初期default load120604を`inventory.loaded_probe_facts`に保持し、最終再確認120902を**`inventory.cu129_recheck.loaded_probe_facts.cublaslt_version`**に保存した。Torch build表示cu126と同義ではない。Attention/normはLtを使わない。
+
+## Oracle、sanitizer、メモリgate
+
+```bash
+~/venvs/comfy-v100/bin/python scripts/volta/benchmarks/test_candidates.py -v
+flock /tmp/tela-volta-phase2a.lock ~/venvs/comfy-v100/bin/python \
+  scripts/volta/validate_candidates.py --memory > build-volta-prior/results/validation.log 2>&1
+for tool in memcheck racecheck synccheck; do
+  flock /tmp/tela-volta-phase2a.lock compute-sanitizer --tool "$tool" --error-exitcode 3 \
+    ~/venvs/comfy-v100/bin/python scripts/volta/validate_candidates.py \
+    > "build-volta-prior/results/$tool.log" 2>&1
+done
+python3 scripts/check_spills.py build-volta-prior/libcandidate.so --strict-all \
+  --json build-volta-prior/results/spills-candidate.json
+python3 scripts/check_spills.py "$TELA_PRIOR_ROOT/build/libh3_kernels.a" --strict-all \
+  --json build-volta-prior/results/spills-prior.json
+flock /tmp/tela-volta-phase2a.lock python3 scripts/profile_mem.py --repeat 2 \
+  --json build-volta-prior/results/profile-mem.json --forbid-nonzero --forbid-oom --forbid-orphans \
+  --warm-max-write-mb 1 --max-vram-leak-mb 0 --max-rss-mb 8192 \
+  -- ~/venvs/comfy-v100/bin/python scripts/volta/validate_candidates.py --memory
+```
+
+validationは実C ABI invalid9件、ConvRot基底65536、独立projection、修正版norm、Attention/LSE/全mask、head別scaled Vを検査する。`--memory`は同processで2回検証し、初回後と2回目後のfree bytes不変を確認する。subnormal A16の既知失敗はmain adversarialで別記し、この小gateにすべての値域合格を代表させない。spillはsm70 SASS全entry、sanitizerは小validation scopeであり、full model gateではない。
+
+mandarinの既存CPU buildとrepo-local hygieneも実行する。GPUの原始result directoryをmandarinの同名directoryへcopyした後、collectorがactual CTestログ、数値除外、測定coverage、実行補助source hash、GPU/memoryゲートを照合して公開manifestを作る。
+
+```bash
+ctest --test-dir build --output-on-failure -L cpu > build-volta-prior/results/cpu-tests.log 2>&1
+python3 scripts/style_scan.py . --include-tests --strict
+python3 scripts/perf_lint.py --strict
+python3 -m unittest discover -s scripts/volta -p 'test_*.py'
+python3 scripts/volta/collect_phase2b5.py --results build-volta-prior/results
+python3 scripts/volta/phase2b5_model.py
+```
+
+比較policyの4testsは直接実行する。`benchmarks`全体のunittest discoverは既存Comfy拡張もimportするため使わない。モデル入力で退避率、optimized gain、固定投影案、QKV lifetimeを変更できる。source SHAは実測時を保存し、最新HEADで測定したように書換えない。生ログ/巨大tensor/重み/外部sourceは公開commitに含めない。
+
 # Phase 2A測定データと再現手順
 
 Phase 2Bは[報告](../phase-2b-report.md)、[leaf manifest](phase-2b-leaf.json)、[build/test結果](phase-2b-build.json)、[更新モデル](phase-2b-model.json)を参照。以下は保持したPhase 2Aの手順。Phase 2Bのnative testは `build-volta/test_volta_leaf --production [rows]`、model再計算は `python3 scripts/volta/phase2b_model.py`。Phase 2A入力・結果を上書きしない。

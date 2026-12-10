@@ -1,5 +1,17 @@
 # テスト・性能・品質評価計画
 
+## Phase 2B.5の比較gate
+
+[台帳](prior-art.md)、[報告](phase-2b.5-report.md)、[実測](benchmarks/phase-2b.5-comparison.json)を参照。外部原版と独立prototypeを同一sweetで比較し、source/license/入力hashと測定境界を固定する。比較済みのleafはfull engine品質合格を意味しない。
+
+- W8A16は元基底weight-only FP64、回転基底FP64、実W8A8整数dot＋FP32 scale/bias＋BF16 RNEを別軸で検証する。全gain・全M/tail・全出力finiteとsample全Kを確認し、subnormal・ゼロ近傍のlossを相対L2で隠さない。
+- normはoverflow、epsilon、zero variance、subnormal、定数row、NaN/Inf隔離を独立FP64で確認する。先行RMSNormのsubnormal失敗と修正版の成功を残す。Q/K・V共通scaleとshard mergeの成立条件を別gateとする。
+- Denseは同一全head QKVでBHLD/BLHD/QKV-strided、FP16/FP32 output、copy-only/prepare込みを分ける。WMMAはoutputとLSEの両方を合否へ含め、reference NaN/+Infも拒否する。all-maskedはoutput=0/LSE=-Inf。比較用PyTorch SDPAはLSE非公開のためoutputのみを直接検証し、将来の独立CUTLASS leafはLSEも検査する。
+- 新prototypeを小shapeでmemcheck/racecheck/synccheck、sm70 SASS/spills、2回memory profileへ通す。CPU policyは全NaN/部分Inf/非有限reference、LSE corruption、極小値、sample strataを回帰試験にする。実C ABIの無効寸法/epsilon/H256拒否とcleanupもlaunch前に検証する。
+- 性能モデルはmatched shapeだけ実測を使い、scope違い、未合格・重複・非有限時間、stage二重計上、容量超過、品質未確認speedupを拒否する。旧入力/結果を上書きしない。
+
+Phase 2C以降は上記に全契約・graph・real activation/canonical・sm86/89無劣化を加える。今回未実施のWindows/full model/dual-GPU品質gateを成功扱いしない。
+
 対象コード: **`32bdd2494f15a87f9dc4b0f4926055c8b72d3280`**。Phase2以降の計画であり、以下のGPU試験をPhase1で実施したという意味ではない。開発用ツールチェーンは **CUDA12.9 + GCC14**。同日後続の環境構築時に実施した検証は末尾に記録する。実機はsweetのV100、既存GPU回帰は別途sm86/sm89を使う。
 
 ## Phase 2Aで追加した検証

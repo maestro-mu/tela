@@ -1,5 +1,16 @@
 # Phase 2以降の実装計画
 
+## Phase 2B.5による再選択（2026-12-10 JST、提案）
+
+[Prior Art台帳](prior-art.md)と[比較報告](phase-2b.5-report.md)を以後の開始・方式決定gateにする。新しい依頼書もこのgate、固定SHA、同一sweetの性能/精度/容量/権利比較、未測定事項を参照する。以下のPhase 2Bの判断は履歴であり、最終演算方式の承認ではない。今回production変更と2C本実装は0。
+
+1. 承認後の2CはSm70 Denseの短/長L比較を再確認し、WMMA/CUTLASS/Sm70 FA2からtyped half→FP32/BF16 leafを選ぶ。全mask/LSE/GQA/prefix/segments/weighted-key/scale復元を先にoracle化する。
+2. 2B差分はW8A16＋FP32状態を主候補に再設計する。FasterTransformer型fused decodeもFP32出力/ConvRotの境界を揃えて比較し、materialized A16の採否を決める。旧整数・FP32 leafはreferenceとして残す。
+3. 2Dはtyped Linear/Mlp/AdaNorm/Gate、QKV/V lifetime、既存VRAM/Ring/graphへ接続する。current row_mod、LoRA row offset/Kronecker、CFG/windowを保つ。Tensor/Ctx allocator、公的C ABI、checkpointを全面改造しない。
+4. 3Aで固定実activation、50block全step、BF16/FP32状態、guard/FP32退避頻度と実費、音声/相殺を評価し、3Bで同条件E2E品質・2倍・500–600秒を判定する。Sparseはdense warmup、route/reblock/summary/exactを含む独立gateとする。
+
+変更候補は `kernels/linear/compat.*`/既存Lt cache、`kernels/norm/`、`kernels/attn/compat.*`、`nn/{linear,mlp,norm}.*`、H3 DiT/graph/embed/window、`dit_sampler.cpp::layout_dit_slots` と既存 `vram::Option`。Qwen visionのFAST_TF32とLM prefix/GQA、各VAE dtypeは個別gateで、同時に一律変更しない。既存modern GPUの無劣化・canonical/graph gateを維持する。
+
 ## Phase 2Bの達成範囲（2026-12-10 JST）
 
 [報告](phase-2b-report.md)を追加。優先順はsm70 foundation build/capability、BF16 storage→明示FP32演算、Attention境界、暫定INT8 leaf。P2-02は明示source集合のfoundation targetとして成立し、full engine/CLI buildは未合格。P2-03はstandalone probeからproduction leafへ進め、実機oracle・同形状測定・sanitizerを通した。BF16の極端な相殺は未解決、generic multiply/fusion/LoRA/direct caller統合も未実施。

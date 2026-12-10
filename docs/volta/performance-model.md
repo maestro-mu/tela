@@ -457,3 +457,31 @@ BF16 leafは正確なFP32展開とpedantic FP32 GEMMを選んだ。従来project
 600秒に必要なAttention peak効率は141初期43.71%・最適化仮説34.82%、158初期66.84%・最適化仮説49.60%。500秒は順に79.45%/54.28%と148.44%/83.79%。他stage固定・帯域無視の必要条件で、未知のnorm/RoPE/fusion/graph/LoRA/TE/VAE統合費を0と測定した意味ではない。141初期は2倍予算に約0.02秒しか余裕がなく、達成保証はしない。
 
 Phase 2A入力・manifestを変更せず、Phase 1.5/2A/raw入力の旧計算出力は開始SHAと完全一致を確認した。`python3 scripts/volta/phase2b_model.py`で再計算する。Phase 2C以降には未着手。次は別途承認後のDense Attentionを推奨し、整数厳密性・実activation・品質/速度の最終判断はbacklogとする。
+
+## Phase 2B.5候補別モデル（2026-12-10 JST）
+
+[比較報告](phase-2b.5-report.md)、[先行技術台帳](prior-art.md)、[新入力](../../scripts/volta/phase-2b.5-input.json)、[集計](benchmarks/phase-2b.5-model.json)を追加する。旧Phase 1.5/2A/2B入力・結果・計算toolを変更しない。再計算は `python3 scripts/volta/phase2b5_model.py`。品質一致の実測speedupは引き続き欠測である。
+
+候補はBF16 storage＋W8A16、FP32状態＋W8A16、さらに固定投影のguarded W16とV-only lifetimeを仮定する混合案。主要4行列は同じM/N/K/dtypeに一致するcold projection実測へ置換し、W prepareを毎projection一回含める。prepared GEMM単体をGEMM stageへ置き、cold総時間との差を変換/epilogueへ置く。独立に測った各stage中央値を足してcold実測を上書きしない。optimizedはGEMM1.2倍・Attention1.3倍の旧仮説を明示的に保持するが、変換/重み準備を0にはしない。
+
+normは2回のhidden norm＋QK/V prepareを計上する。RoPEを含まないprepare timing、残るSwiGLU/residual traffic、BF16 QKVのwiden、未計測integrationを区別し、旧`other_s`は置換する。古いConvRot/量子化予算を新しいA16 prepareへもう一度加算しない。TE/VAE/出力のComfy proxy、loadとrefinerの不確かさは残る。固定BF16投影の3%は依然として実model比率ではなく、FP32 baseline leafまたは未測定shapeのFP32 rateで評価する。混合案のW16 rateを他N/Kへ当てる部分は推定である。
+
+hidden norm bridgeは全6Mで修正版の同じkernelを測定した。BF16 storage往復のwiden/storeを含め、FP32状態の利点を異なるnorm実装間の差から推測しない。Attention outputの必要なFP32→BF16、FP16→FP32/BF16 castも実測し、別stageへ計上する。WMMAのnative FP32出力がそのままstateになる場合のみcast0。CUTLASSを選ぶ容量感度では、FP16 intermediateとlayout変換の一時bufferも含める。
+
+FP32退避はprojection呼出し全体の仕事率0/1/10%を楽観/標準/悲観の感度として置いた。実activationから測った頻度ではなく、row選別/compaction/graph分岐の性能も未測定である。FP32 proxyはPhase2Bの同M/N/K BF16→FP32 leafを使い、未一致shapeはFP32 rate推定と明記する。fallback仮定を0/1/10/100%へ変えて再計算できる。guard実装と品質を通る前に、0%の予算を保証値にしない。
+
+Attentionは新しい同L/H/dの全head実測だけを置換する。L31222/34878等の未測定shapeにL30801/34457の秒数を無言で比例適用せず、その部分はPhase2B校正を保持する。旧L75626 packed時間と新WMMAの直接BLHD時間を比べる場合も、copy込みCUTLASSとFP32出力化の比較を併記する。
+
+容量はcompressed主重み、other weight、h/attn/y、canvas/RoPE、QKV/V、half QKV、snapshot、chunk product/SwiGLU、LSE、Ring、context/safetyを分ける。QKV prepare/Attention/MLPのworking setは同時lifetimeの最大を取り、単純加算しない。旧INT64 sum用0.4375GiBを退役する。full FP32 packed QKV案と、全FP32 V＋chunk Q/K prepare案を分け、32GiBに収めるための常駐block数を明示的に再計算し、そのH2Dと初期upload費も更新する。V-only案は未実装であり、この容量値はfull-model実測peakではない。
+
+標準FP32状態案の確定値（秒、初期 / 最適化仮説）:
+
+| workload | Phase2B.5推定 | Phase2B保存値 | 推定peak / 常駐block |
+|---|---:|---:|---:|
+| practical-141 | 619.424 / 518.648 | 784.650 / 634.058 | 26.973GiB / 47 |
+| practical-158 | 734.849 / 611.561 | 951.048 / 764.860 | 27.664GiB / 47 |
+| daily-141 | 746.516 / 629.246 | 旧モデルを保持 | 27.051GiB / 47 |
+| daily-158 | 916.337 / 764.658 | 旧モデルを保持 | 27.743GiB / 47 |
+| high | 2804.769 / 2271.101 | 旧モデルを保持 | 31.857GiB / 37 |
+
+141の最適化仮説は500–600秒内、158は600秒まで11.561秒不足する。guarded W16＋V-only案では158最適化仮説593.099秒だが、W16比率/外挿とlifetimeの追加仮定を要する。品質未検証のためtela実測speedupは出さない。全3シナリオ・候補・stageと更新Spark感度は[報告](phase-2b.5-report.md)に示す。

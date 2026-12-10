@@ -1,5 +1,7 @@
 # Phase 2Cへ渡すDense Attention境界
 
+**Phase 2B.5追記:** [同一sweet比較](phase-2b.5-report.md)で長Lの先行WMMAと既存Sm70 CUTLASSを評価した。下記の現行設計契約は保持し、production leaf/adapterは未追加。新しいhalf→FP32 outputとQKV/V lifetimeの提案は末尾へ区別して追記する。[Prior Art](prior-art.md)を2C開始・方式確定の必須gateにする。
+
 2026-12-10 JST、Phase 2Bの設計成果。**この文書は実装契約であり、Phase 2Cのkernel・adapterは追加していない。** sm70 capabilityは全Attentionを未実装として拒否する。
 
 ## 現在の接続点
@@ -53,3 +55,13 @@ Phase 2Cではdropoutなしのcompile-time specializationからPhilox state/cura
 5. 全model/fusion/graph接続はPhase 2D以降。sm86/89のcanonical品質/graph gateを維持する。Spark/reuse最適化は今回追加しない。
 
 上記は次フェーズの作業提案であり、開始には別途承認が必要。
+
+## Phase 2B.5の見直し案（未承認）
+
+long-LではSM70 WMMAの直接BLHD/QKV-strided入力＋FP32 outputを有力候補とし、short-LのCUTLASS優位を残す。候補選択はshape/layout/precisionを持つ一つのtyped planへ集約し、GPU/モデル判定を各callerへ散在させない。FP32出力のflat signatureをhalf/BF16出力と区別し、dtype flagとpointer型の矛盾を許さない。Qwen/VAE固有shape・任意batch/Dv・weighted-keyを旧forkが全対応しているとは仮定しない。
+
+Vをhead共通scaleでhalf化する場合、全有効keyのpeak確定まで値を保存する。初期候補はfull FP32 packed QKVを保持してprepare後に解放する。容量改善候補はQKVのM chunk出力からQ/K norm/RoPEを直接halfへ書き、**全行のFP32 Vだけ保持**して最後にpeak/castする。単一passで未確定のV scaleを使わない。K chunk別scaleを採るなら、各PV partialを復元してからonline/LSE mergeする別契約・別oracleが必要。
+
+FP32 h/attn/y、prepared QKV、packed QKV/V、GEMM/MLP scratch、prefixのlive setを既存VRAM plannerで計算する。prepare測定のRoPE有無とoutput precisionをmanifestで区別する。GraphKeyには実行precision/layout、scale buffer、prepared weight versionとaddress/lifetimeも含める。
+
+元forkのSm70 kernel、依存を切ったCUTLASS、peisuke Sm70 FA2を同じ測定境界で比較してから2Cのproduction方式を決める。今回はATen/外部kernelをvendoringしていない。license/notice/header閉包、全mask、LSE/all-masked、GQA/prefix/segments、scale復元、spills/3 sanitizers/graphを承認後に検証する。

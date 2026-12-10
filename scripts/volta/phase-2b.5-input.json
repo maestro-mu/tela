@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "source_sha": "45dbe8ccf7b5dd3ebd89d86e6ec8578c9263b703",
+  "base_input": "scripts/volta/phase-2b-input.json",
+  "comparison": "docs/volta/benchmarks/phase-2b.5-comparison.json",
+  "assumptions": "All frequencies, integration reserves, fixed BF16 work share and optimized gains are estimates. No model quality or measured model speedup. Memory is an explicit conservative proposed lifetime plan with whole-block residency, not an integrated allocator measurement.",
+  "uncertainty": {
+    "optimistic": {
+      "main_fp32_fraction": 0,
+      "integration_reserve_s": 3
+    },
+    "standard": {
+      "main_fp32_fraction": 0.01,
+      "integration_reserve_s": 10
+    },
+    "pessimistic": {
+      "main_fp32_fraction": 0.1,
+      "integration_reserve_s": 30
+    }
+  },
+  "variants": {
+    "initial": {
+      "gemm_gain": 1,
+      "attention_gain": 1
+    },
+    "optimized": {
+      "gemm_gain": 1.2,
+      "attention_gain": 1.3
+    }
+  },
+  "candidates": {
+    "w8a16_bf16_storage": {
+      "input_dtype": "torch.bfloat16",
+      "state_bytes": 2,
+      "fixed_projection": "fp32",
+      "attention_backend": "tlsneo_wmma",
+      "layout": "BLHD",
+      "qkv_lifetime": "full_fp32"
+    },
+    "w8a16_fp32_state": {
+      "input_dtype": "torch.float32",
+      "state_bytes": 4,
+      "fixed_projection": "fp32",
+      "attention_backend": "tlsneo_wmma",
+      "layout": "BLHD",
+      "qkv_lifetime": "full_fp32"
+    },
+    "mixed_range_w16": {
+      "input_dtype": "torch.float32",
+      "state_bytes": 4,
+      "fixed_projection": "range_w16",
+      "attention_backend": "tlsneo_wmma",
+      "layout": "BLHD",
+      "qkv_lifetime": "v_only"
+    }
+  }
+}

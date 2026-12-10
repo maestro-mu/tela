@@ -1,5 +1,7 @@
 # Phase 2B BF16 bridge の契約
 
+**Phase 2B.5追記:** 以下は実装済みreferenceの現行契約。W8A16＋FP32 hidden/residual/norm/epilogueとguarded W16A16を[比較評価](phase-2b.5-report.md)したが、無条件の置換やruntime自動選択は追加していない。FP32/half bridgeの先行方式、subnormal・相殺の限界と採否は[台帳](prior-art.md)を参照。
+
 2026-12-10 JST。実装: `native/src/kernels/linear/compat.{h,cpp,cu}`、scratch の唯一の定義: `compat/layout.h`。**sm70 compile/link、V100数値・production測定・sanitizerを検証済み。FP32相殺とモデル品質には下記の制約がある。** [gate一覧](phase-2b-report.md)を先に参照する。
 
 ## 選択
