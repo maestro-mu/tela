@@ -153,4 +153,4 @@ flock /tmp/tela-volta-phase2a.lock python scripts/volta/benchmarks/trajectory/ru
 
 identity作成には`assemble.py ROOT --text-root POSITIVE_ROOT --model MODEL --request REQUEST_JSON --text-request TEXT_REQUEST_JSON --comfy-sha SHA`を使える。修復したpositiveを再確認する専用processは`TELA_TRAJECTORY_SOURCE=ROOT`も設定し、別の専用`TELA_PHASE3A_REFERENCE`で起動して`reference.py --refiner-check`を送る。`test_python.py`はComfy custom-node packageをimportせず92件をまとめて実行する。`run_plans.sh`、`run_safety.sh`/`finish_safety.sh`、`collect.py`は専用worktree/buildから実行する。collector既定は全7plan・両CUPTI・両memory profile・最終件数を検証してから完了manifestを作る。
 
-3Bの境界は`final-normal/video.safetensors::latent`（F32、`[1,24,42,72,40]`、scale1）と`audio.safetensors::latent`（F32、`[1,32,2,235]`、carry除去済み）。各SHAはtrajectory artifactにある。reference final-latentと同条件decodeするために保持し、今回の部分step出力と混同しない。ending実装SHAとpush先はprovenanceと完了報告へ記録する。
+3Bの境界は`final-normal/video.safetensors::latent`（F32、`[1,24,42,72,40]`、scale1）と`audio.safetensors::latent`（F32、`[1,32,2,235]`、carry除去済み）。各SHAはtrajectory artifactにある。reference final-latentと同条件decodeするために保持し、今回の部分step出力と混同しない。ending実装SHAと配布branchは[provenance](phase-3a-provenance.md)へ記録した。
