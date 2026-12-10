@@ -51,6 +51,8 @@ enum class KeyPrefix : std::uint8_t {
   model_language_model,
 };
 
+std::optional<KeyPrefix> detect_key_prefix(const Safetensors& st);
+
 struct Config {
   int hidden = 0;
   int layers = 0;

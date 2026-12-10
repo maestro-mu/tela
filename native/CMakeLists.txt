@@ -188,6 +188,8 @@ target_link_libraries(h3_lora PUBLIC h3_kernels)
 target_include_directories(h3_lora SYSTEM PRIVATE third_party)
 
 add_library(h3_nn STATIC
+  src/nn/bounds.cpp
+  src/nn/norm_layer.cpp
   src/nn/norm.cpp
   src/nn/linear.cpp
   src/nn/mlp.cpp
@@ -275,6 +277,7 @@ target_link_libraries(h3_audio_vae PUBLIC h3_common)
 h3_apply_warnings(h3_audio_vae)
 
 add_library(h3_qwen3vl STATIC
+  src/models/qwen3vl/qwen3vl_config.cpp
   src/models/qwen3vl/qwen3vl.cpp
   src/models/qwen3vl/qwen3vl_weights.cpp
   src/models/qwen3vl/qwen3vl_tokens.cpp

@@ -212,28 +212,6 @@ void step_sampler_staged(const Request& request, const Latents& latents, int ste
 
 enum Phase : int { setup, refiner, inputs, attention_in, attend, attention_out, mlp, head };
 
-class Slots {
- public:
-  template <class T>
-  void add(T*& pointer, std::size_t count, Phase first, Phase last) {
-    if (count == 0) {
-      pointer = nullptr;
-      return;
-    }
-    slots_.push_back({count * sizeof(std::conditional_t<std::is_void_v<T>, std::byte, T>), first, last});
-    targets_.push_back([&pointer](std::byte* at) { pointer = static_cast<T*>(static_cast<void*>(at)); });
-  }
-  std::size_t peak() const { return arena::pack_slots(slots_).peak; }
-  void place_into(Arena& arena, std::size_t floor) const {
-    const Placement placement = arena::pack_slots(slots_);
-    arena.resize(std::max(placement.peak, floor));
-    for (std::size_t i = 0; i < slots_.size(); ++i) targets_[i](arena.at(placement.offsets[i]));
-  }
-
- private:
-  std::vector<Slot> slots_;
-  std::vector<std::function<void(std::byte*)>> targets_;
-};
 
 int video_segment_rows(const layout::Layout& layout) {
   const auto it = std::find_if(layout.segments.begin(), layout.segments.end(),

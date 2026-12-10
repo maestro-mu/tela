@@ -1,10 +1,27 @@
 #include <algorithm>
+#include <cstdlib>
+#include <new>
 #include <random>
 #include <string>
 
 #include "check.h"
 #include "core/arena.h"
 #include "core/bump.h"
+
+namespace allocation_fault { thread_local int remaining = -1; }
+
+void* operator new(std::size_t bytes) {
+  if (allocation_fault::remaining == 0) throw std::bad_alloc();
+  if (allocation_fault::remaining > 0) --allocation_fault::remaining;
+  if (void* result = std::malloc(bytes ? bytes : 1)) return result;
+  throw std::bad_alloc();
+}
+void* operator new(std::size_t bytes, const std::nothrow_t&) noexcept {
+  try { return ::operator new(bytes); } catch (const std::bad_alloc&) { return nullptr; }
+}
+void operator delete(void* pointer, const std::nothrow_t&) noexcept { ::operator delete(pointer); }
+void operator delete(void* pointer) noexcept { std::free(pointer); }
+void operator delete(void* pointer, std::size_t) noexcept { std::free(pointer); }
 
 namespace {
 
@@ -92,6 +109,27 @@ int main() {
             "overflow throws");
     require(!check::error_of([&] { (void)h3::Bump::over(nullptr, 16); }).empty(), "null base throws");
 
+    for (int failure = 0; failure < 2; ++failure) {
+      h3::Slots transactional;
+      float* pointer = nullptr;
+      allocation_fault::remaining = failure;
+      bool rejected = false;
+      try { transactional.add(pointer, 64, 0, 1); } catch (const std::bad_alloc&) { rejected = true; }
+      allocation_fault::remaining = -1;
+      require(rejected && transactional.peak() == 0, "typed slots preserve state on either allocation failure");
+      transactional.add(pointer, 64, 0, 1);
+      require(transactional.peak() == 256, "typed slots recover after allocation failure");
+    }
+    h3::Slots typed;
+    float* typed_pointer = nullptr;
+    require(!check::error_of([&] { typed.add(typed_pointer, std::numeric_limits<std::size_t>::max(), 0, 1); }).empty(),
+            "typed slots reject element-byte multiplication overflow");
+    require(!check::error_of([&] { typed.add(typed_pointer, 1, 2, 1); }).empty(),
+            "typed slots reject inverted lifetime before mutation");
+    typed.add(typed_pointer, 0, 0, 0);
+    require(typed_pointer == nullptr && typed.peak() == 0, "zero typed slot has no placement");
+    typed.add(typed_pointer, 64, 0, 1);
+    require(typed.peak() == 64 * sizeof(float), "typed slot measures actual bytes");
     const h3::Placement empty_p = h3::arena::pack_slots({});
     require(empty_p.offsets.empty() && empty_p.peak == 0, "empty slots pack to empty placement with peak=0");
     const std::vector<Slot> one_slot = {{64, 0, 1}};
