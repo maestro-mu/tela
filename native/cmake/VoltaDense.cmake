@@ -16,7 +16,8 @@ foreach(_spec IN ITEMS
     message(FATAL_ERROR "Volta Dense source tree modified: ${_root}")
   endif()
 endforeach()
-target_sources(h3_volta PRIVATE src/kernels/attn/compat.cpp src/kernels/attn/compat.cu)
+target_sources(h3_volta PRIVATE src/kernels/attn/compat.cpp src/kernels/attn/compat.cu
+  src/kernels/attn/compat/component.cpp src/kernels/attn/compat/prepare.cu src/kernels/attn/compat/leaf.cu)
 target_include_directories(h3_volta SYSTEM PRIVATE
   "${H3_VOLTA_FMHA_ROOT}/flash-attention-v100/kernel/h3"
   "${H3_VOLTA_CUTLASS_ROOT}/include"

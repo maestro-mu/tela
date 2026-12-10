@@ -19,7 +19,9 @@ def main():
     test=next(e for e in entries if e["file"].endswith("tests/volta/dense.cpp"))
     cases={
         "scale":(prod,"out, s.queries, s.keys, s.heads, a.scale}","out, s.queries, s.keys, s.heads, a.scale * .5f}","FP64 oracle"),
-        "lse":(prod,"0.6931471805599453f","1.f","FP64 oracle"),
+        "lse":(prod,"full_attention(params, lse, shared);",
+            "full_attention(params, lse, shared); if (threadIdx.x < 64 && int(blockIdx.x) * 64 + int(threadIdx.x) < params.queries) "
+            "lse[std::int64_t(blockIdx.y) * params.queries + int(blockIdx.x) * 64 + threadIdx.x] += 1.f;","FP64 oracle"),
         "graph":(test,"CUDA_CHECK(cudaGraphLaunch(graph.exec, stream));","(void)graph;","bit-exact leaf graph replay"),
     }
     for kind,(entry,old,new,expected) in cases.items():

@@ -35,6 +35,7 @@ inline Scratch carve(Bump& bump, Shape s, bool inputs = true, bool output = true
 
 template<class T>
 std::size_t span(View<T> view, int rows, Shape s) {
+  if (rows == 0) return 0;
   if (!view.data || std::uintptr_t(view.data) % alignof(T))
     throw std::runtime_error("Dense full D128: null or misaligned view");
   const auto limit = std::numeric_limits<std::int64_t>::max() / std::int64_t(sizeof(T));
@@ -45,13 +46,13 @@ std::size_t span(View<T> view, int rows, Shape s) {
   };
   const auto row = extent(view.row_stride, rows), head = extent(view.head_stride, s.heads);
   const auto batch = extent(view.batch_stride, s.batches);
-  if (row > limit - head - 128 || batch > limit - row - head - 128)
+  if (row > limit - head - s.dim || batch > limit - row - head - s.dim)
     throw std::runtime_error("Dense full D128: span overflow");
-  const bool by_row = view.head_stride >= 128 && view.row_stride >= head + 128;
-  const bool by_head = view.row_stride >= 128 && view.head_stride >= row + 128;
-  if ((!by_row && !by_head) || view.batch_stride < row + head + 128)
+  const bool by_row = view.head_stride >= s.dim && view.row_stride >= head + s.dim;
+  const bool by_head = view.row_stride >= s.dim && view.head_stride >= row + s.dim;
+  if ((!by_row && !by_head) || view.batch_stride < row + head + s.dim)
     throw std::runtime_error("Dense full D128: overlapping or unsupported strides");
-  const auto bytes = std::size_t(batch + row + head + 128) * sizeof(T);
+  const auto bytes = std::size_t(batch + row + head + s.dim) * sizeof(T);
   if (std::uintptr_t(view.data) > std::numeric_limits<std::uintptr_t>::max() - bytes)
     throw std::runtime_error("Dense full D128: pointer span overflow");
   return bytes;

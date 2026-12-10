@@ -1,0 +1,76 @@
+#pragma once
+
+#include "core/bump.h"
+#include "kernels/attn/compat.h"
+
+#include <vector>
+
+namespace h3::attn::compat {
+
+struct Region {
+  const void* data;
+  std::size_t bytes;
+};
+
+struct Binding {
+  Shape shape;
+  Request request;
+  std::vector<Segment> segments;
+  std::vector<Prefix> prefixes;
+  std::vector<int> prefix_offsets;
+  std::vector<Region> reads, writes;
+  std::size_t bytes = 0;
+  int device = -1, total_keys = 0;
+  cudaStream_t stream = nullptr;
+  bool fast = false;
+};
+
+struct Buffers {
+  float* q;
+  float* k;
+  float* v;
+  __half* half_q;
+  __half* half_k;
+  __half* half_v;
+  float* out;
+  float* bias;
+  int* qe;
+  int* ke;
+  int* ve;
+  unsigned* scaled;
+  unsigned* active_q;
+  unsigned* active_k;
+  double2* q_error;
+  double2* k_error;
+  float* v_peak;
+};
+
+struct Execution {
+  Shape shape;
+  Buffers memory;
+  float* lse;
+  unsigned* admission;
+  int keys;
+  float scale;
+  bool fast;
+};
+
+inline Buffers carve_buffers(Bump& bump, Shape s, int keys) {
+  const auto q = std::size_t(s.batches) * s.queries * s.heads;
+  const auto k = std::size_t(s.batches) * keys * s.kv_heads;
+  return {bump.alloc<float>(q * 128), bump.alloc<float>(k * 128), bump.alloc<float>(k * 128),
+      bump.alloc<__half>(q * 128), bump.alloc<__half>(k * 128), bump.alloc<__half>(k * 128),
+      bump.alloc<float>(q * 128), bump.alloc<float>(std::size_t(s.batches) * keys),
+      bump.alloc<int>(q), bump.alloc<int>(k), bump.alloc<int>(std::size_t(s.batches) * s.kv_heads),
+      bump.alloc<unsigned>(1), bump.alloc<unsigned>(std::size_t(s.batches) * s.queries),
+      bump.alloc<unsigned>(std::size_t(s.batches) * keys), bump.alloc<double2>(q), bump.alloc<double2>(k),
+      bump.alloc<float>(std::size_t(s.batches) * s.kv_heads)};
+}
+
+void initialize_component(const Binding& binding);
+void execute_component(const Binding& binding, Buffers buffers, cudaStream_t stream, Trace trace);
+void configure();
+void dispatch(Execution execution, Segment segment, int prefix_begin, int prefix_rows,
+                 bool causal, cudaStream_t stream);
+
+}

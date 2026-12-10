@@ -72,6 +72,9 @@ TESTS=(
 )
 if [[ -x "${BUILD_DIR}/test_volta_dense" && ! -x "${BUILD_DIR}/test_kernels_norm" ]]; then
   TESTS=("test_volta_dense")
+  if [[ -x "${BUILD_DIR}/test_volta_component" ]]; then
+    TESTS+=("test_volta_component")
+  fi
 fi
 
 START_S=$(date +%s.%N)
