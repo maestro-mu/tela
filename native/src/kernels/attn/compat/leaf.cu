@@ -79,12 +79,12 @@ __device__ void softmax(QK::Mma::FragmentC& score, PV::Mma::FragmentC& output,
   }
 }
 
-__global__ __launch_bounds__(128, 1) void full(Kernel::DirectParams params, Execution e) {
-  const int head = blockIdx.y % e.shape.heads, batch = blockIdx.y / e.shape.heads;
-  if (*e.admission || scaled(e, batch, head)) return;
+__global__ __launch_bounds__(128, 1) void full(Kernel::DirectParams params, float* __restrict__ lse,
+    const unsigned* admission, const unsigned* query_scaled, const unsigned* key_scaled) {
+  if (*admission || query_scaled[blockIdx.y] || key_scaled[blockIdx.y]) return;
   extern __shared__ __align__(16) unsigned char storage[];
   auto& shared = *reinterpret_cast<Kernel::SharedStorage*>(storage);
-  full_attention(params, e.lse, shared);
+  full_attention(params, lse, shared);
 }
 
 template<bool diagnostics>
@@ -184,7 +184,8 @@ void dispatch(Execution e, Segment segment, int prefix, int prefix_rows, bool ca
     Kernel::DirectParams params{reinterpret_cast<cutlass::half_t*>(e.memory.half_q),
         reinterpret_cast<cutlass::half_t*>(e.memory.half_k), reinterpret_cast<cutlass::half_t*>(e.memory.half_v),
         e.memory.out, e.shape.queries, e.shape.keys, e.shape.heads, e.scale};
-    full<<<grid, 128, sizeof(Kernel::SharedStorage), stream>>>(params, e);
+    full<<<grid, 128, sizeof(Kernel::SharedStorage), stream>>>(params, e.lse, e.admission,
+        e.memory.scaled, e.memory.scaled + e.shape.batches * e.shape.heads);
     CUDA_CHECK(cudaGetLastError());
   }
   if (e.policy == NumericPolicy::normal)
