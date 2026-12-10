@@ -65,7 +65,7 @@ template<class T, class Out> struct Fixture {
   Device<T> device_input;
   Device<Out> output;
   Device<float> lse;
-  Device<unsigned> status{1};
+  Device<unsigned> status{1}, warnings{1};
   Device<__nv_bfloat16> device_norm, device_matrix, device_prefix;
   Device<float2> device_split;
   Device<float> device_weights, device_prefix_weights;
@@ -184,6 +184,7 @@ template<class T, class Out> struct Fixture {
     host.query_lengths = spec.padding ? q_lengths.data() : nullptr;
     host.key_lengths = spec.padding ? k_lengths.data() : nullptr;
     host.weights = spec.weighted ? weights.data() : nullptr;
+    host.policy = dense::NumericPolicy::strict;
   }
 
   dense::Request upload() {
@@ -215,7 +216,7 @@ template<class T, class Out> struct Fixture {
       if (p.weights) p.weights = device_prefix_weights.data;
     }
     result.prefixes = prefixes;
-    result.lse = lse.data; result.admission = status.data;
+    result.lse = lse.data; result.admission = status.data; result.warnings = warnings.data;
     result.query_lengths = spec.padding ? device_q_lengths.data : nullptr;
     result.key_lengths = spec.padding ? device_k_lengths.data : nullptr;
     result.weights = spec.weighted ? device_weights.data : nullptr;
@@ -271,11 +272,12 @@ void print_errors(Spec spec, const Metrics& raw, const Metrics& prepared) {
 }
 
 template<class T, class Out>
-void run(Spec spec, bool reuse_q = true) {
+void run(Spec spec, bool reuse_q = true, dense::NumericPolicy policy = dense::NumericPolicy::strict) {
   Fixture<T, Out> f(spec);
   Reference raw(f.s, f.host);
   auto request = f.upload();
   request.reuse_staged_q = reuse_q;
+  request.policy = policy;
   auto component = dense::plan(f.s, request, 0, f.stream);
   Arena scratch;
   scratch.resize(component.scratch_bytes());
@@ -290,7 +292,7 @@ void run(Spec spec, bool reuse_q = true) {
   std::iota(queries.begin(), queries.end(), 0);
   const auto out_layout = std::get<dense::View<Out>>(request.output);
   auto bump = Bump::over(scratch.at(0), scratch.capacity());
-  const auto buffers = dense::carve_buffers(bump, f.s, raw.keys, reuse_q);
+  const auto buffers = dense::carve_buffers(bump, f.s, raw.keys, reuse_q, policy != dense::NumericPolicy::normal);
   check::require((buffers.q == buffers.out) == reuse_q, "plan selects Q/output lifetime reuse");
   Device<float> staged_q(std::size_t(f.s.batches) * f.s.queries * f.s.heads * 128);
   gpu::Event transformed = gpu::Event::create();
@@ -366,11 +368,14 @@ void run(Spec spec, bool reuse_q = true) {
     CUDA_CHECK(cudaMemsetAsync(f.output.data, 0xff, f.output.count * sizeof(Out), f.stream));
     CUDA_CHECK(cudaMemsetAsync(f.lse.data, 0xff, f.lse.count * sizeof(float), f.stream));
     CUDA_CHECK(cudaMemsetAsync(f.status.data, 0xff, sizeof(unsigned), f.stream));
+    CUDA_CHECK(cudaMemsetAsync(f.warnings.data, 0xff, sizeof(unsigned), f.stream));
     CUDA_CHECK(cudaMemsetAsync(scratch.at(0), 0xff, scratch.capacity(), f.stream));
     CUDA_CHECK(cudaGraphLaunch(graph.exec, f.stream));
     const auto replay = f.output.download(f.stream);
     const auto replay_lse = f.lse.download(f.stream);
     check::require(f.status.download(f.stream)[0] == 0, "graph resets admission");
+    if (policy != dense::NumericPolicy::diagnostic)
+      check::require(f.warnings.download(f.stream)[0] == 0, "normal/strict reset unused warnings");
     for (std::size_t i = 0; i < std::size_t(f.s.batches) * f.s.queries * f.s.heads * f.s.value_dim; ++i)
       check::require(check::scalar_f64(replay[i]) == check::scalar_f64(output[i]), "bit-exact output graph");
     check::require(replay_lse == lse, "bit-exact LSE graph");
@@ -398,6 +403,13 @@ void invalid() {
   auto bad = a; bad.scale = NAN; rejected(f.s, bad);
   bad = a; bad.scale = 0; rejected(f.s, bad);
   bad = a; bad.admission = nullptr; rejected(f.s, bad);
+  bad = a; bad.policy = static_cast<dense::NumericPolicy>(-1); rejected(f.s, bad);
+  bad = a; bad.policy = dense::NumericPolicy::diagnostic; bad.warnings = nullptr; rejected(f.s, bad);
+  bad = a; bad.warnings = bad.admission; rejected(f.s, bad);
+  bad = a; bad.warnings = reinterpret_cast<unsigned*>(bad.lse); rejected(f.s, bad);
+  bad = a; bad.warnings = reinterpret_cast<unsigned*>(f.device_input.data); rejected(f.s, bad);
+  bad = a; unsigned host_warning = 0; bad.warnings = &host_warning; rejected(f.s, bad);
+  bad = a; bad.warnings = reinterpret_cast<unsigned*>(f.warnings.memory.at(1)); rejected(f.s, bad);
   bad = a; bad.lse = std::get<dense::View<float>>(a.output).data; rejected(f.s, bad);
   bad = a; std::get<dense::Raw<float>>(bad.input).q.row_stride = 1; rejected(f.s, bad);
   bad = a; std::get<dense::Raw<float>>(bad.input).q.batch_stride = std::numeric_limits<std::int64_t>::max(); rejected(f.s, bad);
@@ -467,6 +479,51 @@ void invalid() {
   std::printf("component invalid binding_cases=%zu scratch_stream_cases=3 async_weight_cases=7 async_length_cases=3 prefix_length_cases=3 prefix_weight_cases=4 query_length_cases=3 graph_transitions=pass\n", invalid_bindings);
 }
 
+Metrics cancellation_error(const Reference& reference, const std::vector<float>& output, const std::vector<float>& lse) {
+  const auto s = reference.shape;
+  Metrics result;
+  result.heads.resize(s.heads); result.rows.resize(s.queries);
+  for (int row = 0; row < s.queries; ++row) for (int head = 0; head < s.heads; ++head) {
+    double score[2]{};
+    for (int key = 0; key < 2; ++key) for (int d = 0; d < s.dim; ++d)
+      score[key] += reference.q[(std::size_t(row) * s.heads + head) * s.dim + d] *
+          reference.k[(std::size_t(key) * s.kv_heads + head) * s.dim + d] * double(reference.request.scale);
+    const double peak = std::max(score[0], score[1]);
+    const double a = std::exp(score[0] - peak), b = std::exp(score[1] - peak), sum = a + b;
+    result.lse = std::max(result.lse, std::abs(double(lse[std::size_t(head) * s.queries + row]) - (peak + std::log(sum))));
+    for (int d = 0; d < s.value_dim; ++d) {
+      const double expected = (a * reference.v[head * s.value_dim + d] +
+          b * reference.v[(s.kv_heads + head) * s.value_dim + d]) / sum;
+      result.add(output[(std::size_t(row) * s.heads + head) * s.value_dim + d], expected, head, row);
+    }
+  }
+  return result;
+}
+
+void approximate_cancellation(Fixture<float, float>& f, dense::Request a, unsigned strict_code, int kind) {
+  const auto reference = Reference(f.s, f.host);
+  std::vector<float> first, first_lse;
+  for (auto policy : {dense::NumericPolicy::normal, dense::NumericPolicy::diagnostic}) {
+    a.policy = policy;
+    auto component = dense::plan(f.s, a, 0, f.stream);
+    Arena scratch; scratch.resize(component.scratch_bytes());
+    dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
+    const auto code = f.status.download(f.stream)[0], warning = f.warnings.download(f.stream)[0];
+    check::require(code == 0, "finite adversarial approximation remains executable");
+    check::require(warning == (policy == dense::NumericPolicy::diagnostic ? strict_code : 0), "diagnostic retains strict quality bits");
+    const auto out = f.output.download(f.stream), lse = f.lse.download(f.stream);
+    auto metrics = cancellation_error(reference, out, lse);
+    check::require(std::all_of(lse.begin(), lse.end(), [](float x) { return std::isfinite(x); }), "finite adversarial LSE");
+    if (policy == dense::NumericPolicy::normal) { first = out; first_lse = lse; }
+    else {
+      check::require(std::equal(out.begin(), out.begin() + 129 * 2 * 64, first.begin()), "diagnostic output bit-exact with normal");
+      check::require(lse == first_lse, "diagnostic LSE bit-exact with normal");
+    }
+    std::printf("component adversarial kind=%d policy=%d admission=%u warning=%u raw_max=%.9g raw_l2=%.9g raw_p99=%.9g near0=%.9g raw_lse=%.9g\n",
+        kind, int(policy), code, warning, metrics.absolute, metrics.relative(), metrics.p99(), metrics.near_zero, metrics.lse);
+  }
+}
+
 void cancellation_risk() {
   Fixture<float, float> f({"cancellation-risk", {129, 2, 2, 1, 2, 64, 64}});
   for (int kind = 0; kind < 6; ++kind) {
@@ -493,6 +550,7 @@ void cancellation_risk() {
       }
     }
     auto a = f.upload(); a.scale = 1;
+    f.host.scale = 1;
     auto component = dense::plan(f.s, a, 0, f.stream);
     Arena scratch; scratch.resize(component.scratch_bytes());
     dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
@@ -500,13 +558,15 @@ void cancellation_risk() {
     check::require((code & dense::precision_loss) != 0, "reject QK/PV cancellation, FP32 accumulation or half-P loss: kind=" + std::to_string(kind) + " code=" + std::to_string(code));
     const auto out = f.output.download(f.stream);
     check::require(std::all_of(out.begin(), out.begin() + 129 * 2 * 64, [](float x) { return std::isnan(x); }), "cancellation rejection poisons all CTAs");
+    approximate_cancellation(f, a, code, kind);
   }
   std::printf("component cancellation_risk qk_conversion=pass qk_accumulation=pass pv_conversion=pass half_p_underflow=pass half_p_rounding=pass output_amplification=pass\n");
 }
 
-void ranges() {
+void ranges(dense::NumericPolicy policy = dense::NumericPolicy::strict) {
   Fixture<float, float> f({"range-errors", {3, 5, 1, 1, 1, 64, 64}});
   auto a = f.upload();
+  a.policy = policy;
   auto component = dense::plan(f.s, a, 0, f.stream);
   Arena scratch; scratch.resize(component.scratch_bytes());
   const auto original = f.input;
@@ -523,9 +583,17 @@ void ranges() {
     f.device_input.upload(f.input, f.stream);
     dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
     const auto code = f.status.download(f.stream)[0];
-    check::require((code & expected) != 0, "distinct numeric rejection code");
     const auto out = f.output.download(f.stream);
-    check::require(std::isnan(out[0]), "unsafe range cannot masquerade as zero success");
+    if (expected == dense::conversion_loss && policy != dense::NumericPolicy::strict) {
+      check::require(code == 0, "finite mixed-range approximation admitted");
+      const auto warning = f.warnings.download(f.stream)[0];
+      check::require(policy == dense::NumericPolicy::normal ? warning == 0 : (warning & dense::conversion_loss) != 0,
+          "mixed-range loss is diagnostic, not fatal");
+      Reference(f.s, f.host).compare(out, std::get<dense::View<float>>(f.host.output), f.lse.download(f.stream), {0, 1, 2}, false);
+    } else {
+      check::require((code & expected) != 0, "distinct numeric rejection code");
+      check::require(std::isnan(out[0]), "unsafe range cannot masquerade as zero success");
+    }
   }
   f.input = original;
   f.device_input.upload(f.input, f.stream);
@@ -539,12 +607,119 @@ void ranges() {
   const auto v = rounded.views[2];
   for (int d = 0; d < 64; ++d) rounded.input[v.data - rounded.input.data() + at(v, 0, 0, 0, d)] = std::ldexp(1.9990234375f, 127);
   auto output_request = rounded.upload();
+  output_request.policy = policy;
   auto output_component = dense::plan(rounded.s, output_request, 0, rounded.stream);
   Arena output_scratch; output_scratch.resize(output_component.scratch_bytes());
   dense::attend(output_component, output_scratch.at(0), output_scratch.capacity(), rounded.stream);
   check::require((rounded.status.download(rounded.stream)[0] & dense::arithmetic_overflow) != 0, "BF16 output overflow is an explicit failure");
   check::require(std::isnan(check::scalar_f64(rounded.output.download(rounded.stream)[0])), "BF16 overflow output poisoned");
-  std::printf("component range_errors nonfinite=pass mixed_range_underflow=pass fp32_overflow=pass transform_overflow=pass bf16_cast_overflow=pass\n");
+  std::printf("component range_errors policy=%d nonfinite=pass mixed_range_underflow=pass fp32_overflow=pass transform_overflow=pass bf16_cast_overflow=pass\n", int(policy));
+}
+
+void restored_overflow(dense::NumericPolicy policy) {
+  Fixture<float, float> f({"restored-overflow", {3, 5, 1, 1, 1, 64, 64}});
+  std::fill(f.input.begin(), f.input.end(), 0.f);
+  for (int row = 0; row < 3; ++row) f.input[at(f.views[0], 0, row, 0, 0)] = 1;
+  f.input[f.views[1].data - f.input.data()] = -128;
+  const auto v = f.views[2];
+  for (int d = 0; d < 64; ++d) f.input[v.data - f.input.data() + d] = std::numeric_limits<float>::max();
+  auto a = f.upload(); a.policy = policy;
+  auto component = dense::plan(f.s, a, 0, f.stream);
+  Arena scratch; scratch.resize(component.scratch_bytes());
+  dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
+  check::require((f.status.download(f.stream)[0] & dense::arithmetic_overflow) != 0, "finite source rounded beyond FP32 range remains fatal");
+  const auto output = f.output.download(f.stream), lse = f.lse.download(f.stream);
+  check::require(std::all_of(output.begin(), output.begin() + 3 * 64, [](float x) { return std::isnan(x); }), "conversion overflow poisons all output");
+  check::require(std::all_of(lse.begin(), lse.end(), [](float x) { return std::isnan(x); }), "conversion overflow poisons LSE");
+}
+
+void scale_overflow(dense::NumericPolicy policy) {
+  Fixture<float, float> f({"scale-overflow", {3, 5, 1, 1, 1, 128, 128}});
+  for (int kind = 0; kind < 3; ++kind) {
+    std::fill(f.input.begin(), f.input.end(), 0.f);
+    for (int tensor = 0; tensor < 2; ++tensor) for (int row = 0; row < (tensor ? 5 : 3); ++row)
+      for (int d = 0; d < 128; ++d)
+        f.input[f.views[tensor].data - f.input.data() + at(f.views[tensor], 0, row, 0, d)] =
+            (tensor && kind ? -1.f : 1.f) * (kind == 2 ? 1e30f : 32.f);
+    auto a = f.upload(); a.policy = policy; a.scale = kind == 2 ? .137f : 1e38f;
+    auto component = dense::plan(f.s, a, 0, f.stream);
+    Arena scratch; scratch.resize(component.scratch_bytes());
+    dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
+    check::require((f.status.download(f.stream)[0] & dense::arithmetic_overflow) != 0, "positive and negative visible logit overflow are fatal");
+    const auto output = f.output.download(f.stream), lse = f.lse.download(f.stream);
+    check::require(std::all_of(output.begin(), output.begin() + 3 * 128, [](float x) { return std::isnan(x); }), "logit overflow poisons output");
+    check::require(std::all_of(lse.begin(), lse.end(), [](float x) { return std::isnan(x); }), "visible negative overflow cannot become empty LSE=-Inf");
+  }
+}
+
+void warning_output_overflow(dense::NumericPolicy policy) {
+  Fixture<float, __nv_bfloat16> f({"warning-output-overflow", {1, 2, 1, 1, 1, 64, 64}, 0, 3});
+  const auto v = f.views[2];
+  for (int row = 0; row < 2; ++row) for (int d = 0; d < 64; ++d)
+    f.input[v.data - f.input.data() + at(v, 0, row, 0, d)] = d == 1 ? 1e30f : std::ldexp(1.9990234375f, 127);
+  auto a = f.upload(); a.policy = policy;
+  auto component = dense::plan(f.s, a, 0, f.stream);
+  Arena scratch; scratch.resize(component.scratch_bytes());
+  dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
+  check::require((f.status.download(f.stream)[0] & dense::arithmetic_overflow) != 0, "warning never bypasses BF16 output overflow check");
+  const auto warning = f.warnings.download(f.stream)[0];
+  check::require(policy == dense::NumericPolicy::normal ? warning == 0 : (warning & dense::conversion_loss) != 0, "conversion warning coexists with hard output failure");
+  check::require(std::isnan(check::scalar_f64(f.output.download(f.stream)[0])), "output overflow with warning remains poison");
+}
+
+void policy_replay(dense::NumericPolicy policy) {
+  Fixture<float, float> f({"policy-replay", {129, 2, 1, 1, 1, 64, 64}});
+  auto a = f.upload(); a.policy = policy;
+  auto component = dense::plan(f.s, a, 0, f.stream);
+  Arena scratch; scratch.resize(component.scratch_bytes());
+  Graph graph;
+  CUDA_CHECK(cudaStreamBeginCapture(f.stream, cudaStreamCaptureModeThreadLocal));
+  dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
+  CUDA_CHECK(cudaStreamEndCapture(f.stream, &graph.graph));
+  CUDA_CHECK(cudaGraphInstantiate(&graph.exec, graph.graph, 0));
+  enum class Contents { clean, rounded, invalid };
+  for (auto contents : {Contents::rounded, Contents::invalid, Contents::clean, Contents::rounded, Contents::invalid}) {
+    std::fill(f.input.begin(), f.input.end(), 0.f);
+    const auto v = f.views[2];
+    for (int row = 0; row < 2; ++row) for (int d = 0; d < 64; ++d)
+      f.input[v.data - f.input.data() + at(v, 0, row, 0, d)] = contents == Contents::clean ? .25f : 1024.1f;
+    if (contents == Contents::invalid) f.input[0] = INFINITY;
+    f.device_input.upload(f.input, f.stream);
+    CUDA_CHECK(cudaMemsetAsync(f.status.data, 0xff, sizeof(unsigned), f.stream));
+    CUDA_CHECK(cudaMemsetAsync(f.warnings.data, 0xff, sizeof(unsigned), f.stream));
+    CUDA_CHECK(cudaMemsetAsync(scratch.at(0), 0xff, scratch.capacity(), f.stream));
+    CUDA_CHECK(cudaMemsetAsync(f.output.data, 0xff, f.output.count * sizeof(float), f.stream));
+    CUDA_CHECK(cudaMemsetAsync(f.lse.data, 0xff, f.lse.count * sizeof(float), f.stream));
+    CUDA_CHECK(cudaGraphLaunch(graph.exec, f.stream));
+    const auto code = f.status.download(f.stream)[0], warning = f.warnings.download(f.stream)[0];
+    const bool failed = contents == Contents::invalid || (policy == dense::NumericPolicy::strict && contents == Contents::rounded);
+    check::require((code != 0) == failed, "replay separates strict approximation from hard failure");
+    check::require(warning == (policy == dense::NumericPolicy::diagnostic && contents != Contents::clean ? unsigned(dense::precision_loss) : 0u),
+        "replay clears warning and retains warning with fatal status");
+    if (contents == Contents::invalid) check::require((code & dense::nonfinite_input) != 0, "fatal input is never a warning");
+    if (contents == Contents::rounded && policy == dense::NumericPolicy::strict)
+      check::require(code == unsigned(dense::precision_loss), "strict preserves old approximation status");
+    const auto output = f.output.download(f.stream), lse = f.lse.download(f.stream);
+    if (failed) {
+      check::require(std::all_of(output.begin(), output.begin() + 129 * 64, [](float x) { return std::isnan(x); }), "failed replay poisons all CTAs");
+      check::require(std::all_of(lse.begin(), lse.end(), [](float x) { return std::isnan(x); }), "failed replay poisons all LSE");
+    } else {
+      std::vector<int> rows(129); std::iota(rows.begin(), rows.end(), 0);
+      Reference(f.s, f.host).compare(output, std::get<dense::View<float>>(f.host.output), lse, rows, false);
+    }
+  }
+  std::printf("component policy_replay policy=%d transitions=5 warning_fatal_mix=pass reset=pass oracle=pass\n", int(policy));
+}
+
+void default_policy() {
+  check::require(dense::Request{}.policy == dense::NumericPolicy::normal, "inference defaults to normal policy");
+  Fixture<float, float> f({"normal-no-warnings", {3, 5, 1, 1, 1, 64, 64}});
+  auto a = f.upload(); a.policy = dense::NumericPolicy::normal; a.warnings = nullptr;
+  auto component = dense::plan(f.s, a, 0, f.stream);
+  Arena scratch; scratch.resize(component.scratch_bytes());
+  dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
+  check::require(f.status.download(f.stream)[0] == 0, "normal does not require a diagnostics buffer");
+  Reference(f.s, f.host).compare(f.output.download(f.stream), std::get<dense::View<float>>(f.host.output), f.lse.download(f.stream), {0, 1, 2}, false);
 }
 
 }
@@ -582,5 +757,22 @@ int main() {
     invalid();
     ranges();
     cancellation_risk();
+    default_policy();
+    for (auto policy : {dense::NumericPolicy::normal, dense::NumericPolicy::diagnostic}) {
+      run<__half, float>({"policy-prepared-full", {17, 31, 2, 1, 2, 128, 128}}, true, policy);
+      run<float, float>({"policy-raw-causal-gqa", {19, 37, 4, 2, 2, 72, 64}, 1, 0, 1, true, true}, true, policy);
+      run<__nv_bfloat16, __nv_bfloat16>({"policy-bf16-prefix-padding", {19, 37, 4, 2, 2, 64, 72}, 2, 0, 1,
+          true, true, true, true, true, true, 3}, true, policy);
+      run<float, float>({"policy-qk-scale", {17, 31, 4, 1, 2, 64, 72}, 0, 1, 0, false, true}, true, policy);
+      run<float, float>({"policy-v-scale", {17, 32, 4, 1, 2, 64, 72}, 0, 6}, true, policy);
+      run<float, float>({"policy-empty-keys", {7, 0, 2, 1, 1, 64, 64}}, true, policy);
+      ranges(policy);
+      warning_output_overflow(policy);
+    }
+    for (auto policy : {dense::NumericPolicy::normal, dense::NumericPolicy::strict, dense::NumericPolicy::diagnostic}) {
+      restored_overflow(policy);
+      scale_overflow(policy);
+      policy_replay(policy);
+    }
   });
 }

@@ -1,4 +1,5 @@
 #include "kernels/attn/compat/component.h"
+#include "kernels/attn/compat/numeric.cuh"
 #include "kernels/common/reduce.cuh"
 #include "core/check.h"
 
@@ -115,22 +116,26 @@ __global__ void transform_rows(View<const T> source, float* __restrict__ target,
 
 __device__ int exponent(float peak) {
   int e = 0;
-  if (isfinite(peak) && (peak > 32.f || (peak > 0.f && peak < 0x1p-10f))) {
+  if (isfinite(peak) && (peak > k_operand_peak || (peak > 0.f && peak < 0x1p-10f))) {
     frexpf(peak, &e);
-    e -= 5;
+    e -= k_operand_exponent;
   }
   return e;
 }
 
-__device__ __half narrow(float value, int e, unsigned* admission, bool relative = true) {
-  const auto half = __float2half_rn(ldexpf(value, -e));
-  const float restored = ldexpf(__half2float(half), e);
-  if (isfinite(value) && value != 0 &&
-      (!isfinite(restored) || (relative && fabs((double(restored) - double(value)) / double(value)) > 0x1p-10)))
-    atomicOr(admission, unsigned(conversion_loss));
+template<bool diagnostics>
+__device__ __half narrow(float value, int shift, Execution e, bool relative = true) {
+  const auto half = __float2half_rn(ldexpf(value, -shift));
+  const float restored = ldexpf(__half2float(half), shift);
+  if (!isfinite(__half2float(half)) || !isfinite(restored)) atomicOr(e.admission, unsigned(arithmetic_overflow));
+  if constexpr (diagnostics)
+    if (isfinite(value) && value != 0 &&
+        (!isfinite(restored) || (relative && fabs((double(restored) - double(value)) / double(value)) > 0x1p-10)))
+      quality(e, conversion_loss);
   return half;
 }
 
+template<bool diagnostics>
 __global__ void quantize_rows(Execution e, bool query) {
   __shared__ float reduction[4];
   __shared__ double errors[4];
@@ -143,15 +148,18 @@ __global__ void quantize_rows(Execution e, bool query) {
     (query ? e.memory.qe : e.memory.ke)[row] = shift;
     if (shift) atomicOr(e.memory.scaled, 1u);
   }
-  const auto half = narrow(value, shift, e.admission, false);
+  const auto half = narrow<diagnostics>(value, shift, e, false);
   (query ? e.memory.half_q : e.memory.half_k)[at] = half;
-  const double restored = ldexp(double(__half2float(half)), shift);
-  const double difference = double(value) - restored;
-  const double norm = sqrt(kernels::block_reduce_sum<128>(restored * restored, errors));
-  const double error = sqrt(kernels::block_reduce_sum<128>(difference * difference, errors));
-  if (threadIdx.x == 0) (query ? e.memory.q_error : e.memory.k_error)[row] = {norm, error};
+  if constexpr (diagnostics) {
+    const double restored = ldexp(double(__half2float(half)), shift);
+    const double difference = double(value) - restored;
+    const double norm = sqrt(kernels::block_reduce_sum<128>(restored * restored, errors));
+    const double error = sqrt(kernels::block_reduce_sum<128>(difference * difference, errors));
+    if (threadIdx.x == 0) (query ? e.memory.q_error : e.memory.k_error)[row] = {norm, error};
+  }
 }
 
+template<bool diagnostics>
 __global__ void quantize_values(Execution e) {
   __shared__ float reduction[4];
   __shared__ double errors[4];
@@ -163,18 +171,19 @@ __global__ void quantize_values(Execution e) {
   const int shift = exponent(peak);
   if (threadIdx.x == 0) {
     e.memory.ve[blockIdx.x] = shift;
-    e.memory.v_peak[blockIdx.x] = peak;
+    if constexpr (diagnostics) e.memory.v_peak[blockIdx.x] = peak;
     if (shift) atomicOr(e.memory.scaled, 1u);
   }
   double loss = 0;
   for (int row = 0; row < e.keys; ++row) {
     const auto at = ((std::size_t(batch) * e.keys + row) * e.shape.kv_heads + head) * 128 + threadIdx.x;
     const float value = e.memory.v[at];
-    const auto half = narrow(value, shift, e.admission);
+    const auto half = narrow<diagnostics>(value, shift, e);
     e.memory.half_v[at] = half;
-    loss = fmax(loss, fabs(double(value) - ldexp(double(__half2float(half)), shift)));
+    if constexpr (diagnostics) loss = fmax(loss, fabs(double(value) - ldexp(double(__half2float(half)), shift)));
   }
-  if (kernels::block_reduce_max<128>(loss, errors) > .001) atomicOr(e.admission, unsigned(precision_loss));
+  if constexpr (diagnostics)
+    if (kernels::block_reduce_max<128>(loss, errors) > .001) quality(e, precision_loss);
 }
 
 __global__ void error_budget(Execution e) {
@@ -193,10 +202,12 @@ __global__ void error_budget(Execution e) {
     const auto value = e.memory.q_error[(std::size_t(batch) * e.shape.queries + row) * e.shape.heads + head];
     const double rounding = e.shape.dim * 0x1p-24 / (1. - e.shape.dim * 0x1p-24);
     const double logit_error = (value.y * norm + value.x * error + (rounding + 0x1p-22) * value.x * norm) * double(e.scale);
-    if ((value.x + value.y) * norm * double(e.scale) > double(FLT_MAX))
-      atomicOr(e.admission, unsigned(arithmetic_overflow));
+    if ((value.x + value.y) * norm * double(e.scale) > double(FLT_MAX)) {
+      if (e.policy == NumericPolicy::strict) atomicOr(e.admission, unsigned(arithmetic_overflow));
+      else quality(e, precision_loss);
+    }
     else if (logit_error > .01 || logit_error * e.memory.v_peak[batch * e.shape.kv_heads + kv] > .05)
-      atomicOr(e.admission, unsigned(precision_loss));
+      quality(e, precision_loss);
   }
 }
 
@@ -247,6 +258,20 @@ Rotation rotation(const Rope& rope) {
   return result;
 }
 
+template<bool diagnostics>
+void prepare(Execution e, cudaStream_t stream) {
+  const auto s = e.shape;
+  const auto q = std::size_t(s.batches) * s.queries * s.heads, k = std::size_t(s.batches) * e.keys * s.kv_heads;
+  if (q) { quantize_rows<diagnostics><<<q, 128, 0, stream>>>(e, true); CUDA_CHECK(cudaGetLastError()); }
+  if (k) { quantize_rows<diagnostics><<<k, 128, 0, stream>>>(e, false); CUDA_CHECK(cudaGetLastError()); }
+  quantize_values<diagnostics><<<s.batches * s.kv_heads, 128, 0, stream>>>(e);
+  CUDA_CHECK(cudaGetLastError());
+  if constexpr (diagnostics) {
+    error_budget<<<s.batches * s.heads, 128, 0, stream>>>(e);
+    CUDA_CHECK(cudaGetLastError());
+  }
+}
+
 template<class T>
 void stage(View<const T> source, float* target, Execution e, int rows, int heads, int dim, int begin,
            bool query, Transform transform, cudaStream_t stream) {
@@ -269,8 +294,9 @@ void initialize_component(const Binding& b) {
 void execute_component(const Binding& b, Buffers m, cudaStream_t stream, Trace trace) {
   const auto& a = b.request;
   const auto s = b.shape;
-  Execution e{s, m, a.lse, a.admission, b.total_keys, a.scale, b.fast};
+  Execution e{s, m, a.lse, a.admission, b.total_keys, a.scale, b.fast, a.policy, a.warnings};
   CUDA_CHECK(cudaMemsetAsync(a.admission, 0, sizeof(unsigned), stream));
+  if (a.warnings) CUDA_CHECK(cudaMemsetAsync(a.warnings, 0, sizeof(unsigned), stream));
   CUDA_CHECK(cudaMemsetAsync(m.scaled, 0, sizeof(unsigned), stream));
   CUDA_CHECK(cudaMemsetAsync(m.active_q, 0, std::size_t(s.batches) * s.queries * sizeof(unsigned), stream));
   key_metadata<<<dim3(std::max(1, (s.keys + 255) / 256), s.batches), 256, 0, stream>>>(e, 0, s.keys, a.key_lengths, a.weights);
@@ -302,13 +328,8 @@ void execute_component(const Binding& b, Buffers m, cudaStream_t stream, Trace t
     stage(p.v, m.v, e, p.rows, s.kv_heads, s.value_dim, b.prefix_offsets[i], false, {}, stream);
   }
   event(trace.transformed, stream, trace.flags);
-  const auto q = std::size_t(s.batches) * s.queries * s.heads, k = std::size_t(s.batches) * e.keys * s.kv_heads;
-  if (q) { quantize_rows<<<q, 128, 0, stream>>>(e, true); CUDA_CHECK(cudaGetLastError()); }
-  if (k) { quantize_rows<<<k, 128, 0, stream>>>(e, false); CUDA_CHECK(cudaGetLastError()); }
-  quantize_values<<<s.batches * s.kv_heads, 128, 0, stream>>>(e);
-  CUDA_CHECK(cudaGetLastError());
-  error_budget<<<s.batches * s.heads, 128, 0, stream>>>(e);
-  CUDA_CHECK(cudaGetLastError());
+  if (a.policy == NumericPolicy::normal) prepare<false>(e, stream);
+  else prepare<true>(e, stream);
   event(trace.prepared, stream, trace.flags);
   for (const auto segment : b.segments) {
     const int slot = segment.prefix_slot;

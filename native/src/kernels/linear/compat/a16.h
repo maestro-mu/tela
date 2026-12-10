@@ -1,10 +1,12 @@
 #pragma once
 
 #include "kernels/linear/compat.h"
+#include "kernels/common/numeric.h"
 
 namespace h3::linear::compat::a16 {
 
 enum Status : unsigned { nonfinite = 1, range_loss = 2, invalid_scale = 4, overflow = 8 };
+using NumericPolicy = kernels::numeric::Policy;
 
 struct Binding {
   std::uint64_t version = 0, generation = 0;
@@ -17,6 +19,8 @@ struct Plan {
   Shape shape;
   std::size_t workspace_bytes = compat::workspace_bytes;
   bool bf16_output = false;
+  NumericPolicy policy = NumericPolicy::normal;
+  unsigned* warnings = nullptr;
 };
 
 struct Prepared {

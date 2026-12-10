@@ -113,6 +113,13 @@ Component plan(Shape s, const Request& request, int device, cudaStream_t stream)
   shape(s);
   if (!std::isfinite(request.scale) || request.scale <= 0)
     throw std::runtime_error("Volta attention: scale must be positive and finite");
+  switch (request.policy) {
+    case NumericPolicy::normal: case NumericPolicy::strict: break;
+    case NumericPolicy::diagnostic:
+      if (!request.warnings) throw std::runtime_error("Volta attention: diagnostic policy requires warnings");
+      break;
+    default: throw std::runtime_error("Volta attention: invalid numeric policy");
+  }
   auto b = std::make_unique<Binding>();
   b->shape = s;
   b->request = request;
@@ -131,6 +138,7 @@ Component plan(Shape s, const Request& request, int device, cudaStream_t stream)
   std::visit([&](auto output) { view(b->writes, output, s.queries, s.heads, s.value_dim, s.batches); }, request.output);
   region(b->writes, request.lse, std::size_t(s.batches) * s.heads * s.queries);
   region(b->writes, request.admission, 1);
+  if (request.warnings) region(b->writes, request.warnings, 1);
   if (request.query_lengths) region(b->reads, request.query_lengths, s.batches);
   if (request.key_lengths) region(b->reads, request.key_lengths, s.batches);
   if (request.weights) region(b->reads, request.weights, std::size_t(s.batches) * s.keys);
@@ -144,11 +152,12 @@ Component plan(Shape s, const Request& request, int device, cudaStream_t stream)
   for (const auto r : b->reads) gpu::require_device_pointer(r.data, device);
   for (const auto r : b->writes) gpu::require_device_pointer(r.data, device);
   auto measure = Bump::measure();
-  carve_buffers(measure, s, b->total_keys, request.reuse_staged_q);
+  carve_buffers(measure, s, b->total_keys, request.reuse_staged_q, request.policy != NumericPolicy::normal);
   b->bytes = measure.bytes();
   b->fast = s.heads == s.kv_heads && s.keys > 0 && !request.causal && b->prefixes.empty() &&
       !request.query_lengths && !request.key_lengths && !request.weights && b->segments.size() == 1 &&
-      b->segments[0].key_begin == 0 && b->segments[0].key_end == s.keys;
+      b->segments[0].key_begin == 0 && b->segments[0].key_end == s.keys &&
+      request.scale <= std::numeric_limits<float>::max() / (2.f * 128.f * k_operand_peak * k_operand_peak);
   b->request.segments = {};
   b->request.prefixes = {};
   initialize_component(*b);
@@ -168,7 +177,8 @@ void attend(const Component& component, void* scratch, std::size_t bytes, cudaSt
   gpu::require_device_pointer(scratch, b.device);
   if (stream != b.stream) throw std::runtime_error("Volta attention: stream binding changed");
   auto bump = Bump::over(scratch, bytes);
-  execute_component(b, carve_buffers(bump, b.shape, b.total_keys, b.request.reuse_staged_q), stream, trace);
+  execute_component(b, carve_buffers(bump, b.shape, b.total_keys, b.request.reuse_staged_q,
+      b.request.policy != NumericPolicy::normal), stream, trace);
 }
 
 }

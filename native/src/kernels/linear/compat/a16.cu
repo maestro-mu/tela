@@ -65,7 +65,7 @@ __device__ float power_scale(float value, int exponent) {
   return scalbnf(value, exponent);
 }
 
-template<class T, bool Rotate>
+template<class T, bool Rotate, bool diagnostics>
 __global__ void pack(const T* x, __half* y, int* exponent, unsigned* status, int cols) {
   __shared__ float peaks[threads / 32];
   __shared__ float rotation[Rotate ? 16 * k_convrot_group16_smem_stride : 1];
@@ -93,7 +93,8 @@ __global__ void pack(const T* x, __half* y, int* exponent, unsigned* status, int
       for (int j = 0; j < 16; ++j) {
         const float original = value(x[at + j]);
         v[j] = power_scale(original, -exp);
-        if (original != 0.f && v[j] == 0.f) bad |= range_loss;
+        if (!isfinite(v[j])) bad |= overflow;
+        if constexpr (diagnostics) if (original != 0.f && v[j] == 0.f) bad |= range_loss;
       }
       rotate_group16(v, rotation + group * k_convrot_group16_smem_stride,
                      lane, group % 2 ? 0xffff0000u : 0x0000ffffu);
@@ -101,8 +102,10 @@ __global__ void pack(const T* x, __half* y, int* exponent, unsigned* status, int
       for (int j = 0; j < 16; ++j) {
         y[at + j] = __float2half_rn(v[j]);
         const float back = __half2float(y[at + j]);
-        if (isfinite(v[j]) && (!isfinite(back) || (v[j] != 0.f && fabsf(back - v[j]) > fabsf(v[j]) * 0.001f)))
-          bad |= range_loss;
+        if (!isfinite(v[j]) || !isfinite(back)) bad |= overflow;
+        if constexpr (diagnostics)
+          if (isfinite(v[j]) && (!isfinite(back) || (v[j] != 0.f && fabsf(back - v[j]) > fabsf(v[j]) * 0.001f)))
+            bad |= range_loss;
       }
     }
   } else {
@@ -111,8 +114,10 @@ __global__ void pack(const T* x, __half* y, int* exponent, unsigned* status, int
       const float v = power_scale(original, -exp);
       y[offset + c] = __float2half_rn(v);
       const float back = __half2float(y[offset + c]);
-      if ((original != 0.f && v == 0.f) || (isfinite(v) && (!isfinite(back) ||
-          (v != 0.f && fabsf(back - v) > fabsf(v) * 0.001f)))) bad |= range_loss;
+      if (!isfinite(v) || !isfinite(back)) bad |= overflow;
+      if constexpr (diagnostics)
+        if ((original != 0.f && v == 0.f) || (isfinite(v) && (!isfinite(back) ||
+            (v != 0.f && fabsf(back - v) > fabsf(v) * 0.001f)))) bad |= range_loss;
     }
   }
   for (int d = 16; d; d /= 2) bad |= __shfl_xor_sync(0xffffffffu, bad, d);
@@ -147,15 +152,18 @@ __global__ void metadata(const float* scale, const __nv_bfloat16* bias, Snapshot
 
 template<class Out>
 __global__ void finish(const float* product, Out* y, const int* xe, const unsigned* xs,
-                       Prepared w, unsigned* status, std::size_t count, int n) {
+                       Prepared w, unsigned* status, std::size_t count, int n, NumericPolicy policy, unsigned* warnings) {
   for (auto i = std::size_t(blockIdx.x) * threads + threadIdx.x; i < count; i += std::size_t(gridDim.x) * threads) {
     const int r = i / n, c = i % n;
     unsigned bad = xs[r] | w.status[c];
+    const unsigned approximate = bad & range_loss;
+    if (policy == NumericPolicy::diagnostic && approximate) atomicOr(warnings, approximate);
+    if (policy != NumericPolicy::strict) bad &= ~unsigned(range_loss);
     float z = __fadd_rn(power_scale(__fmul_rn(product[i], w.mantissa[c]), xe[r] + w.exponent[c]), w.bias[c]);
-    if (!bad && !isfinite(z)) bad |= overflow;
+    if (!isfinite(z)) bad |= overflow;
     if constexpr (std::is_same_v<Out, __nv_bfloat16>) {
       const auto rounded = __float2bfloat16_rn(z);
-      if (!bad && !isfinite(__bfloat162float(rounded))) bad |= overflow;
+      if (!isfinite(__bfloat162float(rounded))) bad |= overflow;
       y[i] = bad ? __float2bfloat16_rn(CUDART_NAN_F) : rounded;
     } else y[i] = bad ? CUDART_NAN_F : z;
     if (bad) atomicOr(status, bad);
@@ -164,6 +172,13 @@ __global__ void finish(const float* product, Out* y, const int* xe, const unsign
 
 Prepared prepared(Snapshot w, int n, int k, bool rotate, Binding b, void* memory, std::size_t bytes) {
   return {w.codes, w.exponent, w.status, w.mantissa, w.bias, n, k, rotate, b, memory, bytes};
+}
+
+template<class In, bool diagnostics>
+void pack_rows(const In* x, Scratch b, int rows, int cols, bool rotate, cudaStream_t stream) {
+  if (rotate) pack<In, true, diagnostics><<<rows, threads, 0, stream>>>(x, b.x, b.exponent, b.status, cols);
+  else pack<In, false, diagnostics><<<rows, threads, 0, stream>>>(x, b.x, b.exponent, b.status, cols);
+  CUDA_CHECK(cudaGetLastError());
 }
 
 template<class In, class Out>
@@ -184,6 +199,18 @@ void run(Plan p, const Prepared& w, Binding binding, const In* x, Out* y,
     throw std::runtime_error("A16: corrupt snapshot layout");
   const Region input{x, std::size_t(s.m) * s.k * sizeof(In)}, output{y, std::size_t(s.m) * s.n * sizeof(Out)};
   const Region arena{scratch, need}, snapshot{w.memory, w.bytes}, result{status, sizeof(unsigned)};
+  switch (p.policy) {
+    case NumericPolicy::normal: case NumericPolicy::strict: break;
+    case NumericPolicy::diagnostic:
+      if (!p.warnings) throw std::runtime_error("A16: diagnostic policy requires warnings");
+      break;
+    default: throw std::runtime_error("A16: invalid numeric policy");
+  }
+  if (p.warnings) {
+    aligned(p.warnings, alignof(unsigned));
+    for (Region r : {input, output, arena, snapshot, result}) disjoint({p.warnings, sizeof(unsigned)}, r);
+    gpu::require_device_pointer(p.warnings, binding.device);
+  }
   buffers(output, arena, {input, snapshot, result}, alignof(Out));
   aligned(x, alignof(In));
   aligned(status, alignof(unsigned));
@@ -192,13 +219,13 @@ void run(Plan p, const Prepared& w, Binding binding, const In* x, Out* y,
   auto bump = Bump::over(scratch, bytes);
   const auto b = carve_scratch(bump, p);
   CUDA_CHECK(cudaMemsetAsync(status, 0, sizeof(unsigned), binding.stream));
+  if (p.warnings) CUDA_CHECK(cudaMemsetAsync(p.warnings, 0, sizeof(unsigned), binding.stream));
   record(trace.weights, binding.stream);
   for (int row = 0; row < s.m;) {
     const auto events = trace.chunks.empty() ? ChunkEvents{} : trace.chunks[row / s.chunk_rows];
     const int rows = std::min(s.chunk_rows, s.m - row);
-    if (w.rotate) pack<In, true><<<rows, threads, 0, binding.stream>>>(x + std::size_t(row) * s.k, b.x, b.exponent, b.status, s.k);
-    else pack<In, false><<<rows, threads, 0, binding.stream>>>(x + std::size_t(row) * s.k, b.x, b.exponent, b.status, s.k);
-    CUDA_CHECK(cudaGetLastError());
+    if (p.policy == NumericPolicy::normal) pack_rows<In, false>(x + std::size_t(row) * s.k, b, rows, s.k, w.rotate, binding.stream);
+    else pack_rows<In, true>(x + std::size_t(row) * s.k, b, rows, s.k, w.rotate, binding.stream);
     record(events.input, binding.stream);
     if constexpr (std::is_same_v<Out, float>) {
       auto* product = y + std::size_t(row) * s.n;
@@ -206,7 +233,7 @@ void run(Plan p, const Prepared& w, Binding binding, const In* x, Out* y,
                   .ab_type = CUDA_R_16F, .workspace = b.workspace, .workspace_bytes = p.workspace_bytes}, binding.stream);
       record(events.product, binding.stream);
       finish<<<grid(std::size_t(rows) * s.n), threads, 0, binding.stream>>>(product, product, b.exponent, b.status, w,
-                                                                         status, std::size_t(rows) * s.n, s.n);
+                                                                         status, std::size_t(rows) * s.n, s.n, p.policy, p.warnings);
     } else {
       auto product_bump = bump.fork();
       auto* product = product_bump.alloc<float>(std::size_t(std::min(s.chunk_rows, s.m)) * s.n);
@@ -214,7 +241,7 @@ void run(Plan p, const Prepared& w, Binding binding, const In* x, Out* y,
                   .ab_type = CUDA_R_16F, .workspace = b.workspace, .workspace_bytes = p.workspace_bytes}, binding.stream);
       record(events.product, binding.stream);
       finish<<<grid(std::size_t(rows) * s.n), threads, 0, binding.stream>>>(product, y + std::size_t(row) * s.n,
-          b.exponent, b.status, w, status, std::size_t(rows) * s.n, s.n);
+          b.exponent, b.status, w, status, std::size_t(rows) * s.n, s.n, p.policy, p.warnings);
     }
     CUDA_CHECK(cudaGetLastError());
     record(events.output, binding.stream);
@@ -295,7 +322,7 @@ Prepared prepare(const __nv_bfloat16* source, const __nv_bfloat16* bias, int n, 
   if (bias) gpu::require_device_pointer(bias, binding.device);
   auto b = Bump::over(memory, bytes);
   const auto w = carve_weight(b, n, k);
-  pack<__nv_bfloat16, false><<<n, threads, 0, binding.stream>>>(source, w.codes, w.exponent, w.status, k);
+  pack<__nv_bfloat16, false, true><<<n, threads, 0, binding.stream>>>(source, w.codes, w.exponent, w.status, k);
   CUDA_CHECK(cudaGetLastError());
   metadata<<<grid(n), threads, 0, binding.stream>>>(nullptr, bias, w, n, false);
   CUDA_CHECK(cudaGetLastError());

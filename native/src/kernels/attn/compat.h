@@ -1,5 +1,6 @@
 #pragma once
 
+#include "kernels/common/numeric.h"
 #include <cuda_fp16.h>
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
@@ -99,6 +100,8 @@ enum Admission : unsigned {
   precision_loss = 64,
 };
 
+using NumericPolicy = kernels::numeric::Policy;
+
 struct Request {
   Input input;
   Output output;
@@ -112,6 +115,8 @@ struct Request {
   const std::int32_t* key_lengths = nullptr;
   const float* weights = nullptr;
   bool reuse_staged_q = true;
+  NumericPolicy policy = NumericPolicy::normal;
+  unsigned* warnings = nullptr;
 };
 
 struct Trace {

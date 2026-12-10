@@ -27,8 +27,24 @@ def cases():
             "false"),
         "output_amplification":(prepare,"logit_error * e.memory.v_peak[batch * e.shape.kv_heads + kv] > .05","false"),
         "epsilon":(prepare,"(norm.epsilon / peak) / peak","0.f"),
-        "aliases":("kernels/attn/compat/component.cpp","aliases(*b);","(void)b;"),
+        "aliases":("kernels/attn/compat/component.cpp","aliases(*b);","(void)&aliases;"),
         "graph":("tests/volta/component.cpp","CUDA_CHECK(cudaGraphLaunch(graph.exec, f.stream));","(void)graph;"),
+    }
+
+
+def policy_cases():
+    prepare="kernels/attn/compat/prepare.cu"
+    return {
+        "warning_fatal":(prepare,"a.policy, a.warnings};","a.policy, a.admission};"),
+        "warning_reset":(prepare,"if (a.warnings) CUDA_CHECK(cudaMemsetAsync(a.warnings, 0, sizeof(unsigned), stream));",
+            "(void)a.warnings;"),
+        "hard_conversion":(prepare,"if (!isfinite(__half2float(half)) || !isfinite(restored)) atomicOr(e.admission, unsigned(arithmetic_overflow));",
+            "(void)restored;"),
+        "warning_output_check":(prepare,"if (*e.admission) return;",
+            "if (*e.admission || (e.warnings && *e.warnings)) return;"),
+        "visible_logit_overflow":("kernels/attn/compat/leaf.cu",
+            "if (!isfinite(value)) atomicOr(e.admission, unsigned(arithmetic_overflow));\n          score[i] = value;",
+            "score[i] = value;"),
     }
 
 
@@ -37,11 +53,16 @@ def main():
     parser.add_argument("--build",type=Path,default=Path("build-volta-component"))
     parser.add_argument("--compile-only",action="store_true")
     parser.add_argument("--run-only",action="store_true")
+    parser.add_argument("--policies",action="store_true",help="also mutate policy separation and hard conversion checks")
+    parser.add_argument("--only",nargs="+",choices=list(cases())+list(policy_cases()))
     args=parser.parse_args()
     if args.compile_only and args.run_only:parser.error("choose compile or run")
     build=args.build.resolve()
     entries=json.loads((build/"compile_commands.json").read_text())
-    for name,(suffix,old,new) in cases().items():
+    selected=cases() | (policy_cases() if args.policies else {})
+    if args.only:
+        selected={name:(cases() | policy_cases())[name] for name in args.only}
+    for name,(suffix,old,new) in selected.items():
         folder=build/"mutation_component"/name
         folder.mkdir(parents=True,exist_ok=True)
         binary=folder/"test_component"
@@ -49,7 +70,8 @@ def main():
             entry=next(e for e in entries if e["file"].endswith(suffix))
             source=Path(entry["file"])
             body=source.read_text()
-            if body.count(old)!=(6 if name=="graph" else 1):raise ValueError(f"{name}: anchor count {body.count(old)}")
+            count=body.count(old)
+            if (count<6 if name=="graph" else count!=1):raise ValueError(f"{name}: anchor count {count}")
             mutant=folder/source.name
             mutant.write_text(body.replace(old,new))
             obj=folder/"mutant.o"

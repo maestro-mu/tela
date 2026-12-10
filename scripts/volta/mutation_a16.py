@@ -19,17 +19,32 @@ CASES={
 }
 
 
+def policy_cases():
+    return {
+        "warning_fatal":("atomicOr(warnings, approximate);","atomicOr(status, approximate);"),
+        "warning_reset":("if (p.warnings) CUDA_CHECK(cudaMemsetAsync(p.warnings, 0, sizeof(unsigned), binding.stream));","(void)p.warnings;"),
+        "snapshot_quality_fatal":("if (policy != NumericPolicy::strict) bad &= ~unsigned(range_loss);","(void)policy;"),
+        "warning_output_overflow":("if (!isfinite(__bfloat162float(rounded))) bad |= overflow;",
+            "if (!approximate && !isfinite(__bfloat162float(rounded))) bad |= overflow;"),
+        "overflow":("bad |= overflow;","bad |= 0u;"),
+    }
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build",type=Path,default=Path("build-volta-rework"))
     parser.add_argument("--compile-only",action="store_true")
     parser.add_argument("--run-only",action="store_true")
+    parser.add_argument("--policies",action="store_true")
+    parser.add_argument("--only",nargs="+",choices=list(CASES)+list(policy_cases()))
     args=parser.parse_args()
     build=args.build.resolve()
     commands=json.loads((build/"compile_commands.json").read_text())
     entry=next(e for e in commands if e["file"].endswith("kernels/linear/compat/a16.cu"))
     source=Path(entry["file"])
-    for name,(old,new) in CASES.items():
+    selected=CASES | (policy_cases() if args.policies else {})
+    if args.only:selected={name:(CASES | policy_cases())[name] for name in args.only}
+    for name,(old,new) in selected.items():
         folder=build/"mutation_a16"/name
         folder.mkdir(parents=True,exist_ok=True)
         binary=folder/"test_a16"
