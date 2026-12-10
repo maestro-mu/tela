@@ -30,6 +30,8 @@ class NumericPolicyTests(unittest.TestCase):
         self.assertTrue(lse_contract(reference.clone(),reference)["lse_passed"])
         for values in [[2.1,-torch.inf],[2.,0.],[float("nan"),-torch.inf],[torch.inf,-torch.inf]]:
             self.assertFalse(lse_contract(torch.tensor(values),reference)["lse_passed"])
+        for invalid in [float("nan"),float("inf")]:
+            self.assertFalse(lse_contract(torch.tensor([-torch.inf]),torch.tensor([invalid]))["lse_passed"])
 
 
 if __name__=="__main__":unittest.main()

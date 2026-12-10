@@ -14,7 +14,7 @@ from compare_gemm import accepted, metrics
 
 def lse_contract(actual,reference):
     finite=torch.isfinite(reference)
-    valid=bool(actual[finite].isfinite().all())
+    valid=bool((finite|torch.isneginf(reference)).all() and actual[finite].isfinite().all())
     empty=bool(torch.isneginf(actual[~finite]).all())
     delta=(actual-reference)[finite].abs()
     error=float(delta.max()) if delta.numel() and valid else (0. if valid else None)
