@@ -1,5 +1,87 @@
 # Phase 2C比較・full D128 leafの再現手順
 
+## Phase 2C.1 — typed componentと同一binding追試
+
+[報告](../phase-2c.1-report.md)、[確定contract](../dense-attention-interface.md)、[raw/paired性能](phase-2c.1-performance.json)、[高負荷共有binding追試](phase-2c.1-paired-leaf.json)、[build/gate manifest](phase-2c.1-build.json)。以下はsweetの既存CUDA12.9/GCC14、固定1Cat/CUTLASS checkout、既存venvで実行する。新規package/モデル、service/clock変更は不要。
+
+```bash
+source "$HOME/.config/tela/env.sh"
+cmake -S native -B build-volta-component -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=70 \
+  -DCMAKE_CXX_COMPILER=g++-14 -DCMAKE_CUDA_HOST_COMPILER=g++-14 \
+  -DH3_VOLTA_FMHA_ROOT="$HOME/tela-phase2c-1cat" \
+  -DH3_VOLTA_CUTLASS_ROOT="$HOME/tela-phase2c-cutlass" -DH3_TESTS=ON
+cmake --build build-volta-component -j 4
+mkdir -p build-volta-component/results
+bash scripts/volta/benchmarks/build_component.sh
+```
+
+比較旧binaryはPhase2Cで固定した`build-volta-phase2c/libdense.so`。今回のhashは報告の通り前回manifestと一致する。再buildする場合は`bd44054f393b1ad185d7b06becf7442ba355ee68`の別detached worktreeで、同じ2 root/flagsの`h3_volta/h3_core`と、そのtreeの`dense_adapter.cpp`からshared libraryを作る。新/旧sourceを同じbuildへ混ぜない。binary hashはbuild path/toolchainでも変わるので、再測定manifestへ実際のhashを保存する。
+
+```bash
+LD_PRELOAD=/usr/local/cuda/lib64/libcudart.so.12:/usr/local/cuda/lib64/libcublasLt.so.12 \
+  flock /tmp/tela-volta-phase2a.lock "$HOME/venvs/comfy-v100/bin/python" \
+  scripts/volta/benchmarks/phase2c1.py --shapes \
+  --output build-volta-component/results/performance.json
+LD_PRELOAD=/usr/local/cuda/lib64/libcudart.so.12:/usr/local/cuda/lib64/libcublasLt.so.12 \
+  flock /tmp/tela-volta-phase2a.lock "$HOME/venvs/comfy-v100/bin/python" \
+  scripts/volta/benchmarks/paired_leaf.py --rounds 4 \
+  --output build-volta-component/results/paired-leaf.json
+```
+
+旧/新preparedは同じhalf値・H56/D128・full noncausal・QKV-strided→BLHD・FP32 output/LSE。初回は独立scratch/output allocation、追試はscratch/output/LSEも同じaddressで4 round順序反転する。bit-exactは別snapshotへcloneして確認し、共有output同士を比較する恒等テストにはしない。raw componentは既存seed702026のhalf-representable FP32入力、Norm/RoPE/range/half/finishを含む。full L≤1024 FP64、longは層別query×全K×全headと全出力finite。実activation/動画生成ではない。
+
+GPU gateは同じlockの中で順番に実行する。下記のstdout/stderrを同名results logへ保存した。
+
+```bash
+ctest --test-dir build-volta-component --output-on-failure
+python3 scripts/volta/mutation_dense.py --build build-volta-component
+python3 scripts/volta/mutation_component.py --build build-volta-component
+compute-sanitizer --tool memcheck --error-exitcode 86 ./build-volta-component/test_volta_component
+bash scripts/racecheck.sh build-volta-component
+python3 scripts/check_spills.py build-volta-component --strict-hot \
+  --json build-volta-component/results/spills.json
+python3 scripts/profile_mem.py --repeat 2 \
+  --json build-volta-component/results/memory.json --forbid-nonzero --forbid-oom --forbid-orphans \
+  --warm-max-write-mb 1 --max-vram-leak-mb 0 --max-rss-mb 2048 \
+  -- ./build-volta-component/test_volta_component
+```
+
+ASan/UBSanは専用buildでC++ host/testをinstrumentする。CUDA deviceは上のcompute-sanitizer scopeである。LeakSanitizerを無効化せずCUDA shadow mappingを許可する。
+
+```bash
+cmake -S native -B build-volta-component-asan -G Ninja \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CUDA_ARCHITECTURES=70 \
+  -DCMAKE_CXX_COMPILER=g++-14 -DCMAKE_CUDA_HOST_COMPILER=g++-14 \
+  -DH3_VOLTA_FMHA_ROOT="$HOME/tela-phase2c-1cat" \
+  -DH3_VOLTA_CUTLASS_ROOT="$HOME/tela-phase2c-cutlass" -DH3_TESTS=ON \
+  -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
+  -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+cmake --build build-volta-component-asan -j 4
+ASAN_OPTIONS=protect_shadow_gap=0:detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 \
+  flock /tmp/tela-volta-phase2a.lock ctest --test-dir build-volta-component-asan --output-on-failure
+python3 -m unittest discover -s scripts/volta -p 'test_*.py'
+PYTHONPATH=scripts/volta/benchmarks "$HOME/venvs/comfy-v100/bin/python" \
+  -m unittest test_candidates test_phase2c_scan
+```
+
+`comfy_metrics`はComfyUI serverのpluginであり、benchmark policy unittestのdiscover対象にはしない。既存serviceへimport/installしない。modern86/89/120の専用Release buildではCPUラベルの54 targetをbuildし、`ctest -L cpu`を実行した。
+
+最後に`LastTest.log`、CPU/Python/policy/ASan logsをresultsへ保存し、native header closureとmanifestを生成する。collectorはlate sanitizer failure、missing mutation、source/binary mismatch、未完了のshape、共有binding追試の未解決退行を拒否する。
+
+```bash
+cp build-volta-component/Testing/Temporary/LastTest.log build-volta-component/results/LastTest.log
+python3 scripts/volta/inventory_phase2c1.py \
+  --cat-root "$HOME/tela-phase2c-1cat" --cutlass-root "$HOME/tela-phase2c-cutlass"
+python3 scripts/volta/collect_phase2c1.py --results build-volta-component/results \
+  --output docs/volta/benchmarks/phase-2c.1-build.json \
+  --implementation-commit 7c664aea4e3df380c29a8690080d745747cae446
+python3 scripts/volta/phase2c1_model.py
+```
+
+`component_adapter.cpp`のC ABIは信頼できる固定fixture専用のbenchmark harnessであり、production公開APIではない。raw hashes/実行HEADは測定時の値を保持し、後から実装commitへ書き換えない。`--implementation-commit`は測定sourceの絶対/相対pathをrepository内へ正規化し、指定commitのblob SHA256と照合して別fieldへ記録する。公開forkへ外部header、重み、binary、巨大SASS logを転載しない。短Lの非最適化制約とfull model/Windows/dual-GPU/real-activationのNot runは報告通りである。
+
+
 [2C報告](../phase-2c-report.md)、[最終比較](phase-2c-native32.json)、[gate manifest](phase-2c-build.json)、[モデル](phase-2c-model.json)。以下はsweetの既存環境と専用GPU lockを使う。全C1 semantic/prepareやfull engine対応ではない。外部sourceをこのrepositoryへコピーしない。
 
 ```bash

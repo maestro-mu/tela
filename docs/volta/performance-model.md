@@ -1,5 +1,28 @@
 # Phase 1.5 — V100 PCIe 初期性能モデル
 
+## Phase 2C.1の実測置換（2026-12-10 JST）
+
+[報告](phase-2c.1-report.md)、[新入力](../../scripts/volta/phase-2c.1-input.json)、[結果](benchmarks/phase-2c.1-model.json)。FP32/W8A16/full QKVを保持し、raw Norm/RoPE/range/pack/finishの実測で旧prepare/cast proxyを置換した。hidden norm2回は残す。追加Attention gainは1、optimized GEMM1.2倍と固定投影3%は依然未測定仮定である。
+
+| workload | 楽観 初期/最適化 s | 標準 初期/最適化 s | 悲観 初期/最適化 s | 標準peak GiB / resident |
+|---|---:|---:|---:|---:|
+| practical-141 | 472.745 / 452.285 | 517.777 / 497.521 | 676.815 / 658.400 | 30.976 / 47/50 |
+| practical-158 | 557.490 / 534.544 | 605.973 / 583.257 | 779.091 / 758.440 | 31.707 / 46/50 |
+| daily-141 | 504.179 / 483.452 | 576.617 / 556.097 | 941.790 / 923.135 | 31.101 / 47/50 |
+| daily-158 | 594.645 / 571.444 | 672.730 / 649.761 | 1072.618 / 1051.737 | 31.473 / 45/50 |
+| high | 2031.741 / 1981.398 | 2173.489 / 2123.650 | 2963.799 / 2918.490 | 31.421 / 11/50 |
+
+| workload | Comfy条件付き比 初期/最適化 | 600秒差 初期/最適化 | 500秒差 初期/最適化 |
+|---|---:|---:|---:|
+| practical-141 | 3.031 / 3.154 | -82.223 / -102.479 | +17.777 / -2.479 |
+| practical-158 | 3.201 / 3.325 | +5.973 / -16.743 | +105.973 / +83.257 |
+
+旧Attention fallback0/1/10%の時間は未実装のためprimary budgetから除き、admitted synthetic activationに条件付ける。実activationの失敗率/外部高精度fallback必要率とfull model品質は未測定。GEMM側の既存FP32 proxy/overlap/TE/VAE仮定は保持する。Comfy1569.344/1939.469秒との条件付き費用比であり、生成実測や同品質speedupではない。
+
+容量はcaller full FP32 QKV＋staged FP32 QKV＋half＋packed FP32 result＋metadataの実carve/lifetimeを反映した。shared external FP32 outputを重複計上せず、余分なhalf copyの旧仮定を廃止する。isolated highは実行できるがresident blocksは表の推定まで減る。full allocator proof、QK chunk化、Sparkを計測済み改善に含めない。以下の旧モデル・公開予算は履歴として保持する。
+
+L≤128は専用最適化していない。正常動作/精度は検証済みであり、短Lの性能優位を採用gateにしない。L128の旧tlsneo0.087ms/native0.114msと今回のpaired値は[2C.1性能表](phase-2c.1-report.md)に条件を分けて記録する。
+
 ## Phase 2Cの実測更新（2026-12-10 JST）
 
 [2C報告](phase-2c-report.md)、[入力](../../scripts/volta/phase-2c-input.json)、[再計算結果](benchmarks/phase-2c-model.json)。native full D128 QKV-strided pack＋FP32/LSEの実測を反映。全semantic/prepare、full model、品質は未合格。旧Attention1.3倍を廃止し、将来の追加Attention gainは1。最適化列のGEMM1.2倍は依然仮説。FP32 Attention fallback0/1/10%は旧FP32 leafからの条件付きproxyで、fallback allocator fitは未証明。CUDA使用可能31.732GiBと外部常駐658MiBを反映。

@@ -1,5 +1,13 @@
 # Phase 2以降の実装計画
 
+## Phase 2C.1 — component完了と後続境界
+
+[報告](phase-2c.1-report.md)を現在の進捗とする。C1 semantic/typed Prepare/admission/graph/sanitizer/実測lifetimeを閉じ、1Cat Q64/K128のprepared full長L leafを保持した。追加semanticsは同じprimitivesのQ64/K64 leafで扱い、短L高速化backendを増設しない。
+
+L≤128の性能保留は承認により解除済み。機能/数値/安全性検証は必須のまま。APIはcaller-owned stream/scratch/statusを固定し、Ctxのmeasure/executeは同じcarve、全bufferはfinishまでlive。topology/addresses/precisionの変更には再plan・graph破棄が必要。
+
+未接続のAudio D256、Image VAE FP16 adapter、KV cache writer/prepare_only、model graph/実activationは[interface](dense-attention-interface.md)の明示gateへ残す。model capability=false、modern既定値、C ABI/checkpointは維持した。GEMM再設計/Phase2D/3A/全model port/Sparkへ自動着手しない。
+
 ## Phase 2Cの到達点（2026-12-10 JST）
 
 W8A16＋FP32内部状態を承認済みの主候補とする。[2C報告](phase-2c-report.md)と[境界](dense-attention-interface.md)が現在の状態。以下の2B.5「未承認」は履歴である。

@@ -1,5 +1,15 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
+## Phase 2C.1（現在の到達点）
+
+[作業依頼](phase-2c.1-task.md)に基づく[完了報告](phase-2c.1-report.md)。1Cat Q64/K128の長L方式を採用し、短Lの性能保留を解除した。typed raw FP32/BF16 Prepare、D64/72/128/Dv、causal/GQA/rectangular/segments/prefix/weights/lengths/empty/LSE、range復元と明示失敗契約を実装した。[確定API](dense-attention-interface.md)と[実測モデル](performance-model.md)を参照。
+
+L≤128は専用最適化していない。正常動作/精度は検証済みで、先行より遅いことだけを停止理由にしない。今後のPRにもこの制約とL128既測条件を残す。
+
+> The Volta dense-attention backend targets long-sequence video workloads. Sequences of 128 tokens or fewer have not been specifically optimized. Short-sequence correctness is tested; performance may be lower than other implementations.
+
+sm70 full model capabilityはfalseのまま。Audio D256等の未対応、real activation、full graph、sm86/89実GPU/Windowsの残gateを明示し、componentを全モデル対応と称さない。GEMM再設計、2D/3A、Spark、upstream投稿は別承認で未着手。以下のPhase2C以前の節は履歴である。
+
 **現在（Phase 2C、2026-12-10 JST）:** [2C報告](phase-2c-report.md)、[最終実測](benchmarks/phase-2c-native32.json)、[予算](benchmarks/phase-2c-model.json)。Phase2B.5とW8A16＋FP32状態は承認済み。peisuke FA2をsweetで測定し、1Cat H3由来のoptional full D128 native FP32/LSE leafを追加した。**全C1契約は未完了**で、raw prepare/rangeとmask/GQA/他dim等のgateを残す。full engine/生成対応は未合格。GEMM再設計、2D/3Aは未着手。以下の過去Phaseの採否・未承認表記は履歴として保持する。
 
 **現在（Phase 2B.5、2026-12-10 JST）:** [Prior Art台帳](prior-art.md)、[比較報告と方式変更案](phase-2b.5-report.md)、[実測manifest](benchmarks/phase-2b.5-comparison.json)、[候補別モデル](benchmarks/phase-2b.5-model.json)。先行forkそのものと独立W8A16・FP32 norm・Dense候補をsweetで比較した。W8A16＋FP32状態を有力候補に変更する提案であり、最終採用は未承認。productionソース、full engine/CLI、Phase 2C以降の本実装は変更していない。[Phase 2B](phase-2b-report.md)と以下の判断は履歴として保持する。以後は各Phase開始・方式決定前にPrior Art gateを再実行する。

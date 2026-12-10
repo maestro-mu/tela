@@ -1,5 +1,15 @@
 # テスト・性能・品質評価計画
 
+## Phase 2C.1 — 実行済みgate
+
+詳細は[報告](phase-2c.1-report.md)と[manifest](benchmarks/phase-2c.1-build.json)。実APIのsmall/tail/128/512/1024、D64/72/128/Dv、B2、GQA、packed/interleaved/BHLD、top-left offset、full segments/multiple BF16 prefix、weights/lengths/empty/LSEを検証した。
+
+raw/prepared FP64を分け、全staged Q/K channel・padding・epsilon・RoPE suffixを確認する。output/LSEだけでなく、BF16 RNE、異常statusとNaN poison、scratch/output/LSE/status poison後のgraph3 replay、失敗→成功のdevice metadata更新も検証する。長Lは全出力finite＋層別query×全K×全headのFP64であり、全出力FP64ではない。
+
+相殺/underflow/非finite/transform overflow/FP32 overflow/BF16 cast overflowを別ケースとし、admissionはrisk guardであって普遍的なFP64精度証明とはしない。14 semantic/prepare mutationと旧leaf3 mutationを検出。Release CTest4、modern CPU54、Python44+6、ASan/UBSan/LSan、memcheck/racecheck/synccheck、strict spill、memory repeat2を実行した。
+
+full model graph/CFG1・2、sm86/89 canonical A/B、Windows、real activation admission率はNot run。新しいshared host cache/thread stateは追加しておらず、新規TSan5× proofとは称さない。短Lの専用最適化/他backend優位はgateにしない。
+
 ## Phase 2Cの試験範囲（2026-12-10 JST）
 
 [2C報告](phase-2c-report.md)、[最終比較](benchmarks/phase-2c-native32.json)、[gate manifest](benchmarks/phase-2c-build.json)を参照。

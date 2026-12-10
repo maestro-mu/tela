@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "measurements": "docs/volta/benchmarks/phase-2c.1-performance.json",
+  "previous_model": "docs/volta/benchmarks/phase-2c-model.json",
+  "comparison": "docs/volta/benchmarks/phase-2b.5-comparison.json",
+  "base_input": "scripts/volta/phase-2b-input.json",
+  "attention_future_gain": 1,
+  "usable_vram_gib": 31.732421875,
+  "assumptions": "Primary budget is conditional on admitted values, without an implemented Attention fallback. Measured fused transform/range/pack/finish replaces the old QKV prepare/cast proxies. W8A16 GEMM, fixed projection3%, GEMM1.2x optimized hypothesis and non-DiT stage assumptions remain unchanged and unmeasured as model inference. Full caller FP32 QKV and staged FP32 QKV remain live through attention. External residency658MiB and old model reserves remain; no extra copy of the shared external FP32 attention result is counted. No integrated allocator, real-activation admission frequency or quality-equivalent render claim. Spark and later phases remain unimplemented."
+}

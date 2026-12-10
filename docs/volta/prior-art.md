@@ -1,5 +1,19 @@
 # Volta Prior Art 台帳
 
+## Phase 2C.1の限定再確認（2026-12-10 JST）
+
+Phase2Cは承認済みで、長L方式の再選定/全面再測定はしない。[2C.1報告](phase-2c.1-report.md)、[確定contract](dense-attention-interface.md)を現在の採用範囲とする。開始/終了のread-only metadata確認では次のrevisionに変更がなかった。
+
+| source | 固定/最新確認 | 残契約への影響 |
+|---|---|---|
+| upstream main / PR235 | `6e629214acb5a4af14f38e0318350225467aea68` / open・`99b976103656b84790ab405c3598e399ec191043` | modern API/callerを基準にする。GEMM再設計/追加warp scaling比較は今回行わない |
+| [1Cat H3](https://github.com/1CatAI/1Cat-vLLM/tree/d02a050666497ba88c9c048f656f46ae544fc170/flash-attention-v100/kernel/h3) | production `d02a050666497ba88c9c048f656f46ae544fc170`、main `d04898a6d08f47b35424c79612845780c9133550` | 現DirectParamsはfull D128/causal=false。既存K128を保持し、MM0/MM1を使うsemantic K64 adapterを分離した |
+| [固定CUTLASS41](https://github.com/NVIDIA/cutlass/blob/da5e086dab31d63815acafdac9a9c5893b1c69e2/examples/41_fused_multi_head_attention/kernel_forward.h) | `da5e086dab31d63815acafdac9a9c5893b1c69e2` | top-left/bottom-right、causal offset、bias stride、LSE、empty softmaxを実sourceで確認。元output_t=scalar_tのhalf outputをFP32 state/outputと混同せず、tela契約で独立adapterを作る |
+| [tlsneo](https://github.com/tlsneo/tela-v100/tree/b61a7fbb425650accaa0a1021a055ed4b0e5dd17) | `b61a7fbb425650accaa0a1021a055ed4b0e5dd17` | FP32 Norm/RoPE、GQA、prefix/segment/local causal、LSE、V scaleを参照。極小RMSのepsilonゼロ化を再利用しない。コードcopy/cherry-pick0 |
+| [peisuke](https://github.com/peisuke/flash-attention/tree/b12f7a818695b6d94b66a327387533822e76670d) / [xormal](https://github.com/xormal/V100-SM_70-Flash-Attn-2-v1/tree/7df63f63ebf5ef59dadd1924bf3ae224e45010f4) | `b12f7a818695b6d94b66a327387533822e76670d` / `7df63f63ebf5ef59dadd1924bf3ae224e45010f4` | 既知Volta対応を確認。causal default/half output等をtelaへ暗黙採用せず、packageを追加しない |
+
+CMakeの固定2 root・clean checkout検査とBSD noticesを維持した。新たな外部runtime依存、外部source/header/binaryのvendoring、CLA署名や外部連絡、upstream merge/rebaseは0。新header closure/SASS/ldd/hashは今回のbuild manifestに保存した。L≤128の非最適化は承認済みの制約であり、方式を保留へ戻さない。
+
 ## Phase 2Cの追加確認（2026-12-10 JST）
 
 Phase 2B.5成果とW8A16＋FP32状態は承認済み。[2C報告](phase-2c-report.md)、[最終比較](benchmarks/phase-2c-native32.json)を現在の根拠とし、以下の2B.5節は履歴として保持する。

@@ -1,5 +1,91 @@
 # Phase 2Cへ渡すDense Attention境界
 
+## Phase 2C.1の確定契約（2026-12-10 JST）
+
+[2C.1報告](phase-2c.1-report.md)が現在の実装範囲である。以降の2C/2B節は履歴として保持する。1Cat由来Q64/K128を長Lの主方式として採用し、短Lの性能上の保留は解除済み。sm70 full model inferenceの早期拒否とmodern既定値は維持する。
+
+### 型、plan、所有権
+
+`kernels/attn/compat.h`の`Component plan(Shape, Request, device, stream)`と`attend(Component, scratch, bytes, stream, Trace)`がproduction component APIである。
+
+- `Shape{queries,keys,heads,batches,kv_heads,dim,value_dim}`。B/Hq/Hkvは正、Hq%Hkv=0。Lq/Lkは0以上。DとDvはそれぞれ64/72/128。D256、その他のD/Dvは明示拒否し、暗黙変換しない。
+- `Input`は`Prepared`（const half Q/K/V）、`Raw<float>`、`Raw<__nv_bfloat16>`のvariant。Rawは独立したquery/key `Transform`を持つ。`Output`は`View<float>`または`View<__nv_bfloat16>`。pointerと別のdtype flagは併用しない。
+- `View<T>{data,row_stride,head_stride,batch_stride}`のstrideはint64の要素数。最後のD方向は連続。正strideのrow-major/head-major、batch、padding、packed QKV、head-interleaved QKVを受ける。重なるrow/head/batch、負/0 stride、span/index overflowを拒否する。
+- planは全binding、shape、host segment/prefix descriptorを検証・固定し、host metadataを所有する。GPU pointerはplanのdeviceにあるdevice allocationだけを受ける。host/managed/別deviceのpointerは拒否する。streamもcold plan時に検証し、execute時の変更を拒否する。CUDA12.9で検証したAPIであり、torch cu126による比較では12.9 libcudartを明示preloadする。
+- 出力/LSE/admissionと全入力・norm・RoPE・weight・length metadataのalias、各出力間alias、scratch alias/不足/非整列を拒否する。read同士はpacked QKVのためoverlap可。callerは検証spanを覆うallocationと全buffer/eventの完了までの寿命を保証する。
+- `Component`はmove-onlyで、device allocationを所有しない。`scratch_bytes()`は`carve_buffers`のmeasure結果であり、executeも同じcarveを使う。hot pathのdevice allocation、host sync/download、host vector増設はない。空Lでもadmission初期化用scratchは必要。
+- 同じoutput/admission/scratchの並行実行は禁止。並列streamには別Componentと別buffer群を用意する。`nn::Ctx`接続時はmeasure/executeとも同じbytesを確保し、最後のfinishまでscopeを保持する。
+
+従来の`DensePlan/Args`は、事前にadmitされたfinite prepared half・D128/MHA/full用の狭いleafとして保持する。現行componentの長L基準でもあり、raw入力をこの低水準APIへ直接迂回させない。
+
+### mask、prefix、weight、LSE
+
+`Segment{query_begin,query_end,key_begin,key_end,prefix_slot,causal_offset}`はhost immutable metadata。Qを順番にpartitionし、current K範囲は順番・非重複。空segment/空Kを許す。省略時は全Q/全Kの1segment。segment数はLq+1以下、prefix slot数は65535以下。変更には再planが必要で、GPU contentsを書き換えるlength/weightとは区別する。
+
+causalのcurrent可視条件は`key-key_begin <= query-query_begin + causal_offset`。既存callerに合うtop-leftがoffset0である。Lk-Lqのbottom-right offsetを自動で挿入しない。prefixはcausal offsetに含めず全体を可視とする。別segmentのcurrent KVは不可視。
+
+`Prefix`は既にNorm/RoPE済みのBF16 K/V viewとrowsを持つ。既存`[K heads][V heads]`、head間`prefix_stride*D`のcacheをそのまま表現でき、再度Norm/RoPEしない。複数slotをsegmentから選択できる。GQA mappingは`kv_head=q_head/(Hq/Hkv)`。
+
+`query_lengths/key_lengths`はdevice int32 `[B]`のglobal有効行数、prefixの`lengths`はslotごとの`[B]`。host segment boundsと組み合わせる。無効lengthはdevice admission error。metadataはgraph replayごとに再検証する。per-segment/per-batchの可変length配列は独立APIとして提供していない。
+
+current `weights`はFP32 `[B,Lk]`、prefix weightはslotごとの`[B,prefix.rows]`。添字はglobal current Kまたはそのslot内Kであり、segmentごとに曖昧に連結しない。0はmask、有限正値は自然対数をlogitへ加える。負、NaN、±Infは有効length内で入力エラー。padding weightは読まない。
+
+可視keyがないqueryはprepare/range判定の対象からも外す。padding、weight0、unused prefix、causalで全queryから不可視のK/Vはpeakへ寄与せず、未使用payloadのNaN/巨大値を計算に混ぜない。all-masked/empty rowは厳密にoutput0、LSE−Inf。Lq0は空出力で成功し、B0/H0などの不正shapeとは区別する。
+
+LSEは自然対数FP32、連続`[B,Hq,Lq]`。prefix/currentを同じonline FP32 max/sum/outputへ順番に取り込む。独立partial/LSE merge APIやN² score allocationを追加せず、空prefixの後に有効currentが来る場合も同じ経路で扱う。
+
+### Prepare、RoPE、scale
+
+Rawはcallerのfull FP32/BF16 QKVを保持し、別のFP32 staging Q/K/Vへ変換する。Q/KはFP32 weighted RMSNorm→RoPEの順。epsilon0はNormなし、weighted Normには有限正epsilonが必要。重みはcheckpointと同じBF16 `[D]`。
+
+RMSNormは`peak=max(max_abs(x),sqrt(eps))`、`denominator=mean((x/peak)^2)+(eps/peak)/peak`で計算する。varianceだけを見て極小入力を0にしない。hidden-state AdaLNのmodulationはQKV投影前の既存callerの責務であり、Q/Kへ二重適用しない。
+
+- `SplitRope`はfloat2 cosine/sineのprecomputed table。前半pと次のpをpairにし、2p以降は変更しない。Qwen64/36 pairs、Video VAE24、Image VAE16などを同じ型で渡す。
+- `MatrixRope`はBF16 2×2 matrix table。H3の独立に丸めた`c,-s,s,c`、48 pairs/先頭96chを保持する。
+- tableはQ/K別、row/batch stride別。軸、mRoPE section、global/local position、identity suffixの生成はモデル側に残す。今回位置生成や全model forwardを移植しない。
+
+D/Dv64/72は128へzero-padしてTC operandを作る。logit scaleは元Dのcaller指定値をそのまま使い、出力は元Dvへtruncateする。
+
+Q/Kはrow×head別のint exponent、Vはbatch×KV head共通のint exponentを使う。peakが32超、または非zeroで2^-10未満なら`frexp(peak).exponent-5`を選び、`ldexpf(value,-e)`でhalf化する。floatの`2^-e`を先に作らない。
+
+QKはsoftmax前に`ldexp(dot*frexp(scale).mantissa, eq+ek+scale_exponent)`で復元し、その後にln(weight)を加える。Vのpeakは全有効・可視current/prefixについて確定してからhalf化する。共通KV head scaleを最後のFP32 outputへ復元するため、異なるscaleのpartialを未復元のままmergeしない。
+
+### admissionと数値契約
+
+caller-owned device `unsigned* admission`を毎回0へresetする。hostで検出できる不正binding/shape/scale/streamは例外、GPU contentsによる異常は非同期bitsetで返す。
+
+| bit | 意味 |
+|---:|---|
+| 1 | invalid length metadata |
+| 2 | invalid weight |
+| 4 | nonfinite input/Norm/RoPE payload |
+| 8 | transform後の非finite（入力bit4との併発も許す） |
+| 16 | Vのhalf復元の相対損失>2^-10、またはhalf復元overflow |
+| 32 | FP32 arithmetic overflow/range risk、非finite output/LSE、BF16 output overflow |
+| 64 | cancellation/quantization/probability lossの保守的risk guard |
+
+Q/Kのhalf復元L2 normと変換誤差をdoubleで記録し、全可視Kの最大norm/error、FP32 dot/restoreの丸め項を含むlogit error指標を検査する。logit error>0.01、またはV peakを掛けた指標>0.05はbit64。V変換の最大absolute loss>0.001もbit64。semantic leafではonlineでhalf P丸めとexpf誤差指標を追跡し、V peakで復元した指標>0.01を拒否する。これらの値は再現試験とともに固定する。
+
+**admissionは特定の変換・数値risk検出であり、任意FP32入力についてFP64誤差barやゼロ近傍relative accuracyを数学的に保証する証明ではない。** half QK/PV operand、half probability、FP32 accumulationの近似を維持する。危険例を全体平均へ埋めず、head/row別・near-zero absolute・LSEを独立oracleで検証する。大値をclampしない。
+
+K norm/errorとV peakはbatch/KV head内の全有効keyの最大値を使うため、別segmentだけから可視の大値により、有効queryを保守的に拒否する場合がある。all-masked queryはこの判定から除外する。
+
+非zero admissionでは出力とLSEを全てNaNでpoisonし、0成功に偽装しない。bitの重複を許す。無言fallback、FP32 reference実行、hot host同期はない。callerは通常の結果待ち境界でstatusを読み、非zeroなら後段へ使わず失敗を返す。CUDA API/launch errorは即時例外である。実activationの失敗率/高精度fallback必要率はPhase3Aの未測定gate。
+
+### leaf選択と後続接続
+
+full/MHA/no metadata/no scalingでは既存1Cat Q64/K128を使用する。mask/GQA/segments/prefix/weighted/scale復元は同じSm70 primitivesによるQ64/K64 semantic leafで扱う。追加stateを持ちながら0 spillを満たすための分離であり、L閾値によるshort-L backendではない。FP32 max/sum/output/LSE、half Pを両経路で維持する。
+
+全raw/staged QKV、half、packed FP32 output、scale/error/visibility metadataはfinishまでlive。容量は[性能モデル](performance-model.md)へ実carveで反映した。Q/K chunk化、FP32 Vだけを保持する容量改善、fused producer接続は未実装であり、今回の予算へ加算しない。
+
+cache/graph keyにはbackend+固定外部revision、device/stream、B/Lq/Lk/Hq/Hkv/D/Dv、入力/出力型、全stride/alignment、Transform/epsilon/RoPE型とpairs、mask、segment bounds/offset/prefix slot、prefix rows/strides、全binding/scratch/status addressを含める。length/weight等のGPU contentsはaddress/lifetimeを固定し、毎replay admissionする。topology/address/precision変更時は再plan・graph破棄が必要。
+
+Audio VAE D256、Image VAE既存FP16 raw→FP32 adapter/FP16 output、prefix cache writer/kv_out/prepare_only、full engine/model graph、real checkpoint portは未接続。対応済みなのはtyped componentであり全model対応とは称さない。C ABI/checkpoint、既定sm86/89/120 hot path、sm70 model capabilityは変更しない。
+
+> The Volta dense-attention backend targets long-sequence video workloads. Sequences of 128 tokens or fewer have not been specifically optimized. Short-sequence correctness is tested; performance may be lower than other implementations.
+
+L128の既測tlsneo0.087ms/native0.114msはPhase2Cの同一V100・H56/D128・QKV-strided・FP32 output/LSE比較値。差は承認済みである。[2C.1性能表](phase-2c.1-report.md)には今回のpaired値を別に記録し、将来のupstream PRにも上記制約を残す。
+
 ## Phase 2Cの実装済み境界（2026-12-10 JST）
 
 Phase 2B.5のW8A16＋FP32状態は承認済みの主候補。[今回の報告](phase-2c-report.md)が現状であり、以下の2B/2B.5節は設計履歴である。全semantic adapterの完成とは区別する。
