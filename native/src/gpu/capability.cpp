@@ -6,7 +6,11 @@ namespace h3::gpu {
 
 Build compiled_backends() noexcept {
 #ifdef H3_VOLTA_FOUNDATION
+#ifdef H3_VOLTA_DENSE
+  return {.modern = false, .volta = true, .volta_dense = true};
+#else
   return {.modern = false, .volta = true};
+#endif
 #else
   static constexpr int cubins[] = {H3_CUBIN_ARCHS};
   static constexpr int exact[] = {H3_EXACT_ARCHS}, family[] = {H3_FAMILY_ARCHS};
@@ -21,13 +25,14 @@ Capability capability(const Facts& facts, Build build) noexcept {
     executable |= cc > 0 && facts.cc / 10 == cc / 10 && facts.cc >= cc;
   for (int cc : build.exact) executable |= cc > 0 && facts.cc == cc;
   for (int cc : build.family) executable |= cc > 0 && facts.cc / 10 == cc / 10 && facts.cc >= cc;
-  return {.bf16_fp32 = leaves, .int8_split = leaves, .model = facts.cc >= 80 && build.modern && executable};
+  return {.bf16_fp32 = leaves, .int8_split = leaves, .model = facts.cc >= 80 && build.modern && executable,
+          .dense_full_fp32 = leaves && build.volta_dense};
 }
 
 void require_model(const Facts& facts, Build build) {
   if (capability(facts, build).model) return;
   throw std::runtime_error("model backend unavailable for sm_" + std::to_string(facts.cc) +
-                           "; sm70 foundation requires a separate build; Dense Attention, "
+                           "; sm70 foundation requires a separate build; complete Dense adapters, "
                            "Spark, DWD, INT4, FP8/NVFP4 and model integration are not implemented");
 }
 

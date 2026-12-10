@@ -13,12 +13,14 @@ struct Build {
   int ptx = 0;
   std::span<const int> exact;
   std::span<const int> family;
+  bool volta_dense = false;
 };
 
 struct Capability {
   bool bf16_fp32 = false;
   bool int8_split = false;
   bool model = false;
+  bool dense_full_fp32 = false;
 };
 
 Build compiled_backends() noexcept;

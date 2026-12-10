@@ -30,6 +30,11 @@ int main() {
       }
     }
     const int sm86[] = {86};
+    for (int cc : {70, 75, 80}) for (bool dense : {false, true}) for (bool volta : {false, true}) {
+      const auto capability = gpu::capability({.cc = cc}, {.volta = volta, .volta_dense = dense});
+      check::require(capability.dense_full_fp32 == (cc == 70 && dense && volta) && !capability.model,
+                     "optional full D128 leaf does not enable model inference");
+    }
     check::require(!gpu::capability({.cc = 80}, {true, false, sm86, 86}).model, "sm86 build cannot run on sm80");
     check::require(gpu::capability({.cc = 89}, {true, false, sm86, 0}).model, "native minor compatibility");
     check::require(!gpu::capability({.cc = 120}, {true, false, sm86, 0}).model, "real-only build cannot cross major CC");

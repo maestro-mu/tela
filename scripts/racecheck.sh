@@ -70,6 +70,9 @@ TESTS=(
   "test_kernels_linear_nvfp4"
   "test_kernels_attn_fp4"
 )
+if [[ -x "${BUILD_DIR}/test_volta_dense" && ! -x "${BUILD_DIR}/test_kernels_norm" ]]; then
+  TESTS=("test_volta_dense")
+fi
 
 START_S=$(date +%s.%N)
 PASSED=0

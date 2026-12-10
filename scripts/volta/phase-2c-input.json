@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "measurements": "docs/volta/benchmarks/phase-2c-native32.json",
+  "previous_input": "scripts/volta/phase-2b.5-input.json",
+  "comparison": "docs/volta/benchmarks/phase-2b.5-comparison.json",
+  "base_input": "scripts/volta/phase-2b-input.json",
+  "attention_future_gain": 1,
+  "usable_vram_gib": 31.732421875,
+  "external_residency_gib": 0.642578125,
+  "memory_provenance": "CUDA properties report32494MiB (rounded down); initial idle external residency658MiB. Explicit external reserve is additional to old process reserve; no integrated allocator proof.",
+  "attention_fp32_fraction": {"optimistic": 0, "standard": 0.01, "pessimistic": 0.1},
+  "fp32_attention_reference_rows": 30801,
+  "fp32_attention_reference_s": 3.083798828125,
+  "fp32_attention_provenance": "Phase2A attention-fp32.json forward_with_layout. Single matched FP32 Sm70 CUTLASS measurement; N-squared extrapolation elsewhere; no production range fallback/allocator implementation.",
+  "assumptions": "Isolated full-D128 native FP32/LSE leaves only. W8A16/FP32/full-QKV old lifetime and GEMM/norm/prepare assumptions retained. Optimized GEMM gain1.2 remains unmeasured. Old Attention gain1.3 retired; no future Attention gain counted. No complete semantic/prepare adapter, E2E or quality claim.",
+  "candidates": {
+    "wmma_fp32_qkv": {"backend": "wmma_fp32", "layout": "QKV-strided", "extra_half_copy": false},
+    "cat_fp32_lse_copy": {"backend": "cat_fp32_lse_prepare", "layout": "QKV-strided", "extra_half_copy": true},
+    "production_full128": {"backend": "production_full128", "layout": "QKV-strided", "extra_half_copy": true}
+  }
+}
