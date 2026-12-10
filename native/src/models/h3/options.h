@@ -58,6 +58,7 @@ struct Options : engine::Options {
   bool has_explicit_knots = false;
   bool has_explicit_video_vae = false;
   bool has_explicit_video_vae_decode = false;
+  bool has_explicit_vae_decode_precision = false;
   bool has_explicit_image_vae = false;
   bool has_explicit_text_precision = false;
   plan::Settings attention;
@@ -89,6 +90,7 @@ inline std::filesystem::path find_default_image_vae(const std::filesystem::path&
 }
 
 std::span<const engine::OptionDef> option_defs() noexcept;
+void build_default_knots(Options& options, const char* head_source = nullptr);
 Options parse(const engine::Options& common, bool dedupe_loras = true);
 Options parse(std::span<const std::string_view> pairs, Options options = {});
 

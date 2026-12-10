@@ -76,6 +76,13 @@ GpuVramSnapshot query_vram(int device, std::string_view cuda_bus, std::string_vi
                            bool include_processes = true) noexcept;
 }
 
+inline void require_device_pointer(const void* data, int device) {
+  cudaPointerAttributes attributes{};
+  CUDA_CHECK(cudaPointerGetAttributes(&attributes, data));
+  if (attributes.type != cudaMemoryTypeDevice || attributes.device != device)
+    throw std::runtime_error("GPU binding must belong to the plan device");
+}
+
 inline void sync_download(cudaStream_t stream) { CUDA_CHECK(cudaStreamSynchronize(stream)); }
 inline void sync_setup(cudaStream_t stream) { CUDA_CHECK(cudaStreamSynchronize(stream)); }
 inline void sync_diagnostic(cudaStream_t stream) { CUDA_CHECK(cudaStreamSynchronize(stream)); }

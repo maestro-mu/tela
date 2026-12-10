@@ -11,6 +11,7 @@
 #include "engine/media.h"
 #include "gpu/profile.h"
 #include "models/common/vram.h"
+#include "gpu/capability.h"
 
 #include <cuda_runtime.h>
 
@@ -706,6 +707,7 @@ void quantize_checkpoint(const char* const* options, int count, const char* out_
 
   require_free_vram(opts.device);
   select_device(opts.device);
+  gpu::require_model(gpu::read(opts.device), gpu::compiled_backends());
   gpu::Stream stream = gpu::Stream::create(false);
 
   const fs::path out_file = parse::path_from_utf8(out_path);

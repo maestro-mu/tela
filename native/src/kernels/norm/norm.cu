@@ -717,6 +717,8 @@ void launch_modulate(const __nv_bfloat16* x, const __nv_bfloat16* weight, float 
 
 void project_adaln(const float* curve, int n, const __nv_bfloat16* w, const float* bias, int outputs, float* out,
                    cudaStream_t stream) {
+  if (!curve || !w || !bias || !out || n <= 0 || outputs <= 0)
+    throw std::runtime_error("AdaLN projection: invalid binding or shape");
   require_vectors(curve, "curve", vector_width);
   require_vectors(w, "w", vector_width);
   project_kernel<<<blocks_for(outputs, block_threads), block_threads, 0, stream>>>(

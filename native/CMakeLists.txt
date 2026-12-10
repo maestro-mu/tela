@@ -37,6 +37,24 @@ endif()
 
 find_package(CUDAToolkit REQUIRED)
 
+set(H3_VOLTA_FOUNDATION OFF)
+foreach(_arch IN LISTS CMAKE_CUDA_ARCHITECTURES)
+  if(_arch MATCHES "^70(-real|-virtual)?$")
+    set(H3_VOLTA_FOUNDATION ON)
+  endif()
+endforeach()
+if(H3_VOLTA_FOUNDATION)
+  add_compile_options("$<$<COMPILE_LANGUAGE:CUDA>:-Wno-deprecated-gpu-targets>")
+  if(CUDAToolkit_VERSION VERSION_GREATER_EQUAL "13")
+    message(FATAL_ERROR "Volta requires CUDA 12.x (validated: 12.9); CUDA 13 removed sm70 compilation")
+  endif()
+  foreach(_arch IN LISTS CMAKE_CUDA_ARCHITECTURES)
+    if(NOT _arch MATCHES "^70(-real|-virtual)?$")
+      message(FATAL_ERROR "Volta foundation requires an sm70-only build directory; mixed architectures are not integrated")
+    endif()
+  endforeach()
+endif()
+
 find_package(Threads REQUIRED)
 
 add_library(tela_httplib INTERFACE)
@@ -137,8 +155,14 @@ elseif(WIN32)
   target_link_libraries(h3_core PRIVATE shell32)
 endif()
 
+if(H3_VOLTA_FOUNDATION)
+  include(cmake/Volta.cmake)
+  return()
+endif()
+
 file(GLOB_RECURSE _h3_kernel_sources CONFIGURE_DEPENDS src/kernels/*.cpp src/kernels/*.cu)
 list(FILTER _h3_kernel_sources EXCLUDE REGEX "(^|/)w4a4_c\\.cu$")
+list(FILTER _h3_kernel_sources EXCLUDE REGEX "attn/compat(\\.(cpp|cu)$|/)")
 set(_h3_kernel_120a_sources ${_h3_kernel_sources})
 list(FILTER _h3_kernel_sources EXCLUDE REGEX "_120a\\.cu$")
 list(FILTER _h3_kernel_120a_sources INCLUDE REGEX "_120a\\.cu$")
@@ -179,6 +203,41 @@ set_source_files_properties(${h3_spark_sources} PROPERTIES COMPILE_OPTIONS --use
 
 h3_library(h3_gpu src/gpu/*.cpp)
 target_link_libraries(h3_gpu PUBLIC h3_kernels)
+set(_h3_cubins 0)
+set(_h3_ptx 0)
+set(_h3_exact 0)
+set(_h3_family 0)
+set(_h3_backend_archs ${CMAKE_CUDA_ARCHITECTURES})
+foreach(_alias native all all-major)
+  string(TOUPPER "${_alias}" _key)
+  string(REPLACE "-" "_" _key "${_key}")
+  if(_alias IN_LIST _h3_backend_archs)
+    list(REMOVE_ITEM _h3_backend_archs ${_alias})
+    list(APPEND _h3_backend_archs ${CMAKE_CUDA_ARCHITECTURES_${_key}})
+  endif()
+endforeach()
+foreach(_arch IN LISTS _h3_backend_archs)
+  if(_arch MATCHES "^([0-9]+)([af])(-real|-virtual)?$")
+    if(CMAKE_MATCH_2 STREQUAL "a")
+      list(APPEND _h3_exact ${CMAKE_MATCH_1})
+    else()
+      list(APPEND _h3_family ${CMAKE_MATCH_1})
+    endif()
+  elseif(_arch MATCHES "^([0-9]+)(-real|-virtual)?$")
+    set(_cc ${CMAKE_MATCH_1})
+    if(NOT _arch MATCHES "-virtual$")
+      list(APPEND _h3_cubins ${_cc})
+    endif()
+    if(NOT _arch MATCHES "-real$" AND (_h3_ptx EQUAL 0 OR _cc LESS _h3_ptx))
+      set(_h3_ptx ${_cc})
+    endif()
+  endif()
+endforeach()
+list(JOIN _h3_cubins "," _h3_cubin_list)
+list(JOIN _h3_exact "," _h3_exact_list)
+list(JOIN _h3_family "," _h3_family_list)
+target_compile_definitions(h3_gpu PRIVATE H3_CUBIN_ARCHS=${_h3_cubin_list} H3_PTX_ARCH=${_h3_ptx}
+  H3_EXACT_ARCHS=${_h3_exact_list} H3_FAMILY_ARCHS=${_h3_family_list})
 
 h3_library(h3_plan src/plan/*.cpp src/plan/*.cu)
 target_link_libraries(h3_plan PUBLIC h3_kernels)
@@ -205,6 +264,7 @@ target_link_libraries(h3_vram PUBLIC h3_core CUDA::cudart)
 h3_apply_warnings(h3_vram)
 
 add_library(h3_common STATIC
+  src/models/common/checkpoint.cpp
   src/models/common/blob_store.cpp
   src/models/common/graph.cpp
   src/models/common/horizon_basis.cu
@@ -257,6 +317,7 @@ h3_apply_warnings(h3_dit)
 
 add_library(h3_video_vae STATIC
   src/models/h3/video_vae.cpp
+  src/models/h3/video_vae_blend.cpp
   src/models/h3/video_vae_encode.cpp
   src/models/h3/image_vae.cpp
   src/models/h3/kernels/video_vae_attn.cu
@@ -343,13 +404,16 @@ endforeach()
 
 add_library(h3_h3_pipeline STATIC
   src/models/h3/options.cpp
+  src/models/h3/options_precision.cpp
   src/models/h3/geometry.cpp
   src/models/h3/pack.cpp
   src/models/h3/request.cpp
   src/models/h3/cache.cpp
   src/models/h3/codecs.cpp
+  src/models/h3/tokenizer_path.cpp
   src/models/h3/codecopsd.cpp
   src/models/h3/prompt_format.cpp
+  src/models/h3/prompt_encode.cpp
   src/models/h3/refmod_build.cpp
   src/models/h3/pipeline.cpp
   src/models/h3/pipeline/encode.cpp
@@ -588,6 +652,7 @@ if(H3_TESTS)
   add_dependencies(test_serve_auth h3-cli)
   h3_add_test(cpu engine_switch_cpu tests/cpu/engine_switch_cpu.cpp h3_engine_util)
   h3_add_test(cpu gpu_pick tests/cpu/gpu_pick.cpp h3_gpu h3_engine)
+  h3_add_test(cpu volta_contract tests/volta/contract.cpp h3_gpu)
   h3_add_test(cpu kernels_linear_int4_hsvd tests/cpu/kernels_linear_int4_hsvd.cpp h3_kernels)
   h3_add_test(cpu kernels_nvfp4_format tests/cpu/kernels_nvfp4_format.cpp h3_kernels h3_engine)
   h3_add_test(cpu kernels_w4a4_c tests/cpu/kernels_w4a4_c.cpp h3_kernels tela_w4a4)

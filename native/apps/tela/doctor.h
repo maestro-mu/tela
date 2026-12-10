@@ -6,6 +6,7 @@
 #include "engine/options.h"
 #include "engine/pipeline.h"
 #include "gpu/profile.h"
+#include "gpu/capability.h"
 #include "h3/engine.h"
 #include "kernels/common/l2.h"
 #include "render_spec.h"
@@ -174,7 +175,10 @@ inline DoctorReport collect_doctor_report(int device = 0, const std::filesystem:
       if (cudaMemGetInfo(&free_b, &total_b) == cudaSuccess) r.vram_free_bytes = free_b, r.vram_total_bytes = total_b;
       (void)cudaDriverGetVersion(&r.driver_version);
       (void)cudaRuntimeGetVersion(&r.runtime_version);
-      r.support_status = gpu::pick(gpu::read(device), {}).support == gpu::Support::tested ? "supported" : "untested";
+      const auto facts = gpu::read(device);
+      if (gpu::capability(facts, gpu::compiled_backends()).model)
+        r.support_status = gpu::pick(facts, {}).support == gpu::Support::tested ? "supported" : "untested";
+      else r.support_status = "model backend unavailable";
     }
   }
 

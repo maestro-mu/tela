@@ -562,6 +562,12 @@ int main() {
                 parse({"quant=VAE-VIDEO-DEC=INT8:BF16"}).vae_decode_precision == h3::vae::DecodePrecision::int8_bf16 &&
                 parse({"quant=vae-video-dec=int8"}).vae_decode_precision == h3::vae::DecodePrecision::int8,
             "quant=attn-sparse=fp8 and quant=vae-video-dec=int8|int8:bf16|int4 parse cleanly");
+    const auto native_fp16=parse({"quant=vae-video-dec=fp16"});
+    require(native_fp16.vae_decode_precision==h3::vae::DecodePrecision::fp16 &&
+                native_fp16.has_explicit_vae_decode_precision && native_fp16.video_vae_decode==model::k_vae_fp16_file,
+            "native FP16 decoder option retains explicit precision and asset");
+    require(check::error_of([&]{capability_tests::find_h3_family()->validate(capability_tests::parse_eng({"quant=vae-video-dec=fp16"}));}).find("Volta native")!=std::string::npos,
+            "modern pipeline rejects native-only FP16 decoder before loading");
     const model::Options q2 = parse({"quant=DIT=INT8", "quant=ATTN-DENSE=INT8", "quant=VAE-VIDEO-DEC=INT8"}, q);
     require(q2.overrides.weights == linear::Format::int8 && q2.overrides.dense == attn::Path::mma_int8 &&
                 q2.video_vae_decode == model::k_vae_int8_file && !q2.is_vae_encode_int8,
@@ -577,7 +583,7 @@ int main() {
                                   "quant=foo=int8", "quant=dit=int4", "quant=dit=fp4", "quant=dit=fp4a8", "quant=dit=nvfp4-a8",
                                   "quant=dense=fp8", "quant=sparse=fp8", "quant=vae-enc=fp16", "quant=vae-dec=int8",
                                   "quant=audio=fp32", "quant=attn=f16", "quant=vae-video-enc=fp4", "quant=vae-video-dec=fp4",
-                                  "quant=vae-video-dec=fp16", "quant=dit=fp8", "quant=attn-dense=bf16",
+                                  "quant=dit=fp8", "quant=attn-dense=bf16",
                                   "quant=attn-sparse=f16", "quant=text=fp16"}) {
       expect_rejected(bad_quant, "quant");
     }

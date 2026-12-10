@@ -183,14 +183,17 @@ Pinned::~Pinned() noexcept {
   }
 }
 
-Ring::Ring(const Pieces& pieces, int slots, std::byte* device, cudaStream_t compute, PinnedUploader* uploader)
+Ring::Ring(const Pieces& pieces, int slots, std::byte* device, cudaStream_t compute, PinnedUploader* uploader, Trace trace)
     : pieces_(pieces),
       uploader_(uploader),
       window_{static_cast<int>(pieces.copies.size()), slots, 0, 0},
       device_(device),
-      compute_(compute) {
+      compute_(compute), trace_(trace) {
   if (slots < 1 || pieces.copies.empty() || pieces.slot_bytes == 0)
     throw std::invalid_argument("Ring: needs slots, pieces and a slot size");
+  if ((!trace.begin.empty() || !trace.end.empty()) &&
+      (trace.begin.size() != pieces.copies.size() || trace.end.size() != pieces.copies.size()))
+    throw std::invalid_argument("Ring: trace events must cover every piece");
   for (const auto& copies : pieces.copies)
     for (const Copy& copy : copies) {
       if (copy.file && !uploader_) throw std::invalid_argument("Ring: file-backed copy needs an uploader");
@@ -241,6 +244,7 @@ Ring::~Ring() noexcept {
 
 void Ring::upload_piece(int piece) {
   if (piece >= window_.slots) freed_[static_cast<std::size_t>(piece - window_.slots)].wait_on(copy_);
+  if (!trace_.begin.empty()) CUDA_CHECK(cudaEventRecord(trace_.begin[std::size_t(piece)], copy_));
   std::byte* dst = device_ + static_cast<std::size_t>(window_.slot_of(piece)) * pieces_.slot_bytes;
   const auto& copies = pieces_.copies[static_cast<std::size_t>(piece)];
   if (uploader_ && copies.size() > 1) {
@@ -263,6 +267,7 @@ void Ring::upload_piece(int piece) {
     }
   }
   copied_[static_cast<std::size_t>(piece)].record(copy_);
+  if (!trace_.end.empty()) CUDA_CHECK(cudaEventRecord(trace_.end[std::size_t(piece)], copy_));
 }
 
 void Ring::prefetch() {

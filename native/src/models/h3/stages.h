@@ -268,6 +268,8 @@ struct CodecPaths {
   std::filesystem::path prompt_dir;
 };
 
+std::filesystem::path find_tokenizer(const CodecPaths& paths);
+
 enum class Stage : std::uint8_t { video_dec, image_dec, audio_dec };
 
 constexpr std::size_t k_codec_preload_vram_bytes = std::size_t(1) << 30;

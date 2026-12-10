@@ -1,6 +1,8 @@
 #include "models/h3/options.h"
 
 #include "core/parse.h"
+#include "core/log.h"
+#include <format>
 #include "core/safetensors.h"
 #include "engine/inpaint.h"
 #include "models/h3/dit.h"
@@ -108,9 +110,12 @@ void apply_h3_quant(Options& options, std::string_view value) {
         {"int8", vae::DecodePrecision::int8},
         {"int8:bf16", vae::DecodePrecision::int8_bf16},
         {"int4", vae::DecodePrecision::int4},
+        {"fp16", vae::DecodePrecision::fp16},
     };
     options.vae_decode_precision = named("quant", value, k_dec, type);
-    if (!options.has_explicit_video_vae_decode) options.video_vae_decode = k_vae_int8_file;
+    options.has_explicit_vae_decode_precision = true;
+    if (!options.has_explicit_video_vae_decode)
+      options.video_vae_decode = options.vae_decode_precision == vae::DecodePrecision::fp16 ? k_vae_fp16_file : k_vae_int8_file;
   } else if (part == "text") {
     apply_text_quant(options, value, type);
   } else {
@@ -516,26 +521,6 @@ std::filesystem::path find_default_text_encoder(std::span<const parse::ModelRoot
   return hit.empty() ? parse::path_from_utf8(k_text_int8_file) : hit;
 }
 
-text_encoder::WeightPrecision resolve_text_precision(const Options& options, bool has_fp4) {
-  if (options.has_explicit_text_precision) return options.text_precision;
-  std::error_code ec;
-  if (!options.text_encoder.empty() && std::filesystem::exists(options.text_encoder, ec) && !ec) {
-    std::optional<Safetensors> st;
-    try {
-      st.emplace(options.text_encoder);
-    } catch (const std::exception&) {
-      return options.text_precision;
-    }
-    if (text_encoder::is_nvfp4_checkpoint(*st)) {
-      return has_fp4 ? text_encoder::WeightPrecision::nvfp4a8 : text_encoder::WeightPrecision::nvfp4;
-    }
-    if (text_encoder::is_w4a8_checkpoint(*st)) return text_encoder::WeightPrecision::w4a8;
-    if (text_encoder::is_bf16_checkpoint(*st)) return text_encoder::WeightPrecision::bf16;
-    return text_encoder::WeightPrecision::int8;
-  }
-  return options.text_precision;
-}
-
 std::filesystem::path find_default_image_vae(std::span<const parse::ModelRoot> roots) {
   static constexpr std::string_view k_order[2] = {k_ostris_image_vae_file, k_minimax_image_vae_file};
   return parse::find_first_file(roots, "vae", k_order);
@@ -664,27 +649,34 @@ const char* apply_head_defaults(Options& options, const StepHead& head, bool has
   return src;
 }
 
-gpu::Profile pick_profile(const gpu::Facts& facts, const Options& options) {
-  if (options.vae_decode_precision == vae::DecodePrecision::int4 &&
-      !gpu::supported(linear::Format::int4, linear::Path::base, facts)) {
-    throw std::runtime_error("vae-video-dec=int4 is unsupported on compute capability " +
-                             std::to_string(facts.cc / 10) + "." + std::to_string(facts.cc % 10) +
-                             " (s4x4 MMA removed on sm_90+); use --quant vae-video-dec=int8");
-  }
-  gpu::Overrides overrides = options.overrides;
-  if (!overrides.weights) {
-    std::error_code ec;
-    if (!options.checkpoint.empty() && std::filesystem::is_regular_file(options.checkpoint, ec) && !ec) {
-      const Safetensors st(options.checkpoint);
-      if (is_self_contained_nvfp4(st)) {
-        overrides.weights = linear::Format::nvfp4;
-        if (!overrides.linear) overrides.linear = linear::Path::base;
-      } else if (is_self_contained_w4a4(st)) {
-        overrides.weights = linear::Format::int4;
+void build_default_knots(Options& options, const char* head_source) {
+  const char* source = head_source ? head_source : "explicit --knots";
+  if (options.pack.knots.empty()) {
+    if (options.pack.sampler == model::Sampler::piflow) {
+      source = "--steps + --shift";
+      options.pack.knots = model::shifted_schedule(options.steps > 0 ? options.steps : 4, options.pack.shift_video);
+    } else if (options.steps > 0) {
+      source = "--steps + --shift";
+      options.pack.knots.reserve(std::size_t(options.steps) + 1);
+      const float s = options.pack.shift_video;
+      for (int i = 0; i < options.steps; ++i) {
+        const float t = 1.f - float(i) / float(options.steps);
+        options.pack.knots.push_back((s * t) / (1.f + (s - 1.f) * t));
       }
+      options.pack.knots.push_back(0.f);
+    } else {
+      source = "default";
+      options.pack.knots = {1.0f, 0.972973f, 0.923077f, 0.8f, 0.571429f, 0.333333f, 0.0f};
     }
   }
-  return gpu::pick(facts, overrides);
+  if (options.pack.knots.size() >= 2) {
+    const float sv = options.pack.shift_video, sa = options.pack.shift_audio;
+    const float s0 = options.pack.knots[0], s1 = options.pack.knots[1];
+    log("schedule", std::format("source={} steps={} shift={:g}/{:g} s0=({:.4f},{:.4f}) s1=({:.4f},{:.4f})",
+                                source, options.pack.knots.size() - 1, sv, sa,
+                                s0, model::shift_sigma(s0, sv, sa), s1, model::shift_sigma(s1, sv, sa)));
+  }
 }
+
 
 }

@@ -83,6 +83,10 @@ TESTS=(
   "test_relayvsr_ops"
   "test_relayvsr_dit_and_flash_vae"
 )
+if [[ -x "${BUILD_DIR}/test_volta_component" && ! -x "${BUILD_DIR}/test_kernels_norm" ]]; then
+  TESTS=("test_volta_component" "test_volta_a16" "test_volta_integration"
+         "test_volta_text" "test_volta_video_ops" "test_volta_trajectory")
+fi
 
 START_S=$(date +%s.%N)
 PASSED=0

@@ -142,6 +142,7 @@ struct DecoderHostModel : DecoderLayout {
   explicit DecoderHostModel(int threads) : uploader("audio_vae_upload", std::size_t(32) << 20, threads) {}
 };
 
+void validate_decoder_checkpoint(const std::filesystem::path& checkpoint);
 DecoderLayout measure_decoder_layout(Math math = Math::fp32) noexcept;
 std::size_t decode_weight_bytes() noexcept;
 std::size_t scratch_bytes(int steps);

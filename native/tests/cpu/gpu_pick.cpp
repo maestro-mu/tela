@@ -4,6 +4,7 @@
 #include "models/common/vram.h"
 #include "models/h3/options.h"
 #include "gpu/profile.h"
+#include "gpu/capability.h"
 
 #include <cmath>
 #include <cstdint>
@@ -65,6 +66,7 @@ void test_dram_peak() {
 int main() {
   return check::run("gpu_pick", [] {
     test_dram_peak();
+    const gpu::Build synthetic{.modern = true, .ptx = 80};
     const gpu::Facts rtx3090 = facts(86, 82, 6, 24);
     const gpu::Facts rtx4090 = facts(89, 128, 72, 24);
     const gpu::Facts h100 = facts(90, 132, 50, 80);
@@ -86,18 +88,18 @@ int main() {
         {"gb10", gb10, gpu::Support::tested, "int8.base.mma_fp8.mma_fp8", "int4.w4a8.mma_fp8.mma_fp8"},
     };
     for (const Row& row : rows) {
-      const gpu::Profile profile = gpu::pick(row.facts, {});
+      const gpu::Profile profile = gpu::pick(row.facts, {}, synthetic);
       check::require(profile.support == row.support, std::string(row.gpu) + " support");
       check::require(gpu::name(profile.precision) == row.default_precision,
                      std::string(row.gpu) + " default precision, got " + gpu::name(profile.precision));
       check::require(profile.residency == gpu::Residency::keep, std::string(row.gpu) + " residency");
       check::require(profile.facts.sms == row.facts.sms, std::string(row.gpu) + " keeps its facts");
 
-      const gpu::Profile w4 = gpu::pick(row.facts, {.weights = linear::Format::int4});
+      const gpu::Profile w4 = gpu::pick(row.facts, {.weights = linear::Format::int4}, synthetic);
       check::require(gpu::name(w4.precision) == row.int4_precision,
                      std::string(row.gpu) + " weights=int4 defaults to w4a8, got " + gpu::name(w4.precision));
 
-      const gpu::Profile w4a8 = gpu::pick(row.facts, {.weights = linear::Format::int4, .linear = linear::Path::w4a8});
+      const gpu::Profile w4a8 = gpu::pick(row.facts, {.weights = linear::Format::int4, .linear = linear::Path::w4a8}, synthetic);
       check::require(gpu::name(w4a8.precision) == row.int4_precision,
                      std::string(row.gpu) + " explicit dit=w4a8, got " + gpu::name(w4a8.precision));
     }
@@ -110,7 +112,7 @@ int main() {
              {"rtx5080-16gb", 120, 84, 64, 16, "int8.base.mma_fp8.mma_fp8"},
          }) {
       const gpu::Facts consumer = facts(cc, sms, l2, vram_gb);
-      const gpu::Profile p = gpu::pick(consumer, {});
+      const gpu::Profile p = gpu::pick(consumer, {}, synthetic);
       check::require(gpu::name(p.precision) == want_prec && p.facts.vram == (vram_gb << 30),
                      std::string(name) + " precision and VRAM facts");
       const std::size_t inflated_cuda_free = (vram_gb + 16) << 30;
@@ -121,13 +123,13 @@ int main() {
     }
 
     const gpu::Overrides explicit_w4a4{.weights = linear::Format::int4, .linear = linear::Path::base};
-    check::require(gpu::name(gpu::pick(rtx3090, explicit_w4a4).precision) == "int4.base.mma_int8.mma_int8",
+    check::require(gpu::name(gpu::pick(rtx3090, explicit_w4a4, synthetic).precision) == "int4.base.mma_int8.mma_int8",
                    "explicit dit=w4a4 succeeds on sm_86");
-    check::require(gpu::name(gpu::pick(rtx4090, explicit_w4a4).precision) == "int4.base.mma_fp8.mma_fp8",
+    check::require(gpu::name(gpu::pick(rtx4090, explicit_w4a4, synthetic).precision) == "int4.base.mma_fp8.mma_fp8",
                    "explicit dit=w4a4 succeeds on sm_89");
     for (const std::pair<const char*, gpu::Facts>& sm90plus :
          std::vector<std::pair<const char*, gpu::Facts>>{{"9.0", h100}, {"12.0", rtx5090}, {"12.1", gb10}}) {
-      const std::string err = check::error_of([&] { gpu::pick(sm90plus.second, explicit_w4a4); });
+      const std::string err = check::error_of([&] { gpu::pick(sm90plus.second, explicit_w4a4, synthetic); });
       check::require(err.find("dit=w4a4") != std::string::npos && err.find(sm90plus.first) != std::string::npos &&
                          err.find("dit=w4a8") != std::string::npos,
                      std::string("explicit dit=w4a4 must fail cleanly on ") + sm90plus.first + ", got: " + err);
@@ -135,22 +137,22 @@ int main() {
 
     gpu::Overrides overrides;
     overrides.dense = attn::Path::mma_int8_f16;
-    check::require(gpu::pick(rtx4090, overrides).precision.dense == attn::Path::mma_int8_f16, "attn-dense=f16 wins on a 4090");
+    check::require(gpu::pick(rtx4090, overrides, synthetic).precision.dense == attn::Path::mma_int8_f16, "attn-dense=f16 wins on a 4090");
     overrides = {};
     overrides.dense = attn::Path::mma_fp8;
-    check::require(gpu::pick(rtx5090, overrides).precision.dense == attn::Path::mma_fp8, "attn-dense=fp8 wins on a 5090");
+    check::require(gpu::pick(rtx5090, overrides, synthetic).precision.dense == attn::Path::mma_fp8, "attn-dense=fp8 wins on a 5090");
     overrides = {};
     overrides.weights = linear::Format::bf16;
     overrides.sparse = attn::Path::mma_int8_f16;
     overrides.residency = gpu::Residency::park;
-    const gpu::Profile forced = gpu::pick(rtx3090, overrides);
+    const gpu::Profile forced = gpu::pick(rtx3090, overrides, synthetic);
     check::require(forced.precision.weights == linear::Format::bf16 && forced.precision.sparse == attn::Path::mma_int8_f16 &&
                        forced.residency == gpu::Residency::park && gpu::name(forced.precision) == "bf16.base.mma_int8.mma_int8_f16",
                    "weights, sparse and residency overrides win on a 3090, got " + gpu::name(forced.precision));
 
     overrides = {};
     overrides.dense = attn::Path::mma_fp8;
-    const std::string message = check::error_of([&] { gpu::pick(rtx3090, overrides); });
+    const std::string message = check::error_of([&] { gpu::pick(rtx3090, overrides, synthetic); });
     check::require(message.find("attn-dense=mma_fp8") != std::string::npos, "attn-dense=mma_fp8 on 3090 facts throws naming it, got: " + message);
 
     check::require(!gpu::supported(attn::Path::mma_fp8, rtx3090) && gpu::supported(attn::Path::mma_fp8, rtx4090) &&
@@ -161,11 +163,11 @@ int main() {
                        gpu::supported(attn::Path::mma_fp4, rtx5090) && gpu::supported(attn::Path::mma_fp4, gb10),
                    "supported(attn::Path::mma_fp4) allows strictly sm_120/sm_121");
     const gpu::Overrides explicit_attn_fp4{.dense = attn::Path::mma_fp4, .sparse = attn::Path::mma_fp4};
-    check::require(gpu::name(gpu::pick(rtx5090, explicit_attn_fp4).precision) == "int8.base.mma_fp4.mma_fp4" &&
-                       gpu::name(gpu::pick(gb10, explicit_attn_fp4).precision) == "int8.base.mma_fp4.mma_fp4",
+    check::require(gpu::name(gpu::pick(rtx5090, explicit_attn_fp4, synthetic).precision) == "int8.base.mma_fp4.mma_fp4" &&
+                       gpu::name(gpu::pick(gb10, explicit_attn_fp4, synthetic).precision) == "int8.base.mma_fp4.mma_fp4",
                    "explicit attn=fp4 selects mma_fp4 on sm_120 and sm_121");
     for (const gpu::Facts& non_sm120 : {rtx3090, rtx4090, h100, b200}) {
-      const std::string err = check::error_of([&] { gpu::pick(non_sm120, explicit_attn_fp4); });
+      const std::string err = check::error_of([&] { gpu::pick(non_sm120, explicit_attn_fp4, synthetic); });
       check::require(err.find("attn-dense=fp4") != std::string::npos && err.find("Blackwell") != std::string::npos,
                      "explicit attn=fp4 must fail cleanly outside sm_120/sm_121, got: " + err);
     }
@@ -193,21 +195,21 @@ int main() {
                    "supported(Format::nvfp4, Path) allows base and w4a8 strictly on sm_120/sm_121");
 
     const gpu::Overrides explicit_nvfp4{.weights = linear::Format::nvfp4};
-    check::require(gpu::name(gpu::pick(rtx5090, explicit_nvfp4).precision) == "nvfp4.base.mma_fp8.mma_fp8",
+    check::require(gpu::name(gpu::pick(rtx5090, explicit_nvfp4, synthetic).precision) == "nvfp4.base.mma_fp8.mma_fp8",
                    "explicit dit=nvfp4 selects nvfp4.base on sm_120");
-    check::require(gpu::name(gpu::pick(gb10, explicit_nvfp4).precision) == "nvfp4.base.mma_fp8.mma_fp8",
+    check::require(gpu::name(gpu::pick(gb10, explicit_nvfp4, synthetic).precision) == "nvfp4.base.mma_fp8.mma_fp8",
                    "explicit dit=nvfp4 selects nvfp4.base on sm_121");
     for (const gpu::Facts& non_sm120 : {rtx3090, rtx4090, h100, b200}) {
-      const std::string err = check::error_of([&] { gpu::pick(non_sm120, explicit_nvfp4); });
+      const std::string err = check::error_of([&] { gpu::pick(non_sm120, explicit_nvfp4, synthetic); });
       check::require(err.find("dit=nvfp4") != std::string::npos && err.find("Blackwell") != std::string::npos,
                      "explicit dit=nvfp4 must fail cleanly outside sm_120/sm_121, got: " + err);
     }
     check::require(
-        gpu::name(gpu::pick(rtx5090, {.weights = linear::Format::nvfp4, .linear = linear::Path::w4a8}).precision) ==
+        gpu::name(gpu::pick(rtx5090, {.weights = linear::Format::nvfp4, .linear = linear::Path::w4a8}, synthetic).precision) ==
             "nvfp4.w4a8.mma_fp8.mma_fp8",
         "nvfp4 + w4a8 selects nvfp4.w4a8 on sm_120");
     check::require(
-        gpu::name(gpu::pick(gb10, {.weights = linear::Format::nvfp4, .linear = linear::Path::w4a8}).precision) ==
+        gpu::name(gpu::pick(gb10, {.weights = linear::Format::nvfp4, .linear = linear::Path::w4a8}, synthetic).precision) ==
             "nvfp4.w4a8.mma_fp8.mma_fp8",
         "nvfp4 + w4a8 selects nvfp4.w4a8 on sm_121");
 
