@@ -146,7 +146,12 @@ __global__ void quantize_rows(Execution e, bool query) {
   const int shift = exponent(peak);
   if (threadIdx.x == 0) {
     (query ? e.memory.qe : e.memory.ke)[row] = shift;
-    if (shift) atomicOr(e.memory.scaled, 1u);
+    const int heads = query ? e.shape.heads : e.shape.kv_heads;
+    const int rows = query ? e.shape.queries : e.keys;
+    const auto flag = (query ? 0 : e.shape.batches * e.shape.heads) + row / heads / rows * heads + row % heads;
+    if (shift) atomicOr(e.memory.scaled + flag, 1u);
+    if constexpr (diagnostics)
+      if (shift) atomicOr(e.memory.diagnostic_scaled, 1u);
   }
   const auto half = narrow<diagnostics>(value, shift, e, false);
   (query ? e.memory.half_q : e.memory.half_k)[at] = half;
@@ -172,7 +177,8 @@ __global__ void quantize_values(Execution e) {
   if (threadIdx.x == 0) {
     e.memory.ve[blockIdx.x] = shift;
     if constexpr (diagnostics) e.memory.v_peak[blockIdx.x] = peak;
-    if (shift) atomicOr(e.memory.scaled, 1u);
+    if constexpr (diagnostics)
+      if (shift) atomicOr(e.memory.diagnostic_scaled, 1u);
   }
   double loss = 0;
   for (int row = 0; row < e.keys; ++row) {
@@ -216,7 +222,12 @@ __global__ void check_output(Execution e) {
   if (*e.admission) return;
   const auto total = std::size_t(e.shape.batches) * e.shape.queries * e.shape.heads;
   for (auto i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x; i < total * 128; i += std::size_t(gridDim.x) * blockDim.x) {
-    const float value = e.memory.out[i];
+    const auto item = i / 128, head = item % e.shape.heads;
+    const auto batch = item / e.shape.heads / e.shape.queries;
+    const int kv = head / (e.shape.heads / e.shape.kv_heads);
+    const float value = e.fast && !scaled(e, int(batch), int(head)) ?
+        ldexpf(e.memory.out[i], e.memory.ve[batch * e.shape.kv_heads + kv]) : e.memory.out[i];
+    e.memory.out[i] = value;
     if (!isfinite(value)) atomicOr(e.admission, unsigned(arithmetic_overflow));
     if constexpr (std::is_same_v<T, __nv_bfloat16>)
       if (!isfinite(__bfloat162float(__float2bfloat16_rn(value)))) atomicOr(e.admission, unsigned(arithmetic_overflow));
@@ -297,7 +308,8 @@ void execute_component(const Binding& b, Buffers m, cudaStream_t stream, Trace t
   Execution e{s, m, a.lse, a.admission, b.total_keys, a.scale, b.fast, a.policy, a.warnings};
   CUDA_CHECK(cudaMemsetAsync(a.admission, 0, sizeof(unsigned), stream));
   if (a.warnings) CUDA_CHECK(cudaMemsetAsync(a.warnings, 0, sizeof(unsigned), stream));
-  CUDA_CHECK(cudaMemsetAsync(m.scaled, 0, sizeof(unsigned), stream));
+  CUDA_CHECK(cudaMemsetAsync(m.scaled, 0, std::size_t(s.batches) * (s.heads + s.kv_heads) * sizeof(unsigned), stream));
+  if (m.diagnostic_scaled) CUDA_CHECK(cudaMemsetAsync(m.diagnostic_scaled, 0, sizeof(unsigned), stream));
   CUDA_CHECK(cudaMemsetAsync(m.active_q, 0, std::size_t(s.batches) * s.queries * sizeof(unsigned), stream));
   key_metadata<<<dim3(std::max(1, (s.keys + 255) / 256), s.batches), 256, 0, stream>>>(e, 0, s.keys, a.key_lengths, a.weights);
   CUDA_CHECK(cudaGetLastError());

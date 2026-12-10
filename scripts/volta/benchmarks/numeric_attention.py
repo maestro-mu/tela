@@ -101,7 +101,7 @@ def compare_heads(lib, q, k, v, out, lse, scratch, policy, segments, legacy):
     keys = k.shape[0]
     pq,pk,pv = [torch.empty(n,128,device="cuda",dtype=torch.float16) for n in (queries,keys,keys)]
     qe,ke,ve = [torch.empty(n,device="cuda",dtype=torch.int32) for n in (queries,keys,1)]
-    scaled = torch.empty(1,device="cuda",dtype=torch.int32)
+    scaled = torch.zeros(2,device="cuda",dtype=torch.int32)
     results = []
     for head in range(heads):
         rows,groups = rows_for_head(q,k,v,head,segments,legacy)
@@ -117,12 +117,16 @@ def compare_heads(lib, q, k, v, out, lse, scratch, policy, segments, legacy):
         raw_metric = criterion(native,raw,lse[head,rows],raw_log,peak)
         prepared_metric = criterion(native,prepared,lse[head,rows],prepared_log,peak,True)
         results.append(dict(head=head,rows=rows,groups=groups,raw=raw_metric,prepared=prepared_metric,
+            fast_head=not bool(scaled.any()),
             input_conversion=metrics(prepared,raw),v_peak=peak,
             q_exponent=[int(qe.min()),int(qe.max())],k_exponent=[int(ke.min()),int(ke.max())],v_exponent=int(ve[0]),
             q_conversion=metrics(prepared_q,q[:,head]),k_conversion=metrics(prepared_k,k[:,head]),
             v_conversion=metrics(prepared_v,v[:,head])))
     return dict(heads=results,passed=all(h["raw"]["passed"] and h["prepared"]["passed"] for h in results),
-        native_leaf="semantic Q64/K64" if int(scaled.item()) else "full Q64/K128",
+        fast_heads=[h["head"] for h in results if h["fast_head"]],
+        semantic_heads=[h["head"] for h in results if not h["fast_head"]],
+        native_leaf=("full Q64/K128" if all(h["fast_head"] for h in results) else
+                     "semantic Q64/K64" if not any(h["fast_head"] for h in results) else "mixed Q64/K128 + Q64/K64"),
         raw_max_relative_l2=max(h["raw"]["relative_l2"] for h in results),
         raw_max_row_relative_l2=max(max(h["raw"]["row_relative_l2"]) for h in results),
         raw_max_abs=max(h["raw"]["max_abs"] for h in results),

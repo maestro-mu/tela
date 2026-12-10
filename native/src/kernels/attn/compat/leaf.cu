@@ -79,22 +79,24 @@ __device__ void softmax(QK::Mma::FragmentC& score, PV::Mma::FragmentC& output,
   }
 }
 
-__global__ __launch_bounds__(128, 1) void full(Kernel::DirectParams params, float* __restrict__ lse,
-                                             const unsigned* admission, const unsigned* scaled) {
-  if (*admission || *scaled) return;
+__global__ __launch_bounds__(128, 1) void full(Kernel::DirectParams params, Execution e) {
+  const int head = blockIdx.y % e.shape.heads, batch = blockIdx.y / e.shape.heads;
+  if (*e.admission || scaled(e, batch, head)) return;
   extern __shared__ __align__(16) unsigned char storage[];
   auto& shared = *reinterpret_cast<Kernel::SharedStorage*>(storage);
-  full_attention(params, lse, shared);
+  full_attention(params, e.lse, shared);
 }
 
 template<bool diagnostics>
 __global__ __launch_bounds__(128, 1) void semantic(Execution e, Segment segment, int prefix, int prefix_rows, bool causal) {
-  if (__syncthreads_or(*e.admission || (e.fast && !*e.memory.scaled))) return;
+  const int head = blockIdx.y % e.shape.heads, batch = blockIdx.y / e.shape.heads;
+  const bool fast_head = e.fast && !scaled(e, batch, head);
+  const bool diagnose = diagnostics && *e.memory.diagnostic_scaled;
+  if (__syncthreads_or(*e.admission || (fast_head && !diagnose))) return;
   extern __shared__ __align__(16) unsigned char storage[];
   auto& shared = *reinterpret_cast<Storage*>(storage);
   __shared__ float probability_error[64];
   const int tid = threadIdx.x, warp = tid / 32, lane = tid % 32;
-  const int head = blockIdx.y % e.shape.heads, batch = blockIdx.y / e.shape.heads;
   const int kv_head = head / (e.shape.heads / e.shape.kv_heads);
   const int q_begin = segment.query_begin + int(blockIdx.x) * 64;
   const int queries = min(64, segment.query_end - q_begin);
@@ -155,12 +157,12 @@ __global__ __launch_bounds__(128, 1) void semantic(Execution e, Segment segment,
       const float sum = shared.s_prime[row];
       const float value = sum == 0.f ? 0.f : ldexpf(output[i] / sum, e.memory.ve[batch * e.shape.kv_heads + kv_head]);
       if (!isfinite(value)) atomicOr(e.admission, unsigned(arithmetic_overflow));
-      e.memory.out[q_offset + row * std::int64_t(q_stride) + col] = value;
+      if (!fast_head) e.memory.out[q_offset + row * std::int64_t(q_stride) + col] = value;
     }
   }, [&](int) {});
   if (tid < queries) {
     const auto at = (std::size_t(batch) * e.shape.heads + head) * e.shape.queries + q_begin + tid;
-    e.lse[at] = shared.s_prime[tid] == 0.f ? -CUDART_INF_F : shared.mi[tid] + logf(shared.s_prime[tid]);
+    if (!fast_head) e.lse[at] = shared.s_prime[tid] == 0.f ? -CUDART_INF_F : shared.mi[tid] + logf(shared.s_prime[tid]);
     if constexpr (diagnostics)
       if (shared.s_prime[tid] > 0 && double(probability_error[tid]) / shared.s_prime[tid] * e.memory.v_peak[batch * e.shape.kv_heads + kv_head] > .01)
         quality(e, precision_loss);
@@ -182,7 +184,7 @@ void dispatch(Execution e, Segment segment, int prefix, int prefix_rows, bool ca
     Kernel::DirectParams params{reinterpret_cast<cutlass::half_t*>(e.memory.half_q),
         reinterpret_cast<cutlass::half_t*>(e.memory.half_k), reinterpret_cast<cutlass::half_t*>(e.memory.half_v),
         e.memory.out, e.shape.queries, e.shape.keys, e.shape.heads, e.scale};
-    full<<<grid, 128, sizeof(Kernel::SharedStorage), stream>>>(params, e.lse, e.admission, e.memory.scaled);
+    full<<<grid, 128, sizeof(Kernel::SharedStorage), stream>>>(params, e);
     CUDA_CHECK(cudaGetLastError());
   }
   if (e.policy == NumericPolicy::normal)

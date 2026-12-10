@@ -233,7 +233,8 @@ struct Graph {
   ~Graph() noexcept { if (exec) cudaGraphExecDestroy(exec); if (graph) cudaGraphDestroy(graph); }
 };
 
-void snapshot_transform(Graph& graph, cudaEvent_t event, const float* source, float* target, std::size_t count) {
+void snapshot_transform(Graph& graph, cudaEvent_t event, const float* source, float* target, std::size_t count,
+                        bool after_kernel = false) {
   if (!count) return;
   std::size_t size = 0;
   CUDA_CHECK(cudaGraphGetNodes(graph.graph, nullptr, &size));
@@ -250,6 +251,15 @@ void snapshot_transform(Graph& graph, cudaEvent_t event, const float* source, fl
     CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, nullptr, &successors));
     std::vector<cudaGraphNode_t> next(successors);
     CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, next.data(), &successors));
+    if (after_kernel) {
+      check::require(next.size() == 1, "prepared event has one full-kernel successor");
+      node = next[0];
+      CUDA_CHECK(cudaGraphNodeGetType(node, &type));
+      check::require(type == cudaGraphNodeTypeKernel, "full snapshot follows kernel");
+      CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, nullptr, &successors));
+      next.resize(successors);
+      CUDA_CHECK(cudaGraphNodeGetDependentNodes(node, next.data(), &successors));
+    }
     cudaGraphNode_t copy = nullptr;
     CUDA_CHECK(cudaGraphAddMemcpyNode1D(&copy, graph.graph, &node, 1, target, source, count * sizeof(float), cudaMemcpyDeviceToDevice));
     for (auto after : next) CUDA_CHECK(cudaGraphAddDependencies(graph.graph, &copy, &after, 1));
@@ -692,6 +702,14 @@ void policy_replay(dense::NumericPolicy policy) {
     CUDA_CHECK(cudaMemsetAsync(f.lse.data, 0xff, f.lse.count * sizeof(float), f.stream));
     CUDA_CHECK(cudaGraphLaunch(graph.exec, f.stream));
     const auto code = f.status.download(f.stream)[0], warning = f.warnings.download(f.stream)[0];
+    if (policy != dense::NumericPolicy::normal) {
+      auto bump = Bump::over(scratch.at(0), scratch.capacity());
+      const auto m = dense::carve_buffers(bump, f.s, f.s.keys);
+      unsigned trigger = 0;
+      CUDA_CHECK(cudaMemcpyAsync(&trigger, m.diagnostic_scaled, sizeof(trigger), cudaMemcpyDeviceToHost, f.stream));
+      gpu::sync_download(f.stream);
+      check::require((trigger != 0) == (contents != Contents::clean), "legacy diagnostic trigger reset");
+    }
     const bool failed = contents == Contents::invalid || (policy == dense::NumericPolicy::strict && contents == Contents::rounded);
     check::require((code != 0) == failed, "replay separates strict approximation from hard failure");
     check::require(warning == (policy == dense::NumericPolicy::diagnostic && contents != Contents::clean ? unsigned(dense::precision_loss) : 0u),
@@ -720,6 +738,102 @@ void default_policy() {
   dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
   check::require(f.status.download(f.stream)[0] == 0, "normal does not require a diagnostics buffer");
   Reference(f.s, f.host).compare(f.output.download(f.stream), std::get<dense::View<float>>(f.host.output), f.lse.download(f.stream), {0, 1, 2}, false);
+}
+
+void head_selection_replay() {
+  Fixture<float, float> f({"head-selection", {129, 257, 4, 2, 4, 128, 128}});
+  auto a = f.upload(); a.policy = dense::NumericPolicy::normal; a.reuse_staged_q = false;
+  auto component = dense::plan(f.s, a, 0, f.stream);
+  Arena scratch; scratch.resize(component.scratch_bytes());
+  auto bump = Bump::over(scratch.at(0), scratch.capacity());
+  const auto m = dense::carve_buffers(bump, f.s, f.s.keys, false, false);
+  Device<float> snapshot(std::size_t(2) * 129 * 4 * 128), log_snapshot(std::size_t(2) * 129 * 4);
+  gpu::Event prepared = gpu::Event::create();
+  Graph graph;
+  CUDA_CHECK(cudaStreamBeginCapture(f.stream, cudaStreamCaptureModeThreadLocal));
+  dense::attend(component, scratch.at(0), scratch.capacity(), f.stream,
+                {nullptr, prepared.get(), nullptr, nullptr, cudaEventRecordExternal});
+  CUDA_CHECK(cudaStreamEndCapture(f.stream, &graph.graph));
+  snapshot_transform(graph, prepared, m.out, snapshot.data, snapshot.count, true);
+  snapshot_transform(graph, prepared, f.lse.data, log_snapshot.data, log_snapshot.count, true);
+  CUDA_CHECK(cudaGraphInstantiate(&graph.exec, graph.graph, 0));
+  const auto original = f.input;
+  for (int mode : {0, 1, 2, 3, 4, 1, 0, 4}) {
+    f.input = original;
+    for (int tensor = 0; tensor < 3; ++tensor) for (int b = 0; b < 2; ++b)
+      for (int row = 0; row < (tensor ? 257 : 129); ++row) for (int h = 0; h < 4; ++h)
+        for (int d = 0; d < 128; ++d) {
+          const bool both = b == 1 && h == 3 && mode >= 3;
+          const bool q = tensor == 0 && row == 128 && ((b == 1 && h == 1 && mode >= 2) || both);
+          const bool k = tensor == 1 && row == 256 && ((b == 0 && h == 2 && mode >= 3) || both);
+          const auto at_input = f.views[tensor].data - f.input.data() + at(f.views[tensor], b, row, h, d);
+          f.input[at_input] = tensor == 2 && mode ? std::ldexp(float(d % 7 - 3), h % 2 ? 10 : -30) :
+              std::ldexp(f.input[at_input], q || k ? 7 : 0);
+        }
+    if (mode == 4) f.input[0] = INFINITY;
+    f.device_input.upload(f.input, f.stream);
+    CUDA_CHECK(cudaMemsetAsync(scratch.at(0), 0xff, scratch.capacity(), f.stream));
+    CUDA_CHECK(cudaMemsetAsync(f.lse.data, 0xff, f.lse.count * sizeof(float), f.stream));
+    CUDA_CHECK(cudaGraphLaunch(graph.exec, f.stream));
+    const auto code = f.status.download(f.stream)[0];
+    const auto out = f.output.download(f.stream), lse = f.lse.download(f.stream);
+    check::require((code != 0) == (mode == 4), "head replay fatal-success-fatal status");
+    if (code) {
+      check::require(std::all_of(lse.begin(), lse.end(), [](float x) { return std::isnan(x); }), "failed head replay poisons LSE");
+      check::require(std::all_of(out.begin(), out.begin() + snapshot.count, [](float x) { return std::isnan(x); }), "failed head replay poisons output");
+      continue;
+    }
+    const auto partial = snapshot.download(f.stream), logs = log_snapshot.download(f.stream);
+    std::array<unsigned, 16> flags{};
+    CUDA_CHECK(cudaMemcpyAsync(flags.data(), m.scaled, sizeof(flags), cudaMemcpyDeviceToHost, f.stream));
+    gpu::sync_download(f.stream);
+    for (int i = 0; i < 16; ++i)
+      check::require((flags[i] != 0) == ((mode >= 2 && i == 5) || (mode >= 3 && (i == 7 || i == 10 || i == 15))), "independent batch Q/K head flags");
+    for (int b = 0; b < 2; ++b) for (int h = 0; h < 4; ++h) for (int row = 0; row < 129; ++row) {
+      const bool fast = !((mode >= 2 && b == 1 && h == 1) || (mode >= 3 && ((b == 0 && h == 2) || (b == 1 && h == 3))));
+      const auto item = (std::size_t(b) * 129 + row) * 4 + h;
+      check::require(std::isfinite(logs[(b * 4 + h) * 129 + row]) == fast, "unique full LSE owner");
+      for (int d = 0; d < 128; ++d)
+        check::require(std::isfinite(partial[item * 128 + d]) == fast, "unique full output owner");
+    }
+    std::vector<int> rows(129); std::iota(rows.begin(), rows.end(), 0);
+    Reference(f.s, f.host).compare(out, std::get<dense::View<float>>(f.host.output), lse, rows, false);
+  }
+  std::printf("component head_selection_replay transitions=8 unique_output_lse=pass full_semantic_oracle=pass\n");
+}
+
+void value_probability_diagnostic(int kind) {
+  Fixture<float, float> f({"value-probability-diagnostic", {129, 2, 2, 1, 2, 128, 128}});
+  const auto original = f.input;
+  std::fill(f.input.begin(), f.input.end(), 0.f);
+  for (int h = 0; h < 2; ++h) {
+    for (int row = 0; row < 129; ++row)
+      f.input[f.views[0].data - f.input.data() + at(f.views[0], 0, row, h, 0)] = 0x1p-9f;
+    f.input[f.views[1].data - f.input.data() + at(f.views[1], 0, 0, h, 0)] = 32.f;
+    for (int row = 0; row < 2; ++row)
+      f.input[f.views[2].data - f.input.data() + at(f.views[2], 0, row, h, 0)] = row ? -0x1p14f : 0x1p14f;
+  }
+  if (kind) {
+    f.input = original;
+    for (int h = 0; h < 2; ++h) for (int row = 0; row < 2; ++row) for (int d = 0; d < 128; ++d)
+      f.input[f.views[2].data - f.input.data() + at(f.views[2], 0, row, h, d)] *= 0x1p14f;
+  }
+  std::vector<float> normal, normal_lse;
+  for (auto policy : {dense::NumericPolicy::normal, dense::NumericPolicy::diagnostic, dense::NumericPolicy::strict}) {
+    auto a = f.upload(); a.policy = policy; a.scale = 1.f;
+    auto component = dense::plan(f.s, a, 0, f.stream);
+    Arena scratch; scratch.resize(component.scratch_bytes());
+    dense::attend(component, scratch.at(0), scratch.capacity(), f.stream);
+    const auto code = f.status.download(f.stream)[0], warning = f.warnings.download(f.stream)[0];
+    check::require(code == (policy == dense::NumericPolicy::strict ? unsigned(dense::precision_loss) : 0u), "legacy P-half strict diagnosis");
+    check::require(warning == (policy == dense::NumericPolicy::diagnostic ? unsigned(dense::precision_loss) : 0u), "legacy P-half diagnostic warning");
+    const auto out = f.output.download(f.stream), lse = f.lse.download(f.stream);
+    if (policy == dense::NumericPolicy::normal) { normal = out; normal_lse = lse; }
+    if (policy == dense::NumericPolicy::diagnostic) {
+      check::require(std::equal(out.begin(), out.begin() + 129 * 2 * 128, normal.begin()), "diagnostic fast output matches normal");
+      check::require(lse == normal_lse, "diagnostic fast LSE matches normal");
+    }
+  }
 }
 
 }
@@ -758,6 +872,9 @@ int main() {
     ranges();
     cancellation_risk();
     default_policy();
+    head_selection_replay();
+    value_probability_diagnostic(0);
+    value_probability_diagnostic(1);
     for (auto policy : {dense::NumericPolicy::normal, dense::NumericPolicy::diagnostic}) {
       run<__half, float>({"policy-prepared-full", {17, 31, 2, 1, 2, 128, 128}}, true, policy);
       run<float, float>({"policy-raw-causal-gqa", {19, 37, 4, 2, 2, 72, 64}, 1, 0, 1, true, true}, true, policy);

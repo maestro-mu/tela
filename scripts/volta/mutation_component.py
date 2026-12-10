@@ -48,20 +48,49 @@ def policy_cases():
     }
 
 
+def scaling_cases():
+    leaf="kernels/attn/compat/leaf.cu"
+    prepare="kernels/attn/compat/prepare.cu"
+    return {
+        "fast_v_restore":(prepare,"ldexpf(e.memory.out[i], e.memory.ve[batch * e.shape.kv_heads + kv])",
+            "e.memory.out[i]"),
+        "fast_ignores_qk":(leaf,"if (*e.admission || scaled(e, batch, head)) return;",
+            "if (*e.admission) return;"),
+        "fast_wrong_batch":(leaf,"if (*e.admission || scaled(e, batch, head)) return;",
+            "if (*e.admission || scaled(e, 0, head)) return;"),
+        "fast_ignores_k":(leaf,"if (*e.admission || scaled(e, batch, head)) return;",
+            "if (*e.admission || e.memory.scaled[batch * e.shape.heads + head]) return;"),
+        "semantic_double_output":(leaf,"if (!fast_head) e.memory.out[", "e.memory.out["),
+        "semantic_double_lse":(leaf,"if (!fast_head) e.lse[", "e.lse["),
+        "head_flag_reset":(prepare,
+            "CUDA_CHECK(cudaMemsetAsync(m.scaled, 0, std::size_t(s.batches) * (s.heads + s.kv_heads) * sizeof(unsigned), stream));",
+            "(void)m.scaled;"),
+        "v_selects_semantic":(prepare,"e.memory.ve[blockIdx.x] = shift;",
+            "e.memory.ve[blockIdx.x] = shift; if (shift) atomicOr(e.memory.scaled + blockIdx.x, 1u);"),
+        "legacy_p_diagnostic":(leaf,"const bool diagnose = diagnostics && *e.memory.diagnostic_scaled;",
+            "const bool diagnose = false;"),
+        "legacy_trigger_reset":(prepare,
+            "if (m.diagnostic_scaled) CUDA_CHECK(cudaMemsetAsync(m.diagnostic_scaled, 0, sizeof(unsigned), stream));",
+            "(void)m.diagnostic_scaled;"),
+    }
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build",type=Path,default=Path("build-volta-component"))
     parser.add_argument("--compile-only",action="store_true")
     parser.add_argument("--run-only",action="store_true")
     parser.add_argument("--policies",action="store_true",help="also mutate policy separation and hard conversion checks")
-    parser.add_argument("--only",nargs="+",choices=list(cases())+list(policy_cases()))
+    parser.add_argument("--scaling",action="store_true",help="also mutate per-head selection and legacy diagnostics")
+    parser.add_argument("--only",nargs="+",choices=list(cases())+list(policy_cases())+list(scaling_cases()))
     args=parser.parse_args()
     if args.compile_only and args.run_only:parser.error("choose compile or run")
     build=args.build.resolve()
     entries=json.loads((build/"compile_commands.json").read_text())
     selected=cases() | (policy_cases() if args.policies else {})
+    selected |= scaling_cases() if args.scaling else {}
     if args.only:
-        selected={name:(cases() | policy_cases())[name] for name in args.only}
+        selected={name:(cases() | policy_cases() | scaling_cases())[name] for name in args.only}
     for name,(suffix,old,new) in selected.items():
         folder=build/"mutation_component"/name
         folder.mkdir(parents=True,exist_ok=True)

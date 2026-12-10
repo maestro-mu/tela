@@ -11,7 +11,7 @@ import sys
 
 from collect_phase2c1 import mutations
 from collect_phase2c import digest
-from mutation_component import cases, policy_cases
+from mutation_component import cases, policy_cases, scaling_cases
 from mutation_a16 import CASES as A16_CASES, policy_cases as a16_policy_cases
 
 
@@ -41,11 +41,11 @@ def a16_mutations(text):
     return rows
 
 
-def commands(build,asan,results):
+def commands(build,asan,results,scaling=False):
     plain={}
     return [
         ("ctest",["ctest","--test-dir",str(build),"--output-on-failure"],plain),
-        ("mutation",[sys.executable,"scripts/volta/mutation_component.py","--build",str(build),"--policies","--run-only"],plain),
+        ("mutation",[sys.executable,"scripts/volta/mutation_component.py","--build",str(build),"--policies","--run-only"] + (["--scaling"] if scaling else []),plain),
         ("mutation-a16",[sys.executable,"scripts/volta/mutation_a16.py","--build",str(build),"--policies","--run-only"],plain),
         ("asan",["ctest","--test-dir",str(asan),"--output-on-failure"],
             {"LD_PRELOAD":None,"ASAN_OPTIONS":"protect_shadow_gap=0:detect_leaks=1:halt_on_error=1","UBSAN_OPTIONS":"halt_on_error=1"}),
@@ -63,7 +63,7 @@ def commands(build,asan,results):
     ]
 
 
-def inventory(build,asan):
+def inventory(build,asan,scaling=False):
     files=list(map(Path,["native/CMakeLists.txt","native/cmake/VoltaDense.cmake","native/src/kernels/attn/compat.h",
         "native/src/kernels/common/numeric.h"]))
     files+=sorted(Path("native/src/kernels/attn/compat").glob("*"))
@@ -76,17 +76,17 @@ def inventory(build,asan):
     binaries=[folder/("test_volta_"+name) for folder in [build,asan] for name in ["contract","leaf","a16","dense","component"]]
     binaries += [build/"libh3_volta.a",asan/"libh3_volta.a"]
     mutants=sorted((build/"mutation_component").glob("*/test_component"))
-    if len(mutants)!=len(cases()|policy_cases()):raise ValueError("mutation binaries incomplete")
+    if len(mutants)!=len(cases()|policy_cases()|(scaling_cases() if scaling else {})):raise ValueError("mutation binaries incomplete")
     a16_mutants=sorted((build/"mutation_a16").glob("*/test_a16"))
     if len(a16_mutants)!=len(A16_CASES|a16_policy_cases()):raise ValueError("A16 mutation binaries incomplete")
     binaries += mutants+a16_mutants
     return sources,{str(p):digest(p) for p in binaries}
 
 
-def collect(results):
+def collect(results,scaling=False):
     read=lambda name:(results/("numeric-"+name+".log")).read_text()
     release,asan=ctest_result(read("ctest")),ctest_result(read("asan"))
-    rows=mutations(read("mutation"),cases()|policy_cases())
+    rows=mutations(read("mutation"),cases()|policy_cases()|(scaling_cases() if scaling else {}))
     a16_rows=a16_mutations(read("mutation-a16"))
     sanitizer=sanitizer_result(read("memcheck"),read("memcheck-a16"),read("racecheck"))
     memory,a16_memory=[json.loads((results/name).read_text()) for name in ["numeric-memory.json","numeric-memory-a16.json"]]
@@ -109,9 +109,10 @@ def main():
     parser.add_argument("--asan-build",type=Path,default=Path("build-volta-numeric-asan"))
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--collect-only",action="store_true")
+    parser.add_argument("--scaling",action="store_true")
     args=parser.parse_args()
     results=args.build/"results"; results.mkdir(parents=True,exist_ok=True)
-    source,binary=inventory(args.build,args.asan_build)
+    source,binary=inventory(args.build,args.asan_build,args.scaling)
     cache=(args.asan_build/"CMakeCache.txt").read_text()
     if "CMAKE_CXX_FLAGS:STRING=-fsanitize=address,undefined -fno-omit-frame-pointer" not in cache:
         raise ValueError("ASan/UBSan host instrumentation not configured")
@@ -124,7 +125,7 @@ def main():
         residual={"model_graph_cfg1_cfg2":"not run: sm70 model not integrated","sm86_sm89_canonical":"not run: hardware unavailable",
             "windows":"not run","tsan":"not applicable to changed scope: no new host shared mutable state"})
     try:
-        for name,command,overrides in commands(args.build,args.asan_build,results):
+        for name,command,overrides in commands(args.build,args.asan_build,results,args.scaling):
             log=results/("numeric-"+name+".log")
             environment=os.environ.copy()
             for key,value in overrides.items():
@@ -134,8 +135,8 @@ def main():
                 with log.open("w") as output:subprocess.run(command,stdout=output,stderr=subprocess.STDOUT,env=environment,check=True)
             report["commands"].append(dict(name=name,command=command,environment=overrides,log=str(log),sha256=digest(log)))
             print(name,"completed",flush=True)
-        if inventory(args.build,args.asan_build)!=(source,binary):raise ValueError("source or binaries changed during safety gates")
-        report["gates"]=collect(results)
+        if inventory(args.build,args.asan_build,args.scaling)!=(source,binary):raise ValueError("source or binaries changed during safety gates")
+        report["gates"]=collect(results,args.scaling)
         report["status"]="passed"
     except Exception as error:
         report["status"]="failed"; report["failure"]=str(error)

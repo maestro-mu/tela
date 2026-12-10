@@ -115,7 +115,8 @@ extern "C" int component_prepared_head(int queries, int keys, int heads, int pol
     copy(qe, m.qe + head, sizeof(int), queries);
     copy(ke, m.ke + head, sizeof(int), keys);
     CUDA_CHECK(cudaMemcpyAsync(ve, m.ve + head, sizeof(int), cudaMemcpyDeviceToDevice, stream));
-    CUDA_CHECK(cudaMemcpyAsync(scaled, m.scaled, sizeof(unsigned), cudaMemcpyDeviceToDevice, stream));
+    CUDA_CHECK(cudaMemcpyAsync(scaled, m.scaled + head, sizeof(unsigned), cudaMemcpyDeviceToDevice, stream));
+    CUDA_CHECK(cudaMemcpyAsync(scaled + 1, m.scaled + heads + head, sizeof(unsigned), cudaMemcpyDeviceToDevice, stream));
     return 0;
   } catch (const std::exception& e) { error = e.what(); return 1; }
 }
