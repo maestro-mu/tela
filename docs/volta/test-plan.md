@@ -1,5 +1,11 @@
 # テスト・性能・品質評価計画
 
+## Phase 3B.1 — 同一VAE品質比較（2026-12-11 JST）
+
+[報告](phase-3b.1-report.md)、[検証](benchmarks/phase-3b.1-verification.json)、[harness](../../scripts/volta/benchmarks/quality/collect.py)。実process_in/out roundtrip、同一VAE config、全141frame/PCMのfinite/非blank/非frozen/非clipping、ffprobe、mandarinの全12file hashを検証した。同じ参照latentの再decodeは全frame/PCM file bit一致。全Video decode後のharness例外→cleanup→次の全decode成功、終了時GPU baseline復帰も確認した。5件のCPU metric/identity/startupテストと既存専用buildのvolta_contract 1件が成功、skip0。
+
+視聴素材は用意したが、agentによる動画再生・音声試聴は未実施。Q6は依頼者待ち。異なるDiT latentに同一latent VAE比較のPSNR/SSIM barを転用しない。実OOM/cancel/競合、公式fixture、dual sm86/sm89、Windows/full-model CFG1/2はNot runで、native移植/PR前の残gateを保持する。
+
 ## Phase 3A — 全trajectoryと失敗復帰（2026-12-11 JST）
 
 [3A報告](phase-3a-report.md)、[manifest](benchmarks/phase-3a-manifest.json)。既存CPU54/Volta6/Python91/mutation62に、Volta trajectory oracle1、Python exact-positive/noise fixture1、共有status/trace mutation2、実caller mutation8、Slots原子性mutation1を追加する。sanitizer/小fixtureと長L全8stepを区別し、skip/未実施をPassへ変えない。

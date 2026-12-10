@@ -1,5 +1,11 @@
 # Volta 数値契約 — Phase 2C.2
 
+## Phase 3B.1 — latent差と生成品質の分離（2026-12-11 JST）
+
+[報告](phase-3b.1-report.md)、[全量比較](benchmarks/phase-3b.1-comparison.json)、[実VAE境界](benchmarks/phase-3b.1-boundary.json)。既存全8step最終latentを同一stock ComfyUI VAEへscale1で渡した。audio carry4はexportで除去済み。実process_latent_out/inの保存carried/final roundtripと、同一latentの再decodeがbit一致した。数値合わせのscale/crop/gain調整はない。
+
+frame平均PSNR25.4245dB/SSIM0.912076、PCM relL2 .257426/correlation .979823を差の記述として保存する。異なるDiT出力なので同一latent VAE実装比較のbarを強制せず、latent誤差15.75%/12.16%も品質劣化率に読み替えない。静止画と正常性は確認済み、最終視聴品質はQ6保留。runtime guard、本家必須oracle、旧独自barの承認済み保留と未実施modern/公式fixture gateを変更しない。
+
 ## Phase 3A — 同一checkpoint全trajectory（2026-12-11 JST）
 
 [3A報告](phase-3a-report.md)、[実数値](benchmarks/phase-3a-numerics.json)、[入力契約](dit-trajectory.md)を現行状態とする。2Dのcheckpoint混在/reinterpreted residualは今回のgoldenに使用しない。実Erosの同じpositive text、initial latent/noise、exact sigmas/times/row_mod/positionsから50block×8を実行した。取得textのnegative上書きを修復し、positiveを元Comfy refinerへ通して実参照境界とbit-exact確認した。

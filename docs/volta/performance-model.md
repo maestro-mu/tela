@@ -1,5 +1,11 @@
 # Phase 1.5 — V100 PCIe 初期性能モデル
 
+## Phase 3B.1 — 外部VAE/output実測への置換（2026-12-11 JST）
+
+[報告](phase-3b.1-report.md)、[再計算](benchmarks/phase-3b.1-performance.json)。tela入力の既存ComfyUI Video28.064156秒＋Audio0.282865秒＋CreateVideo0.000065秒＋mux2.762670秒で旧VAE/output proxy45.951942秒を置換し、旧全生成488.070148秒→参考473.227962秒。load26.639926/TE5.728865秒はproxyのまま。DiT409.707816秒＋外部VAE/output31.109756秒＝440.817572秒は独立stage実測の和で、一続きのfull-native wallではない。
+
+reference先行とtela後続のcache/first-call差を速度比較にしない。両側の観測device-used peak6.845581GiBは100ms samplingで既存他processを含む。host RSS peak4.219154/4.237694GiB、原frame比較35.2301秒・review作成8.8859秒は別計測。完全native TE/VAE時間、24/32GiB fit、同品質speedup、W4/Spark効果は未認定。
+
 ## Phase 3A — 実DiTへの置換（2026-12-11 JST）
 
 [3A報告](phase-3a-report.md)、[再計算](benchmarks/phase-3a-model.json)、[collector](../../scripts/volta/benchmarks/trajectory/collect.py)。通常50resident実50×8 DiT wall409.707816秒で旧推定430.515645秒を置換し、旧fixed projection21.122187秒を別加算しない。refinerは実0.041599秒で置換する。

@@ -1,0 +1,40 @@
+{
+  "old_total_s": 488.0701480384873,
+  "replaced_proxy_s": 45.951942035972024,
+  "retained_proxies_s": {
+    "load_configure_s": 26.63992576599121,
+    "text_encode_s": 5.728864990524016,
+    "input_encode_s": 0
+  },
+  "dit_s": 409.70781612400003,
+  "native_refiner_s": 0.041599122,
+  "runs": {
+    "reference": {
+      "external_vae_output_s": 31.247724205022678,
+      "dit_plus_external_vae_output_s": 440.9555403290227,
+      "conditional_total_s": 473.36593020753793,
+      "vae_file_load_s": 0.25757731293560937,
+      "sampled_device_used_peak_bytes": 7350386688,
+      "host_rss_peak_bytes": 4530282496
+    },
+    "tela": {
+      "external_vae_output_s": 31.10975630901521,
+      "dit_plus_external_vae_output_s": 440.81757243301524,
+      "conditional_total_s": 473.22796231153046,
+      "vae_file_load_s": 0,
+      "sampled_device_used_peak_bytes": 7350386688,
+      "host_rss_peak_bytes": 4550189056
+    },
+    "reference-repeat": {
+      "external_vae_output_s": 31.279847648052964,
+      "dit_plus_external_vae_output_s": 440.987663772053,
+      "conditional_total_s": 473.3980536505682,
+      "vae_file_load_s": 0,
+      "sampled_device_used_peak_bytes": 7350386688,
+      "host_rss_peak_bytes": 4480630784
+    }
+  },
+  "scope": "conditional budget substitution; external VAE decode includes GPU model staging; VAE file-load/raw-save/analysis/review construction separate; no native TE/VAE timing, fit or same-quality speedup claim",
+  "cache": "vae_cache_before in each decode record identifies cached CPU VAE objects; GPU models unloaded after every request; source files were pre-read for hashing; first-call/order effects remain; recorded process grouping is in the report",
+  "measurement": "stage fences; GPU event elapsed includes host gaps and stream waits, not kernel-only time; 100ms CUDA driver free and /proc RSS sampling; device-used includes other resident process, aimdo weights outside torch allocator"
+}

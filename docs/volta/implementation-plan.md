@@ -1,5 +1,9 @@
 # Phase 2以降の実装計画
 
+## Phase 3B.1 完了と次段判断（2026-12-11 JST）
+
+[3B.1報告](phase-3b.1-report.md)。既存最終latentのhash・実VAE入口を確認し、同一ComfyUI VAEで両側動画/PCMと比較素材を作成した。Q1〜Q5 Pass。依頼者が動画・音声品質を確認するまでQ6は保留し、native TE/VAE/full pipelineは開始しない。視聴で十分なら現在のW8A16/Attentionを維持して次段を検討し、問題があればVAE入口を確認した上で同一inputの限定精度調査を提案する。latent relL2を減らすこと自体を実装目標にしない。
+
 ## Phase 3A 完了範囲と3B境界（2026-12-11 JST）
 
 [3A報告](phase-3a-report.md)と[trajectory契約](dit-trajectory.md)を現行状態とする。以下の「3A未着手」は履歴。正しい同一Eros conditioning/initial latent/schedule、共有Slots/Workspace、2refiner・固定projection・全50block×8step・video/audio head・LCM、resident/streaming/graph接続を完了した。全step出力のbit一致、実reference比較、実dispatch/時間/peakをartifactへ保存した。

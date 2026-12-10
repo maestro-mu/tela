@@ -1,0 +1,24 @@
+{
+  "results": {
+    "video": {
+      "output_bit_exact": true,
+      "carried_roundtrip_bit_exact": true,
+      "latent_format_scale": 1.0,
+      "sampler_carry_scale": 1.0
+    },
+    "audio": {
+      "output_bit_exact": true,
+      "carried_roundtrip_bit_exact": true,
+      "latent_format_scale": 1.0,
+      "sampler_carry_scale": 4.0
+    }
+  },
+  "no_dit_instantiated": true,
+  "device": "cpu",
+  "final_carried_sha256": "d0bdef8a9df5526ad8e2bfb4d1c8a7b1eb323a05180e22c8f2d99f661ef0ad0e",
+  "source_hashes": {
+    "comfy/model_base.py": "fab542a3d2958983944ed2b46edd5774d1bd56ade518f8ab928b0b81bd534e27",
+    "comfy/samplers.py": "0cb888143a8ef1a1da0539324f2c9aed78fe1c8b1f9afcf06c9a680cec262e82"
+  },
+  "capture_source_sha256": "640ef649aaa786a2286e9982cd3f906a5b141aaaec7cd9c7ac3ddff5464cbd0e"
+}

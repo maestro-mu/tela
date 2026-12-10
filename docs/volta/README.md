@@ -1,5 +1,11 @@
 # Volta（Tesla V100）対応 Phase 1 調査
 
+## Phase 3B.1 — 同一VAE比較素材を生成（2026-12-11 JST）
+
+[報告・視聴場所](phase-3b.1-report.md)、[数値比較](benchmarks/phase-3b.1-comparison.json)、[配送manifest](benchmarks/phase-3b.1-manifest.json)。Phase3Aの既存両latentを同一の既存ComfyUI Video/Audio VAEで全量decodeした。mandarinの `/home/mune/tela/work/volta/phase-3b.1/review/` に元動画2本・音声を分離した比較動画・代表5frame比較・WAVを配置し、hashを確認した。
+
+平均frame PSNR25.4245dB/SSIM0.912076、PCM相関0.979823、clipping0。latent差を品質劣化率と解釈しない。Q1〜Q5 Pass、Q6の最終品質は依頼者の実視聴待ち。外部VAEによる参考予算473.228秒、完全native実測ではない。native TE/VAE移植・精度改善・W4/Spark/上流PRには着手していない。以下の3A時点の未decode記述は履歴。
+
 ## Phase 3A — 実50block×全8step
 
 2026-12-11 JST。[報告](phase-3a-report.md)、[trajectory契約](dit-trajectory.md)、[入力](benchmarks/phase-3a-input.json)、[実行](benchmarks/phase-3a-trajectory.json)、[数値](benchmarks/phase-3a-numerics.json)、[manifest](benchmarks/phase-3a-manifest.json)。同一Eros checkpointと実conditioning/initial latent/LCM scheduleで共有arena・refiner・embedding・固定projection・50異なるblock・final head・samplerを接続し、Video/Audio Latentを生成した。

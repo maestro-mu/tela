@@ -1,5 +1,11 @@
 # Volta Prior Art 台帳
 
+## Phase 3B.1 — decoder境界のみ（2026-12-11 JST）
+
+既存ComfyUI `9e7bef501473f86a55fa6a2a6b8eb651e0f1ceac` の実 `nodes.py::VAEDecode/VAELoader`、`nodes_audio.py::vae_decode_audio`、`nodes_video.py::CreateVideo/SaveVideo`、`comfy/sd.py::VAE`、`ldm/minimax/{vae,audio_vae}.py`、`model_base.py::MiniMaxH3.process_latent_in/out`、`latent_formats.py::MiniMaxH3AV`、`samplers.py`、`video_types.py::VideoFromComponents.save_to` を確認した。対象12fileが固定HEADと一致することとSHA256を[identity](benchmarks/phase-3b.1-identity.json)に記録した。
+
+採用は既存production nodeへの限定adapterのみ。AV nested順序、carry除去済みのscale1、VAE内mean/std、stock内部tile/chunk、32kHz stereo、標準音声除数、sRGB→BT709 limitedのH.264/AAC muxを両側共通にする。V100でVideo FP16/Audio FP32を実測し、推測でFP32へ変えない。[boundary](benchmarks/phase-3b.1-boundary.json)は実transformのbit一致を確認した。native移植方式の選定・外部kernel探索や取り込みは今回の対象外であり、新たなupstream方式採用はない。
+
 ## Phase 3A — full fixed-input DiT（2026-12-10/11 JST）
 
 開始時の公開metadataをGitHub connectorでread-only確認した。upstream main [`281db8b924423e0029c4c15f5a81ea80ae748857`](https://github.com/sfumato-ai/tela/commit/281db8b924423e0029c4c15f5a81ea80ae748857) は2D終了1210246の次で、差はWindows codec_gazer buildのみ。DiT/sampler/loader方式の再選定を要する差ではない。PR235はopen/head `99b976103656b84790ab405c3598e399ec191043`、tlsneo featureは `b61a7fbb425650accaa0a1021a055ed4b0e5dd17`、1Cat mainは `d04898a6d08f47b35424c79612845780c9133550` で既知revisionを維持。upstream merge/rebaseはしない。

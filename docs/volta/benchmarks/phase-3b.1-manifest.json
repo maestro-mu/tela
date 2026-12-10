@@ -1,0 +1,287 @@
+{
+  "date_jst": "2026-12-11",
+  "collected_utc": "2026-12-10T19:40:18.682697+00:00",
+  "branch": "feature/volta-sm70",
+  "start_local_sha": "bb159d7e59042b735c68e581165ebd6378c39ce4",
+  "synchronized_base_sha": "a97420c97a43bdc67ae0be9bd875fb61cadb0d3f",
+  "ending_delivery_sha": "resolve git log -1 --format=%H -- docs/volta/phase-3b.1-report.md; exact pushed SHA reported in final response",
+  "hardware": {
+    "host": "sweet",
+    "gpu": "Tesla V100-PCIE-32GB",
+    "driver": "580.196.07",
+    "nvml_total_mib": 32768,
+    "baseline_used_mib": 658,
+    "baseline_free_mib": 31837,
+    "after_used_mib": 658,
+    "after_free_mib": 31837,
+    "after_util_percent": 0,
+    "torch": "2.10.0+cu126",
+    "torch_cuda": "12.6",
+    "cudnn": 91002,
+    "native_toolchain": "existing CUDA12.9/GCC14, unchanged"
+  },
+  "containment": {
+    "remote_root": "/home/mune/tela-phase3b1",
+    "port": 8291,
+    "gpu_lock": "/tmp/tela-volta-phase2a.lock",
+    "port_closed": true,
+    "lock_released": true,
+    "owned_processes_terminated": true,
+    "existing_services_modified": false,
+    "vae_downloads": 0,
+    "package_installs": 0,
+    "dit_forwards": 0,
+    "native_changes": 0
+  },
+  "original_artifacts_unchanged": {
+    "checkpoint": true,
+    "input": true,
+    "reference": true,
+    "native": true,
+    "checked_phase3a_tensors": true
+  },
+  "phase3a_public_tensor_manifest_matches": true,
+  "copied_review_artifacts": {
+    "frame-000.png": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/frame-000.png",
+      "sweet_path": "/home/mune/tela-phase3b1/review/frame-000.png",
+      "bytes": 3156860,
+      "sha256": "5c38d372df13b86d6aee73e05448bf01737a8c4491bc11cddaae18b09901a492",
+      "transfer_verified": true
+    },
+    "frame-035.png": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/frame-035.png",
+      "sweet_path": "/home/mune/tela-phase3b1/review/frame-035.png",
+      "bytes": 2968800,
+      "sha256": "e0dc9fa7d73fb620cd1c459495db89fcbf95328d31adb02d10f99831691e66f8",
+      "transfer_verified": true
+    },
+    "frame-070.png": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/frame-070.png",
+      "sweet_path": "/home/mune/tela-phase3b1/review/frame-070.png",
+      "bytes": 2953811,
+      "sha256": "648b0a792f3d87e5000536e082b10f01bbe4ad053f1480dd097dc5bbe1826d3d",
+      "transfer_verified": true
+    },
+    "frame-105.png": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/frame-105.png",
+      "sweet_path": "/home/mune/tela-phase3b1/review/frame-105.png",
+      "bytes": 3074311,
+      "sha256": "d59c94e34db065568d844fdbe1224ed40c9822c4fee43bf55f4cb9e9c16a8b65",
+      "transfer_verified": true
+    },
+    "frame-140.png": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/frame-140.png",
+      "sweet_path": "/home/mune/tela-phase3b1/review/frame-140.png",
+      "bytes": 3087069,
+      "sha256": "a5ce2126cf54b4cf775f4eec1cfc8a922ebc5a58d868d1665ab4a03b8e5153b7",
+      "transfer_verified": true
+    },
+    "index.html": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/index.html",
+      "sweet_path": "/home/mune/tela-phase3b1/review/index.html",
+      "bytes": 1300,
+      "sha256": "ef9aac56a9484fcbdfbaf558997d0ec332aa60218ca4b1173f295af88db0fa6e",
+      "transfer_verified": true
+    },
+    "reference.mp4": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/reference.mp4",
+      "sweet_path": "/home/mune/tela-phase3b1/review/reference.mp4",
+      "bytes": 2319306,
+      "sha256": "34a9d9e024c5f8ca724e6edf262f5cef02e115237b7b0e5ca2f61cbb2cf0d32c",
+      "transfer_verified": true
+    },
+    "reference.wav": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/reference.wav",
+      "sweet_path": "/home/mune/tela-phase3b1/review/reference.wav",
+      "bytes": 1504088,
+      "sha256": "a84f166b929cc09cea3d9165eeb5f17f96bc21a9cceeb72528bf99588e079e7c",
+      "transfer_verified": true
+    },
+    "side-by-side-tela-audio.mp4": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/side-by-side-tela-audio.mp4",
+      "sweet_path": "/home/mune/tela-phase3b1/review/side-by-side-tela-audio.mp4",
+      "bytes": 4058971,
+      "sha256": "050da25523df319eaaf8fa2c7a701796d6633b7c483f09f5e1b17cbd28590626",
+      "transfer_verified": true
+    },
+    "side-by-side.mp4": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/side-by-side.mp4",
+      "sweet_path": "/home/mune/tela-phase3b1/review/side-by-side.mp4",
+      "bytes": 4154802,
+      "sha256": "555873e15ef40b187df73df2e0f590af578b520779c72096495b7395cd824dd1",
+      "transfer_verified": true
+    },
+    "tela.mp4": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/tela.mp4",
+      "sweet_path": "/home/mune/tela-phase3b1/review/tela.mp4",
+      "bytes": 2363357,
+      "sha256": "e717b50f68b7ad0238f30d16c4bf91e0181baf79ed3ed0eaf367f1a875cc11b5",
+      "transfer_verified": true
+    },
+    "tela.wav": {
+      "mandarin_path": "/home/mune/tela/work/volta/phase-3b.1/review/tela.wav",
+      "sweet_path": "/home/mune/tela-phase3b1/review/tela.wav",
+      "bytes": 1504088,
+      "sha256": "d88f58a57a3361e46325914ea4d266e0d2214b2e13579f9c8596cf77090f7051",
+      "transfer_verified": true
+    }
+  },
+  "tests": {
+    "python_pass": 5,
+    "python_fail": 0,
+    "python_skip": 0,
+    "mutations_detected": [
+      {
+        "mutation": "ssim",
+        "test": "test_ssim_identity_and_constant_oracle",
+        "exit_code": 1,
+        "detected": true
+      },
+      {
+        "mutation": "gain",
+        "test": "test_audio_gain_oracle_and_partial_tail",
+        "exit_code": 1,
+        "detected": true
+      },
+      {
+        "mutation": "tail",
+        "test": "test_audio_gain_oracle_and_partial_tail",
+        "exit_code": 1,
+        "detected": true
+      },
+      {
+        "mutation": "nonfinite",
+        "test": "test_audio_rejects_wrong_shape_and_nonfinite",
+        "exit_code": 1,
+        "detected": true
+      },
+      {
+        "mutation": "fixture",
+        "test": "test_changed_native_fixture_rejected_before_load",
+        "exit_code": 1,
+        "detected": true
+      },
+      {
+        "mutation": "startup",
+        "test": "test_dedicated_service_startup_retry",
+        "exit_code": 1,
+        "detected": true
+      }
+    ],
+    "ctest": {
+      "command": "ctest --test-dir /home/mune/tela-phase3a/build-phase3a --output-on-failure -L cpu",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "test": "volta_contract",
+      "scope": "existing dedicated narrow build, no native rebuild"
+    },
+    "strict_style_scan": "Pass",
+    "strict_perf_lint": "Pass",
+    "git_diff_check": "Pass",
+    "decode_requests": {
+      "success": 3,
+      "expected_injected_failure": 1,
+      "unexpected_failure": 0
+    },
+    "native_spills_racecheck_sanitizers": "Not run: no native/kernel/planner changes",
+    "quality": "Pending user audiovisual review; five still frames inspected by agent"
+  },
+  "analysis_process": {
+    "wall_s": 46.43,
+    "max_rss_kib": 3245188,
+    "major_page_faults": 189,
+    "swap": 0,
+    "command": "/usr/bin/time -v /home/mune/venvs/comfy-v100/bin/python /home/mune/tela-phase3b1/scripts/quality/compare.py /home/mune/tela-phase3b1"
+  },
+  "source_files": {
+    "scripts/volta/benchmarks/quality/__init__.py": {
+      "bytes": 7668,
+      "sha256": "f196fb48830e907216d31254a54ce8613de535d441d0ea37cdd984b9a78a0545"
+    },
+    "scripts/volta/benchmarks/quality/boundary.py": {
+      "bytes": 2046,
+      "sha256": "beb18dd8e6dabe00f7a9c0637a4b8b39724b723900ac2902e81502ba78c0d6c5"
+    },
+    "scripts/volta/benchmarks/quality/collect.py": {
+      "bytes": 7265,
+      "sha256": "5df565c01b103dd079ba68642b3242101c9b75def38138f8795c37a05a48ef3c"
+    },
+    "scripts/volta/benchmarks/quality/compare.py": {
+      "bytes": 10118,
+      "sha256": "e71149d37f4c48c5016d09cdf30eaf881840feda00a2249021fa2d5171685a48"
+    },
+    "scripts/volta/benchmarks/quality/identity.py": {
+      "bytes": 5525,
+      "sha256": "c19cb3be4431b5bd3aeea1251f69fbacca015bfc28183d3d5e21b99017d42d8f"
+    },
+    "scripts/volta/benchmarks/quality/start.sh": {
+      "bytes": 766,
+      "sha256": "c73a9a654ddf32983caa9383f29ddc6e2ae797b5c91374f1998416525d5b65fa"
+    },
+    "scripts/volta/benchmarks/quality/submit.py": {
+      "bytes": 2506,
+      "sha256": "f6604deaf3c87bd4317c31bc0123325c37ea5778af265fa32b2e53611f6bbcee"
+    },
+    "scripts/volta/benchmarks/quality/test_quality.py": {
+      "bytes": 2556,
+      "sha256": "4821fcb9f46356fc132f8aff80663578561300efa065603f2ec132bc185884a2"
+    }
+  },
+  "evidence_files": {
+    "phase-3b.1-boundary.json": {
+      "bytes": 802,
+      "sha256": "af15409ac0f287316e14739e2c3deb26d89dc5f177c392adce175fe7c607f809"
+    },
+    "phase-3b.1-comparison.json": {
+      "bytes": 74512,
+      "sha256": "9e9a3f3e8abc5868f8c3b22c2e143293d15f208678e60b152c06796a1c9e8ccb"
+    },
+    "phase-3b.1-decoding.json": {
+      "bytes": 29254,
+      "sha256": "27b447360dc902d0d646ce55ef3adfc8288c73e926d5c487ed0d9d90d7649cb5"
+    },
+    "phase-3b.1-identity.json": {
+      "bytes": 32528,
+      "sha256": "7285318a05a90cd64dc34828e296a6740302d87fa988ff9889545777286ef3ce"
+    },
+    "phase-3b.1-media.json": {
+      "bytes": 23301,
+      "sha256": "63147734f528d8583e57958acd74d2a1241b27cbc7a5454a53c57f2d771032e0"
+    },
+    "phase-3b.1-performance.json": {
+      "bytes": 1936,
+      "sha256": "24da0f294c3f8d7d3fce98249bd206986c099c28c3744c5ac7b86231d2513fbb"
+    },
+    "phase-3b.1-verification.json": {
+      "bytes": 5343,
+      "sha256": "edbf7a8cb90b1857a0e11c80d8f74c7cf7a1af329209571e0ceedc11abe0c587"
+    }
+  },
+  "logs": {
+    "python-tests-final.log": {
+      "bytes": 103,
+      "sha256": "986d795753a01f3edab4eac3346f8f466ab5813adf566a890ca62b76a5e66e5a"
+    },
+    "compare-time.log": {
+      "bytes": 853,
+      "sha256": "1b2973b9aa5e97fc3408062738dc5476c81eb62d6a1ce299e676675550d542db"
+    },
+    "style-final.log": {
+      "bytes": 2184,
+      "sha256": "f3efa4b3a4ee88b2dab1c3707b1fee16b8ff99210f237171e0cab951e567cf4b"
+    },
+    "perf-final.log": {
+      "bytes": 161,
+      "sha256": "cb8213ae6b13f175a7c7493b0deb874071828bbb2fa415754a813d4bf4c78637"
+    }
+  },
+  "publication": {
+    "contents": "original harness, reports, bounded JSON only",
+    "media_audio_raw_tensors_weights_in_git": false,
+    "new_external_upload": false,
+    "upstream_pr": false,
+    "native_te_vae_port_started": false
+  }
+}

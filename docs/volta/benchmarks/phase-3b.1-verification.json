@@ -1,0 +1,152 @@
+{
+  "gates": {
+    "Q1": "Pass",
+    "Q2": "Pass",
+    "Q3": "Pass",
+    "Q4": "Pass",
+    "Q5": "Pass"
+  },
+  "Q6": "Pending user audiovisual review",
+  "same_latent_repeat": {
+    "frames.npy": {
+      "original": {
+        "path": "/home/mune/tela-phase3b1/media/reference/frames.npy",
+        "bytes": 1247477888,
+        "sha256": "0c42285d0050d9a18e49dc1b1c01cca9a4f46d1f838c5f0db765ccee90d1bc33"
+      },
+      "repeated": {
+        "path": "/home/mune/tela-phase3b1/media/reference-repeat/frames.npy",
+        "bytes": 1247477888,
+        "sha256": "0c42285d0050d9a18e49dc1b1c01cca9a4f46d1f838c5f0db765ccee90d1bc33"
+      },
+      "file_bit_exact": true
+    },
+    "pcm.npy": {
+      "original": {
+        "path": "/home/mune/tela-phase3b1/media/reference/pcm.npy",
+        "bytes": 1504128,
+        "sha256": "66fd30b328881187ba884a5a6b62c5ed8678d86629912f50aa9b554e2844d108"
+      },
+      "repeated": {
+        "path": "/home/mune/tela-phase3b1/media/reference-repeat/pcm.npy",
+        "bytes": 1504128,
+        "sha256": "66fd30b328881187ba884a5a6b62c5ed8678d86629912f50aa9b554e2844d108"
+      },
+      "file_bit_exact": true
+    },
+    "pcm-before-node.npy": {
+      "original": {
+        "path": "/home/mune/tela-phase3b1/media/reference/pcm-before-node.npy",
+        "bytes": 1504128,
+        "sha256": "66fd30b328881187ba884a5a6b62c5ed8678d86629912f50aa9b554e2844d108"
+      },
+      "repeated": {
+        "path": "/home/mune/tela-phase3b1/media/reference-repeat/pcm-before-node.npy",
+        "bytes": 1504128,
+        "sha256": "66fd30b328881187ba884a5a6b62c5ed8678d86629912f50aa9b554e2844d108"
+      },
+      "file_bit_exact": true
+    }
+  },
+  "same_decoder": true,
+  "all_141_frames_finite_nonblank_nonfrozen": true,
+  "full_pcm_finite_unclipped_nonzero": true,
+  "av_duration_s": 5.875,
+  "requests": {
+    "reference": {
+      "prompt_id": "55b90413-cacd-4e6c-a0ed-495c5c1e7d96",
+      "wall_s": 35.363246831984725,
+      "status": "success",
+      "graph": {
+        "1": {
+          "class_type": "DecodePhase3B1",
+          "inputs": {
+            "side": "reference",
+            "label": "reference"
+          }
+        }
+      },
+      "file_sha256": "6f98a35d448b85f5ed4f75ea32d39e7b40b4c4cb08bbeea856346cac45059f43"
+    },
+    "tela": {
+      "prompt_id": "80d4f6ed-eeb1-450d-8784-f97705ca01f7",
+      "wall_s": 34.73634929297259,
+      "status": "success",
+      "graph": {
+        "1": {
+          "class_type": "DecodePhase3B1",
+          "inputs": {
+            "side": "tela",
+            "label": "tela"
+          }
+        }
+      },
+      "file_sha256": "9135bb9662e87e343f673ccd5005c2afe033d8f57cac02152b59592d3ef1de91"
+    },
+    "failure": {
+      "prompt_id": "0404fa8a-3800-4edc-979e-25a5c1b01750",
+      "wall_s": 29.157320246042218,
+      "status": "error",
+      "graph": {
+        "1": {
+          "class_type": "DecodePhase3B1",
+          "inputs": {
+            "side": "tela",
+            "label": "failure-recovery",
+            "fail_after_video": true
+          }
+        }
+      },
+      "file_sha256": "6b34ebef342b5408f7196ae7dada552ee7007d4db8a760d72a30b4bb0bd68755"
+    },
+    "repeat": {
+      "prompt_id": "b92028c0-ec13-4c57-862a-114dbb9e7550",
+      "wall_s": 34.27126914594555,
+      "status": "success",
+      "graph": {
+        "1": {
+          "class_type": "DecodePhase3B1",
+          "inputs": {
+            "side": "reference",
+            "label": "reference-repeat",
+            "fail_after_video": false
+          }
+        }
+      },
+      "file_sha256": "a84266ef3565db3b05273c61c18378c627d33a7527a7207c70d6c798ba67f304"
+    }
+  },
+  "cleanup_after_failure": {
+    "cuda_free_bytes": 32896188416,
+    "cuda_total_bytes": 34072559616,
+    "rss_bytes": 1871937536,
+    "allocated_bytes": 9879552,
+    "reserved_bytes": 67108864
+  },
+  "cleanup_after_recovery": {
+    "cuda_free_bytes": 32896188416,
+    "cuda_total_bytes": 34072559616,
+    "rss_bytes": 2149335040,
+    "allocated_bytes": 9895936,
+    "reserved_bytes": 67108864
+  },
+  "recovery_allocated_reserved_free_converged": true,
+  "actual_oom_test": "Not run; injected harness exception after successful full video decode",
+  "viewed": "five representative still frames only; no video playback/audio listening by agent",
+  "sources": {
+    "start.sh": "c73a9a654ddf32983caa9383f29ddc6e2ae797b5c91374f1998416525d5b65fa",
+    "compare.py": "e71149d37f4c48c5016d09cdf30eaf881840feda00a2249021fa2d5171685a48",
+    "identity.py": "c19cb3be4431b5bd3aeea1251f69fbacca015bfc28183d3d5e21b99017d42d8f",
+    "boundary.py": "beb18dd8e6dabe00f7a9c0637a4b8b39724b723900ac2902e81502ba78c0d6c5",
+    "test_quality.py": "4821fcb9f46356fc132f8aff80663578561300efa065603f2ec132bc185884a2",
+    "__init__.py": "f196fb48830e907216d31254a54ce8613de535d441d0ea37cdd984b9a78a0545",
+    "collect.py": "5df565c01b103dd079ba68642b3242101c9b75def38138f8795c37a05a48ef3c",
+    "submit.py": "f6604deaf3c87bd4317c31bc0123325c37ea5778af265fa32b2e53611f6bbcee"
+  },
+  "initial_executed_sources": {
+    "start.sh": "63f27fd441ff54fbde11e4700992e3319337e56438a4838479f463d82e6d9f46",
+    "identity.py": "b3ac0166fee32c508fd386d5334b1363d184cd662e6aeedb447d7f87169e5d4e",
+    "__init__.py": "52b7fb6db0712953ea50d2f1a51cdc8f9baa6f21abac8c6d9c66b406c8db6a97",
+    "submit.py": "a78e2a4cb8293a035b25bac5f071e29564b84c0f61940504be7af51d11d63a81"
+  }
+}
