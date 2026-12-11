@@ -82,6 +82,7 @@ TESTS=(
   "test_kernels_attn_window2d --fast"
   "test_relayvsr_ops"
   "test_relayvsr_dit_and_flash_vae"
+  "test_h3_latent_upscaler"
 )
 if [[ -x "${BUILD_DIR}/test_volta_component" && ! -x "${BUILD_DIR}/test_kernels_norm" ]]; then
   TESTS=("test_volta_component" "test_volta_a16" "test_volta_integration"

@@ -57,6 +57,17 @@ void request_progress(void* ctx,const h3_progress_event* event) {
   if (event->stage==H3_STAGE_ENCODE_START || event->stage==H3_STAGE_ENCODE_DONE ||
       event->stage==H3_STAGE_DECODE_START || event->stage==H3_STAGE_DECODE_DONE) ++p.codec_stages;
 }
+void no_audio_latent(h3_engine* engine) {
+  float sentinel=0;
+  const float* data=&sentinel;
+  std::size_t count=1;
+  int shape[4]={1,1,1,1},ndim=1;
+  check::require(h3_get_audio_latent(engine,&data,&count,shape,&ndim)==0 && !data && !count && !ndim &&
+      std::all_of(std::begin(shape),std::end(shape),[](int n) { return n==0; }),
+      "SM70 does not publish an unsupported audio latent");
+  check::require(h3_get_audio_latent(engine,&data,nullptr,nullptr,nullptr)==0 && !data,
+      "audio latent optional output pointers may be null");
+}
 // Derived small safety fixture from the approved tensors; no rendered-quality/timing claim.
 void diagnostic(h3_engine* engine,const h3::Safetensors& source,const std::filesystem::path& directory) {
   using namespace h3;
@@ -138,6 +149,11 @@ int main(int argc,char** argv) {
     check::require(bool(engine),std::string("open: ")+h3_error(nullptr));
     check::require(h3_abi_version()==5 && h3_inputs_bytes()==sizeof(h3_inputs),"ABI v5 layout preserved");
     Progress monitor{engine.get()};
+    no_audio_latent(engine.get());
+    check::require(h3_get_audio_latent(nullptr,nullptr,nullptr,nullptr,nullptr)!=0 &&
+        std::string_view(h3_error(nullptr)).find("must not be NULL")!=std::string_view::npos &&
+        h3_get_audio_latent(engine.get(),nullptr,nullptr,nullptr,nullptr)!=0,
+        "audio latent getter rejects invalid required pointers");
     h3_set_progress(engine.get(),progress,&monitor);
     const auto prompt=prompt_file(argv[3]);
     h3_inputs input{};
@@ -153,9 +169,13 @@ int main(int argc,char** argv) {
           std::string_view(h3_error(engine.get())).find("bounded indexing")!=std::string_view::npos,
           "decoder indexing bounds fail before text encoding and DiT allocation");
     }
-    for (const char* option:{"qkv-chunk=64","swiglu-quant=off","spark=on","quant=dit=bf16","quant=text=bf16","quant=vae-video-dec=int4",
+    for (const char* option:{"latent-upscaler=missing.safetensors","latent-upscaler=missing.safetensors:2+1",
+                            "latent-upscaler=missing.safetensors:denoise=0.5","stop-after-step=1","resume-step=1","decode=off",
+                            "qkv-chunk=64","swiglu-quant=off","spark=on","quant=dit=bf16","quant=text=bf16","quant=vae-video-dec=int4",
                             "quant=vae-video-dec=int8:bf16","window-frames=22","sampler=euler","cfg=2","preload-codecs=on","residency=park"})
       check::require(h3_set(engine.get(),&option,1)!=0,std::string("unsupported setting refused: ")+option);
+    for (const char* option:{"latent-upscaler=off","stop-after-step=off","resume-step=0","decode=on"})
+      check::require(h3_set(engine.get(),&option,1)==0,std::string("supported default retained: ")+option);
     for (const char* cap:{"vram-budget=1gb","vram-budget=24gb"}) {
       check::require(h3_set(engine.get(),&cap,1)==0,"bounded cap configuration");
       check::require(h3_render(engine.get(),&input,&out)!=0 && !out.frames &&
@@ -182,7 +202,10 @@ int main(int argc,char** argv) {
       std::array<const char*,5> data;
       for (int i=0;i<5;++i) data[i]=changed[i].c_str();
       check::require(h3_set(engine.get(),data.data(),int(data.size()))==0,"bare tokenizer name resolves under explicit model root");
-      diagnostic(engine.get(),fixture,argv[4]);return;
+      diagnostic(engine.get(),fixture,argv[4]);
+      no_audio_latent(engine.get());
+      check::require(h3_free_vram(engine.get())==0,"request result can release VRAM");
+      no_audio_latent(engine.get());return;
     }
     std::vector<std::uint8_t> expected_frames;
     std::vector<float> expected_audio,expected_latent;
@@ -191,6 +214,7 @@ int main(int argc,char** argv) {
       monitor=Progress{engine.get()};
       const auto render_start=std::chrono::steady_clock::now();
       check::require(h3_render(engine.get(),&input,&out)==0,std::string("render: ")+h3_error(engine.get()));
+      no_audio_latent(engine.get());
       const auto render_end=std::chrono::steady_clock::now();
       check::require(monitor.valid && monitor.blocks==400 && monitor.previews==8 && monitor.done==1,
                      "full block/preview/metadata progress contract");
@@ -234,12 +258,14 @@ int main(int argc,char** argv) {
         monitor=Progress{engine.get(),true};
         check::require(h3_render(engine.get(),&input,&out)!=0 && !out.frames && !out.audio && monitor.done==0,
                        "queued-work cancellation has no published result");
+        no_audio_latent(engine.get());
       } else {
         check::require(std::equal(expected_frames.begin(),expected_frames.end(),out.frames) &&
             std::equal(expected_audio.begin(),expected_audio.end(),out.audio) &&
             std::equal(expected_latent.begin(),expected_latent.end(),out.latent),"same-engine warm retry bit exact");
       }
       check::require(h3_free_vram(engine.get())==0,"free_vram succeeds after render/cancel");
+      no_audio_latent(engine.get());
       std::size_t free=0;
       CUDA_CHECK(cudaMemGetInfo(&free,&total));
       if (!repeat) warm_free=free;

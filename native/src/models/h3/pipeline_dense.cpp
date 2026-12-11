@@ -26,6 +26,8 @@ double elapsed(Clock::time_point start) { return std::chrono::duration<double,st
 
 model::Options checked(const engine::Options& common) {
   auto o = model::parse(common);
+  if (o.latent_upscaler.active() || o.stop_after_step || o.pack.resume_step || !o.is_decode)
+    throw std::runtime_error("Volta native: latent upscaler, stop-after-step, resume-step and decode=off are not supported");
   if (o.has_explicit_vae_decode_precision && o.vae_decode_precision!=vae::DecodePrecision::fp16)
     throw std::runtime_error("Volta native: video decoder requires --quant vae-video-dec=fp16");
   if (o.has_explicit_image_vae && !o.image_vae.empty() && o.image_vae!="auto")
