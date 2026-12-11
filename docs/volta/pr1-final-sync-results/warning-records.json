@@ -1,0 +1,83 @@
+{
+  "modern": {
+    "base": [
+      {
+        "normalized_record": "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]",
+        "count": 1
+      },
+      {
+        "normalized_record": "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 2 bytes into a region of size 0 [-Wstringop-overflow=]",
+        "count": 1
+      }
+    ],
+    "candidate": [
+      {
+        "normalized_record": "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]",
+        "count": 1
+      },
+      {
+        "normalized_record": "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 2 bytes into a region of size 0 [-Wstringop-overflow=]",
+        "count": 1
+      }
+    ]
+  },
+  "asan": {
+    "base": [
+      {
+        "normalized_record": "/usr/include/c++/14/bits/std_function.h:247:37: warning: \u2018*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager\u2019 may be used uninitialized [-Wmaybe-uninitialized]",
+        "count": 101
+      },
+      {
+        "normalized_record": "/usr/include/c++/14/bits/std_function.h:405:42: warning: \u2018*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker\u2019 may be used uninitialized [-Wmaybe-uninitialized]",
+        "count": 101
+      },
+      {
+        "normalized_record": "/usr/include/c++/14/bits/stl_algobase.h:452:30: warning: \u2018void* __builtin_memmove(void*, const void*, long unsigned int)\u2019 forming offset 4 is out of the bounds [0, 4] of object \u2018<anonymous>\u2019 with type \u2018const int [1]\u2019 [-Warray-bounds=]",
+        "count": 1
+      }
+    ],
+    "candidate": [
+      {
+        "normalized_record": "/usr/include/c++/14/bits/std_function.h:247:37: warning: \u2018*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager\u2019 may be used uninitialized [-Wmaybe-uninitialized]",
+        "count": 101
+      },
+      {
+        "normalized_record": "/usr/include/c++/14/bits/std_function.h:405:42: warning: \u2018*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker\u2019 may be used uninitialized [-Wmaybe-uninitialized]",
+        "count": 101
+      },
+      {
+        "normalized_record": "/usr/include/c++/14/bits/stl_algobase.h:452:30: warning: \u2018void* __builtin_memmove(void*, const void*, long unsigned int)\u2019 forming offset 4 is out of the bounds [0, 4] of object \u2018<anonymous>\u2019 with type \u2018const int [1]\u2019 [-Warray-bounds=]",
+        "count": 1
+      }
+    ]
+  },
+  "tsan": {
+    "base": [
+      {
+        "normalized_record": "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]",
+        "count": 3
+      }
+    ],
+    "candidate": [
+      {
+        "normalized_record": "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]",
+        "count": 3
+      }
+    ]
+  },
+  "candidate-sm70-build": [],
+  "candidate-sm70-asan-build": [
+    {
+      "normalized_record": "/usr/include/c++/14/bits/std_function.h:247:37: warning: \u2018*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager\u2019 may be used uninitialized [-Wmaybe-uninitialized]",
+      "count": 9
+    },
+    {
+      "normalized_record": "/usr/include/c++/14/bits/std_function.h:405:42: warning: \u2018*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker\u2019 may be used uninitialized [-Wmaybe-uninitialized]",
+      "count": 9
+    },
+    {
+      "normalized_record": "/usr/include/c++/14/bits/stl_algobase.h:452:30: warning: \u2018void* __builtin_memmove(void*, const void*, long unsigned int)\u2019 forming offset 4 is out of the bounds [0, 4] of object \u2018<anonymous>\u2019 with type \u2018const int [1]\u2019 [-Warray-bounds=]",
+      "count": 1
+    }
+  ]
+}

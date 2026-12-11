@@ -1,0 +1,26 @@
+{
+  "version": "0.5.19",
+  "gpu": {
+    "cc": 70,
+    "device": 0,
+    "driver_version": 13000,
+    "name": "Tesla V100-PCIE-32GB",
+    "ok": true,
+    "runtime_version": 12090,
+    "support": "untested",
+    "unified": false,
+    "vram_free_mb": 31528,
+    "vram_total_mb": 32494
+  },
+  "build": {
+    "cuda_toolkit": "12.9",
+    "l2_hints": false,
+    "l2_hints_reason": "built with CUDA 12.9, needs 13.4+"
+  },
+  "host": {
+    "allow_pin": true,
+    "os": "linux",
+    "ram_total_mb": 126347,
+    "unified": false
+  }
+}

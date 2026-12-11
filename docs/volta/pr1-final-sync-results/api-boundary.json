@@ -1,0 +1,114 @@
+{
+  "scope": "real public API host admission/getter/failed-geometry/free only; no model kernels; NOT queued cancellation/retry or full-model race proof",
+  "source_sha256": "2e201e02aa9e5f71bd3372707d1a4a9df995c16410d8a43f1de5da4144f00cb8",
+  "binary_sha256": "92e95b2cfc84ca932f4f03ac24e4cced360010e364456166acb9c691bd31d7f2",
+  "source_candidate": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+  "compile_command": [
+    "g++-14",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I",
+    "/home/mune/tela-pr1-final-sync/candidate/install-sm70/include",
+    "/home/mune/tela-pr1-final-sync/api_boundary.cpp",
+    "-L",
+    "/home/mune/tela-pr1-final-sync/candidate/install-sm70/lib",
+    "-Wl,-rpath,/home/mune/tela-pr1-final-sync/candidate/install-sm70/lib",
+    "-lh3",
+    "-o",
+    "/home/mune/tela-pr1-final-sync/api_boundary"
+  ],
+  "runs": [
+    {
+      "tool": "memcheck",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/usr/local/cuda-12.9/bin/compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "./api_boundary",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "candidate/native/tests/fixtures/volta_t2va.txt"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4fd606f466f71495c1db1fbc905b5e265d817aaf77a06b03817b2733f828ed30",
+      "errors": [
+        0
+      ],
+      "hazards": []
+    },
+    {
+      "tool": "initcheck",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/usr/local/cuda-12.9/bin/compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "./api_boundary",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "candidate/native/tests/fixtures/volta_t2va.txt"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4fd606f466f71495c1db1fbc905b5e265d817aaf77a06b03817b2733f828ed30",
+      "errors": [
+        0
+      ],
+      "hazards": []
+    },
+    {
+      "tool": "racecheck",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/usr/local/cuda-12.9/bin/compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "./api_boundary",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "candidate/native/tests/fixtures/volta_t2va.txt"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5181249e1688642a2f8a8d5be7c9403f863d21021ddc40f6e0e1e08fea2bc737",
+      "errors": [],
+      "hazards": [
+        0
+      ]
+    },
+    {
+      "tool": "synccheck",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/usr/local/cuda-12.9/bin/compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--error-exitcode",
+        "99",
+        "./api_boundary",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "candidate/native/tests/fixtures/volta_t2va.txt"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4fd606f466f71495c1db1fbc905b5e265d817aaf77a06b03817b2733f828ed30",
+      "errors": [
+        0
+      ],
+      "hazards": []
+    }
+  ],
+  "compile_cwd": "/home/mune",
+  "run_cwd": "/home/mune/tela-pr1-final-sync"
+}

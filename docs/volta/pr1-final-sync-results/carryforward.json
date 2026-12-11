@@ -1,0 +1,271 @@
+{
+  "old_candidate": "55bb9b517f91b6d39e60cd311c5cfe9d2f624ef3",
+  "candidate": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+  "old_verification_sha256": "06a884226a336e687f68a601b6895c8f299a4fd23a9286ac2b6619c604646c82",
+  "groups": {
+    "a16_w8_w16": {
+      "files": [
+        {
+          "path": "native/src/kernels/linear/compat/a16.cu",
+          "old_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+          "new_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/kernels/linear/compat/a16.h",
+          "old_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+          "new_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+          "unchanged": true
+        },
+        {
+          "path": "native/tests/volta/a16.cpp",
+          "old_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+          "new_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+          "unchanged": true
+        }
+      ],
+      "all_unchanged": true
+    },
+    "attention": {
+      "files": [
+        {
+          "path": "native/src/kernels/attn/compat/component.cpp",
+          "old_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+          "new_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/kernels/attn/compat/component.h",
+          "old_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+          "new_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/kernels/attn/compat/prepare.cu",
+          "old_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+          "new_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/kernels/attn/compat/leaf.cu",
+          "old_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+          "new_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/kernels/attn/compat/kernel.cuh",
+          "old_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+          "new_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/kernels/attn/compat/layout.h",
+          "old_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+          "new_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/kernels/attn/compat/numeric.cuh",
+          "old_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+          "new_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+          "unchanged": true
+        },
+        {
+          "path": "native/tests/volta/component.cpp",
+          "old_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+          "new_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+          "unchanged": true
+        },
+        {
+          "path": "native/tests/volta/component_oracle.h",
+          "old_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+          "new_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+          "unchanged": true
+        }
+      ],
+      "all_unchanged": true
+    },
+    "fp32_state_trajectory": {
+      "files": [
+        {
+          "path": "native/src/models/h3/dense.cpp",
+          "old_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+          "new_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/dense.h",
+          "old_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+          "new_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/trajectory.cpp",
+          "old_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+          "new_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/trajectory.h",
+          "old_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+          "new_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/checkpoint.cpp",
+          "old_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+          "new_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/kernels/norm/f32.cu",
+          "old_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+          "new_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+          "unchanged": true
+        },
+        {
+          "path": "native/tests/volta/trajectory.cpp",
+          "old_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+          "new_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+          "unchanged": true
+        },
+        {
+          "path": "native/tests/volta/integration.cpp",
+          "old_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+          "new_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+          "unchanged": true
+        }
+      ],
+      "all_unchanged": true
+    },
+    "native_text": {
+      "files": [
+        {
+          "path": "native/src/models/qwen3vl/f32.cpp",
+          "old_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+          "new_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/qwen3vl/f32.h",
+          "old_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+          "new_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+          "old_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+          "new_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/qwen3vl/qwen3vl_tokens.cpp",
+          "old_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+          "new_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+          "unchanged": true
+        },
+        {
+          "path": "native/tests/volta/text.cpp",
+          "old_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+          "new_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+          "unchanged": true
+        }
+      ],
+      "all_unchanged": true
+    },
+    "native_video_audio": {
+      "files": [
+        {
+          "path": "native/src/models/h3/video_vae_fp16.cpp",
+          "old_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+          "new_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/video_vae_fp16.h",
+          "old_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+          "new_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/video_vae_plan.h",
+          "old_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+          "new_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/video_vae_blend.cpp",
+          "old_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+          "new_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/audio_vae.cpp",
+          "old_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+          "new_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/audio_vae_weights.cpp",
+          "old_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+          "new_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+          "unchanged": true
+        },
+        {
+          "path": "native/src/models/h3/kernels/video_vae_patch.cu",
+          "old_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+          "new_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+          "unchanged": true
+        },
+        {
+          "path": "native/tests/volta/video_ops.cpp",
+          "old_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+          "new_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+          "unchanged": true
+        },
+        {
+          "path": "native/tests/volta/video_plan.cpp",
+          "old_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+          "new_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+          "unchanged": true
+        }
+      ],
+      "all_unchanged": true
+    },
+    "build_and_dependencies": {
+      "files": [
+        {
+          "path": "native/cmake/Volta.cmake",
+          "old_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+          "new_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+          "unchanged": true
+        },
+        {
+          "path": "native/cmake/VoltaDense.cmake",
+          "old_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+          "new_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+          "unchanged": true
+        },
+        {
+          "path": "native/cmake/VoltaPipeline.cmake",
+          "old_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+          "new_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+          "unchanged": true
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+          "new_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+          "unchanged": true
+        }
+      ],
+      "all_unchanged": true
+    }
+  },
+  "memory_lifetime": {
+    "normal_dense_pipeline_class": "unchanged; checked() adds early unsupported guards only",
+    "shared_type_changes": "empty audio_latent vector/shape/rank; modern upscaler state unreachable in SM70",
+    "repeat2_evidence": "carry old repeat2 with original SHA/binary identity; fresh CLI + request cancel/retry/cleanup bridge new shared engine/pack types; independently audited",
+    "rerun_required_if": "normal full-pipeline lifetime, allocation, residency or codec policy changes; no such change found"
+  }
+}

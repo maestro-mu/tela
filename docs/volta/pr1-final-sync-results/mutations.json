@@ -1,0 +1,52 @@
+[
+  {
+    "case": "latent_upscaler",
+    "source_sha256": "2c31bd9f27f08fc80b6b6d178653e53d3925f59cdcd7a1d6ab8f95be10b2e31d",
+    "mutant_sha256": "60966c53fdaac5840a2ae8094d50cb87adbfe150d6892393a965daebb6926624",
+    "test_binary_sha256": "f01d8c48d9f1ad9af6e4a3b47b707fd9e4fee896c59246130cb8cbdcbf3d5fab",
+    "exit_code": 1,
+    "expected_assertion": "unsupported setting refused: latent-upscaler=",
+    "killed": true,
+    "log_sha256": "725abd8e2ab1d1a4c9bbdd374b184c85a69b768363c73b88d1b4d272bf31aa25"
+  },
+  {
+    "case": "stop_after_step",
+    "source_sha256": "2c31bd9f27f08fc80b6b6d178653e53d3925f59cdcd7a1d6ab8f95be10b2e31d",
+    "mutant_sha256": "1374c6de3655aebf8cf06193f89b0c85714b2dad28864e6d6b5959da670167d3",
+    "test_binary_sha256": "d3077a5ebb842eaf7c7a7d23dd7dddfa872b2f6b521874ba243aa3d41796123a",
+    "exit_code": 1,
+    "expected_assertion": "unsupported setting refused: stop-after-step=",
+    "killed": true,
+    "log_sha256": "9fee397b34c6eeec1b4baf55af7e4a12f8ad27e3fe68e240a08bd540d96c64a1"
+  },
+  {
+    "case": "resume_step",
+    "source_sha256": "2c31bd9f27f08fc80b6b6d178653e53d3925f59cdcd7a1d6ab8f95be10b2e31d",
+    "mutant_sha256": "7ed2600aa70757e599e9c8f4bcbb3d7bcfda25a761d5c1a4c88e63cecc84d00f",
+    "test_binary_sha256": "15d66b099dccc6499c34c95886e8c664455adf9411711b15c1715772a396a9d8",
+    "exit_code": 1,
+    "expected_assertion": "unsupported setting refused: resume-step=",
+    "killed": true,
+    "log_sha256": "116eb81f00518376ba22fd8f494d275f5b4c61c3aec72fb36cb11f45b834db28"
+  },
+  {
+    "case": "decode",
+    "source_sha256": "2c31bd9f27f08fc80b6b6d178653e53d3925f59cdcd7a1d6ab8f95be10b2e31d",
+    "mutant_sha256": "1b4ed943288f0d802d29f55eaffac0486b2d4ec17df38e1fed18c9ac3032eb68",
+    "test_binary_sha256": "09eb8701e9a5b3cd3c5bce57896a9daebced4bba08d00a0aed1d37cc0c577876",
+    "exit_code": 1,
+    "expected_assertion": "unsupported setting refused: decode=off",
+    "killed": true,
+    "log_sha256": "d6ee27c0656fd9e8a7b39f07b97d11a04412e6017f89048133a968c5b0ca5d55"
+  },
+  {
+    "case": "audio_getter",
+    "source_sha256": "3ef5a21e2d1eaf76734aa015dbb73b6e5b3061091f24c508030a2fb8346e4042",
+    "mutant_sha256": "39af6dcb5dd9c812492842f0f44b832acdf451effb3bd3fb121c4b170d81ba88",
+    "test_binary_sha256": "4c76386f9016df0da8bbc1c8488744d3f9b48022acebec93d3fa410f4fe6f72b",
+    "exit_code": 1,
+    "expected_assertion": "SM70 does not publish an unsupported audio latent",
+    "killed": true,
+    "log_sha256": "52af9ad8611d8ed59ef2a1c950b321fad776d4084875be2096c48fca68841003"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "label": "sm70-racecheck-request",
+  "outcome": "NOT COMPLETED, intentionally bounded; never Pass",
+  "reason": "Full unchanged 50-block model computation is outside the modified host admission/getter scope. Fresh six-suite numerical/kernel racecheck passed; old exact-source race evidence retained. Full caller normal/memcheck/initcheck passed, synccheck and ASAN still required. New public API/admission boundary receives a small real-engine caller.",
+  "stopped_own_pid": 496749,
+  "stopped_at_utc": "2026-12-11T02:15:15.405748+00:00",
+  "stop_signal": "SIGKILL after SIGINT did not stop the instrumented target",
+  "force_stopped_at_utc": "2026-12-11T02:19:17.080805+00:00"
+}

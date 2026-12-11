@@ -1,0 +1,62 @@
+8a67b2db07d5aeb856d876b4758e4b44709e4dfc
+100644 a029dca9e13e21c6afe1151fe6dd74e77888f002 1	native/CMakeLists.txt
+100644 cb7d44084762462ea628c42dd71f7c023f234fd7 2	native/CMakeLists.txt
+100644 a856ce7fa9197d769ba9d94a25935403b048723a 3	native/CMakeLists.txt
+100644 fa304af7375308c90790425dcdff59852c3f2983 1	native/apps/tela/doctor.h
+100644 6bdb76829fe27aea664d6eb71432d50bec776f3a 2	native/apps/tela/doctor.h
+100644 826e86373725329c1b4752b24d22054d2907a73f 3	native/apps/tela/doctor.h
+100644 c82d498856b02069453955b16d8a67ed70f291cd 1	native/src/models/h3/codecs.cpp
+100644 d6f1e867d0c9bc3587c92784783aad4fc4c7d4ab 2	native/src/models/h3/codecs.cpp
+100644 6b56ed2077b0288b76c9d7fdac59ad81ff8d4e69 3	native/src/models/h3/codecs.cpp
+100644 ff37e0f4bdf6eb968b542e674c695b6dd52a31c0 1	native/src/models/h3/kernels/dit_embed.cu
+100644 43fbf7e2d5a6febb3004adcb0f35d4601cd23b01 2	native/src/models/h3/kernels/dit_embed.cu
+100644 5fe36fde62cc9ae37b60b8895b4d2fdaa962d3de 3	native/src/models/h3/kernels/dit_embed.cu
+100644 a842e617f5155c3ae125f7183bff53708478cc93 1	native/src/models/h3/kernels/dit_embed.h
+100644 37018d2398ecea50ed1494a25b8a937a716774d0 2	native/src/models/h3/kernels/dit_embed.h
+100644 adfb6ac2da36858f401f7f4e5f921aa879d90357 3	native/src/models/h3/kernels/dit_embed.h
+100644 4d61d195c3d5f3575bf9c60b2c5bfc75eb7f1da4 1	native/tests/cpu/core_arena.cpp
+100644 02db3c6c256ea7ae24454bd12d5abe27447977e0 2	native/tests/cpu/core_arena.cpp
+100644 47de42d59bfc01e9022b5bf91dc9a8b686f19a6b 3	native/tests/cpu/core_arena.cpp
+
+Auto-merging README.md
+Auto-merging native/CMakeLists.txt
+CONFLICT (content): Merge conflict in native/CMakeLists.txt
+Auto-merging native/apps/tela/doctor.h
+CONFLICT (content): Merge conflict in native/apps/tela/doctor.h
+Auto-merging native/include/tela/engine.h
+Auto-merging native/src/core/arena.h
+Auto-merging native/src/core/check.h
+Auto-merging native/src/core/ring.cpp
+Auto-merging native/src/core/ring.h
+Auto-merging native/src/engine/banner.cpp
+Auto-merging native/src/engine/engine.cpp
+Auto-merging native/src/gpu/profile.cpp
+Auto-merging native/src/gpu/profile.h
+Auto-merging native/src/kernels/norm/norm.cu
+Auto-merging native/src/models/h3/audio_vae.h
+Auto-merging native/src/models/h3/audio_vae_weights.cpp
+Auto-merging native/src/models/h3/codecs.cpp
+CONFLICT (content): Merge conflict in native/src/models/h3/codecs.cpp
+Auto-merging native/src/models/h3/dit_sampler.cpp
+Auto-merging native/src/models/h3/kernels/dit_embed.cu
+CONFLICT (content): Merge conflict in native/src/models/h3/kernels/dit_embed.cu
+Auto-merging native/src/models/h3/kernels/dit_embed.h
+CONFLICT (content): Merge conflict in native/src/models/h3/kernels/dit_embed.h
+Auto-merging native/src/models/h3/kernels/video_vae_kernels.h
+Auto-merging native/src/models/h3/kernels/video_vae_patch.cu
+Auto-merging native/src/models/h3/options.cpp
+Auto-merging native/src/models/h3/options.h
+Auto-merging native/src/models/h3/pipeline.cpp
+Auto-merging native/src/models/h3/prompt_format.cpp
+Auto-merging native/src/models/h3/stages.h
+Auto-merging native/src/models/h3/video_vae.cpp
+Auto-merging native/src/models/h3/video_vae.h
+Auto-merging native/src/models/qwen3vl/qwen3vl.h
+Auto-merging native/src/models/qwen3vl/qwen3vl_weights.cpp
+Auto-merging native/src/nn/norm.cpp
+Auto-merging native/src/plan/make.cpp
+Auto-merging native/tests/cpu/core_arena.cpp
+CONFLICT (content): Merge conflict in native/tests/cpu/core_arena.cpp
+Auto-merging native/tests/cpu/engine_options.cpp
+Auto-merging native/tests/cpu/gpu_pick.cpp
+Auto-merging scripts/racecheck.sh

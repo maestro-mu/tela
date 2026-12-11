@@ -1,0 +1,2240 @@
+{
+  "sources": {
+    "base": {
+      "sha": "78240f65a14f3ca046b8333a3e483870b4f462c7",
+      "tracked_files": 1020,
+      "mismatches": []
+    },
+    "candidate": {
+      "sha": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+      "tracked_files": 1089,
+      "mismatches": []
+    }
+  },
+  "binaries": {
+    "base-modern": [
+      {
+        "path": "base/build-modern/libh3.so",
+        "bytes": 160416768,
+        "sha256": "a7f8f1ebf137c50b367323d803eb4be2afc14bf64fad7d2b4f2249ca2b00ccf8"
+      },
+      {
+        "path": "base/build-modern/tela",
+        "bytes": 162121584,
+        "sha256": "3eeb280e23538b400c92ff588d1d0d47949ceb0abc482bb2fe3bd0346b36b41b"
+      },
+      {
+        "path": "base/build-modern/test_audio_vae_resample",
+        "bytes": 530200,
+        "sha256": "0ee1b646ae112c6a802de4b36f7619e066c427e38af22639d3a781ab6903d231"
+      },
+      {
+        "path": "base/build-modern/test_bench_samples",
+        "bytes": 139936,
+        "sha256": "1c5ef660728b879359d553ed103e8b0359070323c29217fa5329c3de0ba0f5ec"
+      },
+      {
+        "path": "base/build-modern/test_cgroup_mem",
+        "bytes": 128816,
+        "sha256": "6081e3e94f988083ce589cc095aab938fa4b0295250da8cfec059bc62373d39a"
+      },
+      {
+        "path": "base/build-modern/test_cli_combinations",
+        "bytes": 161887928,
+        "sha256": "31da03984cc9fa2d7661c91ef11691d0ca73c26b61dc21da7960b2f496aa57c6"
+      },
+      {
+        "path": "base/build-modern/test_concurrency",
+        "bytes": 161810856,
+        "sha256": "94f30f67cfa3c9090842a17f7ca59bec997f6e4c321eb7eca13709685884b17c"
+      },
+      {
+        "path": "base/build-modern/test_convrot_quant_ssot",
+        "bytes": 70308144,
+        "sha256": "2e08ed58171a6b91cfe23d216a6a908b43f9a0d8aa4363916c6ebf26dd24cc9f"
+      },
+      {
+        "path": "base/build-modern/test_core_arena",
+        "bytes": 247704,
+        "sha256": "0f6a83a1d32546955b6eb180a96b940426190ab7e0be0d55b9b3b2eaf3092d0a"
+      },
+      {
+        "path": "base/build-modern/test_core_duty",
+        "bytes": 196368,
+        "sha256": "beeccba2abce8d74c5426f27cab49c7377592f65171e81fccfc5e899513b5996"
+      },
+      {
+        "path": "base/build-modern/test_core_oom_report",
+        "bytes": 243760,
+        "sha256": "7ed5ac7e05008475fbb8d877aae8cfd489c79205fd830977c2c9d9a4b8e3c600"
+      },
+      {
+        "path": "base/build-modern/test_core_os",
+        "bytes": 748768,
+        "sha256": "fc745f10b0b5fc747ee496849c5206f942fce69554b904316e2c5adade304e33"
+      },
+      {
+        "path": "base/build-modern/test_core_safetensors",
+        "bytes": 599144,
+        "sha256": "44756f1ffad12d73f9dd43d583fa6738a37cf1661595f7e054f41ea2487d9909"
+      },
+      {
+        "path": "base/build-modern/test_engine_banner",
+        "bytes": 13648912,
+        "sha256": "fdb9fa9761fd8b0c7818f987d45e585f7d6fac02fb52d18f49c845e64b912a71"
+      },
+      {
+        "path": "base/build-modern/test_engine_cache",
+        "bytes": 1384896,
+        "sha256": "b9fa5547059b0b321580ea33badf1eb4e4f96a2e7bc0489195bf04edf715247c"
+      },
+      {
+        "path": "base/build-modern/test_engine_codecopsd",
+        "bytes": 121687912,
+        "sha256": "4da5596a77f04b2604d301ae71f96fb799684ace7f830258c8509855420a0805"
+      },
+      {
+        "path": "base/build-modern/test_engine_failfast_guards",
+        "bytes": 160474784,
+        "sha256": "5f44c98ef7ce3ec4271f2a4e012cbeb4f37fc951ee15bf70c733fdf9b2a5bcd5"
+      },
+      {
+        "path": "base/build-modern/test_engine_geometry",
+        "bytes": 970224,
+        "sha256": "6e6693735df29dfb578749d2eb78aa6d4bc44d58dc639fb654b75d9bf90a3bad"
+      },
+      {
+        "path": "base/build-modern/test_engine_inpaint",
+        "bytes": 155954664,
+        "sha256": "8f2c94e26eab977c208f203df465c67bb38d0bcdfc2eb9d52270c437ac7ec5ca"
+      },
+      {
+        "path": "base/build-modern/test_engine_interactions",
+        "bytes": 161840928,
+        "sha256": "84e0d9bbeab5a31d06f209dc6149c54100ca8ad17f71a4ecf128adeec6e12e75"
+      },
+      {
+        "path": "base/build-modern/test_engine_media",
+        "bytes": 415976,
+        "sha256": "8f3356f679ba94b7890d7d63fee46eba16ae7f9fffed30832822262802c2abe4"
+      },
+      {
+        "path": "base/build-modern/test_engine_modalities_samplers",
+        "bytes": 99809440,
+        "sha256": "0e873b354db6a673ba584926ed1683e7310bdd5ae2354e49ff6d8b4d23d19445"
+      },
+      {
+        "path": "base/build-modern/test_engine_options",
+        "bytes": 161303648,
+        "sha256": "761105cad3c9b160d3f55ab9b2479a1faf8a0810180bb6c37c11cd0ace48ecbb"
+      },
+      {
+        "path": "base/build-modern/test_engine_output_name",
+        "bytes": 160732472,
+        "sha256": "f9bbaedbbc0b37e644e753a47604e37f27c05e4f2c37348359db414e0c1629b5"
+      },
+      {
+        "path": "base/build-modern/test_engine_pack",
+        "bytes": 146813816,
+        "sha256": "e88aaf729e7a02f5bcb155b9a6dfac63cb813dfcfe6933aa7721f7b835618d48"
+      },
+      {
+        "path": "base/build-modern/test_engine_preview",
+        "bytes": 13883376,
+        "sha256": "2fac77ee583499eedb4d727ba595bb44e7920adb6c31452f50e6d7c4ed5615e7"
+      },
+      {
+        "path": "base/build-modern/test_engine_registry",
+        "bytes": 160471664,
+        "sha256": "c0b66b88c2c33528ed35569b601fc0346f56b6350aef56e3eeca59e56b5a5bdb"
+      },
+      {
+        "path": "base/build-modern/test_engine_request",
+        "bytes": 1183000,
+        "sha256": "e6db6b40560c5363f7f16960459673ec376270a76c1359be2f6be80516437ee3"
+      },
+      {
+        "path": "base/build-modern/test_engine_serve",
+        "bytes": 161985408,
+        "sha256": "40812ad08a0058f3ac03ad486bf2d07f436d31279a37eaf4afd52bbb46cfb391"
+      },
+      {
+        "path": "base/build-modern/test_engine_switch_cpu",
+        "bytes": 13606640,
+        "sha256": "fafffb6a675d19d692ca99c823a44ba7db2b2e1e1d9868e1c74a2aafcadeb6b6"
+      },
+      {
+        "path": "base/build-modern/test_gpu_pick",
+        "bytes": 121410072,
+        "sha256": "872d43161c1835bb105e3e7fcb9e74288fd4c56cc47760e439d3dcf08a11bd18"
+      },
+      {
+        "path": "base/build-modern/test_health_residency",
+        "bytes": 161754720,
+        "sha256": "4a1c4151cb45903d26a7bb59d0326dc346ee30671b2c305d7f2c924bd64d464e"
+      },
+      {
+        "path": "base/build-modern/test_kernels_linear_int4_hsvd",
+        "bytes": 90742184,
+        "sha256": "7e23a2493ce6f4a66f5b3d35bf8470bcefe1272d45df0424437250aca97f59fc"
+      },
+      {
+        "path": "base/build-modern/test_kernels_nvfp4_format",
+        "bytes": 121410728,
+        "sha256": "40c54100be8468940d72a22e798401b3ee0081c3f918e5e51b95ffef6452d42d"
+      },
+      {
+        "path": "base/build-modern/test_kernels_w4a4_c",
+        "bytes": 35945496,
+        "sha256": "c4a933aedff24f24ac1608b63606231a1a951f13509a63dafbf2d9374c67b564"
+      },
+      {
+        "path": "base/build-modern/test_latent_upscaler_cpu",
+        "bytes": 160716000,
+        "sha256": "fb4bc855b6639895711cbd7b02a9032dfbbe293cdeb7870d30dfd6006612f874"
+      },
+      {
+        "path": "base/build-modern/test_layout_regroup",
+        "bytes": 681392,
+        "sha256": "ca3237da422b4d32432986adffa6e461ae3474a8cd292c1c64ea3f8d733803d4"
+      },
+      {
+        "path": "base/build-modern/test_lora_universal",
+        "bytes": 114995600,
+        "sha256": "0669075e1bdaa54848abcb2864e1ccb05f8a89dc28d8a844bfee111bec8be50b"
+      },
+      {
+        "path": "base/build-modern/test_model_anyflow2",
+        "bytes": 121436032,
+        "sha256": "82d2641b297796a729cc1c33e012159bbe8e762823563529166193937327aae8"
+      },
+      {
+        "path": "base/build-modern/test_model_blob_store",
+        "bytes": 121576488,
+        "sha256": "2b239cafcb8ed486fe5d104fa7b391180eb1ce9e4e225bf62a701a5ae3531b3a"
+      },
+      {
+        "path": "base/build-modern/test_model_linears",
+        "bytes": 115072296,
+        "sha256": "eb7eaf6e0f44d296524c92dfce0fa7ce2c34f220e056dd9a0d61704e416b5085"
+      },
+      {
+        "path": "base/build-modern/test_model_modulation",
+        "bytes": 115413808,
+        "sha256": "0bea22dccf018698c1a90abb8d8bb286f3d422252ca9b4b66a05c302e0ca9262"
+      },
+      {
+        "path": "base/build-modern/test_model_nvfp4_cache",
+        "bytes": 155949080,
+        "sha256": "d2dd5b5b55a53fc0873581dcd3e227e0560baa2a57335f8a65101c7883e27078"
+      },
+      {
+        "path": "base/build-modern/test_model_pdd",
+        "bytes": 126675272,
+        "sha256": "a8bf4b7d38fa48096f68240ee940285905de2e5bf18188a78ad5dbf51a67d161"
+      },
+      {
+        "path": "base/build-modern/test_model_pih3_adapter",
+        "bytes": 155927472,
+        "sha256": "c47b290aa6b0dc33c823cd4bc527700cef6bc58162b1aa465c216b917034ec44"
+      },
+      {
+        "path": "base/build-modern/test_model_refmod",
+        "bytes": 121653608,
+        "sha256": "d060fcd7c49723810260119453e566d06f6ecf833a3c6f9a19607d8ff4d056f2"
+      },
+      {
+        "path": "base/build-modern/test_model_w4a4_checkpoint",
+        "bytes": 119156936,
+        "sha256": "a1cd8a9dd6f3d58c1e9c5816c9689ac4fa5a69d54cdc23ba6cba7e1efbb4b392"
+      },
+      {
+        "path": "base/build-modern/test_plan_make",
+        "bytes": 14018888,
+        "sha256": "4bd321cd2a3e439443ef6052e81303d2ad9b0acaf2d0582586d2ad13ddeb1e78"
+      },
+      {
+        "path": "base/build-modern/test_plan_ratios",
+        "bytes": 13431640,
+        "sha256": "841edc2dc30a22ece9bb668eee27fea286743d636f4ec94d6befb9ffbc762c4f"
+      },
+      {
+        "path": "base/build-modern/test_plato_key",
+        "bytes": 126614016,
+        "sha256": "b6ccbf29de61a836fe0b6bde7a5d34fd2a268c6d89df6c518d804263b1f3ea46"
+      },
+      {
+        "path": "base/build-modern/test_regressions_v0518",
+        "bytes": 161841184,
+        "sha256": "3df14d9f02213bca569c4090358298ab2dd45be56b70d9043be317f8a683cac9"
+      },
+      {
+        "path": "base/build-modern/test_relayvsr_probe_and_validation",
+        "bytes": 83512960,
+        "sha256": "8b61b44e6b88a3109aa23c037c9c797a0452d10a00202b68e4ee568f1c2cdd92"
+      },
+      {
+        "path": "base/build-modern/test_relayvsr_schedule_and_rope",
+        "bytes": 40728,
+        "sha256": "ed8662cb8421312f0bbb2dde9c205bf5bb721e8bea170ad5d21533e3216bea37"
+      },
+      {
+        "path": "base/build-modern/test_residency",
+        "bytes": 163608,
+        "sha256": "f59994e6dc553368215c1c26fe5f6283dc3f7a68658b7af6aeb7f18059a6dccc"
+      },
+      {
+        "path": "base/build-modern/test_safetensors_prefix_filter",
+        "bytes": 559272,
+        "sha256": "3126a6bfe59a327c2cf13361c603ee11dd91a6d579652e9ee7d829dac2172532"
+      },
+      {
+        "path": "base/build-modern/test_sampler_oracle",
+        "bytes": 117044200,
+        "sha256": "b9bcffcb798139ee3e8149e9b25af41752db6613bc4d340ae36c31bcfb2e8fed"
+      },
+      {
+        "path": "base/build-modern/test_seedvr2_probe_and_validation",
+        "bytes": 126974512,
+        "sha256": "65d2d5772e2148849a8325b136bce37501f5860adf7a4e1e0694dc2d14486faf"
+      },
+      {
+        "path": "base/build-modern/test_seedvr2_window_and_chunk",
+        "bytes": 57472,
+        "sha256": "e2d61d933ee71fc50a543789ab61641f8b9fb08857f0dd63408d512bc4e8131d"
+      },
+      {
+        "path": "base/build-modern/test_serve_auth",
+        "bytes": 161828056,
+        "sha256": "e5e7711163e8c708bb0ed7e5a19dbfd7365ae2fd6784e69a76e5d28cab860e52"
+      },
+      {
+        "path": "base/build-modern/test_spill_file_lifecycle_and_stale_sweep",
+        "bytes": 594824,
+        "sha256": "507d2cabb9bede5b1fcab97e3f8b06c68c1680d0644ab168d9000ac9e95cb8af"
+      },
+      {
+        "path": "base/build-modern/test_text_encoder_nvfp4",
+        "bytes": 126623736,
+        "sha256": "4ecd63a1c8970be144470c9e20a83bbaec2c3715535cb2e601659b7f7e6734c6"
+      },
+      {
+        "path": "base/build-modern/test_text_encoder_tokenizer",
+        "bytes": 107351776,
+        "sha256": "ad8e3f6320d8740570120106e4a83171d6267e3623af5c5fa7151534b273f046"
+      },
+      {
+        "path": "base/build-modern/test_text_encoder_tokens",
+        "bytes": 107435984,
+        "sha256": "ac6857491b6a17742449afbf73f74f714dc46e8f351374d2aaf71e4548516c7c"
+      },
+      {
+        "path": "base/build-modern/test_text_encoder_w4a8",
+        "bytes": 126638128,
+        "sha256": "3de807ebf1c79b492b6e15e848615afd06ad1e9848dc1a7b57aff7e47156f954"
+      },
+      {
+        "path": "base/build-modern/test_tokenizer_gemma",
+        "bytes": 609816,
+        "sha256": "3af83da13bc0d3afe7a2f3c72c6b1e2213accbfed1bbcb5910d4778b4164a7d9"
+      },
+      {
+        "path": "base/build-modern/test_upscaler_cli_and_policy",
+        "bytes": 160635952,
+        "sha256": "fb6465a825417466bae8ed16c5e27473c593282591fe25487c3fc73d8d623e6a"
+      },
+      {
+        "path": "base/build-modern/test_vae_fit",
+        "bytes": 104304712,
+        "sha256": "cd0ecd905e82b08b58c8649c9daee6de78cb7ae54b8d3a8e683ce736c587740b"
+      },
+      {
+        "path": "base/build-modern/test_vae_image",
+        "bytes": 160659800,
+        "sha256": "ca5e66ec28f68d4a4813e64b620aa1ecea37cf1d1e1abd70d5d892b7163f555c"
+      },
+      {
+        "path": "base/build-modern/test_vram_pick",
+        "bytes": 271792,
+        "sha256": "c06b4e5794507e540011f29edb88cae817dd648a4f7df5629c55544ac715aa67"
+      }
+    ],
+    "base-asan": [
+      {
+        "path": "base/build-asan/tela",
+        "bytes": 522171880,
+        "sha256": "5b11ac14d5ef570fb4e19c9c0605adaf4f4255b435b6fb31c06628f80024ea55"
+      },
+      {
+        "path": "base/build-asan/test_audio_vae_resample",
+        "bytes": 22551976,
+        "sha256": "f7ab95ff5da108b00fa02d87038a56801fe79d8a2343926149052a0c328fd0b2"
+      },
+      {
+        "path": "base/build-asan/test_bench_samples",
+        "bytes": 3245120,
+        "sha256": "1abe9ec264f90003c42ef9bd3bf6bbb85c250ce050f5c5fe6339df4757530390"
+      },
+      {
+        "path": "base/build-asan/test_cgroup_mem",
+        "bytes": 3927640,
+        "sha256": "613a11ce66e68c3209e43f1c22e6979d243c27b8d6a17b5a28aca3d9b0867473"
+      },
+      {
+        "path": "base/build-asan/test_cli_combinations",
+        "bytes": 520282160,
+        "sha256": "dc888c675369ee3d0aaafde6a57dc1427371831b94d84daac8c791ca22862f92"
+      },
+      {
+        "path": "base/build-asan/test_concurrency",
+        "bytes": 503042280,
+        "sha256": "6d5b95241c98cd79e4652dfa2c60b7bb1e8c486c2ee958b2edc4466115b96274"
+      },
+      {
+        "path": "base/build-asan/test_convrot_quant_ssot",
+        "bytes": 78303872,
+        "sha256": "0e1901c2bbe53f56e89203cb5ec38924fa5080ef33c2284dacacf71b5d577e4b"
+      },
+      {
+        "path": "base/build-asan/test_core_arena",
+        "bytes": 8022728,
+        "sha256": "16dc7a22bb548de8f82e98472e48b697838b200d05e5d70a02d0b38b35ce3cd6"
+      },
+      {
+        "path": "base/build-asan/test_core_duty",
+        "bytes": 5096712,
+        "sha256": "f7352d0685c24a1a052b02cf3652e2bf816c3fd80445e0002b8495dafc31b5e8"
+      },
+      {
+        "path": "base/build-asan/test_core_oom_report",
+        "bytes": 7888056,
+        "sha256": "4d4ef00097bc525f61fd5afa231dd48c6fd46d6964af500412d6d0ce76f3f2e3"
+      },
+      {
+        "path": "base/build-asan/test_core_os",
+        "bytes": 31529960,
+        "sha256": "f4cf3e8b0c8dbbe84f7b10cea66766f6cc0411e550ad27e6de1ae429ab25d637"
+      },
+      {
+        "path": "base/build-asan/test_core_safetensors",
+        "bytes": 24437992,
+        "sha256": "6b97a488e789a3025298cd828497abfa6b3b7b4c22948c2e390706be2a9ec926"
+      },
+      {
+        "path": "base/build-asan/test_engine_banner",
+        "bytes": 38221488,
+        "sha256": "e8153e8f19ef8404beaa4b48869bf46eae67400bde58b54085741dd85af5c130"
+      },
+      {
+        "path": "base/build-asan/test_engine_cache",
+        "bytes": 57857936,
+        "sha256": "0cac6ee7624048d021eef81559a8ce6ca0d7f387f6a0792b44a7b855c971e807"
+      },
+      {
+        "path": "base/build-asan/test_engine_codecopsd",
+        "bytes": 217851656,
+        "sha256": "b6ee9ff2f57bef74ecf0846c90c93fa1ccc7fda4fd90b8ecb65957ae01016754"
+      },
+      {
+        "path": "base/build-asan/test_engine_failfast_guards",
+        "bytes": 406921904,
+        "sha256": "89c93ad75d0d2428e3d7b4a29806da9a58c17952ea6d0578b3cadb09b4bb199e"
+      },
+      {
+        "path": "base/build-asan/test_engine_geometry",
+        "bytes": 38565352,
+        "sha256": "c79558915f5cd1ef22d43b6ea3b2467f6f5012ce689e772ab797350eaeec17f3"
+      },
+      {
+        "path": "base/build-asan/test_engine_inpaint",
+        "bytes": 359518440,
+        "sha256": "ed0ebc8800ebe99c8d917b2861558f1968775c0f0ba60d62e2af5d330e70f11b"
+      },
+      {
+        "path": "base/build-asan/test_engine_interactions",
+        "bytes": 518233856,
+        "sha256": "84416d77a0c42e8dd96f6ffb3edd93be93aa4cdfc4b4cb4e592766954878af25"
+      },
+      {
+        "path": "base/build-asan/test_engine_media",
+        "bytes": 14561536,
+        "sha256": "f47831535f7693857df8beed860cbc54a14a8dd035817c00d93bc6110aaec7ce"
+      },
+      {
+        "path": "base/build-asan/test_engine_modalities_samplers",
+        "bytes": 120937712,
+        "sha256": "84f9a1e053f74c4608ab62e2f1c3c120ebd571c30d6859c5cad0f7cd7dd62a8a"
+      },
+      {
+        "path": "base/build-asan/test_engine_options",
+        "bytes": 436461464,
+        "sha256": "58d86eb1e26114872aae69d032ad8191db315b9599ba65ce9f45ee718b644824"
+      },
+      {
+        "path": "base/build-asan/test_engine_output_name",
+        "bytes": 417447680,
+        "sha256": "1e40290da8afe8d1e7fe91a0bf0c1fcd7ba9ad841aa5c05374da3017af0aa257"
+      },
+      {
+        "path": "base/build-asan/test_engine_pack",
+        "bytes": 280498096,
+        "sha256": "adb75c7fb2a0cc9fd400dac4752a03d7ceec6b7f37462b5e5c1aab2124a472f5"
+      },
+      {
+        "path": "base/build-asan/test_engine_preview",
+        "bytes": 48241560,
+        "sha256": "0f1be898b45310d865b66fec18dee504af403f1c8d42f910c79cf121bedae7ae"
+      },
+      {
+        "path": "base/build-asan/test_engine_registry",
+        "bytes": 408019952,
+        "sha256": "2e042eefbb81df1a69f6a7e83ccaab1b2778c696c6e1eaef6ff20e3215f591e7"
+      },
+      {
+        "path": "base/build-asan/test_engine_request",
+        "bytes": 49863152,
+        "sha256": "e64fb726c45b754a2e2a37ff9d91346ae91a397cb592ae0b3d5e3377df999723"
+      },
+      {
+        "path": "base/build-asan/test_engine_serve",
+        "bytes": 521268912,
+        "sha256": "bd0d7955de849d330e5acda6f4f4b30a9a64c65ec1c514e260b8e5720d936bbc"
+      },
+      {
+        "path": "base/build-asan/test_engine_switch_cpu",
+        "bytes": 35488504,
+        "sha256": "3adfbd88149775e8385ae373af37835a916e1fe180a385a1a44657e188893b11"
+      },
+      {
+        "path": "base/build-asan/test_gpu_pick",
+        "bytes": 205377568,
+        "sha256": "e1ef515e813084db74a5654030d8ba53a7862b2325c21419ff42941c285189a6"
+      },
+      {
+        "path": "base/build-asan/test_health_residency",
+        "bytes": 514041784,
+        "sha256": "db4aee0a7e1f3d3cf3f981633d71359c6c8e417df9679aa90bcd1eb439a0a936"
+      },
+      {
+        "path": "base/build-asan/test_kernels_linear_int4_hsvd",
+        "bytes": 49115272,
+        "sha256": "7e48dda538f11c0f58e5b3fc0682d6c121d21af154dcbb22e199dc6ebc289aec"
+      },
+      {
+        "path": "base/build-asan/test_kernels_nvfp4_format",
+        "bytes": 204453928,
+        "sha256": "8380422bcf017c01c142a91d6563afc9f5359b89f623ebfa5b268173835df96a"
+      },
+      {
+        "path": "base/build-asan/test_kernels_w4a4_c",
+        "bytes": 26089680,
+        "sha256": "9a2f8a2fd520ba3509e8c79a5dc28e9459e16358ce5613ff4fa1119c96bb11c4"
+      },
+      {
+        "path": "base/build-asan/test_latent_upscaler_cpu",
+        "bytes": 418707728,
+        "sha256": "ae10e31917ac6a01fb298ac2b3b5ff0e02cafbcf1441c423c4c86fd74ee5c433"
+      },
+      {
+        "path": "base/build-asan/test_layout_regroup",
+        "bytes": 29360704,
+        "sha256": "b76fd718a265c829751a41e04e1a048b963148dca5866fc670669766f11963ec"
+      },
+      {
+        "path": "base/build-asan/test_lora_universal",
+        "bytes": 125474840,
+        "sha256": "e87b03dd27e980b919a5ff86768b71e907e1660c124b8cf41ec231442ef7f817"
+      },
+      {
+        "path": "base/build-asan/test_model_anyflow2",
+        "bytes": 206453976,
+        "sha256": "d0e0a2637bf062a4c45ebe6131935d7a02fd0c5009f4df343ff7fdf2d836ea9f"
+      },
+      {
+        "path": "base/build-asan/test_model_blob_store",
+        "bytes": 215126864,
+        "sha256": "498777704014cc3476b1cf914d0354954f6ef738aa9cd35e84a39d507c49bd9c"
+      },
+      {
+        "path": "base/build-asan/test_model_linears",
+        "bytes": 123579760,
+        "sha256": "b978f143ca982e4b4a3e6c2a9815c85cb89928ee293f321d51b7d73d9b3a8b29"
+      },
+      {
+        "path": "base/build-asan/test_model_modulation",
+        "bytes": 146447432,
+        "sha256": "9a675a5fdb94130f974068a9e5e0dd7cac0681e877ee38544603009691881368"
+      },
+      {
+        "path": "base/build-asan/test_model_nvfp4_cache",
+        "bytes": 360266848,
+        "sha256": "0ad9b70410f3fab03ddf8cf62b0867daefa19a85b53524bf1c098327679bdc39"
+      },
+      {
+        "path": "base/build-asan/test_model_pdd",
+        "bytes": 233993368,
+        "sha256": "36e444af3ccb8b824a06e2d6be236d211bc54a2d131383ef924ee136478e281d"
+      },
+      {
+        "path": "base/build-asan/test_model_pih3_adapter",
+        "bytes": 358638760,
+        "sha256": "8e320646f5f8ffe78fe166c90b5139d55479c09a51b65f5e085c86f7174e3a9a"
+      },
+      {
+        "path": "base/build-asan/test_model_refmod",
+        "bytes": 220212256,
+        "sha256": "9c6f3903ae27c2561344e6f89026bb1b6ea6db5a6436f08c3980c7812076cb70"
+      },
+      {
+        "path": "base/build-asan/test_model_w4a4_checkpoint",
+        "bytes": 152885992,
+        "sha256": "df2756d1b429d974595f2129704ed1bb1f3e4b0ccf27f66b3e7fc47b7f5c5eab"
+      },
+      {
+        "path": "base/build-asan/test_plan_make",
+        "bytes": 49966576,
+        "sha256": "d9a3974a0ef3abeb5a4dbff8d82752654fb2e9d54ff1154eccf0c7a8502f16fb"
+      },
+      {
+        "path": "base/build-asan/test_plan_ratios",
+        "bytes": 26077904,
+        "sha256": "9d918b52b6038440f1a3d63db10e319908bf0b9e99371b55fae2ad7efd629655"
+      },
+      {
+        "path": "base/build-asan/test_plato_key",
+        "bytes": 229250184,
+        "sha256": "9a7195dc5154a5b756dd166b2953c02be7a8f8e11db66a0b08137d1cb75fc8e5"
+      },
+      {
+        "path": "base/build-asan/test_regressions_v0518",
+        "bytes": 517014816,
+        "sha256": "df1ddfec9652c2c181faf41cbbbce667fc97e690d58598662dccd2e331bb3b80"
+      },
+      {
+        "path": "base/build-asan/test_relayvsr_probe_and_validation",
+        "bytes": 101466304,
+        "sha256": "981ba279f9dde7c5025d51b73d29cfcf32563ac6bafaa1700d1ba0e704f7d2a7"
+      },
+      {
+        "path": "base/build-asan/test_relayvsr_schedule_and_rope",
+        "bytes": 897648,
+        "sha256": "dbca6116937b846ef08b443dc7b10dfc5d970670df547d44ebf42029b188dc76"
+      },
+      {
+        "path": "base/build-asan/test_residency",
+        "bytes": 5801088,
+        "sha256": "7578bff32f5c7eb6afe60fbafb6938fa54ed3aa7249ebf58ae8755e41ca9fc41"
+      },
+      {
+        "path": "base/build-asan/test_safetensors_prefix_filter",
+        "bytes": 23699024,
+        "sha256": "fa61f5f1dc10e94c96cd4da1d403fe6a2df4fd49c7a6be365bfff18708f80774"
+      },
+      {
+        "path": "base/build-asan/test_sampler_oracle",
+        "bytes": 167641864,
+        "sha256": "a320361426b39d638bb65ad4bfc00ba0116dd2f9b795b4b9947e53b65ef012f8"
+      },
+      {
+        "path": "base/build-asan/test_seedvr2_probe_and_validation",
+        "bytes": 134735848,
+        "sha256": "f47a32e131d97afef46c4ac90f180e8e59d01a38ca81aa5951384ac180969f70"
+      },
+      {
+        "path": "base/build-asan/test_seedvr2_window_and_chunk",
+        "bytes": 2284464,
+        "sha256": "5cbf49cd082df03b5aa1f652c66e441b0220dc6a0617eeadfcdb8c55fc1e4a53"
+      },
+      {
+        "path": "base/build-asan/test_serve_auth",
+        "bytes": 515576656,
+        "sha256": "4cc426e86c5766b95fc4172c219b46d5be7034ee1151d84f732fa3ab40c7d5fa"
+      },
+      {
+        "path": "base/build-asan/test_spill_file_lifecycle_and_stale_sweep",
+        "bytes": 24494576,
+        "sha256": "527f409cdb48837d347f0bafa523d4efb9d7e7cb477859718d615797d630bb3c"
+      },
+      {
+        "path": "base/build-asan/test_text_encoder_nvfp4",
+        "bytes": 229096480,
+        "sha256": "dffd0b4f4a5dd04227e0adaa4ec8e4ef855ea26d1c619930fc88d1778d23c96e"
+      },
+      {
+        "path": "base/build-asan/test_text_encoder_tokenizer",
+        "bytes": 145271808,
+        "sha256": "6f54711bfcfc0548dad9005d68fedd0b47006d73ff0554b40a8919e03ae0dd7f"
+      },
+      {
+        "path": "base/build-asan/test_text_encoder_tokens",
+        "bytes": 148547400,
+        "sha256": "713eaed680ce37ebeec1a1a3850d7a90de460a6a17240629218db84d89e3095a"
+      },
+      {
+        "path": "base/build-asan/test_text_encoder_w4a8",
+        "bytes": 228614896,
+        "sha256": "f97c11e59bb1a7a6a03f1132b3241f52e1c1309510aaa69574f75669c6343e25"
+      },
+      {
+        "path": "base/build-asan/test_tokenizer_gemma",
+        "bytes": 23901600,
+        "sha256": "2e3eb80839e54ca9516816f52bbfb1f8e7970b78708efaa31f3d01a3ba17eff2"
+      },
+      {
+        "path": "base/build-asan/test_upscaler_cli_and_policy",
+        "bytes": 415218128,
+        "sha256": "15f4df72776ec5df9b3392cf2aee4c30cd2ce56ba6590e9c5731406db2870903"
+      },
+      {
+        "path": "base/build-asan/test_vae_fit",
+        "bytes": 82350272,
+        "sha256": "526b8ec1f769deafd40ddbcd5bb1ed1bcdfde7714b6b9745d96996a2eaac0353"
+      },
+      {
+        "path": "base/build-asan/test_vae_image",
+        "bytes": 419662480,
+        "sha256": "c58135ca7ea82fb25108c47ba8a280711aad83efbd3b5157d44b5ad8ada111da"
+      },
+      {
+        "path": "base/build-asan/test_vram_pick",
+        "bytes": 8434672,
+        "sha256": "02b4178d982245f70e56fe6324e06cb2fcdc091f7d666d131a546fcdbb6b1c99"
+      }
+    ],
+    "base-tsan": [
+      {
+        "path": "base/build-tsan/tela",
+        "bytes": 61135632,
+        "sha256": "3be5e4e94fcdef90b39233b72a6d487ecbca0b24e77617c84d66fdb261721dd0"
+      },
+      {
+        "path": "base/build-tsan/test_audio_vae_resample",
+        "bytes": 676016,
+        "sha256": "5bbdc747aef8d3cfa8ea221be5650036b74bd0674856f0a96cff775308e886ab"
+      },
+      {
+        "path": "base/build-tsan/test_bench_samples",
+        "bytes": 179160,
+        "sha256": "1fabdebe35502eff5374c8922532a2cbbc2290cc6a7187123d2ceb1f1f01d066"
+      },
+      {
+        "path": "base/build-tsan/test_cgroup_mem",
+        "bytes": 164344,
+        "sha256": "1ec298b03959f231b532943702d0111ca1cbd67e4cd7df3e2dff910bf47ab6d9"
+      },
+      {
+        "path": "base/build-tsan/test_cli_combinations",
+        "bytes": 60809760,
+        "sha256": "8195472432a40a16819878a602908fb4b5338b99fd677716afa15c853769cf02"
+      },
+      {
+        "path": "base/build-tsan/test_concurrency",
+        "bytes": 60717448,
+        "sha256": "2533e271023db9534f431bb8843ff7d45bb0d1d774a24d3aea6ba22c229a64c8"
+      },
+      {
+        "path": "base/build-tsan/test_convrot_quant_ssot",
+        "bytes": 25722448,
+        "sha256": "3dc29c25f24a4c3fb3f266ba1e8ea233bcb23a07b0ea4834d290b45789b9c6fb"
+      },
+      {
+        "path": "base/build-tsan/test_core_arena",
+        "bytes": 313384,
+        "sha256": "5e00065aa434f8c743875d99889b229870abc4fbf334450676b2ac2680ec027b"
+      },
+      {
+        "path": "base/build-tsan/test_core_duty",
+        "bytes": 280304,
+        "sha256": "d2fd13f4afd5c1ecb0746e724d385d6541bb26be5f16258d06d148d0c7c60ae8"
+      },
+      {
+        "path": "base/build-tsan/test_core_oom_report",
+        "bytes": 307904,
+        "sha256": "282842eae8659918d0394bc39ddb273cd0e00b9d3ca8617283f6768835eef0c1"
+      },
+      {
+        "path": "base/build-tsan/test_core_os",
+        "bytes": 963784,
+        "sha256": "ed3ed7897f0cd8d8c8bb1766b53ec6a3fcdfb2c3cf20b41af34120dd13ae8ac5"
+      },
+      {
+        "path": "base/build-tsan/test_core_safetensors",
+        "bytes": 757416,
+        "sha256": "a789f1add15b30a3a8f0d3c7043f2ffbddd49bb57a837876e9b46943305ffeb2"
+      },
+      {
+        "path": "base/build-tsan/test_engine_banner",
+        "bytes": 4377832,
+        "sha256": "4fefeedfff15dc6f95cd24896abc207aa108618fab83e33cd85801164afc1e0b"
+      },
+      {
+        "path": "base/build-tsan/test_engine_cache",
+        "bytes": 1752360,
+        "sha256": "ec0f89d0c150ac532beebfafe2f9c68d267662fdbfc531896129868dde525463"
+      },
+      {
+        "path": "base/build-tsan/test_engine_codecopsd",
+        "bytes": 42694272,
+        "sha256": "7b1792a3fc87d16dbf1b35f4fdad3f89740aab93e1801ecac293b4d6371e3e31"
+      },
+      {
+        "path": "base/build-tsan/test_engine_failfast_guards",
+        "bytes": 58917600,
+        "sha256": "ff1f9c291f67256a2d17a0294774dc0c3ca4ce72b4cd5a8630a96593de3891a2"
+      },
+      {
+        "path": "base/build-tsan/test_engine_geometry",
+        "bytes": 1199224,
+        "sha256": "1301a1ef37d33e53b2095425ea39b3c28475cf7fd38d79f92da38b717e582699"
+      },
+      {
+        "path": "base/build-tsan/test_engine_inpaint",
+        "bytes": 56633608,
+        "sha256": "64f08893a31ba81e16a0a04fd7240a53643af16e4eb8c750d81e4fb33d58b48f"
+      },
+      {
+        "path": "base/build-tsan/test_engine_interactions",
+        "bytes": 60779632,
+        "sha256": "7e282b3e11b1ce1f362380d674e6a95e866ed48296017cc00b9aa434b7e37deb"
+      },
+      {
+        "path": "base/build-tsan/test_engine_media",
+        "bytes": 518792,
+        "sha256": "5a77fb6432f5e8addcaff958889784a347c28798e21f89e747ba0a78d44ad290"
+      },
+      {
+        "path": "base/build-tsan/test_engine_modalities_samplers",
+        "bytes": 34684296,
+        "sha256": "c0109e6c3169004dbb9d98462f354ca3b593c109524e9031fd840aba758154b4"
+      },
+      {
+        "path": "base/build-tsan/test_engine_options",
+        "bytes": 59972112,
+        "sha256": "6b0e99ab88224ce3970d59dc6a01db437fcac29e33ce4d5c1dd6756b88ce2428"
+      },
+      {
+        "path": "base/build-tsan/test_engine_output_name",
+        "bytes": 59246168,
+        "sha256": "1a6d9bbff91e3c04c2b5f5622f5ae997af745558679d79104c040bb7950e89a2"
+      },
+      {
+        "path": "base/build-tsan/test_engine_pack",
+        "bytes": 51988392,
+        "sha256": "733cced5a8bc84bd389791428ab22d7d84f39a791dc84736ea769182884283db"
+      },
+      {
+        "path": "base/build-tsan/test_engine_preview",
+        "bytes": 4678440,
+        "sha256": "c1fea178d8768075c40c68ff93a5a2095b407657e6256414795da68f5eb6e690"
+      },
+      {
+        "path": "base/build-tsan/test_engine_registry",
+        "bytes": 58914360,
+        "sha256": "075b7905c1edfec9eb5a0f5c268b7b15091a92d8bc8550543c58737e1f699dd6"
+      },
+      {
+        "path": "base/build-tsan/test_engine_request",
+        "bytes": 1471320,
+        "sha256": "2c0cd9e8bde81ee3bf5bcd8f3f70d203d6cb3d8ef7a9d92485eaadf71ab6cc48"
+      },
+      {
+        "path": "base/build-tsan/test_engine_serve",
+        "bytes": 60933904,
+        "sha256": "4d351abd80397fabac0a0d6c415f9658310f04097570450e4ea8328c11d2f5ef"
+      },
+      {
+        "path": "base/build-tsan/test_engine_switch_cpu",
+        "bytes": 4292368,
+        "sha256": "cdb9b824116c9deba27dda636646f67b7f36dae42ac2916c701b5c382823bdd6"
+      },
+      {
+        "path": "base/build-tsan/test_gpu_pick",
+        "bytes": 42336496,
+        "sha256": "e31fb3809f183acb248ee12af6aadb27fa2e258e8f94acec38f5e5dc6c1af2b3"
+      },
+      {
+        "path": "base/build-tsan/test_health_residency",
+        "bytes": 60663328,
+        "sha256": "880d6340edbe338e47033b5e0e301b00ac3295365d087cc6cb5c75b1cead2c74"
+      },
+      {
+        "path": "base/build-tsan/test_kernels_linear_int4_hsvd",
+        "bytes": 30434144,
+        "sha256": "2a1ce4d536c6abf9730a81f955a0a30fb5e695c8a6a8cceba87b2865f73245e8"
+      },
+      {
+        "path": "base/build-tsan/test_kernels_nvfp4_format",
+        "bytes": 42324624,
+        "sha256": "08a1d2128b6682df7bbd6f8bd3641a2694ff6c76cc754a6a2e5b8661e8ea280c"
+      },
+      {
+        "path": "base/build-tsan/test_kernels_w4a4_c",
+        "bytes": 14186288,
+        "sha256": "c4136e4342003f2dadcc9ab94cdfa7fd9d01ad32673408340b5d61a8adeb63c6"
+      },
+      {
+        "path": "base/build-tsan/test_latent_upscaler_cpu",
+        "bytes": 59233880,
+        "sha256": "bb0358b0d5381355b1811fcdf8eccdde117015bfec8f9dfca0fc461031a50863"
+      },
+      {
+        "path": "base/build-tsan/test_layout_regroup",
+        "bytes": 874224,
+        "sha256": "116bbfa2387bd489aeff109614c538a214cba1f4919b9e688d99a4771d382e04"
+      },
+      {
+        "path": "base/build-tsan/test_lora_universal",
+        "bytes": 38953392,
+        "sha256": "65a796800bfeb2a59beaf07af2fb0c162b99644d1c1d9413a74630571371c3cf"
+      },
+      {
+        "path": "base/build-tsan/test_model_anyflow2",
+        "bytes": 42366840,
+        "sha256": "60eccad04d0baf6ec7f51bf34adf87d8bf97fa9cf871bd1816e46a92ac3f6899"
+      },
+      {
+        "path": "base/build-tsan/test_model_blob_store",
+        "bytes": 42569792,
+        "sha256": "e16e85e04eb954cc720dd700123a23f4ac6a7d35f780590c424c8db5d1845141"
+      },
+      {
+        "path": "base/build-tsan/test_model_linears",
+        "bytes": 38898640,
+        "sha256": "2642223cc0e2648cfde830ad615f0f549fea403003056677c992be6edd06f738"
+      },
+      {
+        "path": "base/build-tsan/test_model_modulation",
+        "bytes": 39456712,
+        "sha256": "4498f6c4043471be173a79945944f4ec32ef65d8c631b76169303c1085b8eb53"
+      },
+      {
+        "path": "base/build-tsan/test_model_nvfp4_cache",
+        "bytes": 56640448,
+        "sha256": "73641d47948d3480737b13a24348f1cc850b62fbdbee2000987839f135cc6f09"
+      },
+      {
+        "path": "base/build-tsan/test_model_pdd",
+        "bytes": 44622600,
+        "sha256": "66341120d5c0a980c2d8cceeece05f5f662d926e9aad04821471d1a76b8af2d0"
+      },
+      {
+        "path": "base/build-tsan/test_model_pih3_adapter",
+        "bytes": 56623080,
+        "sha256": "ec5d49f57fecf9b15d3c624c8eef360160723f5deb034eab2aabf5597c75a0f0"
+      },
+      {
+        "path": "base/build-tsan/test_model_refmod",
+        "bytes": 42655224,
+        "sha256": "8f148f7700d7b18a6a7587a1bcefa9ea2815fe121e23f2f2abc831accfda8e9f"
+      },
+      {
+        "path": "base/build-tsan/test_model_w4a4_checkpoint",
+        "bytes": 40660248,
+        "sha256": "61f585d3773dc8e09dc939bffe39a41f4d67c388da5e5ecae8395de53212655d"
+      },
+      {
+        "path": "base/build-tsan/test_plan_make",
+        "bytes": 4740392,
+        "sha256": "f6b985649c8b39fcb1a0e83ccc14b4b6e3e2c4ba31951082ba382353a48b8afe"
+      },
+      {
+        "path": "base/build-tsan/test_plan_ratios",
+        "bytes": 4051104,
+        "sha256": "346247dad2a256e3abf8ea80445296e3bcb93d47c0f9b09cf1bb8011f425a075"
+      },
+      {
+        "path": "base/build-tsan/test_plato_key",
+        "bytes": 44552360,
+        "sha256": "b6368a677758e7801d34bb87cc932cc7545b276e6cd7303907944d8d943ac9e0"
+      },
+      {
+        "path": "base/build-tsan/test_regressions_v0518",
+        "bytes": 60763216,
+        "sha256": "16f97ff4dd0c465e5e9c223ef83c05c2f33a80d29b4591d93d88b5398411124a"
+      },
+      {
+        "path": "base/build-tsan/test_relayvsr_probe_and_validation",
+        "bytes": 29494328,
+        "sha256": "f02a0837f01608c7e75f9198ff4fb2e794734bd237e0b1b910b88737e2932a36"
+      },
+      {
+        "path": "base/build-tsan/test_relayvsr_schedule_and_rope",
+        "bytes": 51736,
+        "sha256": "e35035ede1f3996a65c97c18997c7079aa01efbac91d8809b659dcc435e0dc98"
+      },
+      {
+        "path": "base/build-tsan/test_residency",
+        "bytes": 204224,
+        "sha256": "111f421ff741da79afd176c874abf71bb56c55ed5f9b8e95ac86be885e5c1c99"
+      },
+      {
+        "path": "base/build-tsan/test_safetensors_prefix_filter",
+        "bytes": 713552,
+        "sha256": "81b0fa03ee41d7d2135bfa332ffd6ccb652dbff4beb0add71bc84a41fb12389c"
+      },
+      {
+        "path": "base/build-tsan/test_sampler_oracle",
+        "bytes": 40316800,
+        "sha256": "d6fef10a8879b0f56176cd56fc56e4c679f4dd9efd725d83d2b50e4e27f28305"
+      },
+      {
+        "path": "base/build-tsan/test_seedvr2_probe_and_validation",
+        "bytes": 43548856,
+        "sha256": "fe54f4f96918ba20306fed7c7153c780be5f34e87e99e59a5730a983cf1ab948"
+      },
+      {
+        "path": "base/build-tsan/test_seedvr2_window_and_chunk",
+        "bytes": 76976,
+        "sha256": "0bb44ec4f72d2eddea77616de0adcaec7304bba446ad90a0a4afa8242cb88341"
+      },
+      {
+        "path": "base/build-tsan/test_serve_auth",
+        "bytes": 60737488,
+        "sha256": "f2c0fa722363ac67f9bed9a4b4a761b9fbf924a9df1cb1e5344ff5fc568bba3d"
+      },
+      {
+        "path": "base/build-tsan/test_spill_file_lifecycle_and_stale_sweep",
+        "bytes": 782256,
+        "sha256": "707f015ce78b479587f44bc72b29579b7e699b763bdebcc2c0b796b2eb59c323"
+      },
+      {
+        "path": "base/build-tsan/test_text_encoder_nvfp4",
+        "bytes": 44561848,
+        "sha256": "55affe89c8190f5fc6e1714fe1c9587ab0f8ee85bab7b4e13c5231adcd5f5328"
+      },
+      {
+        "path": "base/build-tsan/test_text_encoder_tokenizer",
+        "bytes": 37725016,
+        "sha256": "539a1f2d9dbc19c67521dea379ea5ad389e0cd9d74fcd4cd078cb4e164175b75"
+      },
+      {
+        "path": "base/build-tsan/test_text_encoder_tokens",
+        "bytes": 37817856,
+        "sha256": "ba1b2c393bf2023b9fbe32f15c4434cdd415896e47db8700b6304320e2988ee6"
+      },
+      {
+        "path": "base/build-tsan/test_text_encoder_w4a8",
+        "bytes": 44572584,
+        "sha256": "7949a8bdf51ad76e59c2a0582045faa542001c1cf3fe492dad2a53cff0435bbc"
+      },
+      {
+        "path": "base/build-tsan/test_tokenizer_gemma",
+        "bytes": 772328,
+        "sha256": "66241b53a4857cf76b0e52ed5e03eeb09367f636e59ae75910a27f56ff08b986"
+      },
+      {
+        "path": "base/build-tsan/test_upscaler_cli_and_policy",
+        "bytes": 59129232,
+        "sha256": "41a9eea788e07819b8429b200e91b333b265ea69ccefca4aa2c5f22728cf7af6"
+      },
+      {
+        "path": "base/build-tsan/test_vae_fit",
+        "bytes": 35527520,
+        "sha256": "0a8477ae227e27af65409ede6ed92e84e86ac80e1713e6fe25af37a212d64d59"
+      },
+      {
+        "path": "base/build-tsan/test_vae_image",
+        "bytes": 59152416,
+        "sha256": "f837efb5d82a5800331c6a67ef59ed089065ae784f8b3a3770c6c27314d6531d"
+      },
+      {
+        "path": "base/build-tsan/test_vram_pick",
+        "bytes": 340200,
+        "sha256": "9a81e67465222b42c1ef7e9f138d0e1194d69b527502519866fe2581325c0a89"
+      }
+    ],
+    "candidate-modern": [
+      {
+        "path": "candidate/build-modern/libh3.so",
+        "bytes": 160994160,
+        "sha256": "6af52e5015b600fc92653b0c84afc1971ba0d120790157741a6f72e50d31cd50"
+      },
+      {
+        "path": "candidate/build-modern/tela",
+        "bytes": 162699000,
+        "sha256": "a84f541b03b958f3ed95bf9b8d382444142dd357f08be175c1f417e85fbc21ac"
+      },
+      {
+        "path": "candidate/build-modern/test_audio_vae_resample",
+        "bytes": 530200,
+        "sha256": "e374aff714ef42c01fb682d23b703ffa67e8e0f3a0f9e0e013f3cd0b6c705150"
+      },
+      {
+        "path": "candidate/build-modern/test_bench_samples",
+        "bytes": 139936,
+        "sha256": "1c5ef660728b879359d553ed103e8b0359070323c29217fa5329c3de0ba0f5ec"
+      },
+      {
+        "path": "candidate/build-modern/test_cgroup_mem",
+        "bytes": 128816,
+        "sha256": "6081e3e94f988083ce589cc095aab938fa4b0295250da8cfec059bc62373d39a"
+      },
+      {
+        "path": "candidate/build-modern/test_cli_combinations",
+        "bytes": 162465320,
+        "sha256": "aff35211e5fada5462f7bbd40c6623e3b9e08d857d04366ce864cddc321d92ae"
+      },
+      {
+        "path": "candidate/build-modern/test_concurrency",
+        "bytes": 162388248,
+        "sha256": "06a40fbc98b5eec4a58c9e284b18ea737a7787454b65c97e4db4e3dac9826a59"
+      },
+      {
+        "path": "candidate/build-modern/test_convrot_quant_ssot",
+        "bytes": 70308264,
+        "sha256": "c6d7055f6f84b47ad91d85cb421889445edf3aed60631ea5fb7323bd021f924d"
+      },
+      {
+        "path": "candidate/build-modern/test_core_arena",
+        "bytes": 252760,
+        "sha256": "120acf98e0fba8990351b3e3795ee5bb18eb19d3bd44deb897a65f11351f339f"
+      },
+      {
+        "path": "candidate/build-modern/test_core_duty",
+        "bytes": 196368,
+        "sha256": "beeccba2abce8d74c5426f27cab49c7377592f65171e81fccfc5e899513b5996"
+      },
+      {
+        "path": "candidate/build-modern/test_core_oom_report",
+        "bytes": 243760,
+        "sha256": "7ed5ac7e05008475fbb8d877aae8cfd489c79205fd830977c2c9d9a4b8e3c600"
+      },
+      {
+        "path": "candidate/build-modern/test_core_os",
+        "bytes": 748888,
+        "sha256": "64d5824a77eab3dfa3ee01978ba43ea2d2185f8f2eab0a423cc86be3790c177e"
+      },
+      {
+        "path": "candidate/build-modern/test_core_safetensors",
+        "bytes": 599144,
+        "sha256": "7ada522783f6ee9d1a56d053fa464b30a433b4eee1c70a559017d8435555088d"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_banner",
+        "bytes": 443784,
+        "sha256": "4bbc7573530c72b74ba7955d733664ac1c727b6dc735e1a24197160e7ae0e505"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_cache",
+        "bytes": 1384896,
+        "sha256": "58cd7b96198cb74cfdd2da22cca012c7de182ecc66137f5f731bb253c695e48b"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_codecopsd",
+        "bytes": 14778376,
+        "sha256": "b55fb3903bddfee518c0a46b1fe723c1a3c05ded1a5d334da99cfce4f1d0b51c"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_failfast_guards",
+        "bytes": 161048080,
+        "sha256": "599d8f57378a5c772e026ce1e101c755e585d48ce434180c14a466ddcc852c0b"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_geometry",
+        "bytes": 970224,
+        "sha256": "94773892d79d482e219842b1133922455e3807a71a95c1336a5baa70472e717a"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_inpaint",
+        "bytes": 156523864,
+        "sha256": "5c72c22684cd39ce249e68a5664f6b4fdfd0609f422bbad1a9535a81dfb4bf1f"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_interactions",
+        "bytes": 162418328,
+        "sha256": "3c3ed96dd7369b066585fdc2a5a9738cbab6be2c370ac18b3c65db425a939da7"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_media",
+        "bytes": 415976,
+        "sha256": "8f3356f679ba94b7890d7d63fee46eba16ae7f9fffed30832822262802c2abe4"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_modalities_samplers",
+        "bytes": 99813728,
+        "sha256": "e17b0dcd44bb5a60a292b104a95cb033ab9ba615ffd1dc0914d951e3e0d9184c"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_options",
+        "bytes": 161881344,
+        "sha256": "8c5458a8217c78e495e2ce7e5991c1e6c92cda22250433e66df048d8589ef3ab"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_output_name",
+        "bytes": 161309864,
+        "sha256": "d03391e6e92eab85bf4edbc1818bb4fceb43ad1ae37530dcce720cf07b888f6d"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_pack",
+        "bytes": 147403032,
+        "sha256": "65aed9bda7877b57eb06664667967d82ed25cc5ef061938d53e0756a1f8aecee"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_preview",
+        "bytes": 909112,
+        "sha256": "4f183badfdc0db33e7f8c8c9058184ad2e9988c1711b99526c56a640044bd9d2"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_registry",
+        "bytes": 161044960,
+        "sha256": "4b51e0c4fe0633989df099e93c79c1a118528b43a6c152c6fd519316ecbd412e"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_request",
+        "bytes": 1183000,
+        "sha256": "b60999a6c375b0fb37d5cf44144560459321e9ef8db965c7746c512fca149dae"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_serve",
+        "bytes": 162558704,
+        "sha256": "952ad838b79aef3d5841d478933e558b177f8cb4d3417b6b0758fc85e2d52b34"
+      },
+      {
+        "path": "candidate/build-modern/test_engine_switch_cpu",
+        "bytes": 446880,
+        "sha256": "b9b9e86dcb9115de1fb02dff478571e255ca4c6b283a98fc3a2e5c295c5366de"
+      },
+      {
+        "path": "candidate/build-modern/test_gpu_pick",
+        "bytes": 121188320,
+        "sha256": "85438ba5626ed711ee982693e8371be0ec215f361c1af811831fc34623a65c82"
+      },
+      {
+        "path": "candidate/build-modern/test_health_residency",
+        "bytes": 162332416,
+        "sha256": "b2c037e63135ef21d84fd6edb718923a03074b2bcd9722893da4a19df05b9eed"
+      },
+      {
+        "path": "candidate/build-modern/test_kernels_linear_int4_hsvd",
+        "bytes": 90742184,
+        "sha256": "3e7e80ae261bd48817e17a05521721ec07580829b13c728a510e414f954b304b"
+      },
+      {
+        "path": "candidate/build-modern/test_kernels_nvfp4_format",
+        "bytes": 120220128,
+        "sha256": "cedd07f5bfbac6c94e4aade2275dc43c3ab7ac2ac3f1993126ab2eb2117cb025"
+      },
+      {
+        "path": "candidate/build-modern/test_kernels_w4a4_c",
+        "bytes": 35945496,
+        "sha256": "daef64075ff78bd9e3873f3b36b833ba3d23d98479e9720b554a36f0d379a0e8"
+      },
+      {
+        "path": "candidate/build-modern/test_latent_upscaler_cpu",
+        "bytes": 161297488,
+        "sha256": "a11da3e3eb52de3992389b58e0bf688a3dd4e87005d7f6b969dfaaf7bdc7a37d"
+      },
+      {
+        "path": "candidate/build-modern/test_layout_regroup",
+        "bytes": 681392,
+        "sha256": "fef7ae0fda38b87ef1ccf17c97b30aa2ce7629aa7ca43c303bed3741ff566819"
+      },
+      {
+        "path": "candidate/build-modern/test_lora_universal",
+        "bytes": 115386064,
+        "sha256": "87dcf7f9f3a97853d8e2d31e46a4ca1b99d685ad882f1bee719260712b807eb3"
+      },
+      {
+        "path": "candidate/build-modern/test_model_anyflow2",
+        "bytes": 115984264,
+        "sha256": "eb59ed206da08d6b4dab8d5de690b16c6244a17398bc62392f4bd71effcdb045"
+      },
+      {
+        "path": "candidate/build-modern/test_model_blob_store",
+        "bytes": 71239920,
+        "sha256": "9a6623fa4540ad9d754e645a750c6f8458d3581554cad65465671004a9310251"
+      },
+      {
+        "path": "candidate/build-modern/test_model_linears",
+        "bytes": 115458664,
+        "sha256": "92d4a1e78609e8639132a9924c00163fa4af1fb3b40d7f6177c783316b5dec9a"
+      },
+      {
+        "path": "candidate/build-modern/test_model_modulation",
+        "bytes": 115800248,
+        "sha256": "349751f4b8c315d82205ba0e4ffd033ef0cd116228e0792d2e8e06b3c9ccc6d2"
+      },
+      {
+        "path": "candidate/build-modern/test_model_nvfp4_cache",
+        "bytes": 156530568,
+        "sha256": "8ca584b99b17650429ce0c9b69dfa888fb7ad27a288465336d5c11289f920e99"
+      },
+      {
+        "path": "candidate/build-modern/test_model_pdd",
+        "bytes": 120490312,
+        "sha256": "b0e7d5be30d6be98b4abe74c616431d719c8dea932ef07783f560f4a0ad7043a"
+      },
+      {
+        "path": "candidate/build-modern/test_model_pih3_adapter",
+        "bytes": 156504864,
+        "sha256": "45db5707e80fc23a3386b9b12d1ec5bc94e548d351d347e66f6363b74a721e26"
+      },
+      {
+        "path": "candidate/build-modern/test_model_refmod",
+        "bytes": 1617952,
+        "sha256": "82e4848520985abfe765511755e55e9d2f58f9ac8ddc474615aac954c990c15b"
+      },
+      {
+        "path": "candidate/build-modern/test_model_w4a4_checkpoint",
+        "bytes": 119547392,
+        "sha256": "042a40e112aed7c6e762c9147f435690c622aae45d3d4cca521f52f3ea8db0d1"
+      },
+      {
+        "path": "candidate/build-modern/test_plan_make",
+        "bytes": 14019000,
+        "sha256": "8ad7a389e27e791b6ce08f2cb8b4ba028395af486864a93dac20cbf6ace18e86"
+      },
+      {
+        "path": "candidate/build-modern/test_plan_ratios",
+        "bytes": 13439776,
+        "sha256": "70d5c772a7c341ef74dbf099c8a59c96a29fefcd3f973879033f959afb2ae683"
+      },
+      {
+        "path": "candidate/build-modern/test_plato_key",
+        "bytes": 107985608,
+        "sha256": "8cc7992b2715c23ab4f19e0bf3d4b021dca7306f561c5e873a32b959c9833f24"
+      },
+      {
+        "path": "candidate/build-modern/test_regressions_v0518",
+        "bytes": 162422416,
+        "sha256": "9bd191f246e58eb454bbd27e061ef6c608e4305f0edf6a02fe273409cad88986"
+      },
+      {
+        "path": "candidate/build-modern/test_relayvsr_probe_and_validation",
+        "bytes": 70555240,
+        "sha256": "2d97f78b3c217ca52360ba8ef7d4367b1147bf416a38f29c84fae1149126cd23"
+      },
+      {
+        "path": "candidate/build-modern/test_relayvsr_schedule_and_rope",
+        "bytes": 40728,
+        "sha256": "ed8662cb8421312f0bbb2dde9c205bf5bb721e8bea170ad5d21533e3216bea37"
+      },
+      {
+        "path": "candidate/build-modern/test_residency",
+        "bytes": 163608,
+        "sha256": "f59994e6dc553368215c1c26fe5f6283dc3f7a68658b7af6aeb7f18059a6dccc"
+      },
+      {
+        "path": "candidate/build-modern/test_safetensors_prefix_filter",
+        "bytes": 559272,
+        "sha256": "82d0f30315675cff455f818ffd22cf00ba44cb839135e091212f0a1677008881"
+      },
+      {
+        "path": "candidate/build-modern/test_sampler_oracle",
+        "bytes": 117429256,
+        "sha256": "e38510619fa71a6f67cbd45985f2498c125fc933945a8370addaa450e2041231"
+      },
+      {
+        "path": "candidate/build-modern/test_seedvr2_probe_and_validation",
+        "bytes": 114021176,
+        "sha256": "9dfc2ab31b31790d57f8472a93f3aa7253e9282cf5df6baf3220890559915cca"
+      },
+      {
+        "path": "candidate/build-modern/test_seedvr2_window_and_chunk",
+        "bytes": 57472,
+        "sha256": "e2d61d933ee71fc50a543789ab61641f8b9fb08857f0dd63408d512bc4e8131d"
+      },
+      {
+        "path": "candidate/build-modern/test_serve_auth",
+        "bytes": 162405448,
+        "sha256": "059ec434dc90e581deafbc7cb2bb6a06a2edbe3a7f6f4a97237e4cce9115932b"
+      },
+      {
+        "path": "candidate/build-modern/test_spill_file_lifecycle_and_stale_sweep",
+        "bytes": 599040,
+        "sha256": "000edb64d6141c973f8abb1e1b4375cf699e94e8bc6d16d0a8ebf1b10ba13a88"
+      },
+      {
+        "path": "candidate/build-modern/test_text_encoder_nvfp4",
+        "bytes": 127038328,
+        "sha256": "9448344df6385baaad66d30b3944124543bdbd504d8d6f49cdd1479047ef0003"
+      },
+      {
+        "path": "candidate/build-modern/test_text_encoder_tokenizer",
+        "bytes": 580296,
+        "sha256": "c60fdde0b81c8f9fa8e997d862bbc8673ae2ccdcfbf756327c14313536779dab"
+      },
+      {
+        "path": "candidate/build-modern/test_text_encoder_tokens",
+        "bytes": 94133048,
+        "sha256": "08449e4ec7cea8e3f80dc18a21da933b53726ca7cae9f04e2fa84c848887bd56"
+      },
+      {
+        "path": "candidate/build-modern/test_text_encoder_w4a8",
+        "bytes": 108009880,
+        "sha256": "ac380b4fbf226b811461f622fbe1c5f417719e29acaa30a844f59ac77d5e01ff"
+      },
+      {
+        "path": "candidate/build-modern/test_tokenizer_gemma",
+        "bytes": 609816,
+        "sha256": "3af83da13bc0d3afe7a2f3c72c6b1e2213accbfed1bbcb5910d4778b4164a7d9"
+      },
+      {
+        "path": "candidate/build-modern/test_upscaler_cli_and_policy",
+        "bytes": 161213344,
+        "sha256": "3c95c88f33aced6269c7325d5c140a5cd61f422ed190bbd8b9ac3c3492fe90c4"
+      },
+      {
+        "path": "candidate/build-modern/test_vae_fit",
+        "bytes": 104441552,
+        "sha256": "df1baeeceaf25a1fe1789e021b01d2f77fbc53bf0117cb4bcc0076a640950569"
+      },
+      {
+        "path": "candidate/build-modern/test_vae_image",
+        "bytes": 161233096,
+        "sha256": "43ecfba206032da1e07be60eabfb2def546b4c50f3aaceb28ef09d323fa62b7e"
+      },
+      {
+        "path": "candidate/build-modern/test_volta_contract",
+        "bytes": 389032,
+        "sha256": "76f80c7c7864f4d1cc1cb1662421843c38664aba38b2541c8227e7b172013271"
+      },
+      {
+        "path": "candidate/build-modern/test_vram_pick",
+        "bytes": 271792,
+        "sha256": "5e1468a666ca00c8459a6c3c32c973d65a14b578aa9d8ce42082c5c068f12b93"
+      }
+    ],
+    "candidate-sm70": [
+      {
+        "path": "candidate/build-sm70/libh3.so",
+        "bytes": 7164568,
+        "sha256": "2976ee015b73fe01b489d894880eaac9058070f5bd2257a6266e970721c72c61"
+      },
+      {
+        "path": "candidate/build-sm70/tela",
+        "bytes": 8954136,
+        "sha256": "2535767087aea3f63457c408df1262fb74202f816f180b9a12b12ec816bb3ae6"
+      },
+      {
+        "path": "candidate/build-sm70/test_volta_a16",
+        "bytes": 703736,
+        "sha256": "efc1c8feb9112aed31713575f1a1713c71752d393bbb494ce116dc49746d699d"
+      },
+      {
+        "path": "candidate/build-sm70/test_volta_component",
+        "bytes": 1737912,
+        "sha256": "b7baf4a1b2045df695739d7bcf1ae8af9b8a1960bdb359309c25e9db9166d87c"
+      },
+      {
+        "path": "candidate/build-sm70/test_volta_contract",
+        "bytes": 294624,
+        "sha256": "f83a545dbeffb7a5f47e65c23030f143983d014234a34d53e5c935664a0a2d60"
+      },
+      {
+        "path": "candidate/build-sm70/test_volta_integration",
+        "bytes": 2178304,
+        "sha256": "b5f262a0328d8b2174c71376fe6b624cf89d4b08433bc54646c653e27d0906de"
+      },
+      {
+        "path": "candidate/build-sm70/test_volta_pipeline",
+        "bytes": 908064,
+        "sha256": "804e559e9e3a222677b6320b33534218ed487f50189b61153655939ef5d3e58d"
+      },
+      {
+        "path": "candidate/build-sm70/test_volta_text",
+        "bytes": 2650760,
+        "sha256": "3ec7907309dc993e090a1cdf9d896697b59904b4589271414ff4d57abd25da49"
+      },
+      {
+        "path": "candidate/build-sm70/test_volta_trajectory",
+        "bytes": 2648312,
+        "sha256": "ec22620d69ca1a01902440611ee2c3b6629886f0bb12829ff77b191804737336"
+      },
+      {
+        "path": "candidate/build-sm70/test_volta_video_ops",
+        "bytes": 547536,
+        "sha256": "dfbf6a3416e6bf511c5546b6f498dd3111a217b4c53285ef91454a30abaf1ed3"
+      },
+      {
+        "path": "candidate/build-sm70/test_volta_video_plan",
+        "bytes": 4377216,
+        "sha256": "7e70d0f92be513ef7e36ff8cd979b3c8aeb5aae3ae576e216136bc19ba9196f7"
+      }
+    ],
+    "candidate-asan": [
+      {
+        "path": "candidate/build-asan/tela",
+        "bytes": 529349688,
+        "sha256": "176197eaee4906f027feb289799ca43a8dd430f23d9784e429fc7ffd9530f1e0"
+      },
+      {
+        "path": "candidate/build-asan/test_audio_vae_resample",
+        "bytes": 22552056,
+        "sha256": "12fbedd573dd64e67f39fc9fadf4762df65753d5c544a3d6bf662263b6c65c38"
+      },
+      {
+        "path": "candidate/build-asan/test_bench_samples",
+        "bytes": 3245152,
+        "sha256": "58364eed128f9052f28487b3db9e6997524d5ab9274dcefc3875f85c37e622ee"
+      },
+      {
+        "path": "candidate/build-asan/test_cgroup_mem",
+        "bytes": 3927680,
+        "sha256": "6aced715b37f08ae90be37b71b61261f86f1e106b78b7a5ad555bc87e75e2de3"
+      },
+      {
+        "path": "candidate/build-asan/test_cli_combinations",
+        "bytes": 527468400,
+        "sha256": "2dbc1ddd5dcfd09813b68ddb954a203692f26b680fd9c58bd1f99560261306f6"
+      },
+      {
+        "path": "candidate/build-asan/test_concurrency",
+        "bytes": 510211608,
+        "sha256": "39876760bc4056c52496722d340bd1f67842da1caea5b98e15b19fbf7628608d"
+      },
+      {
+        "path": "candidate/build-asan/test_convrot_quant_ssot",
+        "bytes": 78331632,
+        "sha256": "10949ece6a125029242fbe83db476a3df549049be24d963dd0621d8b448c4f5f"
+      },
+      {
+        "path": "candidate/build-asan/test_core_arena",
+        "bytes": 8352664,
+        "sha256": "fd81df8ba787c0d9144bfe4a8d0d24cd8440348800df86d2bb1e636f94788ed8"
+      },
+      {
+        "path": "candidate/build-asan/test_core_duty",
+        "bytes": 5096752,
+        "sha256": "2707ebb391b5cbd8c71ea9ed5cd797d120a2a83f69ddda6286db05c143dc1594"
+      },
+      {
+        "path": "candidate/build-asan/test_core_oom_report",
+        "bytes": 7888096,
+        "sha256": "d6242f9a8003864800eb00cb955a4aecd7eb1019a1d417de4f8090f972bea4af"
+      },
+      {
+        "path": "candidate/build-asan/test_core_os",
+        "bytes": 31547664,
+        "sha256": "9ff27d519f146f103c22abcc7c886bf50713537d20aee3b99ab82d2ccfbdb225"
+      },
+      {
+        "path": "candidate/build-asan/test_core_safetensors",
+        "bytes": 24438016,
+        "sha256": "233995a4f2ff70fd65eb91ba0834e89a4eec87f223e2054aee0b1b6d70d25d21"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_banner",
+        "bytes": 19565224,
+        "sha256": "190593c8139b53fa65f2caddf207839f8670d486a8efcf0f8d87723bef5e2a2d"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_cache",
+        "bytes": 57858272,
+        "sha256": "a58a38a4353d68ca106aecb2e70fc88e498661ad8eeb2f4320da78e5129da12f"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_codecopsd",
+        "bytes": 91156752,
+        "sha256": "7381cf324be565f70d013f2ba9ef53a177e61e2ce5c47122cd4a0cee729e4c77"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_failfast_guards",
+        "bytes": 413980016,
+        "sha256": "db0c8895b0d191cf7e25cc9baa57e132df24ab40a2877d55dee2ce5d4ded464d"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_geometry",
+        "bytes": 38569736,
+        "sha256": "b708e281c91b99e7b845b9da8537e120892e9ec981575ff24dc9adfa9dd951a9"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_inpaint",
+        "bytes": 366517136,
+        "sha256": "31ac10c4e59974ecd6f391c7608e8834363c29e4350f8300ef9aec2ef8331394"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_interactions",
+        "bytes": 525410368,
+        "sha256": "bede914955d02ac2a6150a3ce9785b4de2f165418bde25b2d62eab0593544c52"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_media",
+        "bytes": 14561600,
+        "sha256": "58cf9edc52a29684f7211f5a1eb5a9b6c2ec08a6eb55832db84fefcdc6f7d760"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_modalities_samplers",
+        "bytes": 121223112,
+        "sha256": "bfe599b0df353ba632d05f8adf744e5dba39d801bc028f7397a2ba69f03c35ae"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_options",
+        "bytes": 443610320,
+        "sha256": "13940d21078556630e8ee7faf56068496330867589f5093d944b1643ab904f07"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_output_name",
+        "bytes": 424501304,
+        "sha256": "e1cca6829c87215729a40b44b2ab1b9c8cc8595896545c29852ab521e693de36"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_pack",
+        "bytes": 285105880,
+        "sha256": "80f421174e556677c65973467290e213a1df509a75545e5afed1d490a0276371"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_preview",
+        "bytes": 39828328,
+        "sha256": "eaf2b71a9ea7a5d61ee7d9f18abf83f1fc51d79bef180b40f0733a20e0713089"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_registry",
+        "bytes": 415073384,
+        "sha256": "10f10266321c89dfb103528461dd6cae9611a05cd74760597f9e1c1f87b5e018"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_request",
+        "bytes": 49863456,
+        "sha256": "6653896b774c6c00c526d6d2204af7feb43a7d7d963f26bbbf0d4b54563c6ec4"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_serve",
+        "bytes": 528440760,
+        "sha256": "d92f0f679b5916b967f0ec63642af25cae1596f8c0beb4fcafc220ff95c137ae"
+      },
+      {
+        "path": "candidate/build-asan/test_engine_switch_cpu",
+        "bytes": 18283336,
+        "sha256": "3268c16a3b150cbb5b4e41cfaf5576ef60ac66be51fca206e1d3584f212f2565"
+      },
+      {
+        "path": "candidate/build-asan/test_gpu_pick",
+        "bytes": 177612784,
+        "sha256": "b1b4312d347c21c6c59a31f9749115110feae669b0e9b14cbb5b033683d50307"
+      },
+      {
+        "path": "candidate/build-asan/test_health_residency",
+        "bytes": 521209552,
+        "sha256": "0ff6b14a50dfbbae86db1581e201efb9067b1bdc689b06498c108d51bf336646"
+      },
+      {
+        "path": "candidate/build-asan/test_kernels_linear_int4_hsvd",
+        "bytes": 49115800,
+        "sha256": "90565c767e6f23f16826bf8dfc81a56745337062fd583b9fe66f61c2deebe865"
+      },
+      {
+        "path": "candidate/build-asan/test_kernels_nvfp4_format",
+        "bytes": 189326296,
+        "sha256": "75d3d5bae8fd44eb203dbd9a7370f7ce368f02b65285869c821e2f9450a8e72a"
+      },
+      {
+        "path": "candidate/build-asan/test_kernels_w4a4_c",
+        "bytes": 26089720,
+        "sha256": "a3eec7a7636c7a4773536de50f5bc71951de848f6f7cef74338b5dc9606c1858"
+      },
+      {
+        "path": "candidate/build-asan/test_latent_upscaler_cpu",
+        "bytes": 425765776,
+        "sha256": "b6c320af26ce77408106a61db88ab553a4f9bc5213650875640ca9320ae19b64"
+      },
+      {
+        "path": "candidate/build-asan/test_layout_regroup",
+        "bytes": 29360744,
+        "sha256": "ed0aed7a059fa7c8272c75c947892f9c2437b1b6b5446200e16ebb0d8ca74d96"
+      },
+      {
+        "path": "candidate/build-asan/test_lora_universal",
+        "bytes": 126552248,
+        "sha256": "e0d153774874a4f8f90ac37c0c7375c6d2b1f600b6c36e12b5c9630c42b609b3"
+      },
+      {
+        "path": "candidate/build-asan/test_model_anyflow2",
+        "bytes": 161693160,
+        "sha256": "89a3fc23ee73ade3af5a5094d16823f804cc16f1c23dbadb12003f01fc91a0ee"
+      },
+      {
+        "path": "candidate/build-asan/test_model_blob_store",
+        "bytes": 126265584,
+        "sha256": "c4ccf4a4b5e24a700db10f0bd0c48c3117f7a902f6ac0d13898b29b956b81fc1"
+      },
+      {
+        "path": "candidate/build-asan/test_model_linears",
+        "bytes": 124662416,
+        "sha256": "5b7e007cd4f870e5f5fbfc176823369c404979e0e17f35f63998fbbe9066a181"
+      },
+      {
+        "path": "candidate/build-asan/test_model_modulation",
+        "bytes": 147533248,
+        "sha256": "e8da8a3e2e5026282b609c90912fa4b64c84e54c1d96d4a0cf4c097fbb51f6cf"
+      },
+      {
+        "path": "candidate/build-asan/test_model_nvfp4_cache",
+        "bytes": 367320408,
+        "sha256": "cf06e2037331904c7d804a630b3a32527356edf5efcaaefff5738d834f8a6cb8"
+      },
+      {
+        "path": "candidate/build-asan/test_model_pdd",
+        "bytes": 205391960,
+        "sha256": "075d7d745d647d9b251eb028523b63be8e4e2f31aeab9e4ccc8a7696fd6195db"
+      },
+      {
+        "path": "candidate/build-asan/test_model_pih3_adapter",
+        "bytes": 365702792,
+        "sha256": "7f5d0028685903444df5d72d8a66a0d2b4c6355a067b08e1f0719dfd36890de7"
+      },
+      {
+        "path": "candidate/build-asan/test_model_refmod",
+        "bytes": 77798032,
+        "sha256": "0868aaaa232a5d8a24f570d1496b9bad7eecc779251e6b641b94b5565adfc1cf"
+      },
+      {
+        "path": "candidate/build-asan/test_model_w4a4_checkpoint",
+        "bytes": 153964896,
+        "sha256": "3ba9cfe4bf5c36f6c6a044dd6a2e1439a367e57e8a18da6754b228ed23d75e00"
+      },
+      {
+        "path": "candidate/build-asan/test_plan_make",
+        "bytes": 50296024,
+        "sha256": "8cff567f832c1ace36e57fd3779014ed18b548e979de1e716b52cc4276d58898"
+      },
+      {
+        "path": "candidate/build-asan/test_plan_ratios",
+        "bytes": 26399112,
+        "sha256": "b06390c3efd158ab6f71d88f91aaa45d2cd10bc15a3f0710aeb7913bde992a08"
+      },
+      {
+        "path": "candidate/build-asan/test_plato_key",
+        "bytes": 178371152,
+        "sha256": "40277186b4ed5074b8e4aff0c63dd9aa40a70af171aaf419f36e84ce7d8187ef"
+      },
+      {
+        "path": "candidate/build-asan/test_regressions_v0518",
+        "bytes": 524199864,
+        "sha256": "77bb99106028a82b87ad482827d1e5c4c51bbf050bff63681a54ff9d24dabb30"
+      },
+      {
+        "path": "candidate/build-asan/test_relayvsr_probe_and_validation",
+        "bytes": 93862616,
+        "sha256": "ab4f51a63707b886597813f39a2c2a6615c45803cea008bbebebdfe16d03dbd8"
+      },
+      {
+        "path": "candidate/build-asan/test_relayvsr_schedule_and_rope",
+        "bytes": 897696,
+        "sha256": "4c38d6bd91152065476d7e202ba045f47891a29bff7006d76de73d0c40df7656"
+      },
+      {
+        "path": "candidate/build-asan/test_residency",
+        "bytes": 5801136,
+        "sha256": "0cbf1ca1abc6b9bdd4640c6011f25d3553791af3b63bd755191452b9b014da61"
+      },
+      {
+        "path": "candidate/build-asan/test_safetensors_prefix_filter",
+        "bytes": 23699048,
+        "sha256": "6be0f664c0f14135c320ed08cc8d21a7ff9edd81174c46fd0bbafa111e52dd49"
+      },
+      {
+        "path": "candidate/build-asan/test_sampler_oracle",
+        "bytes": 168836960,
+        "sha256": "e374639a6943fba4ca2b6fff1564c0f06b2affa3c5258f0c84b008c28bbf0e62"
+      },
+      {
+        "path": "candidate/build-asan/test_seedvr2_probe_and_validation",
+        "bytes": 127448296,
+        "sha256": "fe9841d4888c42efafb6ccff56d3f75826aed6956f244cc67c063cfc03f3c493"
+      },
+      {
+        "path": "candidate/build-asan/test_seedvr2_window_and_chunk",
+        "bytes": 2284512,
+        "sha256": "7ef4f33ba773d8ed27ed3823d1e8092c88115538caa94f4b6d0d611792573db6"
+      },
+      {
+        "path": "candidate/build-asan/test_serve_auth",
+        "bytes": 522744352,
+        "sha256": "d159b027b1ce6eecd6b22d2adae9f1785617a5afeb7b0f479b206354156cb08c"
+      },
+      {
+        "path": "candidate/build-asan/test_spill_file_lifecycle_and_stale_sweep",
+        "bytes": 24513072,
+        "sha256": "f81eb23247290247b9c2796ead0791f0d031f13f9b4c5eff15ed1e9bdfd22234"
+      },
+      {
+        "path": "candidate/build-asan/test_text_encoder_nvfp4",
+        "bytes": 235317136,
+        "sha256": "c7eccd26fcac1ef91ea34dd7a30a2888e7aa2a551d3a61e3dcbbd990b74e229b"
+      },
+      {
+        "path": "candidate/build-asan/test_text_encoder_tokenizer",
+        "bytes": 22227424,
+        "sha256": "05c2c6c14185f0d4a61b8ebbd5428b14b56f0fff46f89aa2a1f2b2b50ea46cea"
+      },
+      {
+        "path": "candidate/build-asan/test_text_encoder_tokens",
+        "bytes": 131840856,
+        "sha256": "542c7a25d27862b53763c36ab2a01b3995c7ef2304243d89fe9f971a2b01ce05"
+      },
+      {
+        "path": "candidate/build-asan/test_text_encoder_w4a8",
+        "bytes": 177746688,
+        "sha256": "4e9de11525706093fd1b4cabb0de0583dd8cfc328006688b7cf8db13a6016edd"
+      },
+      {
+        "path": "candidate/build-asan/test_tokenizer_gemma",
+        "bytes": 23901664,
+        "sha256": "4d9eeef1aae998c87232516b43c40f01b0bfcdfe24b154d516c50e13c526878f"
+      },
+      {
+        "path": "candidate/build-asan/test_upscaler_cli_and_policy",
+        "bytes": 422271536,
+        "sha256": "e4fa9b019b4cf7cb5607d114836bda2f24fea44e9a910a114ec3df3560c65d99"
+      },
+      {
+        "path": "candidate/build-asan/test_vae_fit",
+        "bytes": 82719592,
+        "sha256": "2ad19688c8c6f63e88db8dfb64eefd4f0d7d26355366e69de1d0121909d8d2a3"
+      },
+      {
+        "path": "candidate/build-asan/test_vae_image",
+        "bytes": 426710120,
+        "sha256": "e78fc24711d7170b6c18e7aca30ce85cd13c8c1f41bc9a82bbf60b82f3476367"
+      },
+      {
+        "path": "candidate/build-asan/test_volta_contract",
+        "bytes": 7746368,
+        "sha256": "0b2c1eb7cd2651025c693a6edef192ef3df29dd0ac6040bfcebb7f4260ea93ce"
+      },
+      {
+        "path": "candidate/build-asan/test_vram_pick",
+        "bytes": 8434736,
+        "sha256": "a37f68fb897b0e44adf68f644195fc36f9194783dc62b24d94ddfc610881dd70"
+      }
+    ],
+    "candidate-tsan": [
+      {
+        "path": "candidate/build-tsan/tela",
+        "bytes": 61396112,
+        "sha256": "7f07fb2cccce56c6dc367658a2b43ced9303fc7275c0786ab61c7fa03438617b"
+      },
+      {
+        "path": "candidate/build-tsan/test_audio_vae_resample",
+        "bytes": 676016,
+        "sha256": "9fc6408011087c065c727b4e3102a3a07b7dd03e4e174d1fd3d89b8cafa8c349"
+      },
+      {
+        "path": "candidate/build-tsan/test_bench_samples",
+        "bytes": 179160,
+        "sha256": "1fabdebe35502eff5374c8922532a2cbbc2290cc6a7187123d2ceb1f1f01d066"
+      },
+      {
+        "path": "candidate/build-tsan/test_cgroup_mem",
+        "bytes": 164344,
+        "sha256": "1ec298b03959f231b532943702d0111ca1cbd67e4cd7df3e2dff910bf47ab6d9"
+      },
+      {
+        "path": "candidate/build-tsan/test_cli_combinations",
+        "bytes": 61066136,
+        "sha256": "1b6bd8868f444fabed14a126015512c4daeac9cfa109df38020ba537256c9579"
+      },
+      {
+        "path": "candidate/build-tsan/test_concurrency",
+        "bytes": 60973824,
+        "sha256": "845bcb6cc227b71a60a134f4e18b10cf967300a38457ebad0a82da5538b93474"
+      },
+      {
+        "path": "candidate/build-tsan/test_convrot_quant_ssot",
+        "bytes": 25722576,
+        "sha256": "93acf01dba700185d193f2f5274b81fa2c74a9c873b1b9d4cad612f90c0554b1"
+      },
+      {
+        "path": "candidate/build-tsan/test_core_arena",
+        "bytes": 326384,
+        "sha256": "66f02ad8959e903beb5be4a446db1feb45bb2523831d38a3e88cb83393d93a70"
+      },
+      {
+        "path": "candidate/build-tsan/test_core_duty",
+        "bytes": 280304,
+        "sha256": "d2fd13f4afd5c1ecb0746e724d385d6541bb26be5f16258d06d148d0c7c60ae8"
+      },
+      {
+        "path": "candidate/build-tsan/test_core_oom_report",
+        "bytes": 307904,
+        "sha256": "282842eae8659918d0394bc39ddb273cd0e00b9d3ca8617283f6768835eef0c1"
+      },
+      {
+        "path": "candidate/build-tsan/test_core_os",
+        "bytes": 968008,
+        "sha256": "dd3145150d95858898895516489edd419452a947f04409db070a276bf31bbddf"
+      },
+      {
+        "path": "candidate/build-tsan/test_core_safetensors",
+        "bytes": 757416,
+        "sha256": "160df083cdbd02a2d8322fa1fc0b4a6a8c08464d972841c899fba8851844bb1a"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_banner",
+        "bytes": 605568,
+        "sha256": "3ea0d8d2068282f87b85c2c4b913862a557e1dfa5f8030d1e97d0f72bb5d791c"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_cache",
+        "bytes": 1752360,
+        "sha256": "694ecbb1e1232eedd2fbb1314fdb52e347228a6b5ebfdf775bf31fd66d0adb19"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_codecopsd",
+        "bytes": 5760584,
+        "sha256": "7f8dae4f860ba2d2bbdaa65be63cc51e2effcba617640e0073cb4e438d4246a2"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_failfast_guards",
+        "bytes": 59173984,
+        "sha256": "cfd7148a3810bca10d021146a65769860d5051ff4fe1e760e5b01d78e363fd3a"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_geometry",
+        "bytes": 1199224,
+        "sha256": "3fa7aa0048af7f33872f5bbc15b53b227a85e8269ec506baf6b219a35f4ad42c"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_inpaint",
+        "bytes": 56886048,
+        "sha256": "0d8ca9995e1c388bbb52dd6c89808687e8745bb73f65a900565cb3c9746d931a"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_interactions",
+        "bytes": 61036016,
+        "sha256": "ac9a5a7274f05da05f9395823ac7d2fd83f29d9ba9896bf667ed916b485b4bef"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_media",
+        "bytes": 518792,
+        "sha256": "5a77fb6432f5e8addcaff958889784a347c28798e21f89e747ba0a78d44ad290"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_modalities_samplers",
+        "bytes": 34684552,
+        "sha256": "5b093dee3ee5d65adb004f848b9cf5a03b2864765a91bc895a5d6be0ae2b3c55"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_options",
+        "bytes": 60232648,
+        "sha256": "0f235dabeec45931bdb09670d219d3d8718baf4f4e866db1e6ecc88d1dceb5cd"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_output_name",
+        "bytes": 59502712,
+        "sha256": "54f42e8e10b7899af590c64a3dcac0c08b899da61db343233c59f8e4c32471c6"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_pack",
+        "bytes": 52252808,
+        "sha256": "34939cab04ceb6098fc5af3535c71ee19abaeffa036e91cf298014c81927857a"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_preview",
+        "bytes": 1214248,
+        "sha256": "4d617f6f545d232e0eb18e578e24304265898938b14a37c5efba22c3e1ad4ee9"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_registry",
+        "bytes": 59170736,
+        "sha256": "377cd5ff103b1853ef83ae2245a63dc060809af9c973ab3b6347d71b63d404c0"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_request",
+        "bytes": 1471320,
+        "sha256": "081887cd85c37aa25a06a6bf5021fdf46ec398a2f9a739064dda23fa4a810e5e"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_serve",
+        "bytes": 61194384,
+        "sha256": "ecafeefd5418f74f6edb0728f74742e6c6cfda78c32cac72f6930a9501f637e7"
+      },
+      {
+        "path": "candidate/build-tsan/test_engine_switch_cpu",
+        "bytes": 585656,
+        "sha256": "03a1e7dec318c37bfc5fbbb6de84bec04f6d4b0c47be1a3a45bec1c760940d88"
+      },
+      {
+        "path": "candidate/build-tsan/test_gpu_pick",
+        "bytes": 41762400,
+        "sha256": "fbf3860e09e9103b523f19926685b61d4b364fbe15b3367c4823dbf30c3ca2ea"
+      },
+      {
+        "path": "candidate/build-tsan/test_health_residency",
+        "bytes": 60919704,
+        "sha256": "cf58eaf202fd1b5cd714b71bdaaab2ea814b2935f4645e139feb1bff1d43e4b5"
+      },
+      {
+        "path": "candidate/build-tsan/test_kernels_linear_int4_hsvd",
+        "bytes": 30434144,
+        "sha256": "db1c67811828d55a69e2374f6589c90cf0701c7fdbb77512a0a699fd1bfc0c9b"
+      },
+      {
+        "path": "candidate/build-tsan/test_kernels_nvfp4_format",
+        "bytes": 41629968,
+        "sha256": "bbd0061d9615abb9d2606ddaed158b78e767ef5b3d8498a6a46968c3d4d33178"
+      },
+      {
+        "path": "candidate/build-tsan/test_kernels_w4a4_c",
+        "bytes": 14186288,
+        "sha256": "467906247293b1739fc7f5d50528cb462dbc4bb908d1740c09f566de5dd8c0ef"
+      },
+      {
+        "path": "candidate/build-tsan/test_latent_upscaler_cpu",
+        "bytes": 59490256,
+        "sha256": "0091f6ae2f1ac07a6f1e8f21e0e38eae2d33e673546f6f90edf89969f1d2e622"
+      },
+      {
+        "path": "candidate/build-tsan/test_layout_regroup",
+        "bytes": 874224,
+        "sha256": "9a05edc9cddf74c35ed19a808dd32a0ff1eb4b0f46512ed958fb0fdc27f1cca5"
+      },
+      {
+        "path": "candidate/build-tsan/test_lora_universal",
+        "bytes": 39098504,
+        "sha256": "3a15f8e85a52e1cb5df2bb2bc2e677cecb5518a96f5863036edc8af822dadca7"
+      },
+      {
+        "path": "candidate/build-tsan/test_model_anyflow2",
+        "bytes": 39857696,
+        "sha256": "5757b24528544a0d50dab98f3cfe537e5b96b6e852a4905892128bf8d294cf85"
+      },
+      {
+        "path": "candidate/build-tsan/test_model_blob_store",
+        "bytes": 26884872,
+        "sha256": "8117e1160996b49a59c04b48dd36e9ce0fd47b2e2d65e584d552e671b8f59e5c"
+      },
+      {
+        "path": "candidate/build-tsan/test_model_linears",
+        "bytes": 39043760,
+        "sha256": "20af2a28187bc787e9af151f04046c653d32c5216be1c9996e90ae26e094e70e"
+      },
+      {
+        "path": "candidate/build-tsan/test_model_modulation",
+        "bytes": 39605928,
+        "sha256": "580e62fddd3dadb7802809d4ecd2b9cd1bf1e8276538b945a094f8c8bc58e058"
+      },
+      {
+        "path": "candidate/build-tsan/test_model_nvfp4_cache",
+        "bytes": 56896816,
+        "sha256": "dc673c9aa9066e76d8f84097870cdace9f45846d4913f2c129fb3440b57a1d80"
+      },
+      {
+        "path": "candidate/build-tsan/test_model_pdd",
+        "bytes": 41977144,
+        "sha256": "459ef5adc36b8a2721a9416f1e91b6654cfd593adb3c1b34a8b3ac46b168848a"
+      },
+      {
+        "path": "candidate/build-tsan/test_model_pih3_adapter",
+        "bytes": 56875360,
+        "sha256": "c91d23058b4d8091b5ce69454238d2f509e3dfce6f450ae56b360b18299513e9"
+      },
+      {
+        "path": "candidate/build-tsan/test_model_refmod",
+        "bytes": 2044536,
+        "sha256": "e05ead15a486e1016b4d283fc673b8684717c53cfafa937f494aee9a58df6dc7"
+      },
+      {
+        "path": "candidate/build-tsan/test_model_w4a4_checkpoint",
+        "bytes": 40809456,
+        "sha256": "dcfba78eacb56d675e7e4e55bcc9c997e7b7bd23446dd4f2770a03fb253a923a"
+      },
+      {
+        "path": "candidate/build-tsan/test_plan_make",
+        "bytes": 4748776,
+        "sha256": "cb13e4b3e370977eca6afab263afcf58257f9a3508bb87b817afe277a1d7807a"
+      },
+      {
+        "path": "candidate/build-tsan/test_plan_ratios",
+        "bytes": 4055392,
+        "sha256": "e9e5acddd45369352f23295f6fa2178bfc54b1d0478e27258916f2c4036ebbbf"
+      },
+      {
+        "path": "candidate/build-tsan/test_plato_key",
+        "bytes": 38480992,
+        "sha256": "c032a7404f855348279ac649919a220c4b23e299fd0fa026bd243e8a2b80d808"
+      },
+      {
+        "path": "candidate/build-tsan/test_regressions_v0518",
+        "bytes": 61019592,
+        "sha256": "1e4a54c1bcb3ccd918c75f378abf21e0aa9b09881be36517a2a3e0459f25b1eb"
+      },
+      {
+        "path": "candidate/build-tsan/test_relayvsr_probe_and_validation",
+        "bytes": 26035952,
+        "sha256": "7a7c4c33e106c569c4ed314f1c4311f84bfd4697ad808d1d9d6f1725f073aef9"
+      },
+      {
+        "path": "candidate/build-tsan/test_relayvsr_schedule_and_rope",
+        "bytes": 51736,
+        "sha256": "e35035ede1f3996a65c97c18997c7079aa01efbac91d8809b659dcc435e0dc98"
+      },
+      {
+        "path": "candidate/build-tsan/test_residency",
+        "bytes": 204224,
+        "sha256": "111f421ff741da79afd176c874abf71bb56c55ed5f9b8e95ac86be885e5c1c99"
+      },
+      {
+        "path": "candidate/build-tsan/test_safetensors_prefix_filter",
+        "bytes": 713552,
+        "sha256": "bee2dd2bc80a610a7499ce60da884a90994f3da7b5c6e662a36a73e1d04cf1be"
+      },
+      {
+        "path": "candidate/build-tsan/test_sampler_oracle",
+        "bytes": 40464600,
+        "sha256": "f22c7b58edd496c70f45f6246d893b10d9c7478f7015dea0dd6443dd1f9dbbbd"
+      },
+      {
+        "path": "candidate/build-tsan/test_seedvr2_probe_and_validation",
+        "bytes": 40115392,
+        "sha256": "0a87ee2562a7ea5b0be5e8c525a78b9691899ad330e057a7ef67ea4adcbf2b24"
+      },
+      {
+        "path": "candidate/build-tsan/test_seedvr2_window_and_chunk",
+        "bytes": 76976,
+        "sha256": "0bb44ec4f72d2eddea77616de0adcaec7304bba446ad90a0a4afa8242cb88341"
+      },
+      {
+        "path": "candidate/build-tsan/test_serve_auth",
+        "bytes": 60993864,
+        "sha256": "f5abae696af7c97f68412f11c4dbfb50deccfe813477993b49b19e451db96b54"
+      },
+      {
+        "path": "candidate/build-tsan/test_spill_file_lifecycle_and_stale_sweep",
+        "bytes": 782392,
+        "sha256": "d871acab89995fb131bbb02f315b12c67bb6c81e9cb8dc2ada4b37f26a1a8960"
+      },
+      {
+        "path": "candidate/build-tsan/test_text_encoder_nvfp4",
+        "bytes": 44747280,
+        "sha256": "1db103ec51cebd6f5523d49c7f37085aa82b60f3413e9512189f3c0ee6e78c5e"
+      },
+      {
+        "path": "candidate/build-tsan/test_text_encoder_tokenizer",
+        "bytes": 741512,
+        "sha256": "9677ed7a0cb9a7d3b16e96f6969eb13fdef98209844a5ea97e03723465e52e6f"
+      },
+      {
+        "path": "candidate/build-tsan/test_text_encoder_tokens",
+        "bytes": 33183992,
+        "sha256": "7194351aa8c6cac9e84aad16eccb36acac338e8bbdc339b20b5c1e52c50f899b"
+      },
+      {
+        "path": "candidate/build-tsan/test_text_encoder_w4a8",
+        "bytes": 38505472,
+        "sha256": "ac4bdadefdd5383c4ac2f177aea32de093bd64f4371dc2810ee22872b65f5011"
+      },
+      {
+        "path": "candidate/build-tsan/test_tokenizer_gemma",
+        "bytes": 772328,
+        "sha256": "66241b53a4857cf76b0e52ed5e03eeb09367f636e59ae75910a27f56ff08b986"
+      },
+      {
+        "path": "candidate/build-tsan/test_upscaler_cli_and_policy",
+        "bytes": 59385608,
+        "sha256": "91936c8ea4067e7866e023b7c2b50c996a8dc66a06b8ade4e04fcde19c530e10"
+      },
+      {
+        "path": "candidate/build-tsan/test_vae_fit",
+        "bytes": 35578376,
+        "sha256": "b16105c8e89c67c4160a5ee6c1b1d32b89af7f81d888e59b418b054c73175f65"
+      },
+      {
+        "path": "candidate/build-tsan/test_vae_image",
+        "bytes": 59404712,
+        "sha256": "7a0b61c7d28a5cc624baade11a53ab03a533658b6c9e4df7c4b73ed88c4c2438"
+      },
+      {
+        "path": "candidate/build-tsan/test_volta_contract",
+        "bytes": 354728,
+        "sha256": "80fe980a7dd484b4481e255c431cc3cff7c5e065458fabce4fbc0d2cfbb792c2"
+      },
+      {
+        "path": "candidate/build-tsan/test_vram_pick",
+        "bytes": 340200,
+        "sha256": "3916610818122e178d470c85f8909967ef17aabe0144186a006fe14735cca789"
+      }
+    ],
+    "candidate-sm70-asan": [
+      {
+        "path": "candidate/build-sm70-asan/libh3.so",
+        "bytes": 142473832,
+        "sha256": "0cfde88db512b678c7c714ca6abbbac1c5b81fa3fbe78a56e0adef7f78e7c0e4"
+      },
+      {
+        "path": "candidate/build-sm70-asan/tela",
+        "bytes": 264691152,
+        "sha256": "aef48db42f93c7a7944f282ff03d4eddd4bf3785fd570e2df07af37965e8c712"
+      },
+      {
+        "path": "candidate/build-sm70-asan/test_volta_a16",
+        "bytes": 11504056,
+        "sha256": "ab42b6263c17be46da79979ebe3e0b9ee4111ea7175b895336c01e7286515c4b"
+      },
+      {
+        "path": "candidate/build-sm70-asan/test_volta_component",
+        "bytes": 19475600,
+        "sha256": "d5a5ad99a47464059bccbd0fd98088f2132c320c44629b26d769809a1987a564"
+      },
+      {
+        "path": "candidate/build-sm70-asan/test_volta_contract",
+        "bytes": 7741784,
+        "sha256": "ed898527e072b6dbd647d23fd7940aa914d5b1c2abeddccdafb4638fdb7d3f7f"
+      },
+      {
+        "path": "candidate/build-sm70-asan/test_volta_integration",
+        "bytes": 28621960,
+        "sha256": "caecdd7689d0576b02ceadcf73ac7593e0e0f828178693e6bbabc259ea27d1d2"
+      },
+      {
+        "path": "candidate/build-sm70-asan/test_volta_pipeline",
+        "bytes": 38220632,
+        "sha256": "fd6f53dd6ab0c3b00975b983544ee6f9efa22733a4e334d42f6cf7a8176d383c"
+      },
+      {
+        "path": "candidate/build-sm70-asan/test_volta_text",
+        "bytes": 49326376,
+        "sha256": "ec5c9fae78d169d1133fdf1b53c2c1e81fd2697574d5de31a6fd36c5816adb47"
+      },
+      {
+        "path": "candidate/build-sm70-asan/test_volta_trajectory",
+        "bytes": 10411912,
+        "sha256": "86a5681ffc2b4cbf60471125a90f6c38a1972770dd13f4a01e93c08d27de66fb"
+      },
+      {
+        "path": "candidate/build-sm70-asan/test_volta_video_ops",
+        "bytes": 7306496,
+        "sha256": "85cfc84fcfffdaa2e75c7ae0743a39ba0e12aabbd520ba3d540d93afdfffb5d0"
+      },
+      {
+        "path": "candidate/build-sm70-asan/test_volta_video_plan",
+        "bytes": 42974816,
+        "sha256": "f80ecc6e5066e30d55926b2a14c0fa026ae6c58a727db5c557d75ca2f8bf6b12"
+      }
+    ]
+  },
+  "installed_licenses": {
+    "base-modern": [],
+    "candidate-modern": [],
+    "candidate-sm70": [
+      {
+        "path": "share/tela/licenses/1Cat-FlashAttention-BSD3.txt",
+        "bytes": 1493,
+        "sha256": "f5bb48b59e45ad3f1481627d8906448b456ebed0d31a874cdf2a12f1e3a8854f"
+      },
+      {
+        "path": "share/tela/licenses/CUTLASS-BSD3.txt",
+        "bytes": 1854,
+        "sha256": "7bc733829f16663593865344541c6dcc433beb6b6b555c8f86a43e9b399993cf"
+      },
+      {
+        "path": "share/tela/licenses/LICENSE",
+        "bytes": 6586,
+        "sha256": "5240e720645145e6954402270874884196f157c66c2ade168b47352cd67a9db2"
+      },
+      {
+        "path": "share/tela/licenses/THIRD_PARTY_NOTICES.txt",
+        "bytes": 10192,
+        "sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800"
+      }
+    ]
+  },
+  "toolchain": {
+    "cuda": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:21:03_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+    "gcc": "g++-14 (Ubuntu 14.3.0-14ubuntu1) 14.3.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "cmake": "cmake version 4.2.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "gpu": "Tesla V100-PCIE-32GB, 580.196.07, 32768 MiB"
+  },
+  "source_manifest_sha256": "fb5eacfb3697833b4cfe295d939132dcd8e307f258007ebd774dd819ab4bb87f"
+}

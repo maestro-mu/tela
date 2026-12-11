@@ -1,52 +1,83 @@
-# PR1 gates and reproduction
+# PR1 gates and reproduction — final sync
 
-2026-12-11 JST. Base `33e2ec1f4055d247b93fad6ae9064147fcc39a1e`; candidate
-`55bb9b517f91b6d39e60cd311c5cfe9d2f624ef3`. Rules, document blob IDs and
-SHA256s: [requirements.json](pr1-results/requirements.json). Build instructions
-are in upstream `README.md:578`; this revision has no separate BUILD document.
+2026-12-11 JST. Frozen base `78240f65a14f3ca046b8333a3e483870b4f462c7`;
+candidate `1c02110bad18a7e6bd49c61b697b4c7642a7779b`, `pr/volta-sm70-t2va`.
+Requirements were reread from the frozen base; exact blob/SHA256 fingerprints
+are in [integration.json](pr1-final-sync-results/integration.json).
+The old [verification](pr1-results/verification.json) and
+[preparation report](pr1-preparation-report.md) are retained unchanged.
 
-`CONTRIBUTING.md` requires all applicable gates before opening a PR. Draft
-status does not exempt them. A reviewable branch/body/media package and a
-policy-compliant pre-PR/merge verdict are separate decisions.
+`CONTRIBUTING.md` requires all applicable gates before opening a PR; Draft
+status does not automatically exempt any. A completed review package is
+separate from pre-PR compliance and merge readiness. No PR, comment, signature
+or public media upload has been made.
 
-Upstream advanced during the frozen-base work to
-`d8f1785f81b0cfaa34056107552168c5566c66bc` (two commits). The measured base
-remains the task-start SHA. Read-only merge analysis finds two conflicts:
-`native/src/models/h3/options.h` and `pipeline.cpp`. A future refresh must keep
-the upstream preset replay fixes and added audio-latent API, explicitly reject
-new unsupported upscaler/stop-after options on SM70, then rebuild/retest the
-new exact base/head. The current 20-export ABI comparison is against the
-fixed base, not the newer upstream's added export. No force-push of either
-saved branch or this published candidate is authorized by that procedure.
+The normal merge is complete. Both actual conflicts (`options.h`,
+`pipeline.cpp`) were resolved by keeping the canonical shared schedule helper,
+upstream logging/upscaler validation and existing native precision admission.
+All auto-merged overlaps were audited, current ABI v5/21 exports retained and
+new unsupported SM70 upscale/stop/resume/decode-off options explicitly refused.
+The full modern code/tests/racecheck additions remain intact; no new SM70
+feature was implemented. Original published commits and saved refs are preserved.
 
-## Gate ledger
+Final upstream observation: At 2026-12-11T11:35:30.958620+09:00, read-only main HEAD was `857a995cb65c48ee4844c1ce7ee79fb9facc63ad`, 3 commits / 515 changed paths after the frozen base. The update includes namespace/public-header migration; merge-tree reports six conflicts (CMake, doctor, codecs, dit_embed.cu/.h and core_arena test). This revision is unvalidated and was not integrated. **HOLD Draft posting** for these major new conflicts. All current measurements remain bound to `78240f6`/`1c02110`; this task does not chase the moving upstream. See the [final observation manifest](pr1-final-sync-results/upstream-final.json). Its source header now uses `include/tela/engine.h` and `tela_*` declarations (`TELA_ABI_VERSION 5`); none of that later binary/API compatibility has been tested here. The frozen-base `h3_*` 21-export evidence applies only to the frozen base and this candidate.
 
-The final measured status is consolidated in [verification.json](pr1-results/verification.json)
-and [the preparation report](pr1-preparation-report.md). A missing result is
-Not run, never Pass. Historical Phase3B.2 results are context, not this run.
+## Current gate ledger
 
-| Requirement | Current evidence / remaining work |
+| Gate | Current result |
 |---|---|
-| Fixed latest upstream, isolated candidate | Worktree based directly on the fixed base; no merge/rebase of saved development branches |
-| Strict style and performance lint | Base/head executed independently; final results in verification manifest |
-| Release CPU suites | Independent same-toolchain base/head; final counts and zero-skip checks in manifest |
-| SM70 Release CPU/L0 | Fresh build, 8/8 Pass: 2 CPU and 6 L0; two retired prototype suites removed |
-| SM70 spills | 0 hot / 1 existing allowlisted cold / 198 kernel-arch entries |
-| SM70 SASS | `cuobjdump -lelf` confirms `sm_70` cubins in ordinary CLI |
-| CLI/shared/install/C consumer | Ordinary installed CLI works; ABI5, unchanged layouts/20 exports, library aliases and licenses verified |
-| Native full-length smoke | Fresh ordinary CLI: 452.096 s; unchanged decoded video/audio vs saved implementation |
-| Text/video/audio same-input oracles | Fresh TE relL2 .0001254834; Video 74.1300 dB/.999987512 SSIM; Audio relL2 1.1310e-6 |
-| Lifecycle / memory / sanitizers / mutation | Executed current-code results and limits are in final verification manifest; no old results substituted |
-| GPU uninitialized memory / mutation strength | Initcheck 6/6 after test-only fixture fix; original Fail retained. 90/90 semantic mutations detected |
-| Host TSan | Base 66/66, head 67/67; four CI targets × five consecutive stress runs per revision; no diagnostics/skips |
-| Host ASan/UBSan/LSan | Linux base 66/66, head 67/67, pure subset 4/4 each. WSL same ten driver-startup LSan failures on both, no new failures/skips; leak detection enabled without suppression |
-| Parallel House review | Simplicity, Maintainability, Extensibility; full Unslop 106/106 file coverage including final docs delta, source findings fixed |
-| Modern `sm86/sm89/120` compile/spill | Independent legal CUDA12.9 fatbin builds; full fresh results and baseline failures in manifest |
-| Modern L0 / full-model graph / official goldens | **Not run:** no SM86/SM89/SM120 GPU; official `H3_DATA` not configured |
-| Dual-GPU canonical A/B | **Not run:** only GTX1050Ti and V100 available; required public Pika/Realism LoRAs absent; SM70 intentionally lacks reference modes |
-| Native Windows/MSVC | **Not run:** `cl.exe`/`nvcc.exe` unavailable in configured native Windows command environment; standard CUDA12.9/MSVC install locations absent |
-| Full-native audiovisual acceptance | **Pending owner review:** local playable media and plates delivered; earlier stock-VAE approval does not apply automatically |
-| CLA | **Pending contributor:** agreement read for requirements; no signature submitted by agent |
+| Same-configuration modern Release build | Base/head PASS; CUDA12.9/GCC14, default86/89/120 plus compiler-selected120f specialization |
+| Release CPU CTest | Base 67/67, candidate 68/68, skips 0 |
+| SM70 fresh build / install / CTest | PASS, 8/8 (2 CPU, 6 L0), skips 0 |
+| C ABI / CLI / shared / alias / static | Frozen-base `h3_*` ABI v5; all 21 exports and seven struct sizes match; nine C11 shared/alias/static consumers PASS; installed CLI/doctor/licenses verified; doctor keeps the existing support=untested tier |
+| Strict style / perf / diff | PASS, no violations; all 106 submitted paths and source identities audited |
+| SM70 spills | PASS: hot 0, existing allowlisted cold 1, 198 kernel-arch entries |
+| Modern strict spills | FAIL on both: hot 17/cold 18; all 35 complete spilling records identical, newly spilling records 0 |
+| Modern Release host warnings | Both 2; normalized warning records identical; zero-warning gate not passed |
+| SM70 GPU sanitizers | 6/6 suites under memcheck/initcheck plus 12/12 racecheck/synccheck PASS; full real request normal/memcheck/initcheck/synccheck PASS; errors/hazards/skips 0 in completed runs |
+| Changed API boundary | Real-engine admission/getter/failed-geometry/free harness passes all 4 tools; it executes no model kernels and is not queued cancellation/retry proof |
+| Extended full-request racecheck | NOT COMPLETED, intentionally stopped after an oversized unchanged-compute run; exit 9 and tool termination error retained, never Pass despite zero displayed hazards. Kernel proof comes from exact-source/fresh six-suite evidence; changed boundary and actual cancel/retry receive separate completed checks |
+| SM70 host ASan/UBSan/LSan | Fresh default 8/8 plus changed request caller PASS, leak detection enabled, no suppressions |
+| Linux CPU ASan/UBSan/LSan | Base 67/67, candidate 68/68 PASS, skips/runtime reports 0 |
+| Linux CPU TSan | Base 67/67, candidate 68/68 plus 4 stress targets  × 5 runs per revision PASS, diagnostics/skips 0 |
+| WSL ASan/UBSan/LSan | WSL bounded 4-test subset: each revision 1 Pass/3 LSan Fail/0 skips; all failures (including new upstream latent_upscaler_cpu) match the fresh driver-only 49,785-byte/4-allocation signature, candidate-specific delta 0. This is not a current full WSL suite count. |
+| Fresh mutation proof | 5/5 detected: each new refusal term and empty getter; original90 retained with original identities |
+| Full native CLI / decoded preservation | 452.809s; MP4 container and every decoded RGB24/PCM sample bit-exact to old candidate; finite/nonblank/moving checks PASS |
+| Same-input TE/VAE oracles / repeat2 | Inherited with source/test/binary hashes and scope rationale; no relabeling as new measurements |
+| House review | Refreshed Simplicity/Maintainability/Extensibility and Unslop106/106; source APPROVE; merge gate gaps remain |
+| Modern GPU / official golden / full-model graph / canonical A/B / native Windows / Nsight | NOT RUN: required hardware/assets/toolchain unavailable; no waiver |
+| Full-native owner audiovisual acceptance / CLA | PENDING owner; no posting, signature or public media upload |
+
+
+Fresh Release compiler warnings are 2/2, ASan/UBSan build warnings 203/203 and TSan build warnings 3/3; each configuration has identical normalized base/head records. Modern strict-hot fails with the same 17 hot/18 cold complete spilling records, newly spilling entries 0. WSL results remain unsuppressed failures as measured above; the previous 10-case total is historical, not the new baseline. The deliberately stopped extended full-request racecheck is NOT COMPLETED (exit 9), even though its partial log displays 0 hazards. Full request memcheck covers memory accesses with the actual recorded flags (no --leak-check full); leak/cleanup evidence comes from fresh CLI, the complete six-suite device leak checks, host LSan and source-bound old repeat2. The refined real API admission boundary passes all 4 tools but executes no model kernels; it supplies no queued-cancel/retry or full-model race proof. Normal/full request memcheck/initcheck/synccheck and host ASan cover the actual cancel/retry path separately. SM70 Release has 0 host warnings; its fresh host sanitizer build has 19. No zero-warning claim is made.
+
+Fresh results are bound to the new base/head in
+[verification.json](pr1-final-sync-results/verification.json). Missing hardware
+or assets remain Not run; actual baseline failures remain Fail. The old raw/
+row/LSE exploratory limits, full-model graph requirements and numerical oracle
+bars are unchanged. No tolerance or spill policy was relaxed.
+
+## Carried proof and bounded reruns
+
+[carryforward.json](pr1-final-sync-results/carryforward.json) records exact
+unchanged numerical/test hashes, original measurement SHA/binary identity and
+why the old same-input oracles, 90 semantic mutations and full repeat2 memory
+evidence remain applicable. Normal DensePipeline lifetime/allocation policy
+is unchanged; fresh full CLI cleanup plus real request cancel/retry/free
+validate the shared engine/pack/type integration. The prior four full C API
+renders are not relabeled as new runs. A repeat2 rerun becomes necessary if
+that lifetime/residency/loader policy changes; this sync introduced no such change.
+
+Five new independent mutants remove each new unsupported-mode term or the
+empty getter write and are all detected by the updated real C API regression.
+Their isolated compile/run harness and original failure assertions are in
+[mutations.json](pr1-final-sync-results/mutations.json); production binaries
+and source remain pristine. Header/exports and C11 shared/alias/static
+consumers use the new [abi.c](pr1-final-sync-results/abi.c).
+
+The commands below retain the portable complete rerun procedures. They do not
+claim that every historical experiment was repeated in this task; fresh,
+carried and unrun statuses are separated in the ledger.
 
 ## Re-run the SM70 gates
 
@@ -154,8 +185,8 @@ on the **same** GPU and toolchain; repeat independently for the other GPU.
 SM120 compilation is not SM120 runtime evidence.
 
 ```bash
-git worktree add --detach ../tela-before 33e2ec1f4055d247b93fad6ae9064147fcc39a1e
-git worktree add --detach ../tela-after 55bb9b517f91b6d39e60cd311c5cfe9d2f624ef3
+git worktree add --detach ../tela-before 78240f65a14f3ca046b8333a3e483870b4f462c7
+git worktree add --detach ../tela-after 1c02110bad18a7e6bd49c61b697b4c7642a7779b
 # In each checkout, set ARCH to 86 or 89 for the actual GPU.
 cmake -S native -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DH3_TESTS=ON \
   -DCMAKE_CUDA_ARCHITECTURES="$ARCH" \
@@ -286,7 +317,7 @@ do not substitute datasheet percentages or claim unmeasured SOL results.
 Use a native x64 VS2022 developer shell with CUDA12.9 (verify `nvcc --version`),
 Ninja/CMake, the same candidate and pinned dependency roots. Configure a fresh
 `build-win70` with architectures `70`, compile ordinary CLI/shared library and
-all tests, install, and compile the attached `scripts/volta/pr1/abi.c` consumer
+all tests, install, and compile the attached `docs/volta/pr1-final-sync-results/abi.c` consumer
 with `cl /W4 /utf-8 /I install\include abi.c /link /LIBPATH:install\lib h3.lib`.
 Run CPU CTest with no skips; validate DLL aliases/exports, Unicode model/cache/
 output paths, invalid options/device errors and cleanup. On a supported native
@@ -303,7 +334,7 @@ cmake -S native -B build-win70 -G Ninja -DCMAKE_BUILD_TYPE=Release -DH3_TESTS=ON
 cmake --build build-win70 --parallel 3
 cmake --install build-win70 --prefix install-win70
 ctest --test-dir build-win70 -L cpu --no-tests=error --output-on-failure
-cl /W4 /WX /utf-8 /I install-win70\include "%PREP_ROOT%\scripts\volta\pr1\abi.c" /Fe:abi-win70.exe /link /LIBPATH:install-win70\lib h3.lib
+cl /W4 /WX /utf-8 /I install-win70\include "%PREP_ROOT%\docs\volta\pr1-final-sync-results\abi.c" /Fe:abi-win70.exe /link /LIBPATH:install-win70\lib h3.lib
 set "PATH=%CD%\install-win70\bin;%PATH%"
 abi-win70.exe
 dumpbin /exports install-win70\bin\h3.dll
@@ -311,9 +342,9 @@ fc /b install-win70\bin\h3.dll install-win70\bin\tela.dll
 ```
 
 Confirm `nvcc` resolves specifically to CUDA12.9 before configuring; do not
-silently use a newer compiler that dropped SM70. Export a normalized 20-name
-`h3_*` list and compare to the fixed-base Linux manifest. For a later upstream
-refresh, account for its added export rather than forcing that old count.
+silently use a newer compiler that dropped SM70. Export the complete normalized 21-name
+`h3_*` list and compare to the freshly measured fixed-base manifest, including
+`h3_get_audio_latent`. Require all seven public struct sizes to match the header.
 Use the real GPU/model assets to repeat the exact smoke command above through
 the installed `.exe`, with Unicode copies of approved local paths, and inspect
 exit/error codes, output files, cancel/retry cleanup and DLL loading. Require
@@ -324,3 +355,5 @@ CLA review/signature belongs to the contributor. No agent signature, upstream
 PR, comment, merge, paid compute, new model download or public media upload is
 part of this preparation. The owner decides whether to seek early Draft
 review while these disclosed gates remain open.
+
+The recorded doctor result is [doctor.json](pr1-final-sync-results/doctor.json). Its exit is successful and SM70 model capability is available, while the existing profile policy still labels the GPU `untested`; this task does not promote that support tier.

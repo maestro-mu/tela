@@ -1,0 +1,54 @@
+{
+  "checked_at_jst": "2026-12-11",
+  "known_issue": {
+    "number": 71,
+    "state": "closed",
+    "url": "https://github.com/sfumato-ai/tela/issues/71"
+  },
+  "known_pr": {
+    "number": 235,
+    "state": "open",
+    "head": "99b976103656b84790ab405c3598e399ec191043",
+    "url": "https://github.com/sfumato-ai/tela/pull/235"
+  },
+  "searches": [
+    {
+      "query": "sm_70",
+      "repository_full_name": "sfumato-ai/tela",
+      "state": "all",
+      "topn": 30,
+      "matches": []
+    },
+    {
+      "query": "Volta",
+      "repository_full_name": "sfumato-ai/tela",
+      "state": "all",
+      "topn": 30,
+      "matches": []
+    },
+    {
+      "query": "V100",
+      "repository_full_name": "sfumato-ai/tela",
+      "state": "all",
+      "topn": 30,
+      "matches": []
+    }
+  ],
+  "maintainer_comments": [
+    {
+      "author": "FrancescoSaverioZuppichini",
+      "created_at": "2026-12-09T17:54:51Z",
+      "updated_at": "2026-12-09T17:54:51Z",
+      "url": "https://github.com/sfumato-ai/tela/pull/235#issuecomment-7560683729",
+      "requirements_summary": "Measure empirical memory bandwidth and compute ceilings; provide modern sm86/sm89 validation before merge."
+    },
+    {
+      "author": "FrancescoSaverioZuppichini",
+      "created_at": "2026-12-10T10:47:42Z",
+      "updated_at": "2026-12-10T10:47:42Z",
+      "url": "https://github.com/sfumato-ai/tela/pull/235#issuecomment-7583435443",
+      "requirements_summary": "The separate SM75 contribution remains pending CI and sm86/sm89 runtime/canonical verification; source changes there are not used as SM70 proof."
+    }
+  ],
+  "search_limit": "Explicit read-only searches for sm_70/Volta/V100 in sfumato-ai/tela returned no PR matches. Absence is not proof of no related work. Known SM75 PR #235 fetched explicitly; no external contact."
+}

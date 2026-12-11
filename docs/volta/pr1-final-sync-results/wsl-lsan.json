@@ -1,0 +1,591 @@
+{
+  "host": "mandarin",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "base": "78240f65a14f3ca046b8333a3e483870b4f462c7",
+  "candidate": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+  "scope": "four CPU executables per revision plus driver-only reproducer; no GPU kernels/full WSL matrix",
+  "environment_overrides": {
+    "PATH": "/usr/local/cuda-12.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib",
+    "LD_LIBRARY_PATH": "/usr/local/cuda-12.9/lib64:/usr/lib/wsl/lib",
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+    "LSAN_OPTIONS": "",
+    "TMPDIR": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/scratch"
+  },
+  "environment_unset": [
+    "LD_PRELOAD",
+    "ASAN_SYMBOLIZER_PATH",
+    "H3_DATA",
+    "H3_MODELS",
+    "TELA_MODELS",
+    "COMFYUI_MODELS"
+  ],
+  "suppressions": false,
+  "runs": [
+    {
+      "label": "environment-kernel",
+      "command": [
+        "/usr/bin/uname",
+        "-sr"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan",
+      "exit_code": 0,
+      "wall_s": 0.0074960309999596575,
+      "log_sha256": "e15861c4c276cc8782f7428e070a3d1ec34790be3685e67e00254fc7b5aece59",
+      "signature": null,
+      "binary_sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02",
+      "recorded_at_utc": "2026-12-11T01:17:11.929352+00:00"
+    },
+    {
+      "label": "environment-gcc",
+      "command": [
+        "/usr/bin/g++-14",
+        "--version"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan",
+      "exit_code": 0,
+      "wall_s": 0.0013672770000994205,
+      "log_sha256": "8fee16c7838c6ce8b1a8daff92be6cb4884c6bb46eabaad4562c0d9e9d057568",
+      "signature": null,
+      "binary_sha256": "b9e051b66efc70e4dc437c35a4f946eaaa78440dd34df3bf087aead8c533d3e5",
+      "recorded_at_utc": "2026-12-11T01:17:11.945767+00:00"
+    },
+    {
+      "label": "environment-nvcc",
+      "command": [
+        "/usr/local/cuda-12.9/bin/nvcc",
+        "--version"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan",
+      "exit_code": 0,
+      "wall_s": 0.0028348319999622618,
+      "log_sha256": "77d7ef23109cd2437a8b9cf5efbc4e89996b816276077edb86143ee04f6d5269",
+      "signature": null,
+      "binary_sha256": "df9974db233a0b7a6c6d59c0e5d74e011566104098bcb3553495ff1b95bdeaf6",
+      "recorded_at_utc": "2026-12-11T01:17:11.950034+00:00"
+    },
+    {
+      "label": "environment-driver-buildid",
+      "command": [
+        "/usr/bin/readelf",
+        "-n",
+        "/usr/lib/wsl/lib/libcuda.so.1"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan",
+      "exit_code": 0,
+      "wall_s": 0.009523561000037262,
+      "log_sha256": "aeac8b65866468e87a523b2af6d12d58ac243d77a2a1f7c9c2325e9bfca43a6e",
+      "signature": null,
+      "binary_sha256": "a13c29afdce2ec844558d8d18777fca6f1044f81b386bd5694d699c2a78f44cb",
+      "recorded_at_utc": "2026-12-11T01:17:11.998233+00:00"
+    },
+    {
+      "label": "driver-probe-build",
+      "command": [
+        "/usr/bin/g++-14",
+        "-std=c++20",
+        "-g",
+        "-O2",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/usr/local/cuda-12.9/include",
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/driver-startup.cpp",
+        "-L/usr/local/cuda-12.9/lib64",
+        "-Wl,-rpath,/usr/local/cuda-12.9/lib64",
+        "-lcudart",
+        "-o",
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/driver-startup"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan",
+      "exit_code": 0,
+      "wall_s": 0.25326405300006627,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": null,
+      "binary_sha256": "b9e051b66efc70e4dc437c35a4f946eaaa78440dd34df3bf087aead8c533d3e5",
+      "recorded_at_utc": "2026-12-11T01:17:12.252472+00:00"
+    },
+    {
+      "label": "driver-probe",
+      "command": [
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/driver-startup"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan",
+      "exit_code": 1,
+      "wall_s": 0.3107017639999867,
+      "log_sha256": "71bcf02092125927c51caa64014f6e58e0b304e5c27e305ed25f88723d924d79",
+      "signature": {
+        "leak_summaries": [
+          [
+            "49785",
+            "4"
+          ]
+        ],
+        "leak_allocations": [
+          [
+            "Direct",
+            "260",
+            "1"
+          ],
+          [
+            "Direct",
+            "40",
+            "1"
+          ],
+          [
+            "Direct",
+            "56",
+            "1"
+          ],
+          [
+            "Indirect",
+            "49429",
+            "1"
+          ]
+        ],
+        "libcuda_offsets": [
+          "0x1e55d",
+          "0x22ac9",
+          "0xd87a"
+        ],
+        "libcuda": true,
+        "asan_memory_errors": [],
+        "ubsan_errors": [],
+        "skip": false,
+        "test_failures": []
+      },
+      "binary_sha256": "13830e84a7b466452983527e56de66b0ce0099ba5381ec28af1169f7a402366f",
+      "recorded_at_utc": "2026-12-11T01:17:12.565454+00:00"
+    },
+    {
+      "label": "base-vram_pick",
+      "command": [
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base/test_vram_pick"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base",
+      "started_at_utc": "2026-12-11T02:13:06.237497+00:00",
+      "completed_at_utc": "2026-12-11T02:13:07.167778+00:00",
+      "environment_overrides": {
+        "PATH": "/usr/local/cuda-12.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib",
+        "LD_LIBRARY_PATH": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base:/usr/local/cuda-12.9/lib64:/usr/lib/wsl/lib",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "TMPDIR": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/scratch"
+      },
+      "exit_code": 1,
+      "wall_s": 0.9302747480001017,
+      "log_sha256": "a4baa405f5414592562a95d7d630764b84c0bb01766a774819c027bc91fbbdc4",
+      "signature": {
+        "leak_summaries": [
+          [
+            "49785",
+            "4"
+          ]
+        ],
+        "leak_allocations": [
+          [
+            "Direct",
+            "260",
+            "1"
+          ],
+          [
+            "Direct",
+            "40",
+            "1"
+          ],
+          [
+            "Direct",
+            "56",
+            "1"
+          ],
+          [
+            "Indirect",
+            "49429",
+            "1"
+          ]
+        ],
+        "libcuda_offsets": [
+          "0x1e55d",
+          "0x22ac9",
+          "0xd87a"
+        ],
+        "libcuda": true,
+        "asan_memory_errors": [],
+        "ubsan_errors": [],
+        "test_failures": [],
+        "skip": false
+      },
+      "binary_sha256": "02b4178d982245f70e56fe6324e06cb2fcdc091f7d666d131a546fcdbb6b1c99"
+    },
+    {
+      "label": "base-engine_preview",
+      "command": [
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base/test_engine_preview"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base",
+      "started_at_utc": "2026-12-11T02:13:07.176588+00:00",
+      "completed_at_utc": "2026-12-11T02:13:07.545782+00:00",
+      "environment_overrides": {
+        "PATH": "/usr/local/cuda-12.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib",
+        "LD_LIBRARY_PATH": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base:/usr/local/cuda-12.9/lib64:/usr/lib/wsl/lib",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "TMPDIR": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/scratch"
+      },
+      "exit_code": 1,
+      "wall_s": 0.36918413500006864,
+      "log_sha256": "ffb71494e05c07676a62b40f6d2ea9f4beb3363e3850802dde93aaf92df08cdf",
+      "signature": {
+        "leak_summaries": [
+          [
+            "49785",
+            "4"
+          ]
+        ],
+        "leak_allocations": [
+          [
+            "Direct",
+            "260",
+            "1"
+          ],
+          [
+            "Direct",
+            "40",
+            "1"
+          ],
+          [
+            "Direct",
+            "56",
+            "1"
+          ],
+          [
+            "Indirect",
+            "49429",
+            "1"
+          ]
+        ],
+        "libcuda_offsets": [
+          "0x1e55d",
+          "0x22ac9",
+          "0xd87a"
+        ],
+        "libcuda": true,
+        "asan_memory_errors": [],
+        "ubsan_errors": [],
+        "test_failures": [],
+        "skip": false
+      },
+      "binary_sha256": "0f1be898b45310d865b66fec18dee504af403f1c8d42f910c79cf121bedae7ae"
+    },
+    {
+      "label": "base-engine_geometry",
+      "command": [
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base/test_engine_geometry"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base",
+      "started_at_utc": "2026-12-11T02:13:07.590194+00:00",
+      "completed_at_utc": "2026-12-11T02:13:09.082033+00:00",
+      "environment_overrides": {
+        "PATH": "/usr/local/cuda-12.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib",
+        "LD_LIBRARY_PATH": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base:/usr/local/cuda-12.9/lib64:/usr/lib/wsl/lib",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "TMPDIR": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/scratch"
+      },
+      "exit_code": 0,
+      "wall_s": 1.4918110499997965,
+      "log_sha256": "74e4962fda6e4e0c088649ee6f5604523efd35f494ce1ab98295aef947b4222a",
+      "signature": {
+        "leak_summaries": [],
+        "leak_allocations": [],
+        "libcuda_offsets": [],
+        "libcuda": false,
+        "asan_memory_errors": [],
+        "ubsan_errors": [],
+        "test_failures": [],
+        "skip": false
+      },
+      "binary_sha256": "c79558915f5cd1ef22d43b6ea3b2467f6f5012ce689e772ab797350eaeec17f3"
+    },
+    {
+      "label": "base-latent_upscaler_cpu",
+      "command": [
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base/test_latent_upscaler_cpu"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base",
+      "started_at_utc": "2026-12-11T02:13:09.118421+00:00",
+      "completed_at_utc": "2026-12-11T02:13:09.603226+00:00",
+      "environment_overrides": {
+        "PATH": "/usr/local/cuda-12.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib",
+        "LD_LIBRARY_PATH": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/base:/usr/local/cuda-12.9/lib64:/usr/lib/wsl/lib",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "TMPDIR": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/scratch"
+      },
+      "exit_code": 1,
+      "wall_s": 0.48480783000013616,
+      "log_sha256": "2b9060c04047e3c7b1d4211cc966044929e372dc55710010ced46ba40af0f9a4",
+      "signature": {
+        "leak_summaries": [
+          [
+            "49785",
+            "4"
+          ]
+        ],
+        "leak_allocations": [
+          [
+            "Direct",
+            "260",
+            "1"
+          ],
+          [
+            "Direct",
+            "40",
+            "1"
+          ],
+          [
+            "Direct",
+            "56",
+            "1"
+          ],
+          [
+            "Indirect",
+            "49429",
+            "1"
+          ]
+        ],
+        "libcuda_offsets": [
+          "0x1e55d",
+          "0x22ac9",
+          "0xd87a"
+        ],
+        "libcuda": true,
+        "asan_memory_errors": [],
+        "ubsan_errors": [],
+        "test_failures": [],
+        "skip": false
+      },
+      "binary_sha256": "ae10e31917ac6a01fb298ac2b3b5ff0e02cafbcf1441c423c4c86fd74ee5c433"
+    },
+    {
+      "label": "candidate-vram_pick",
+      "command": [
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate/test_vram_pick"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate",
+      "started_at_utc": "2026-12-11T02:13:10.025753+00:00",
+      "completed_at_utc": "2026-12-11T02:13:10.429825+00:00",
+      "environment_overrides": {
+        "PATH": "/usr/local/cuda-12.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib",
+        "LD_LIBRARY_PATH": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate:/usr/local/cuda-12.9/lib64:/usr/lib/wsl/lib",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "TMPDIR": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/scratch"
+      },
+      "exit_code": 1,
+      "wall_s": 0.4040509739998015,
+      "log_sha256": "1418249ea44698945b00530c9b65db41ee16cd73b8b23df5bb0da6a93b1730b2",
+      "signature": {
+        "leak_summaries": [
+          [
+            "49785",
+            "4"
+          ]
+        ],
+        "leak_allocations": [
+          [
+            "Direct",
+            "260",
+            "1"
+          ],
+          [
+            "Direct",
+            "40",
+            "1"
+          ],
+          [
+            "Direct",
+            "56",
+            "1"
+          ],
+          [
+            "Indirect",
+            "49429",
+            "1"
+          ]
+        ],
+        "libcuda_offsets": [
+          "0x1e55d",
+          "0x22ac9",
+          "0xd87a"
+        ],
+        "libcuda": true,
+        "asan_memory_errors": [],
+        "ubsan_errors": [],
+        "test_failures": [],
+        "skip": false
+      },
+      "binary_sha256": "a37f68fb897b0e44adf68f644195fc36f9194783dc62b24d94ddfc610881dd70"
+    },
+    {
+      "label": "candidate-engine_preview",
+      "command": [
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate/test_engine_preview"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate",
+      "started_at_utc": "2026-12-11T02:13:10.438735+00:00",
+      "completed_at_utc": "2026-12-11T02:13:10.753905+00:00",
+      "environment_overrides": {
+        "PATH": "/usr/local/cuda-12.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib",
+        "LD_LIBRARY_PATH": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate:/usr/local/cuda-12.9/lib64:/usr/lib/wsl/lib",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "TMPDIR": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/scratch"
+      },
+      "exit_code": 1,
+      "wall_s": 0.3151723089999905,
+      "log_sha256": "fc4705276199e048c7788039caaa044a842250a45bcf4dfc2c09b3a6ac3c942a",
+      "signature": {
+        "leak_summaries": [
+          [
+            "49785",
+            "4"
+          ]
+        ],
+        "leak_allocations": [
+          [
+            "Direct",
+            "260",
+            "1"
+          ],
+          [
+            "Direct",
+            "40",
+            "1"
+          ],
+          [
+            "Direct",
+            "56",
+            "1"
+          ],
+          [
+            "Indirect",
+            "49429",
+            "1"
+          ]
+        ],
+        "libcuda_offsets": [
+          "0x1e55d",
+          "0x22ac9",
+          "0xd87a"
+        ],
+        "libcuda": true,
+        "asan_memory_errors": [],
+        "ubsan_errors": [],
+        "test_failures": [],
+        "skip": false
+      },
+      "binary_sha256": "eaf2b71a9ea7a5d61ee7d9f18abf83f1fc51d79bef180b40f0733a20e0713089"
+    },
+    {
+      "label": "candidate-engine_geometry",
+      "command": [
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate/test_engine_geometry"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate",
+      "started_at_utc": "2026-12-11T02:13:10.791852+00:00",
+      "completed_at_utc": "2026-12-11T02:13:11.377446+00:00",
+      "environment_overrides": {
+        "PATH": "/usr/local/cuda-12.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib",
+        "LD_LIBRARY_PATH": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate:/usr/local/cuda-12.9/lib64:/usr/lib/wsl/lib",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "TMPDIR": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/scratch"
+      },
+      "exit_code": 0,
+      "wall_s": 0.5855956850000439,
+      "log_sha256": "74e4962fda6e4e0c088649ee6f5604523efd35f494ce1ab98295aef947b4222a",
+      "signature": {
+        "leak_summaries": [],
+        "leak_allocations": [],
+        "libcuda_offsets": [],
+        "libcuda": false,
+        "asan_memory_errors": [],
+        "ubsan_errors": [],
+        "test_failures": [],
+        "skip": false
+      },
+      "binary_sha256": "b708e281c91b99e7b845b9da8537e120892e9ec981575ff24dc9adfa9dd951a9"
+    },
+    {
+      "label": "candidate-latent_upscaler_cpu",
+      "command": [
+        "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate/test_latent_upscaler_cpu"
+      ],
+      "cwd": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate",
+      "started_at_utc": "2026-12-11T02:13:11.414552+00:00",
+      "completed_at_utc": "2026-12-11T02:13:11.917694+00:00",
+      "environment_overrides": {
+        "PATH": "/usr/local/cuda-12.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib",
+        "LD_LIBRARY_PATH": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/candidate:/usr/local/cuda-12.9/lib64:/usr/lib/wsl/lib",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "TMPDIR": "/home/mune/tela/work/volta/pr1-final-sync/wsl-lsan/scratch"
+      },
+      "exit_code": 1,
+      "wall_s": 0.5031428750003215,
+      "log_sha256": "bf259b70253254bf5936a062911de90df0839b7fcc249dbaba0a04113df79046",
+      "signature": {
+        "leak_summaries": [
+          [
+            "49785",
+            "4"
+          ]
+        ],
+        "leak_allocations": [
+          [
+            "Direct",
+            "260",
+            "1"
+          ],
+          [
+            "Direct",
+            "40",
+            "1"
+          ],
+          [
+            "Direct",
+            "56",
+            "1"
+          ],
+          [
+            "Indirect",
+            "49429",
+            "1"
+          ]
+        ],
+        "libcuda_offsets": [
+          "0x1e55d",
+          "0x22ac9",
+          "0xd87a"
+        ],
+        "libcuda": true,
+        "asan_memory_errors": [],
+        "ubsan_errors": [],
+        "test_failures": [],
+        "skip": false
+      },
+      "binary_sha256": "b6c320af26ce77408106a61db88ab553a4f9bc5213650875640ca9320ae19b64"
+    }
+  ],
+  "probe_source_sha256": "372e4754b8f327b4ceac1651756edb72be2634523f754625948d7c7dd97e1b4c",
+  "schema_version": 1,
+  "status": "complete"
+}

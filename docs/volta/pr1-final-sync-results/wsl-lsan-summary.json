@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "scope": "Four driver-linked real CPU executables per revision on WSL, plus independent driver-only reproducer; no complete current WSL suite",
+  "fixed_upstream": "78240f65a14f3ca046b8333a3e483870b4f462c7",
+  "candidate": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+  "host": "mandarin",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "driver_build_id": "27bacff77fe66ecf21a3ab645847b1e667444b98",
+  "suppressions": false,
+  "compilation_provenance": {
+    "manifest": "prebuild-runs.json",
+    "description": "Compile each fresh sanitizer configuration once while GPU checks continue; coordinator later reconfigures/no-op builds and executes CPU tests once.",
+    "source_identity": {
+      "base": {
+        "sha": "78240f65a14f3ca046b8333a3e483870b4f462c7",
+        "files": 1020,
+        "mismatches": 0
+      },
+      "candidate": {
+        "sha": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+        "files": 1089,
+        "mismatches": 0
+      }
+    },
+    "readiness_manifest_snapshot_sha256": "bdc0a0b5b0522dc8ced584a115ed2ed640e580362074f0982b0910d2c80e678d",
+    "source_manifest_sha256": "fb5eacfb3697833b4cfe295d939132dcd8e307f258007ebd774dd819ab4bb87f"
+  },
+  "selected_tests": {
+    "vram_pick": {
+      "base_exit_code": 1,
+      "candidate_exit_code": 1,
+      "same_normalized_result": true,
+      "matches_independent_driver_failure": true,
+      "base_log_sha256": "a4baa405f5414592562a95d7d630764b84c0bb01766a774819c027bc91fbbdc4",
+      "candidate_log_sha256": "1418249ea44698945b00530c9b65db41ee16cd73b8b23df5bb0da6a93b1730b2",
+      "base_binary_sha256": "02b4178d982245f70e56fe6324e06cb2fcdc091f7d666d131a546fcdbb6b1c99",
+      "candidate_binary_sha256": "a37f68fb897b0e44adf68f644195fc36f9194783dc62b24d94ddfc610881dd70",
+      "source_path": "native/tests/cpu/vram_pick.cpp",
+      "source_sha256": {
+        "base": "00323ba58d33c812597f5b620b7fba77f5c914231fda6408e4d03e7a479af384",
+        "candidate": "00323ba58d33c812597f5b620b7fba77f5c914231fda6408e4d03e7a479af384"
+      }
+    },
+    "engine_preview": {
+      "base_exit_code": 1,
+      "candidate_exit_code": 1,
+      "same_normalized_result": true,
+      "matches_independent_driver_failure": true,
+      "base_log_sha256": "ffb71494e05c07676a62b40f6d2ea9f4beb3363e3850802dde93aaf92df08cdf",
+      "candidate_log_sha256": "fc4705276199e048c7788039caaa044a842250a45bcf4dfc2c09b3a6ac3c942a",
+      "base_binary_sha256": "0f1be898b45310d865b66fec18dee504af403f1c8d42f910c79cf121bedae7ae",
+      "candidate_binary_sha256": "eaf2b71a9ea7a5d61ee7d9f18abf83f1fc51d79bef180b40f0733a20e0713089",
+      "source_path": "native/tests/cpu/engine_preview.cpp",
+      "source_sha256": {
+        "base": "e4cb09222df939646218f25718ef0811a5f502b059a3ad527cc489e507c4f41f",
+        "candidate": "e4cb09222df939646218f25718ef0811a5f502b059a3ad527cc489e507c4f41f"
+      }
+    },
+    "engine_geometry": {
+      "base_exit_code": 0,
+      "candidate_exit_code": 0,
+      "same_normalized_result": true,
+      "matches_independent_driver_failure": false,
+      "base_log_sha256": "74e4962fda6e4e0c088649ee6f5604523efd35f494ce1ab98295aef947b4222a",
+      "candidate_log_sha256": "74e4962fda6e4e0c088649ee6f5604523efd35f494ce1ab98295aef947b4222a",
+      "base_binary_sha256": "c79558915f5cd1ef22d43b6ea3b2467f6f5012ce689e772ab797350eaeec17f3",
+      "candidate_binary_sha256": "b708e281c91b99e7b845b9da8537e120892e9ec981575ff24dc9adfa9dd951a9",
+      "source_path": "native/tests/cpu/engine_geometry.cpp",
+      "source_sha256": {
+        "base": "c3ceeb16ff39ef0721215e17dcadd01ac9d02c484f26e93f8bd918976dac244c",
+        "candidate": "c3ceeb16ff39ef0721215e17dcadd01ac9d02c484f26e93f8bd918976dac244c"
+      }
+    },
+    "latent_upscaler_cpu": {
+      "base_exit_code": 1,
+      "candidate_exit_code": 1,
+      "same_normalized_result": true,
+      "matches_independent_driver_failure": true,
+      "base_log_sha256": "2b9060c04047e3c7b1d4211cc966044929e372dc55710010ced46ba40af0f9a4",
+      "candidate_log_sha256": "bf259b70253254bf5936a062911de90df0839b7fcc249dbaba0a04113df79046",
+      "base_binary_sha256": "ae10e31917ac6a01fb298ac2b3b5ff0e02cafbcf1441c423c4c86fd74ee5c433",
+      "candidate_binary_sha256": "b6c320af26ce77408106a61db88ab553a4f9bc5213650875640ca9320ae19b64",
+      "source_path": "native/tests/cpu/latent_upscaler_cpu.cpp",
+      "source_sha256": {
+        "base": "f955f934c1fd75e027392f600e608f8c86f3d9f63c3a144791b1cb70a9665e58",
+        "candidate": "f955f934c1fd75e027392f600e608f8c86f3d9f63c3a144791b1cb70a9665e58"
+      }
+    }
+  },
+  "matrix": {
+    "base": {
+      "tested": 4,
+      "pass": 1,
+      "fail": 3,
+      "skip": 0,
+      "configured_cpp_instrumentation": {
+        "entries": 275,
+        "missing": [],
+        "compile_commands_sha256": "a093e83af5cb7ed8b9925e51ed8cf3bf29ea3b4b94c2021f6325b733402bade6"
+      }
+    },
+    "candidate": {
+      "tested": 4,
+      "pass": 1,
+      "fail": 3,
+      "skip": 0,
+      "configured_cpp_instrumentation": {
+        "entries": 286,
+        "missing": [],
+        "compile_commands_sha256": "2097f52f4fe01d6edb77b6b4327f78a82068966ce71e91f52208419933a31baf"
+      }
+    }
+  },
+  "candidate_specific_delta": [],
+  "limitations": [
+    "Not a full new WSL CPU test-count/failure-count measurement; the old ten-test failure count is historical only.",
+    "C++ code is instrumented; CUDA translation units including CUDA host code are uninstrumented as in the repository CI design.",
+    "SM86 is a compile target only; no modern GPU kernels or modern render/quality verification was performed.",
+    "H3_DATA was unset; the optional official geometry asset branch was not exercised."
+  ],
+  "evidence": {
+    "manifest.json": {
+      "sha256": "3f999a39c357bb17e543edf891c84b1a243939a33fe5c7e21611a0d66eca19f6",
+      "bytes": 19374
+    },
+    "remote-binary-manifest.json": {
+      "sha256": "4298a8ec3e1cab558ffcd888541a4c7117ec425606433375052995f95f48b7bd",
+      "bytes": 20345
+    },
+    "run.py": {
+      "sha256": "3d97b228039077c76f8e2482bdd90a98f5266c991071e9564198ea7cb69f471a",
+      "bytes": 4536
+    },
+    "stage-remote.py": {
+      "sha256": "ec1877e8415811c146b5bc04c55505beb4958b2419b6676aee71459cac492078",
+      "bytes": 4630
+    },
+    "driver-startup.cpp": {
+      "sha256": "372e4754b8f327b4ceac1651756edb72be2634523f754625948d7c7dd97e1b4c",
+      "bytes": 222
+    },
+    "build-provenance/prebuild-base-asan-build.log": {
+      "sha256": "73dbba05922d937c49d3e69eeedc72708379e75c15e2be8f777083f1b9d319e9",
+      "bytes": 375283
+    },
+    "build-provenance/prebuild-base-asan-configure.log": {
+      "sha256": "63426781da7f8769c5985f2a58ff4337f50223758ece08d11aa4baac8492d7af",
+      "bytes": 932
+    },
+    "build-provenance/prebuild-candidate-asan-build.log": {
+      "sha256": "8115ce76809171ad9ad4725428fe50e9d05184b64eb2544f5088d4af8960111e",
+      "bytes": 377706
+    },
+    "build-provenance/prebuild-candidate-asan-configure.log": {
+      "sha256": "2570ed980d1080404b14f4c97dab07bf3219b4ad447fa4232b99cfbf2638b2c4",
+      "bytes": 937
+    }
+  },
+  "independent_driver_probe": {
+    "exit_code": 1,
+    "signature": {
+      "leak_summaries": [
+        [
+          "49785",
+          "4"
+        ]
+      ],
+      "leak_allocations": [
+        [
+          "Direct",
+          "260",
+          "1"
+        ],
+        [
+          "Direct",
+          "40",
+          "1"
+        ],
+        [
+          "Direct",
+          "56",
+          "1"
+        ],
+        [
+          "Indirect",
+          "49429",
+          "1"
+        ]
+      ],
+      "libcuda_offsets": [
+        "0x1e55d",
+        "0x22ac9",
+        "0xd87a"
+      ],
+      "libcuda": true,
+      "asan_memory_errors": [],
+      "ubsan_errors": [],
+      "skip": false,
+      "test_failures": []
+    },
+    "binary_sha256": "13830e84a7b466452983527e56de66b0ce0099ba5381ec28af1169f7a402366f",
+    "log_sha256": "71bcf02092125927c51caa64014f6e58e0b304e5c27e305ed25f88723d924d79"
+  },
+  "verdict": {
+    "wsl_unsuppressed_selected_gate": "FAIL",
+    "candidate_specific_regression_observed_in_subset": false,
+    "classification": "Same unsuppressed driver-startup LSan signature in fixed base and candidate, including the new upstream latent_upscaler_cpu test. No full WSL failure-count inference."
+  }
+}
