@@ -1,0 +1,62 @@
+{
+  "upstream": {
+    "host_warning_lines": [
+      "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 2 bytes into a region of size 0 [-Wstringop-overflow=]",
+      "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]"
+    ],
+    "export_count": 20,
+    "exports": [
+      "h3_abi_version",
+      "h3_audio_ref_bytes",
+      "h3_cancel",
+      "h3_close",
+      "h3_error",
+      "h3_free_vram",
+      "h3_get_output_spec",
+      "h3_inputs_bytes",
+      "h3_open",
+      "h3_open_ex",
+      "h3_output_spec_bytes",
+      "h3_outputs_bytes",
+      "h3_picture_bytes",
+      "h3_preview_mode",
+      "h3_progress_event_bytes",
+      "h3_quantize_checkpoint",
+      "h3_render",
+      "h3_set",
+      "h3_set_progress",
+      "h3_video_bytes"
+    ],
+    "binary_sha256": "4713178492aa3a4b658e9aa8d86970e7965a9bbb0f61ba25bd9b917cdc59387f"
+  },
+  "candidate": {
+    "host_warning_lines": [
+      "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 2 bytes into a region of size 0 [-Wstringop-overflow=]",
+      "/usr/include/c++/14/bits/stl_construct.h:97:14: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]"
+    ],
+    "export_count": 20,
+    "exports": [
+      "h3_abi_version",
+      "h3_audio_ref_bytes",
+      "h3_cancel",
+      "h3_close",
+      "h3_error",
+      "h3_free_vram",
+      "h3_get_output_spec",
+      "h3_inputs_bytes",
+      "h3_open",
+      "h3_open_ex",
+      "h3_output_spec_bytes",
+      "h3_outputs_bytes",
+      "h3_picture_bytes",
+      "h3_preview_mode",
+      "h3_progress_event_bytes",
+      "h3_quantize_checkpoint",
+      "h3_render",
+      "h3_set",
+      "h3_set_progress",
+      "h3_video_bytes"
+    ],
+    "binary_sha256": "734e7d50c90abadfc1467a6b5e4867eb98a153378c02bd2756272c4b395e194c"
+  }
+}

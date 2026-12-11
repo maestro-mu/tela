@@ -1,0 +1,496 @@
+{
+  "schema": 1,
+  "date_jst": "2026-12-11",
+  "base_sha": "33e2ec1f4055d247b93fad6ae9064147fcc39a1e",
+  "measured_candidate_sha": "f0a96dd0db002b396234f011c3c82c7bb6d3484a",
+  "final_candidate_sha": "189712f14fedaab8d420d2f9d85641d167103660",
+  "final_native_tree": "075b999836713d8a9791f65ca26cf9eeb9c4e439",
+  "toolchain": {
+    "cuda": "12.9.86",
+    "gcc": "14.3.0",
+    "cmake": "4.2.3",
+    "build_type": "Release",
+    "cuda_arch": "86",
+    "tsan_options": "halt_on_error=1:second_deadlock_stack=1"
+  },
+  "runs": {
+    "upstream": {
+      "name": "upstream",
+      "stage": "complete",
+      "ctest_exit_code": 0,
+      "expected_cpu_tests": 66,
+      "passed_cpu_tests": 66,
+      "skipped_or_not_run": false,
+      "stress": [
+        {
+          "run": 1,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 1,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 1,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 1,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        },
+        {
+          "run": 2,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 2,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 2,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 2,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        },
+        {
+          "run": 3,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 3,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 3,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 3,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        },
+        {
+          "run": 4,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 4,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 4,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 4,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        },
+        {
+          "run": 5,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 5,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 5,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 5,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        }
+      ],
+      "pass": true,
+      "tsan_diagnostic_lines": 0,
+      "compiler_warning_lines": 3,
+      "ctest_wall_seconds": 132.41,
+      "evidence": {
+        "CMakeCache.txt": {
+          "bytes": 29722,
+          "sha256": "9ecb7d1924529cba7000fb81c239364d9c8511d023db32c0e6cfef0a4ce57a0b"
+        },
+        "build.log": {
+          "bytes": 42774,
+          "sha256": "eb7c4269b43395df87ebaf70f3ddbaf4b65e29d2bd1622b8771883f956cb781f"
+        },
+        "configure.log": {
+          "bytes": 932,
+          "sha256": "3e7d5a0140976186f9900937db0b166f89ce0284c10cf514b129935bd2d8ceac"
+        },
+        "cpu-inventory.log": {
+          "bytes": 153083,
+          "sha256": "d71a8f96288c40d71e91fd37161a3046532ab50a322ca6ea9aabd1b58e3798f8"
+        },
+        "cpu-targets.txt": {
+          "bytes": 1435,
+          "sha256": "c377a1c201fec554a1aa1ef270c552f9849c09e5b606381213ccd66cb2f14d19"
+        },
+        "ctest-cpu-tsan.log": {
+          "bytes": 7508,
+          "sha256": "4f9414ac59aa797cc1661a5487b57662573ac607c1ad7a1e2214236dfac552a6"
+        },
+        "environment.log": {
+          "bytes": 566,
+          "sha256": "b42e5c01e1584d217c9900aa3e7f8387c056fec612e296e90d7f98ce42afa268"
+        },
+        "result.json": {
+          "bytes": 1981,
+          "sha256": "d28036b60c76a89b471e663348afdd70c0581a13b27f571610376c5d568df95e"
+        },
+        "state.txt": {
+          "bytes": 9,
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "stress-1-test_concurrency.log": {
+          "bytes": 59896,
+          "sha256": "2454e2d13b0cb2e003352d506d549330d9e95907825f3ddc6d492d84b0834c4a"
+        },
+        "stress-1-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-1-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-1-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "87b34c66bc97960ba909bc8170a5798810d072bc43f96f0e64d04cc3777b495e"
+        },
+        "stress-2-test_concurrency.log": {
+          "bytes": 59864,
+          "sha256": "c2c880787cd8e3ea8dff22b7e390c545085807800f7c601f1b9d6f6d992682cf"
+        },
+        "stress-2-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-2-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-2-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "f3e4379678e07c83f050ad26b888c829e1aeee4af17eab12933e5e487712335a"
+        },
+        "stress-3-test_concurrency.log": {
+          "bytes": 40318,
+          "sha256": "b533614d00e816e73c95e9c596b17d2f7a9fa65ebfb165a7f108ddff75bb23c1"
+        },
+        "stress-3-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-3-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-3-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "b45bfffbf2f4df629db9d5f869543e59efeb9a9efddac10739251a4cfd5dff31"
+        },
+        "stress-4-test_concurrency.log": {
+          "bytes": 79430,
+          "sha256": "9b1b26b8db3ff3b0521c1006c19cf4aa61bda1c142b084b5612431cf915d9cf7"
+        },
+        "stress-4-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-4-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-4-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "25629b1def0b7c4a232645871e1ade1484a64436739ef89307fffe404a82c7c4"
+        },
+        "stress-5-test_concurrency.log": {
+          "bytes": 79419,
+          "sha256": "803d569087291c821e9edaed6b72461f34152feeae0cde9fc20ae028793551b6"
+        },
+        "stress-5-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-5-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-5-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "9c510cdb116a4c1928090c692909b3e72db9e7970bc157de65b7a14a9ad82b5f"
+        },
+        "stress-status.tsv": {
+          "bytes": 511,
+          "sha256": "3a6719d99c7157aef0bc94e508c86158170b4e4a1c70ea5114750ec2489001ef"
+        }
+      }
+    },
+    "candidate": {
+      "name": "candidate",
+      "stage": "complete",
+      "ctest_exit_code": 0,
+      "expected_cpu_tests": 67,
+      "passed_cpu_tests": 67,
+      "skipped_or_not_run": false,
+      "stress": [
+        {
+          "run": 1,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 1,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 1,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 1,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        },
+        {
+          "run": 2,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 2,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 2,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 2,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        },
+        {
+          "run": 3,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 3,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 3,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 3,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        },
+        {
+          "run": 4,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 4,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 4,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 4,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        },
+        {
+          "run": 5,
+          "target": "test_concurrency",
+          "exit_code": 0
+        },
+        {
+          "run": 5,
+          "target": "test_engine_serve",
+          "exit_code": 0
+        },
+        {
+          "run": 5,
+          "target": "test_engine_output_name",
+          "exit_code": 0
+        },
+        {
+          "run": 5,
+          "target": "test_model_nvfp4_cache",
+          "exit_code": 0
+        }
+      ],
+      "pass": true,
+      "tsan_diagnostic_lines": 0,
+      "compiler_warning_lines": 3,
+      "ctest_wall_seconds": 132.42,
+      "evidence": {
+        "CMakeCache.txt": {
+          "bytes": 29668,
+          "sha256": "df9e0557d3da14e4ba95556e08d51282290c6c6f7b565667cabe8e2ebaae66c3"
+        },
+        "build.log": {
+          "bytes": 43825,
+          "sha256": "4953580e5fec319a34891a14e5ad2bbdac88c180a03833dbc857171824316f1b"
+        },
+        "configure.log": {
+          "bytes": 923,
+          "sha256": "30de21c6b11b9b0cf520567868be0988c289efb979ad75dcf311af72327d3bc2"
+        },
+        "cpu-inventory.log": {
+          "bytes": 137853,
+          "sha256": "e4e138ca64aa916866597ea4e232843f47fa20dd74f1b0d220219272639613ea"
+        },
+        "cpu-targets.txt": {
+          "bytes": 1455,
+          "sha256": "1960ab9e97ae25a954681efcd201521af1dae3c64155e51c2881ba725916d069"
+        },
+        "ctest-cpu-tsan.log": {
+          "bytes": 7608,
+          "sha256": "b87ef16d6724964990357eb3ebe3a0e7829ad8638ae2c7fca9f91fc39e7c7cea"
+        },
+        "environment.log": {
+          "bytes": 566,
+          "sha256": "b42e5c01e1584d217c9900aa3e7f8387c056fec612e296e90d7f98ce42afa268"
+        },
+        "result.json": {
+          "bytes": 1982,
+          "sha256": "fb8845b36a888782f50b6e6423cc7fe73fa9d76ce91063e37b7ffb365894ab2d"
+        },
+        "source-sha256.json": {
+          "bytes": 117033,
+          "sha256": "68e0fafba6f9929389ff7d6b1ebb4f9f9a1b86b0eea21d97be1c020e31a9e08d"
+        },
+        "state.txt": {
+          "bytes": 9,
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "stress-1-test_concurrency.log": {
+          "bytes": 59856,
+          "sha256": "9546d3aed783f920f8cbe8ab1f9e3c8de55ae0f097261b194ec95176fc2ceb2e"
+        },
+        "stress-1-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-1-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-1-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "3d9d2c471fd2a7bf23fc1b7c8ad81e465412a7876748aa369bbc7aaf1384bd11"
+        },
+        "stress-2-test_concurrency.log": {
+          "bytes": 76711,
+          "sha256": "7ce305d0749db84ab4316b86e038b362379da4b1ec0acc084930b0910e68fdee"
+        },
+        "stress-2-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-2-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-2-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "03db5ca5728cb0724149110f37482649fa82d071b00c5a5a167f78224e79c801"
+        },
+        "stress-3-test_concurrency.log": {
+          "bytes": 79404,
+          "sha256": "39fd2275f06e8bb38569de4df8105548c6bc8586d71f2653bf297b72fb6b8134"
+        },
+        "stress-3-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-3-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-3-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "93540f2facf9ba10b2e4b0e8f5d626167cf92079903d94fd5ba79bfe748dd622"
+        },
+        "stress-4-test_concurrency.log": {
+          "bytes": 59867,
+          "sha256": "3daa8dac3a924acb76093d9bd50be77ff6f33150f36b3abf493d6d6c6952684d"
+        },
+        "stress-4-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-4-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-4-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "daf95b623acf9ef11ebc4516d73e67aed5aa1b18dee674103bb46f3d86681d99"
+        },
+        "stress-5-test_concurrency.log": {
+          "bytes": 79341,
+          "sha256": "fdc1c93cf5f09acd8ae20ede757e7549cfcd3bc799023fa627616649611fa192"
+        },
+        "stress-5-test_engine_output_name.log": {
+          "bytes": 22,
+          "sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+        },
+        "stress-5-test_engine_serve.log": {
+          "bytes": 16,
+          "sha256": "de49769d467f23aa76fe9fb2d214d1a5587cd4dd0f9d831004fa72d43ab2b319"
+        },
+        "stress-5-test_model_nvfp4_cache.log": {
+          "bytes": 773,
+          "sha256": "e62c58f511c68f09b1ae4222c260c58f8a2ef253e39d9b8852baf428087e11ff"
+        },
+        "stress-status.tsv": {
+          "bytes": 511,
+          "sha256": "3a6719d99c7157aef0bc94e508c86158170b4e4a1c70ea5114750ec2489001ef"
+        }
+      }
+    }
+  },
+  "current_candidate_sha": "55bb9b517f91b6d39e60cd311c5cfe9d2f624ef3",
+  "current_equivalence_note": "Compared with the tested native snapshot, current head changes only an SM70 GPU component test-fixture allocation. All production, CMake, modern CPU tests and scripts remain byte-identical; the affected GPU suite was separately rebuilt/retested."
+}

@@ -1,0 +1,44 @@
+{
+  "upstream": {
+    "cpu_passed": 66,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "c40cfb98b75c8b14a84b1f6c850fb8e0eb4e3c892a3cd555958ea621b812979c",
+    "architectures": [
+      "86",
+      "89",
+      "120"
+    ],
+    "toolchain": "CUDA12.9.86/GCC14",
+    "release_build": "PASS",
+    "install": "PASS",
+    "abi": {
+      "version": 5,
+      "inputs": 160,
+      "outputs": 128,
+      "progress": 200,
+      "spec": 32
+    }
+  },
+  "candidate": {
+    "cpu_passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "220224c6ba6995ab1a8478bea6dd742289a62c3ea4baeaed8213261b25160b5d",
+    "architectures": [
+      "86",
+      "89",
+      "120"
+    ],
+    "toolchain": "CUDA12.9.86/GCC14",
+    "release_build": "PASS",
+    "install": "PASS",
+    "abi": {
+      "version": 5,
+      "inputs": 160,
+      "outputs": 128,
+      "progress": 200,
+      "spec": 32
+    }
+  }
+}

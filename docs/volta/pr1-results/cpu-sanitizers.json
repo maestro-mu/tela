@@ -1,0 +1,323 @@
+{
+  "status": "complete",
+  "date_jst": "2026-12-11",
+  "scope": "Matched modern CPU CTest ASan/UBSan/LSan; no GPU L0 or render execution in this subtask",
+  "upstream": "33e2ec1f4055d247b93fad6ae9064147fcc39a1e",
+  "source_identity": {
+    "built_snapshot": "f0a96dd0db002b396234f011c3c82c7bb6d3484a",
+    "equivalent_history": "189712f14fedaab8d420d2f9d85641d167103660",
+    "current_candidate": "55bb9b517f91b6d39e60cd311c5cfe9d2f624ef3",
+    "native_scripts_changed_files_since_189": [
+      "native/tests/volta/component.cpp"
+    ],
+    "identical_path_groups": [
+      "native/src",
+      "native/apps",
+      "native/cmake",
+      "native/CMakeLists.txt",
+      "native/tests/cpu",
+      "native/tests/volta/contract.cpp",
+      "scripts"
+    ],
+    "identical_groups_diff_exit": 0,
+    "changed_files_in_configured_compile_database": [],
+    "qualification": "Current candidate changes only an SM70 GPU-test fixture not part of the modern CPU sanitizer target closure. CPU production/test/script inputs are byte-identical; full native tree identity no longer applies to current head."
+  },
+  "toolchain": {
+    "cxx": "GCC 14.3.0",
+    "cuda": "12.9.86",
+    "cuda_architecture": "86",
+    "build_type": "RelWithDebInfo",
+    "cxx_flags": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+    "link_flags": "-fsanitize=address,undefined",
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+    "suppressions": false
+  },
+  "matrices": {
+    "sweet_linux": {
+      "base": {
+        "cpu": {
+          "total": 66,
+          "pass": 66,
+          "fail": 0,
+          "skip": 0,
+          "xml_sha256": "8437be4f5867a15e480d993633e89a4427c7c38278d10ba661b7ece33104d87e",
+          "result": "pass"
+        },
+        "pure": {
+          "total": 4,
+          "pass": 4,
+          "fail": 0,
+          "skip": 0,
+          "xml_sha256": "19e810dedf84d3a10f206a357c5cf87a8ee60ce2bcc50def6eb1216ce626ca76",
+          "result": "pass"
+        }
+      },
+      "candidate": {
+        "cpu": {
+          "total": 67,
+          "pass": 67,
+          "fail": 0,
+          "skip": 0,
+          "xml_sha256": "770e3e422b9d052cf4dc0df567cc65fd5728d95383d3ddfbf8d33aef78f72b29",
+          "result": "pass"
+        },
+        "pure": {
+          "total": 4,
+          "pass": 4,
+          "fail": 0,
+          "skip": 0,
+          "xml_sha256": "63cbabc9ae82c8ceaf82f8e2f0aa2feef9e27286fae439e7d49ce6c327bcf6b4",
+          "result": "pass"
+        }
+      },
+      "delta": {
+        "new_tests": [
+          "volta_contract"
+        ],
+        "new_failing_tests": [],
+        "removed_tests": [],
+        "new_failures": [],
+        "resolved_failures": [],
+        "common_failures": [],
+        "changed_sanitizer_findings": []
+      }
+    },
+    "mandarin_wsl_initial": {
+      "base": {
+        "cpu": {
+          "total": 66,
+          "pass": 56,
+          "fail": 10,
+          "skip": 0,
+          "xml_sha256": "a6a9a2081cd3d6408c0b2ef1270d715a9e6157673c7493f259a15be19c330ea3",
+          "result": "fail"
+        },
+        "pure": {
+          "total": 4,
+          "pass": 1,
+          "fail": 3,
+          "skip": 0,
+          "xml_sha256": "8c6b3f2c456816283e63d3cf66e63132f7d0f8d8e124db3fe2c3392d6c849d2a",
+          "result": "fail"
+        }
+      },
+      "candidate": {
+        "cpu": {
+          "total": 67,
+          "pass": 57,
+          "fail": 10,
+          "skip": 0,
+          "xml_sha256": "b35f5a341f3d835a0b7d3236e2dd2a54464c0b04bc6cbbed20ab05ca03f71fb3",
+          "result": "fail"
+        },
+        "pure": {
+          "total": 4,
+          "pass": 1,
+          "fail": 3,
+          "skip": 0,
+          "xml_sha256": "76d378d7c9e3d506c0ae8ab137b9bd13893ab7b25be008119602ecb2cd9d28c0",
+          "result": "fail"
+        }
+      },
+      "delta": {
+        "new_tests": [
+          "volta_contract"
+        ],
+        "new_failing_tests": [],
+        "removed_tests": [],
+        "new_failures": [],
+        "resolved_failures": [],
+        "common_failures": [
+          "concurrency",
+          "core_oom_report",
+          "engine_options",
+          "engine_preview",
+          "regressions_v0518",
+          "spill_file_lifecycle_and_stale_sweep",
+          "text_encoder_nvfp4",
+          "text_encoder_w4a8",
+          "vae_fit",
+          "vram_pick"
+        ],
+        "changed_sanitizer_findings": []
+      }
+    },
+    "mandarin_wsl_driver_path": {
+      "base": {
+        "cpu": {
+          "total": 66,
+          "pass": 56,
+          "fail": 10,
+          "skip": 0,
+          "xml_sha256": "cfba7b4d4fa55e95fc1804a797b488a6c6508b4c2cb02faf9ecb88696ef0ff71",
+          "result": "fail"
+        },
+        "pure": {
+          "total": 4,
+          "pass": 1,
+          "fail": 3,
+          "skip": 0,
+          "xml_sha256": "8035e4cdab4b412caa5dd177ed50dd84709184f58b565a75699a66b8db9b0a42",
+          "result": "fail"
+        }
+      },
+      "candidate": {
+        "cpu": {
+          "total": 67,
+          "pass": 57,
+          "fail": 10,
+          "skip": 0,
+          "xml_sha256": "6ffeaae10964d9f7764979305c241afcae0be1490fc777e316eb5a22a3b17562",
+          "result": "fail"
+        },
+        "pure": {
+          "total": 4,
+          "pass": 1,
+          "fail": 3,
+          "skip": 0,
+          "xml_sha256": "1166fae29aa46a6665b19e40d055fba692d17e6aec9949e4566b4af57ba20270",
+          "result": "fail"
+        }
+      },
+      "delta": {
+        "new_tests": [
+          "volta_contract"
+        ],
+        "new_failing_tests": [],
+        "removed_tests": [],
+        "new_failures": [],
+        "resolved_failures": [],
+        "common_failures": [
+          "concurrency",
+          "core_oom_report",
+          "engine_options",
+          "engine_preview",
+          "regressions_v0518",
+          "spill_file_lifecycle_and_stale_sweep",
+          "text_encoder_nvfp4",
+          "text_encoder_w4a8",
+          "vae_fit",
+          "vram_pick"
+        ],
+        "changed_sanitizer_findings": []
+      }
+    }
+  },
+  "wsl_path_repeat": {
+    "restored_directory": "/usr/lib/wsl/lib",
+    "same_per_test_statuses_and_sanitizer_findings": true,
+    "missing_nvidia_smi_warning_resolved": true
+  },
+  "wsl_failure_class": {
+    "classification": "Inherited driver startup LSan leak, reproduced in fixed upstream and standalone cudaGetDeviceCount-only process",
+    "common_full_failures": [
+      "concurrency",
+      "core_oom_report",
+      "engine_options",
+      "engine_preview",
+      "regressions_v0518",
+      "spill_file_lifecycle_and_stale_sweep",
+      "text_encoder_nvfp4",
+      "text_encoder_w4a8",
+      "vae_fit",
+      "vram_pick"
+    ],
+    "common_pure_failures": [
+      "concurrency",
+      "spill_file_lifecycle_and_stale_sweep",
+      "vram_pick"
+    ],
+    "normalized_signature": {
+      "status": "fail",
+      "leak_summaries": [
+        [
+          "49785",
+          "4"
+        ]
+      ],
+      "libcuda": true,
+      "leak_allocations": [
+        [
+          "Direct",
+          "260",
+          "1"
+        ],
+        [
+          "Direct",
+          "40",
+          "1"
+        ],
+        [
+          "Direct",
+          "56",
+          "1"
+        ],
+        [
+          "Indirect",
+          "49429",
+          "1"
+        ]
+      ],
+      "libcuda_offsets": [
+        "0x1e55d",
+        "0x22ac9",
+        "0xd87a"
+      ],
+      "asan_errors": [],
+      "ubsan_errors": []
+    },
+    "driver_build_id": "27bacff77fe66ecf21a3ab645847b1e667444b98",
+    "independent_reproducer_runs": [
+      {
+        "log": "driver-startup.log",
+        "exit_code": 1,
+        "log_sha256": "4dc573e6494dafed5e7c2b8a52da6eb9eb0b274307b117a714fb7d5d0a45c3a8"
+      },
+      {
+        "log": "driver-startup-2.log",
+        "exit_code": 1,
+        "log_sha256": "84f79034636e6ca17096ccb381052594b4b0732cf2bd7fb10a1a0fc78f51e56a"
+      }
+    ],
+    "volta_contract": "pass"
+  },
+  "compiler_warnings": {
+    "per_host_base_lines": 203,
+    "per_host_candidate_lines": 203,
+    "same_diagnostic_forms": true,
+    "forms": 3,
+    "counts_by_form": [
+      101,
+      101,
+      1
+    ],
+    "classification": "Two libstdc++ regex/std_function maybe-uninitialized diagnostics and one unchanged upstream inpaint.cpp:268 vector-assignment array-bounds diagnostic. No zero-warning claim."
+  },
+  "verdict": {
+    "sweet_linux_cpu_sanitizer_gate": "pass",
+    "mandarin_wsl_unsuppressed_cpu_sanitizer_gate": "fail",
+    "candidate_specific_sanitizer_regression_observed": false,
+    "full_merge_approval": false
+  },
+  "limitations": [
+    "C++ translation units instrumented; CUDA translation units including CUDA host code uninstrumented, matching CI design.",
+    "Modern CPU target closure only; separate SM70 backend and GPU safety evidence is outside this report.",
+    "No modern GPU performance/render, Windows, official golden or complete House approval claim."
+  ],
+  "evidence": {
+    "report": "../audit-cpu-sanitizers.md",
+    "original_wsl_runner_manifest": "manifest.json",
+    "reconciled_wsl_runner_manifest": "manifest-final.json",
+    "wsl_path_repeat_manifest": "manifest-wslpath.json",
+    "sweet_runner_manifest": "sweet/manifest.json",
+    "per_test_comparisons": [
+      "comparison.json",
+      "comparison-wslpath.json",
+      "sweet/comparison.json"
+    ],
+    "configured_instrumentation": "instrumentation-check.json",
+    "source_manifest": "sweet-source-manifest.json"
+  }
+}

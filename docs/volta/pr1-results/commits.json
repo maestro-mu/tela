@@ -1,0 +1,22 @@
+{
+  "base": "33e2ec1f4055d247b93fad6ae9064147fcc39a1e",
+  "head": "55bb9b517f91b6d39e60cd311c5cfe9d2f624ef3",
+  "commits": [
+    {
+      "sha": "f98ca4b7a50c8b5a3cb48a04f74f59a8b5b1bba6",
+      "subject": "refactor(native): share bounded slots, norm layers, option parsing and Qwen config"
+    },
+    {
+      "sha": "4d54a8186a07a0b76cb30374d967d39344841d0d",
+      "subject": "feat(volta): enable isolated SM70 native Dense T2VA with regression gates"
+    },
+    {
+      "sha": "189712f14fedaab8d420d2f9d85641d167103660",
+      "subject": "docs(volta): document native T2VA scope, pinned BSD dependencies and reproduction"
+    },
+    {
+      "sha": "55bb9b517f91b6d39e60cd311c5cfe9d2f624ef3",
+      "subject": "test(volta): bound attention downloads to the declared output extent"
+    }
+  ]
+}

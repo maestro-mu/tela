@@ -1,0 +1,196 @@
+{
+  "delivery": "local only, work/volta/pr1/review/index.html",
+  "public_upload": false,
+  "human_full_audiovisual_approval": "Pending",
+  "static_inspection": "fresh/saved five-frame strips + native crops + all five same-latent stock/native/diff plates inspected",
+  "files": [
+    {
+      "name": "index.html",
+      "bytes": 2603,
+      "sha256": "f3ef6a5bb991b858e0b7e463f0d0f82ec12351cdda32d65face1ba9d617efcdf"
+    },
+    {
+      "name": "native-cli-aac-decoded.wav",
+      "bytes": 1507420,
+      "sha256": "86d3633059eb30a7ed229832332aa68899c4f3c07d1da24b11ed8670a9cfc763",
+      "streams": [
+        {
+          "codec_name": "pcm_f32le",
+          "sample_rate": "32000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "duration": "5.888000"
+        }
+      ]
+    },
+    {
+      "name": "native-cli-detail.png",
+      "bytes": 165110,
+      "sha256": "c07b81590b2a70c7652f792b5d69bd56056869616a135ecf982b17ba706831fe"
+    },
+    {
+      "name": "native-cli-strip.png",
+      "bytes": 1204993,
+      "sha256": "473dc3b77565fcf5ba316a7c306c039453fcfba0b5b9639cbad9943342100a4a"
+    },
+    {
+      "name": "native-cli.mp4",
+      "bytes": 3420016,
+      "sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 640,
+          "height": 1152,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "nb_frames": "141",
+          "duration": "5.875000"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "32000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "nb_frames": "185",
+          "duration": "5.875000"
+        }
+      ]
+    },
+    {
+      "name": "preservation-side-by-side.mp4",
+      "bytes": 4833222,
+      "sha256": "b53732bccca9077e9677da4c72cbaca60d56e6e429ba12fc977bc8c5dbe4067f",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 1152,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "nb_frames": "141",
+          "duration": "5.875000"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "32000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "nb_frames": "185",
+          "duration": "5.875000"
+        }
+      ]
+    },
+    {
+      "name": "same-latent-000.png",
+      "bytes": 1427932,
+      "sha256": "5a8f4c66bc1582a0018b1774ff5b7acc12d495fac4b3924f2ebfc07a399ddf7e"
+    },
+    {
+      "name": "same-latent-035.png",
+      "bytes": 1389525,
+      "sha256": "e864f97ce26f65fbdc1621f687a704d2d8c63b7c0599791c84bdbc1593e4b7fb"
+    },
+    {
+      "name": "same-latent-070.png",
+      "bytes": 1354770,
+      "sha256": "572f8a4b887229b777b6302572e58663c3db92c4f4ddc9db36514c590547c9e4"
+    },
+    {
+      "name": "same-latent-105.png",
+      "bytes": 1384855,
+      "sha256": "085219e8f56432d29b984302180607432599769e2f95ea1d41eb51ec538de4cf"
+    },
+    {
+      "name": "same-latent-140.png",
+      "bytes": 1400350,
+      "sha256": "a0ffe8add1dd17b3d0961a4d39185e55b36c56f53091cd4dae013421f8e5a336"
+    },
+    {
+      "name": "same-latent-native.mp4",
+      "bytes": 2270763,
+      "sha256": "932f6a4968139ab1398981821a462010d9457a4ec968b0c39f463e12f8bffb1f",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 640,
+          "height": 1152,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "nb_frames": "141",
+          "duration": "5.875000"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "32000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "nb_frames": "185",
+          "duration": "5.875000"
+        }
+      ]
+    },
+    {
+      "name": "same-latent-native.wav",
+      "bytes": 1504058,
+      "sha256": "c2508aba6c99569903c6dbf6fb91d29e79d67ee60b77562f15681137909d2c42",
+      "streams": [
+        {
+          "codec_name": "pcm_f32le",
+          "sample_rate": "32000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "duration": "5.875000"
+        }
+      ]
+    },
+    {
+      "name": "same-latent-stock.wav",
+      "bytes": 1504058,
+      "sha256": "f2df59aabcab1076d4379913b5d056b343cd7ff8e6ba1dd105418225e977840a",
+      "streams": [
+        {
+          "codec_name": "pcm_f32le",
+          "sample_rate": "32000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "duration": "5.875000"
+        }
+      ]
+    },
+    {
+      "name": "saved-native-cli-detail.png",
+      "bytes": 217775,
+      "sha256": "19dc153bc0b11053a2295ea4ce9d6b1eba839b21530e813e406111a7c37d95d7"
+    },
+    {
+      "name": "saved-native-cli-strip.png",
+      "bytes": 3336511,
+      "sha256": "d785b07a0b52af340e8a06023241617c70b2548bd27d89dea248ee54da3272be"
+    },
+    {
+      "name": "saved-native-cli.mp4",
+      "bytes": 3420016,
+      "sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 640,
+          "height": 1152,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "nb_frames": "141",
+          "duration": "5.875000"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "32000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "nb_frames": "185",
+          "duration": "5.875000"
+        }
+      ]
+    }
+  ]
+}

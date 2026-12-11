@@ -1,0 +1,58 @@
+{
+  "checked_date_jst": "2026-12-11",
+  "upstream_base": "33e2ec1f4055d247b93fad6ae9064147fcc39a1e",
+  "issue71": {
+    "url": "https://github.com/sfumato-ai/tela/issues/71",
+    "title": "Question: would an sm_75 (Turing / RTX 20-series) legacy backend PR be considered?",
+    "state": "closed",
+    "updated_at": "2026-12-10T10:50:11Z"
+  },
+  "pr235": {
+    "url": "https://github.com/sfumato-ai/tela/pull/235",
+    "title": "feat(kernels): add Turing (sm_75) CUDA backend support",
+    "state": "open",
+    "head": "99b976103656b84790ab405c3598e399ec191043",
+    "base": "893781c612ba6da18c9c0415c735ab5358cfaa17",
+    "draft": false,
+    "review_note": "Maintainer requests a clean minimal isolated legacy backend, Unslop audit and measured HBM/SOL; sm86/sm89 verification remains part of the review."
+  },
+  "tlsneo": [
+    {
+      "branch": "feature/ac922-sm70",
+      "sha": "b61a7fbb425650accaa0a1021a055ed4b0e5dd17"
+    },
+    {
+      "branch": "main",
+      "sha": "c032807c53bf0157a551e53007405aa0be8c554e"
+    }
+  ],
+  "one_cat": {
+    "main": "d04898a6d08f47b35424c79612845780c9133550",
+    "production_pin": "d02a050666497ba88c9c048f656f46ae544fc170"
+  },
+  "cutlass_pin": "da5e086dab31d63815acafdac9a9c5893b1c69e2",
+  "pr_searches": [
+    {
+      "query": "repo:sfumato-ai/tela sm70",
+      "results": {
+        "issues": []
+      }
+    },
+    {
+      "query": "repo:sfumato-ai/tela V100",
+      "results": {
+        "issues": []
+      }
+    },
+    {
+      "query": "repo:sfumato-ai/tela Volta",
+      "results": {
+        "issues": []
+      }
+    }
+  ],
+  "limitations": "Scoped GitHub search is not proof that no competing implementation exists. No fork source copied or updated. No PR, comment, CLA, model download or paid compute action performed.",
+  "later_observed_main": "d8f1785f81b0cfaa34056107552168c5566c66bc",
+  "later_observation_details": "upstream-advance.json",
+  "fixed_measurement_base_unchanged": true
+}
