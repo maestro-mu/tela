@@ -78,7 +78,7 @@ template<class T, class Out> struct Fixture {
       split(std::size_t(s.batches) * std::max({s.queries, s.keys, 1}) * s.dim),
       weights(std::size_t(s.batches) * s.keys, 1), prefix_weights(std::size_t(s.batches) * 16, 1),
       q_lengths(s.batches, s.queries), k_lengths(s.batches, s.keys), p_lengths(s.batches, 3),
-      device_input(input.size()), output(std::size_t(s.batches) * s.queries * s.heads * s.value_dim * 3),
+      device_input(input.size()), output(std::size_t(s.batches) * s.queries * s.heads * s.value_dim),
       lse(std::size_t(s.batches) * s.queries * s.heads), device_norm(norm.size()), device_matrix(matrix.size()),
       device_prefix(prefix_data.size()), device_split(split.size()), device_weights(weights.size()),
       device_prefix_weights(prefix_weights.size()), device_q_lengths(q_lengths.size()), device_k_lengths(k_lengths.size()),
