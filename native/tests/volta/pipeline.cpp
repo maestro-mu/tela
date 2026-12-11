@@ -117,6 +117,7 @@ void diagnostic(h3_engine* engine,const h3::Safetensors& source,const std::files
   h3_outputs out{};
   check::require(h3_render(engine,&input,&out)!=0 && !out.latent && !out.frames && monitor.previews==2 && monitor.done==0,
                  "final diagnostic X0 cancellation prevents latent publication");
+  no_audio_latent(engine);
   monitor=RequestProgress{engine};
   check::require(h3_render(engine,&input,&out)==0 && monitor.valid && monitor.previews==2 && monitor.blocks==100 &&
       monitor.done==1 && monitor.codec_stages==0 && !out.frames && !out.audio && out.latent_floats==96,
