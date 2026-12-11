@@ -1,0 +1,557 @@
+{
+  "base": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+  "head": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+  "mode": "read-only source/policy inspection; no execution/build or workflow dispatch",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "base": {
+        "git_blob": "750d584ac92325a29689e8d8fe8071698d23f31f",
+        "sha256": "5b5001741dda6b222a49439da4b9d1fc2cf6eb6e03d19d539d3419aadbf9e608",
+        "bytes": 17628
+      },
+      "candidate": {
+        "git_blob": "750d584ac92325a29689e8d8fe8071698d23f31f",
+        "sha256": "5b5001741dda6b222a49439da4b9d1fc2cf6eb6e03d19d539d3419aadbf9e608",
+        "bytes": 17628
+      },
+      "byte_equal": true
+    },
+    ".github/workflows/release.yml": {
+      "base": {
+        "git_blob": "11cd8160f70ae587b533f73471d225a9109d1745",
+        "sha256": "e516b46435335348f78718a661e4863cb9181cc09ae5ac60435945fa0b85c8d4",
+        "bytes": 14856
+      },
+      "candidate": {
+        "git_blob": "11cd8160f70ae587b533f73471d225a9109d1745",
+        "sha256": "e516b46435335348f78718a661e4863cb9181cc09ae5ac60435945fa0b85c8d4",
+        "bytes": 14856
+      },
+      "byte_equal": true
+    },
+    "native/CMakePresets.json": {
+      "base": {
+        "git_blob": "cd7adb608d8160d51c34ba167e902ceb2318d6fb",
+        "sha256": "6325c434fa40fe202fc4996f05fb2615bbc3fef707be1d23e384446ca12c654b",
+        "bytes": 5288
+      },
+      "candidate": {
+        "git_blob": "cd7adb608d8160d51c34ba167e902ceb2318d6fb",
+        "sha256": "6325c434fa40fe202fc4996f05fb2615bbc3fef707be1d23e384446ca12c654b",
+        "bytes": 5288
+      },
+      "byte_equal": true
+    },
+    "native/CMakeLists.txt": {
+      "base": {
+        "git_blob": "a856ce7fa9197d769ba9d94a25935403b048723a",
+        "sha256": "2fe72e88b9b9c0ee7728bb24e16fa0a0360cc7f873b6e17c2eab6244341b1ec8",
+        "bytes": 35905
+      },
+      "candidate": {
+        "git_blob": "be09cf103d61e8e90ff6e3f315dcd23c7614de8b",
+        "sha256": "a67ae62049722dacd8fb84daf237692d1c4e8abcdef850314d6bd232f213f88f",
+        "bytes": 38431
+      },
+      "byte_equal": false
+    },
+    "native/include/tela/engine.h": {
+      "base": {
+        "git_blob": "d15bff91beba16d1023b2c6ca40869850ae0ce3f",
+        "sha256": "5e6e0feb47e0896862ea59b03b2532b04fd84281443a44ba2d457dd2ef5e1418",
+        "bytes": 8067
+      },
+      "candidate": {
+        "git_blob": "368ff7c1e04bf4230e7946058f76ba01f8bbcfdc",
+        "sha256": "0766630491b95dd2131bc863dd69a73691c0e6f1c6f5e8585b910b399f250957",
+        "bytes": 8086
+      },
+      "byte_equal": false
+    },
+    "native/include/tela/w4a4_c.h": {
+      "base": {
+        "git_blob": "a1fbb77388a4bce6b1acb4040c50f0200a46a792",
+        "sha256": "b3feb810eef32a049ee8e7f670d211c179dcbbb68dd3dc73a6870adecc57e526",
+        "bytes": 3198
+      },
+      "candidate": {
+        "git_blob": "a1fbb77388a4bce6b1acb4040c50f0200a46a792",
+        "sha256": "b3feb810eef32a049ee8e7f670d211c179dcbbb68dd3dc73a6870adecc57e526",
+        "bytes": 3198
+      },
+      "byte_equal": true
+    },
+    "native/src/engine/c_api.cpp": {
+      "base": {
+        "git_blob": "18cf07219c0a189e04412592f104236a3faddc79",
+        "sha256": "82848824cac8d7350752e7be891ae61a321e6f25970772c5404107e3893cf272",
+        "bytes": 4140
+      },
+      "candidate": {
+        "git_blob": "18cf07219c0a189e04412592f104236a3faddc79",
+        "sha256": "82848824cac8d7350752e7be891ae61a321e6f25970772c5404107e3893cf272",
+        "bytes": 4140
+      },
+      "byte_equal": true
+    },
+    "native/src/kernels/linear/w4a4_c.cu": {
+      "base": {
+        "git_blob": "46934f4cb330715f4b5dd190900e43a93e20d994",
+        "sha256": "65651b46086f1217ca608a3021716182242670ffdc2c5a070fa220a001ce549b",
+        "bytes": 11896
+      },
+      "candidate": {
+        "git_blob": "46934f4cb330715f4b5dd190900e43a93e20d994",
+        "sha256": "65651b46086f1217ca608a3021716182242670ffdc2c5a070fa220a001ce549b",
+        "bytes": 11896
+      },
+      "byte_equal": true
+    },
+    "native/cmake/Volta.cmake": {
+      "candidate": {
+        "git_blob": "485952e4c350550d4d71b6926592175cca2a1d56",
+        "sha256": "6b9213fd43d8368d4841491208b1a292961954623b0795c41503c7ed374bf594",
+        "bytes": 7083
+      },
+      "new_submission_owner": true
+    },
+    "native/cmake/VoltaPipeline.cmake": {
+      "candidate": {
+        "git_blob": "4e64b0c7831ee2aaea911b4717a3f5e23271cee1",
+        "sha256": "6fc27cdd4b30bc924d8cc4031f7963c605af8080f25b8ccf98f79e2874cd75df",
+        "bytes": 3427
+      },
+      "new_submission_owner": true
+    },
+    "native/cmake/VoltaDense.cmake": {
+      "candidate": {
+        "git_blob": "0f36851a9e7b9b82d3a2eec2120a8c79ad8a4ddf",
+        "sha256": "712072d3cbd997f8660a4cb97666f1e1c12f070ffe00f3d4e249be7472f3d440",
+        "bytes": 1777
+      },
+      "new_submission_owner": true
+    },
+    "docs/SM70.md": {
+      "candidate": {
+        "git_blob": "56a0674a7991bec003de9904d4ffaa1ec482c931",
+        "sha256": "a70bf2cda6ea0273e51d474f86bd3f2cb024b07565b51b9d85c544c6fb89d74c",
+        "bytes": 6178
+      },
+      "new_submission_owner": true
+    }
+  },
+  "policy_evidence": [
+    {
+      "id": "ci-tests-option",
+      "path": ".github/workflows/ci.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "-DTELA_TESTS=ON",
+      "occurrences": [
+        {
+          "line": 101,
+          "text": "-DTELA_TESTS=ON"
+        },
+        {
+          "line": 186,
+          "text": "-DTELA_TESTS=ON"
+        },
+        {
+          "line": 275,
+          "text": "-DTELA_TESTS=ON"
+        },
+        {
+          "line": 370,
+          "text": "-DTELA_TESTS=ON"
+        }
+      ]
+    },
+    {
+      "id": "ci-cli-target",
+      "path": ".github/workflows/ci.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "--target tela-cli",
+      "occurrences": [
+        {
+          "line": 377,
+          "text": "cmake --build build --parallel --target tela-cli \"${cpu_targets[@]}\""
+        }
+      ]
+    },
+    {
+      "id": "ci-no-skips",
+      "path": ".github/workflows/ci.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "zero skips",
+      "occurrences": [
+        {
+          "line": 118,
+          "text": "- name: Run CPU tests (zero skips allowed)"
+        },
+        {
+          "line": 195,
+          "text": "- name: Run CPU tests under ASan + UBSan (zero skips allowed)"
+        },
+        {
+          "line": 284,
+          "text": "- name: Run CPU tests under TSan (zero skips + 5x concurrency stress loops)"
+        },
+        {
+          "line": 379,
+          "text": "- name: Run CPU tests (zero skips allowed)"
+        }
+      ]
+    },
+    {
+      "id": "ci-modern-arch",
+      "path": ".github/workflows/ci.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "-DCMAKE_CUDA_ARCHITECTURES=86",
+      "occurrences": [
+        {
+          "line": 97,
+          "text": "-DCMAKE_CUDA_ARCHITECTURES=86 \\"
+        },
+        {
+          "line": 179,
+          "text": "-DCMAKE_CUDA_ARCHITECTURES=86 \\"
+        },
+        {
+          "line": 268,
+          "text": "-DCMAKE_CUDA_ARCHITECTURES=86 \\"
+        },
+        {
+          "line": 367,
+          "text": "-DCMAKE_CUDA_ARCHITECTURES=86 \\"
+        }
+      ]
+    },
+    {
+      "id": "release-test-option",
+      "path": ".github/workflows/release.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "-DTELA_TESTS=ON",
+      "occurrences": [
+        {
+          "line": 164,
+          "text": "-DTELA_TESTS=ON \\"
+        }
+      ]
+    },
+    {
+      "id": "release-arch",
+      "path": ".github/workflows/release.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "-DCMAKE_CUDA_ARCHITECTURES=\"86;89;120\"",
+      "occurrences": [
+        {
+          "line": 163,
+          "text": "-DCMAKE_CUDA_ARCHITECTURES=\"86;89;120\" \\"
+        }
+      ]
+    },
+    {
+      "id": "release-modern-lib",
+      "path": ".github/workflows/release.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "ldd ./stage/lib/libtela.so",
+      "occurrences": [
+        {
+          "line": 200,
+          "text": "ldd ./stage/lib/libtela.so"
+        },
+        {
+          "line": 201,
+          "text": "if ldd ./stage/lib/libtela.so | grep -E \"not found|/usr/local/cuda|$RUNNER_TEMP\"; then"
+        }
+      ]
+    },
+    {
+      "id": "release-standalone-lib",
+      "path": ".github/workflows/release.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "ldd ./stage/lib/libtela_w4a4.so",
+      "occurrences": [
+        {
+          "line": 205,
+          "text": "ldd ./stage/lib/libtela_w4a4.so"
+        },
+        {
+          "line": 206,
+          "text": "if ldd ./stage/lib/libtela_w4a4.so | grep -E \"libtorch|libcudart\\.so|libcuda\\.so\"; then"
+        }
+      ]
+    },
+    {
+      "id": "release-standalone-runtime-check",
+      "path": ".github/workflows/release.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "libtorch|libcudart",
+      "occurrences": [
+        {
+          "line": 206,
+          "text": "if ldd ./stage/lib/libtela_w4a4.so | grep -E \"libtorch|libcudart\\.so|libcuda\\.so\"; then"
+        }
+      ]
+    },
+    {
+      "id": "release-root-option",
+      "path": ".github/workflows/release.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "-DTELA_CODEC_GAZER_ROOT",
+      "occurrences": [
+        {
+          "line": 153,
+          "text": "-DTELA_CODEC_GAZER_ROOT=\"$RUNNER_TEMP/codec_gazer\""
+        }
+      ]
+    },
+    {
+      "id": "release-legacy-env",
+      "path": ".github/workflows/release.yml",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "export H3_REQUIRE_CODEC_GAZER=1",
+      "occurrences": [
+        {
+          "line": 177,
+          "text": "if [[ \"${RUNNER_OS}\" == \"Linux\" ]]; then export H3_REQUIRE_CODEC_GAZER=1; fi"
+        }
+      ]
+    },
+    {
+      "id": "cmake-shared-target",
+      "path": "native/CMakeLists.txt",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "add_library(tela SHARED",
+      "occurrences": [
+        {
+          "line": 404,
+          "text": "add_library(tela SHARED $<TARGET_OBJECTS:tela_engine_core_obj> src/engine/registry.cpp src/engine/c_api.cpp)"
+        }
+      ]
+    },
+    {
+      "id": "cmake-static-target",
+      "path": "native/CMakeLists.txt",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "add_library(tela_engine STATIC",
+      "occurrences": [
+        {
+          "line": 399,
+          "text": "add_library(tela_engine STATIC $<TARGET_OBJECTS:tela_engine_core_obj> src/engine/registry.cpp src/engine/c_api.cpp)"
+        }
+      ]
+    },
+    {
+      "id": "cmake-static-definition",
+      "path": "native/CMakeLists.txt",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "target_compile_definitions(tela_engine PUBLIC TELA_STATIC)",
+      "occurrences": [
+        {
+          "line": 401,
+          "text": "target_compile_definitions(tela_engine PUBLIC TELA_STATIC)"
+        }
+      ]
+    },
+    {
+      "id": "cmake-public-header-install",
+      "path": "native/CMakeLists.txt",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "install(DIRECTORY include/tela DESTINATION include)",
+      "occurrences": [
+        {
+          "line": 508,
+          "text": "install(DIRECTORY include/tela DESTINATION include)"
+        }
+      ]
+    },
+    {
+      "id": "cmake-shared-install",
+      "path": "native/CMakeLists.txt",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "install(TARGETS tela tela_w4a4",
+      "occurrences": [
+        {
+          "line": 503,
+          "text": "install(TARGETS tela tela_w4a4"
+        }
+      ]
+    },
+    {
+      "id": "cmake-engine-exports",
+      "path": "native/CMakeLists.txt",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "global: tela_*;",
+      "occurrences": [
+        {
+          "line": 410,
+          "text": "file(WRITE \"${CMAKE_CURRENT_BINARY_DIR}/tela.map\" \"{\\n  global: tela_*;\\n  local: *;\\n};\\n\")"
+        }
+      ]
+    },
+    {
+      "id": "cmake-standalone-exports",
+      "path": "native/CMakeLists.txt",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "global: tela_w4a4_*; tela_w4a8_*;",
+      "occurrences": [
+        {
+          "line": 441,
+          "text": "file(WRITE \"${CMAKE_CURRENT_BINARY_DIR}/tela_w4a4.map\" \"{\\n  global: tela_w4a4_*; tela_w4a8_*;\\n  local: *;\\n};\\n\")"
+        }
+      ]
+    },
+    {
+      "id": "cmake-standalone-runtime",
+      "path": "native/CMakeLists.txt",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "CUDA_RUNTIME_LIBRARY Static",
+      "occurrences": [
+        {
+          "line": 435,
+          "text": "CUDA_RUNTIME_LIBRARY Static"
+        }
+      ]
+    },
+    {
+      "id": "cmake-cli-output",
+      "path": "native/CMakeLists.txt",
+      "ref": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "needle": "set_target_properties(tela-cli PROPERTIES OUTPUT_NAME tela)",
+      "occurrences": [
+        {
+          "line": 461,
+          "text": "set_target_properties(tela-cli PROPERTIES OUTPUT_NAME tela)"
+        }
+      ]
+    },
+    {
+      "id": "sm70-20",
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "ref": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "needle": "foreach(_target tela_engine tela)",
+      "occurrences": [
+        {
+          "line": 24,
+          "text": "foreach(_target tela_engine tela)"
+        }
+      ]
+    },
+    {
+      "id": "sm70-21",
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "ref": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "needle": "target_compile_definitions(${_target} PRIVATE TELA_BUILDING_SHARED)",
+      "occurrences": [
+        {
+          "line": 27,
+          "text": "target_compile_definitions(${_target} PRIVATE TELA_BUILDING_SHARED)"
+        }
+      ]
+    },
+    {
+      "id": "sm70-22",
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "ref": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "needle": "target_compile_definitions(${_target} PUBLIC TELA_STATIC)",
+      "occurrences": [
+        {
+          "line": 35,
+          "text": "target_compile_definitions(${_target} PUBLIC TELA_STATIC)"
+        }
+      ]
+    },
+    {
+      "id": "sm70-23",
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "ref": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "needle": "global: tela_*;",
+      "occurrences": [
+        {
+          "line": 30,
+          "text": "file(WRITE \"${CMAKE_CURRENT_BINARY_DIR}/tela.map\" \"{\\n  global: tela_*;\\n  local: *;\\n};\\n\")"
+        }
+      ]
+    },
+    {
+      "id": "sm70-24",
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "ref": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "needle": "add_executable(tela-cli",
+      "occurrences": [
+        {
+          "line": 42,
+          "text": "add_executable(tela-cli"
+        }
+      ]
+    },
+    {
+      "id": "sm70-25",
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "ref": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "needle": "install(TARGETS tela RUNTIME DESTINATION bin LIBRARY DESTINATION lib ARCHIVE DESTINATION lib)",
+      "occurrences": [
+        {
+          "line": 65,
+          "text": "install(TARGETS tela RUNTIME DESTINATION bin LIBRARY DESTINATION lib ARCHIVE DESTINATION lib)"
+        }
+      ]
+    },
+    {
+      "id": "sm70-26",
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "ref": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "needle": "install(DIRECTORY include/tela DESTINATION include)",
+      "occurrences": [
+        {
+          "line": 66,
+          "text": "install(DIRECTORY include/tela DESTINATION include)"
+        }
+      ]
+    }
+  ],
+  "standalone_w4a4": {
+    "abi_version": 1,
+    "declared_exports": [
+      "tela_w4a4_abi_version",
+      "tela_w4a4_last_error",
+      "tela_w4a4_scratch_bytes",
+      "tela_w4a4_quantize_down",
+      "tela_w4a4_gemm",
+      "tela_w4a4_linear",
+      "tela_w4a8_scratch_bytes",
+      "tela_w4a8_linear"
+    ],
+    "export_count": 8,
+    "source_and_header_byte_equal_to_base": true,
+    "sm70_closure_provides_w4a4": false
+  },
+  "packaging": {
+    "canonical_shared_library": "libtela.so / tela.dll",
+    "cli_target": "tela-cli",
+    "cli_filename": "tela / tela.exe",
+    "static_target": "tela_engine",
+    "static_build_archive": "libtela_engine.a / tela_engine.lib",
+    "static_engine_installed": false,
+    "windows_archive_install": "shared-target import libraries, not tela_engine static archive",
+    "obsolete_h3_api_or_install_alias_in_sm70": false,
+    "upstream_release_alias_meaning": "cu128 artifact filenames receive unsuffixed tela names; no h3 API/library alias",
+    "sm70_release_job_added": false
+  },
+  "matching_proposed_local_commands": {
+    "tests_option": "-DTELA_TESTS=ON",
+    "sm70_dependency_options": [
+      "TELA_VOLTA_FMHA_ROOT",
+      "TELA_VOLTA_CUTLASS_ROOT"
+    ],
+    "engine_link": "-ltela",
+    "static_consumer": "build/libtela_engine.a with TELA_STATIC; dependencies linked separately",
+    "modern_spill_archs": "86;89;120 plus compiler-selected120f specialization",
+    "difference_from_ci": "local fixed CUDA12.9/GCC14 vs upstream CI CUDA12.8/GCC13 and unrun Windows; do not claim CI execution"
+  },
+  "unexecuted": [
+    "GitHub Actions CI/release workflows",
+    "Windows install/import/static consumers",
+    "modern GPU hardware runs"
+  ]
+}

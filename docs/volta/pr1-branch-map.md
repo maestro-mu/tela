@@ -1,48 +1,31 @@
-# PR1 branch and source map — final sync
+# PR1 branch map — frozen Tela API migration
 
-2026-12-11 JST. Publish targets remain only the two requested fork branches.
+2026-12-11 JST.
 
-| Ref / role | Fixed SHA / treatment |
+| Role | Ref / exact identity |
 |---|---|
-| Saved implementation `feature/volta-sm70` | `38a2566ca4577f383fe3019eaaa85592d1e5df2f`, untouched local/fork |
-| `feature/volta-ref2va` | Same saved SHA, untouched; no Ref2VA development started |
-| Preparation task start | `9359fa16db7ead08d781d1c05f3c81e0f3ba3dda` after fast-forward from `ebe5b62` |
-| Fixed new upstream | `78240f65a14f3ca046b8333a3e483870b4f462c7` |
-| Old upstream / measured candidate | `33e2ec1f4055d247b93fad6ae9064147fcc39a1e` / `55bb9b517f91b6d39e60cd311c5cfe9d2f624ef3`, preserved in history |
-| Old candidate local backup | `backup/volta-pr1-before-final-sync`, points to the same old candidate |
+| Protected saved SM70 | `feature/volta-sm70` = `38a2566ca4577f383fe3019eaaa85592d1e5df2f`, unchanged |
+| Protected Ref2VA | `feature/volta-ref2va` = same saved SHA, unchanged |
+| Preparation branch start | `feature/volta-t2va-pr` = `879e0ec24fe81e4a7fb4b29d4eff0a0fe17d4190` after fast-forward |
+| Frozen integration target | `857a995cb65c48ee4844c1ce7ee79fb9facc63ad` |
+| Previous candidate / base | `1c02110bad18a7e6bd49c61b697b4c7642a7779b` / `78240f65a14f3ca046b8333a3e483870b4f462c7` |
+| Saved previous candidate | `backup/volta-pr1-before-api-migration` and existing public history |
 | Actual submission branch | `pr/volta-sm70-t2va` |
-| Updated submission SHA | `1c02110bad18a7e6bd49c61b697b4c7642a7779b` |
-| Whole / native tree | `8b5ea3227b7af38ea24efc7a4286ddf2805da222` / `76abba1e99bd5d8647e20502e5ae2803c9e45e22` |
-| Scripts tree | `2dc48815424e89ebe2377ea6b89e2009521d596e` |
-| Preparation/report branch | `feature/volta-t2va-pr`; exact final post-push SHA is in completion reply and local Git receipt |
+| Migrated candidate | `6b3d9166bce353e1746ba210826c9a701accc5b6` |
+| Whole tree / native tree | `8b6cce6b9647501f5bb6ae23fccfa06e53d718bc` / `7fad3cf156af81b74f253e47bbf6a7a92963f0dd` |
+| Scripts tree | `8f29a4758b5ada8e26e99279e0e465fd3479f629` |
+| Reports branch | `feature/volta-t2va-pr`; final docs commit cannot embed its own SHA, so exact pushed SHA is in completion reply/local Git receipt |
 
-Final upstream observation: At 2026-12-11T11:35:30.958620+09:00, read-only main HEAD was `857a995cb65c48ee4844c1ce7ee79fb9facc63ad`, 3 commits / 515 changed paths after the frozen base. The update includes namespace/public-header migration; merge-tree reports six conflicts (CMake, doctor, codecs, dit_embed.cu/.h and core_arena test). This revision is unvalidated and was not integrated. **HOLD Draft posting** for these major new conflicts. All current measurements remain bound to `78240f6`/`1c02110`; this task does not chase the moving upstream. See the [final observation manifest](pr1-final-sync-results/upstream-final.json). Its source header now uses `include/tela/engine.h` and `tela_*` declarations (`TELA_ABI_VERSION 5`); none of that later binary/API compatibility has been tested here. The frozen-base `h3_*` 21-export evidence applies only to the frozen base and this candidate.
+The candidate uses one normal merge. Both old candidate and fixed new upstream remain ancestors; no rebase, force push or replacement branch was used. The fixed-base diff remains106paths,+8,987/-816,seven PR-side commits. The new merge adapts all contribution owners to Tela names and refuses unsupported packed ControlNet input with real API regressions. Numerical computation and memory policy remain unchanged.
 
-The submission uses a normal merge in its dedicated clean worktree. Both old candidate and frozen upstream are ancestors. No rebase, replacement branch, history rewrite or force push occurred. The main refs and saved development branches were not merged or updated. No internal preparation docs, benchmark history, media/tensor/weight/binary or personal workflow entered the submission.
+The six prior commits remain in history (`f98ca4b`, `4d54a81`, `189712f`, `55bb9b5`, `69aa533`, `1c02110`). Current measurements belong to `6b3d9166bce353e1746ba210826c9a701accc5b6`; earlier measured revisions (`1c02110`, `55bb9b5` and their original measurement correspondence to `f0a96dd`) retain their own identities. Rename normalization is explicit and never called raw hash equality.
 
-## Review commits and measurement identities
+Final read-only upstream observation at 2026-12-11T13:26:12.716102+09:00: main `857a995cb65c48ee4844c1ce7ee79fb9facc63ad`, 0 commits / 0 changed paths after frozen `857a995`. Virtual merge is clean. Main still matches the already integrated and validated frozen base. No additional automatic pre-submission follow-up is started; future follow-up is ordinarily during PR review. Latest-HEAD equality itself is not a posting condition.
 
-| Commit | Treatment |
-|---|---|
-| `f98ca4b` | Retained: canonical shared owners and CPU regressions |
-| `4d54a81` | Retained: isolated SM70 native closure, real API, tests |
-| `189712f` | Retained: minimal English support/build docs and pinned BSD notices |
-| `55bb9b5` | Retained: attention fixture logical output extent correction |
-| `69aa533` | New normal merge of frozen upstream: resolve H3 options/pipeline, preserve modern features/API/tests, reject newly unsupported SM70 options, real API regression and support docs |
-| `1c02110` | Test-only follow-up: inspect empty audio latent immediately after cancelled request, before retry |
+Preparation records and ignored review media are not part of the actual submission. [Classification](pr1-api-migration-results/classification.json), [source/binary identities](pr1-api-migration-results/final-source-identity.json), [carryforward](pr1-api-migration-results/carryforward.json), [verification](pr1-api-migration-results/verification.json) and [all-file Unslop audit](pr1-api-migration-results/audits/audit-unslop.md) bind the full local Git inventory.
 
-The current diff is 106 files, +8,978/-816, with six PR-side commits against the new frozen base. Ninety-two file blobs equal the old candidate; eleven retain precisely their old contribution over upstream context; only the SM70 guard, real API test and support document have changed PR patches (35 net added lines). All 60 nonoverlapping upstream changes equal the fixed base byte-for-byte.
+[Actual upstream comparison](https://github.com/sfumato-ai/tela/compare/main...maestro-mu:pr/volta-sm70-t2va?expand=1). Main can move; the frozen SHAs above define this proof.
 
-Fresh builds/runs bind directly to `1c02110`; no content-equivalence alias is needed for new measurements. The old measured full-inference revision `f0a96dd0db002b396234f011c3c82c7bb6d3484a` and its preparation correspondence to `55bb9b5` remain historical evidence. Old performance/oracle/mutation and repeat2 measurements keep those original identities. A separate carryforward map explains exact unchanged source/test hashes and affected shared integration paths.
+## Later Ref2VA work
 
-[New source/integration map](pr1-final-sync-results/integration.json), [verification manifest](pr1-final-sync-results/verification.json), [commits](pr1-final-sync-results/commits.json), and [old source map](pr1-results/source-map.json) contain the complete local Git inventories. No truncated GitHub compare response was used.
-
-Preparation commits cannot embed their own final SHA. Normal push results and exact protected refs are therefore checked externally with `git ls-remote`, reported in the completion reply and kept in ignored `work/volta/pr1-final-sync/git-result.json`.
-
-## Ref2VA follow-up — unchanged, no action authorized here
-
-Do not merge this preparation branch or all upstream into the saved development branches. Do not blindly cherry-pick the submission's six commits: Ref2VA already contains the implementation under older owning files. Preserve both the saved implementation and experimental history.
-
-When later authorized, map only individual accepted review corrections and their regressions to then-current Ref2VA owners. Relevant corrections include canonical span/FP32 alias guards, early FP16 decoder bounds, unsupported tuning/option rejection, complete sanitizer-suite enforcement, and packaging metadata. Keep review fixes small and explicitly resolve renamed owners. Do not unconditionally merge branches in either direction.
-
-If upstream squashes PR1, record the accepted SHA, create a fresh Ref2VA candidate from that accepted main, and port only additional reference-input work. Ref2VA/I2V/FL2VA/LoRA/CFG2/W4A16/Spark/upscale development remains outside this task and is not a condition for deciding whether to seek review of PR1.
+No Ref2VA development is authorized by this compatibility task. Do not merge the preparation branch, all current upstream, or all seven PR commits blindly into saved implementation branches. Map individual accepted review corrections and regressions to their then-current owners when later authorized. Preserve both saved implementation and experiments. If upstream squashes PR1, record the accepted SHA and create the later Ref2VA candidate from accepted main, porting only the additional reference-input work. Further upstream follow-up is ordinarily part of PR review, not an automatic new pre-submission task.

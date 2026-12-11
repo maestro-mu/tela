@@ -1,0 +1,146 @@
+{
+  "date_jst": "2026-12-11",
+  "base": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+  "head": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+  "tree": "8b6cce6b9647501f5bb6ae23fccfa06e53d718bc",
+  "native_tree": "7fad3cf156af81b74f253e47bbf6a7a92963f0dd",
+  "pr_title": "Add NVIDIA Volta (SM70) support for native H3 text-to-video/audio inference",
+  "scripts_tree": "8f29a4758b5ada8e26e99279e0e465fd3479f629",
+  "source_identity": {
+    "base": {
+      "sha": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "verified_files": 1029,
+      "mismatches": 0
+    },
+    "candidate": {
+      "sha": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "verified_files": 1098,
+      "mismatches": 0
+    }
+  },
+  "diff": {
+    "files": 106,
+    "insertions": 8987,
+    "deletions": 816,
+    "commits": 7
+  },
+  "ctest": {
+    "base-asan-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "base-modern-ctest": {
+      "total": 68,
+      "failed": 0,
+      "skipped": 0
+    },
+    "base-tsan-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidate-asan-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidate-modern-ctest": {
+      "total": 69,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidate-sm70-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidate-tsan-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "command_status": "complete",
+  "unexpected_failed_commands": [],
+  "gates": [
+    [
+      "Modern Release / full CPU",
+      "Base 68/68; candidate 69/69; skips0; CUDA12.9/GCC14,86/89/120(+120f)"
+    ],
+    [
+      "SM70 fresh Release / install / default tests",
+      "8/8; skips0; ordinary installed CLI/doctor"
+    ],
+    [
+      "C11 ABI / exports / layouts",
+      "6shared/static consumers PASS; ABI5;21exports;7struct sizes/alignments;104field offsets equal"
+    ],
+    [
+      "Strict style / perf / Git diff",
+      "PASS;0dirty files,0perf violations; informational duplicate groups are not claimed absent"
+    ],
+    [
+      "SM70 strict spills",
+      "0hot / 1allowlisted cold; 200kernel-arch entries"
+    ],
+    [
+      "Modern strict spills",
+      "FAIL both: hot17,cold18; full spilling records equal; no new records"
+    ],
+    [
+      "Focused GPU tools",
+      "6suites \u00d7 memcheck/initcheck/racecheck/synccheck complete;0errors/hazards/skips"
+    ],
+    [
+      "Actual request boundary",
+      "normal/memcheck/initcheck/synccheck/host-ASan PASS; packed-control refusal,cancel,retry,failed-set ownership,getter/free"
+    ],
+    [
+      "Admission-only API harness",
+      "4tools PASS; no model kernels; not full-model race proof"
+    ],
+    [
+      "Linux host ASan/UBSan/LSan subset",
+      "Base 8/8; candidate 8/8; selected8tests/revision; no suppressions"
+    ],
+    [
+      "Linux TSan subset / stress",
+      "Base 8/8; candidate 8/8; selected8tests/revision;4stress targets \u00d75 \u00d72revisions=40PASS"
+    ],
+    [
+      "SM70 host ASan/UBSan/LSan",
+      "8default tests + actual request PASS; leak detection on"
+    ],
+    [
+      "Fresh mutations",
+      "2/2detected at expected real API assertions; compile/link success; baseline preserved"
+    ],
+    [
+      "Full installed native media",
+      "Container/RGB24/decodedPCM all bit-exact; finite/nonblank/moving; cleanup0leak/swap/orphans"
+    ],
+    [
+      "House source audit",
+      "3Code Auditors + Unslop106/106 APPROVE; test-rigor design reviewed; merge approval separate"
+    ],
+    [
+      "Modern hardware / official goldens / full-model graph / native Windows / Nsight",
+      "NOT RUN; applicable gates remain open"
+    ],
+    [
+      "Owner full native audiovisual review / CLA / external posting",
+      "PENDING; no PR/comment/signature/public-media upload"
+    ]
+  ],
+  "historical_manifests": "carryforward.json",
+  "classification": "classification.json",
+  "abi": "abi.json",
+  "media": "media-comparison.json",
+  "performance": "matched-pair.json",
+  "first_unmatched_performance": "performance-comparison.json",
+  "latency_claim": "No slowdown observed in one matched pair",
+  "upstream": "upstream-final.json",
+  "posture": "Frozen compatibility complete; source approved; required pre-PR/merge gaps remain. No upstream posting, comment, CLA or public media upload.",
+  "stopping_rule": "No automatic further pre-submission sync; further follow-up ordinarily during PR review."
+}

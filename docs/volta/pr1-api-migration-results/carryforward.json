@@ -1,0 +1,646 @@
+{
+  "predecessor": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+  "candidate": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+  "policy": "Historical measurements retain original source/test/binary/host identities. Renamed files do not have raw source hash equality. Only explicit normalized equality carries compute contracts; fresh API/build/sanitizer/media tests bridge new naming/admission.",
+  "historical_manifests": {
+    "docs/volta/pr1-final-sync-results/verification.json": {
+      "sha256": "b9317e1958b783ffa7e301e866770388f1fe0616377d6ed9392be3d5255198f2",
+      "bytes": 42057
+    },
+    "docs/volta/pr1-final-sync-results/carryforward.json": {
+      "sha256": "6df83e79d706121383ba0251e9a056aaec933fa012a4b122794be4b07b51d594",
+      "bytes": 12324
+    },
+    "docs/volta/pr1-final-sync-results/final-source-identity.json": {
+      "sha256": "58ac198f683eddd61d1e638d9be4d06a7531d842424bc5dcdbae33c97fcd438d",
+      "bytes": 84158
+    },
+    "docs/volta/pr1-final-sync-results/performance-comparison.json": {
+      "sha256": "5a7ee1b6607b0ac19d31681418fbc7b613075413d6078cedfc280cf7a2c4f57a",
+      "bytes": 3011
+    },
+    "docs/volta/pr1-final-sync-results/media-comparison.json": {
+      "sha256": "4274fb324482f180f9887f26027a2e672224b81ec90f09d1ae0d73ae4b5ac6e5",
+      "bytes": 25150
+    },
+    "docs/volta/pr1-final-sync-results/mutations.json": {
+      "sha256": "26112f8101c179ceb3b1f4fa21fe0c6ecbea5da3a4f640e10b441efd7c94a0ea",
+      "bytes": 2541
+    },
+    "docs/volta/pr1-final-sync-results/bounded-sanitizer.json": {
+      "sha256": "156433c78de90adac07bfd40bd5999cddb21be8592218b2adebe580f44f6a0b9",
+      "bytes": 684
+    },
+    "docs/volta/pr1-final-sync-results/wsl-lsan-summary.json": {
+      "sha256": "c96d1d2469567518cb626f1e9ffcfc12a928c526835cd34ce8a05f78c846fd3b",
+      "bytes": 8323
+    }
+  },
+  "groups": {
+    "a16_w8_w16": {
+      "historical_group": {
+        "files": [
+          {
+            "path": "native/src/kernels/linear/compat/a16.cu",
+            "old_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+            "new_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/kernels/linear/compat/a16.h",
+            "old_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+            "new_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+            "unchanged": true
+          },
+          {
+            "path": "native/tests/volta/a16.cpp",
+            "old_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+            "new_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+            "unchanged": true
+          }
+        ],
+        "all_unchanged": true
+      },
+      "current_correspondence": [
+        {
+          "old_path": "native/src/kernels/linear/compat/a16.cu",
+          "path": "native/src/kernels/linear/compat/a16.cu",
+          "old_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+          "normalized_old_sha256": "1ad636e8831d465cab764afbc3421dec05577a795503cb9886e51bfaeeda3f82",
+          "candidate_sha256": "1ad636e8831d465cab764afbc3421dec05577a795503cb9886e51bfaeeda3f82",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/kernels/linear/compat/a16.h",
+          "path": "native/src/kernels/linear/compat/a16.h",
+          "old_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+          "normalized_old_sha256": "34385d145d99aeab89032d7f9e0f134687e457702f190867212555701da2c427",
+          "candidate_sha256": "34385d145d99aeab89032d7f9e0f134687e457702f190867212555701da2c427",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/tests/volta/a16.cpp",
+          "path": "native/tests/volta/a16.cpp",
+          "old_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+          "normalized_old_sha256": "a6d508ea5ccd2d02fd8238a109c37fed0344ca75a3641776eca9d1a69ecbe4f4",
+          "candidate_sha256": "a6d508ea5ccd2d02fd8238a109c37fed0344ca75a3641776eca9d1a69ecbe4f4",
+          "classification": "mechanical-rename"
+        }
+      ],
+      "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+    },
+    "attention": {
+      "historical_group": {
+        "files": [
+          {
+            "path": "native/src/kernels/attn/compat/component.cpp",
+            "old_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+            "new_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/kernels/attn/compat/component.h",
+            "old_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+            "new_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/kernels/attn/compat/prepare.cu",
+            "old_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+            "new_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/kernels/attn/compat/leaf.cu",
+            "old_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+            "new_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/kernels/attn/compat/kernel.cuh",
+            "old_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+            "new_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/kernels/attn/compat/layout.h",
+            "old_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+            "new_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/kernels/attn/compat/numeric.cuh",
+            "old_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+            "new_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+            "unchanged": true
+          },
+          {
+            "path": "native/tests/volta/component.cpp",
+            "old_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+            "new_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+            "unchanged": true
+          },
+          {
+            "path": "native/tests/volta/component_oracle.h",
+            "old_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+            "new_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+            "unchanged": true
+          }
+        ],
+        "all_unchanged": true
+      },
+      "current_correspondence": [
+        {
+          "old_path": "native/src/kernels/attn/compat/component.cpp",
+          "path": "native/src/kernels/attn/compat/component.cpp",
+          "old_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+          "normalized_old_sha256": "5a5601c75a8e111399929f9b1b18c192742fd9cfebfec5f1003e3dc89fce14b9",
+          "candidate_sha256": "5a5601c75a8e111399929f9b1b18c192742fd9cfebfec5f1003e3dc89fce14b9",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/kernels/attn/compat/component.h",
+          "path": "native/src/kernels/attn/compat/component.h",
+          "old_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+          "normalized_old_sha256": "45b21565b7c33e0af5767620bd7c55dbae3e5b5c6d8692c00a6a89a399530160",
+          "candidate_sha256": "45b21565b7c33e0af5767620bd7c55dbae3e5b5c6d8692c00a6a89a399530160",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/kernels/attn/compat/prepare.cu",
+          "path": "native/src/kernels/attn/compat/prepare.cu",
+          "old_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+          "normalized_old_sha256": "51822f07816d752dec3f267c13a53ec955a55de42c0f6aea4a07781fdd088edf",
+          "candidate_sha256": "51822f07816d752dec3f267c13a53ec955a55de42c0f6aea4a07781fdd088edf",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/kernels/attn/compat/leaf.cu",
+          "path": "native/src/kernels/attn/compat/leaf.cu",
+          "old_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+          "normalized_old_sha256": "788895e5a996c16616ae21d97ee6b9c56b33d5806fb3dc9768dc1c163fef0310",
+          "candidate_sha256": "788895e5a996c16616ae21d97ee6b9c56b33d5806fb3dc9768dc1c163fef0310",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/kernels/attn/compat/kernel.cuh",
+          "path": "native/src/kernels/attn/compat/kernel.cuh",
+          "old_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+          "normalized_old_sha256": "1de063351d72c39e09eb6696b1d1625694b826b9835c09d6be5c3dc2fecc1790",
+          "candidate_sha256": "1de063351d72c39e09eb6696b1d1625694b826b9835c09d6be5c3dc2fecc1790",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/kernels/attn/compat/layout.h",
+          "path": "native/src/kernels/attn/compat/layout.h",
+          "old_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+          "normalized_old_sha256": "8c13505e11c9e953587d857acec2e03c0527acc06f6c93e99c7cd1201b7eafe2",
+          "candidate_sha256": "8c13505e11c9e953587d857acec2e03c0527acc06f6c93e99c7cd1201b7eafe2",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/kernels/attn/compat/numeric.cuh",
+          "path": "native/src/kernels/attn/compat/numeric.cuh",
+          "old_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+          "normalized_old_sha256": "e703b9041fab835a4fdc6f9d617a093d7e58cd4b1dca8d9e9454d2d948644e07",
+          "candidate_sha256": "e703b9041fab835a4fdc6f9d617a093d7e58cd4b1dca8d9e9454d2d948644e07",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/tests/volta/component.cpp",
+          "path": "native/tests/volta/component.cpp",
+          "old_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+          "normalized_old_sha256": "d9dfd48f9e0d57fd817c9c26d0276aed4c4e525a086812d5c5b4ebdee40d0518",
+          "candidate_sha256": "d9dfd48f9e0d57fd817c9c26d0276aed4c4e525a086812d5c5b4ebdee40d0518",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/tests/volta/component_oracle.h",
+          "path": "native/tests/volta/component_oracle.h",
+          "old_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+          "normalized_old_sha256": "8479bcd606424688bfaf1b70b12be362dd553e5c6e636ba36b2e6e9c2716d659",
+          "candidate_sha256": "8479bcd606424688bfaf1b70b12be362dd553e5c6e636ba36b2e6e9c2716d659",
+          "classification": "mechanical-rename"
+        }
+      ],
+      "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+    },
+    "fp32_state_trajectory": {
+      "historical_group": {
+        "files": [
+          {
+            "path": "native/src/models/h3/dense.cpp",
+            "old_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+            "new_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/dense.h",
+            "old_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+            "new_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/trajectory.cpp",
+            "old_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+            "new_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/trajectory.h",
+            "old_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+            "new_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/checkpoint.cpp",
+            "old_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+            "new_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/kernels/norm/f32.cu",
+            "old_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+            "new_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+            "unchanged": true
+          },
+          {
+            "path": "native/tests/volta/trajectory.cpp",
+            "old_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+            "new_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+            "unchanged": true
+          },
+          {
+            "path": "native/tests/volta/integration.cpp",
+            "old_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+            "new_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+            "unchanged": true
+          }
+        ],
+        "all_unchanged": true
+      },
+      "current_correspondence": [
+        {
+          "old_path": "native/src/models/h3/dense.cpp",
+          "path": "native/src/models/h3/dense.cpp",
+          "old_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+          "normalized_old_sha256": "d2b523629c14a56f239af19d353ef82ae763e23a67f22489484d05dacdfb719d",
+          "candidate_sha256": "d2b523629c14a56f239af19d353ef82ae763e23a67f22489484d05dacdfb719d",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/h3/dense.h",
+          "path": "native/src/models/h3/dense.h",
+          "old_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+          "normalized_old_sha256": "d6d7faf2e44e27c8a0d001e0d67b8a4ddb84cd9caba9760d5d9a9c1edf89665b",
+          "candidate_sha256": "d6d7faf2e44e27c8a0d001e0d67b8a4ddb84cd9caba9760d5d9a9c1edf89665b",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/h3/trajectory.cpp",
+          "path": "native/src/models/h3/trajectory.cpp",
+          "old_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+          "normalized_old_sha256": "83065165d52db98cd61c5286d8d1e051ad60f9ee42d1e17c2daa7e8c33d0ee70",
+          "candidate_sha256": "83065165d52db98cd61c5286d8d1e051ad60f9ee42d1e17c2daa7e8c33d0ee70",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/h3/trajectory.h",
+          "path": "native/src/models/h3/trajectory.h",
+          "old_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+          "normalized_old_sha256": "74fa30b6d6fd7bd179596d5e548a2c77c3c405f143bb1ce56e9e70aae56bf97b",
+          "candidate_sha256": "74fa30b6d6fd7bd179596d5e548a2c77c3c405f143bb1ce56e9e70aae56bf97b",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/h3/checkpoint.cpp",
+          "path": "native/src/models/h3/checkpoint.cpp",
+          "old_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+          "normalized_old_sha256": "5f2d4034190ede56e650107b506729fcfc31c9e1efd5d329b11fbd34e9218798",
+          "candidate_sha256": "5f2d4034190ede56e650107b506729fcfc31c9e1efd5d329b11fbd34e9218798",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/kernels/norm/f32.cu",
+          "path": "native/src/kernels/norm/f32.cu",
+          "old_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+          "normalized_old_sha256": "7b0fdfa77f86bc1c6afe445760087fe45449dd012d8ec77925455591f73e4846",
+          "candidate_sha256": "7b0fdfa77f86bc1c6afe445760087fe45449dd012d8ec77925455591f73e4846",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/tests/volta/trajectory.cpp",
+          "path": "native/tests/volta/trajectory.cpp",
+          "old_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+          "normalized_old_sha256": "32b409b459f2d1238a00bf9a94011b4dbbf69798dac14486daeedbcd308a4f14",
+          "candidate_sha256": "32b409b459f2d1238a00bf9a94011b4dbbf69798dac14486daeedbcd308a4f14",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/tests/volta/integration.cpp",
+          "path": "native/tests/volta/integration.cpp",
+          "old_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+          "normalized_old_sha256": "03e512d0d187bf9323b963d1483ed8ae731f037f107e7fab57a706b29dd4ad01",
+          "candidate_sha256": "03e512d0d187bf9323b963d1483ed8ae731f037f107e7fab57a706b29dd4ad01",
+          "classification": "mechanical-rename"
+        }
+      ],
+      "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+    },
+    "native_text": {
+      "historical_group": {
+        "files": [
+          {
+            "path": "native/src/models/qwen3vl/f32.cpp",
+            "old_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+            "new_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/qwen3vl/f32.h",
+            "old_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+            "new_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+            "old_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+            "new_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/qwen3vl/qwen3vl_tokens.cpp",
+            "old_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+            "new_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+            "unchanged": true
+          },
+          {
+            "path": "native/tests/volta/text.cpp",
+            "old_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+            "new_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+            "unchanged": true
+          }
+        ],
+        "all_unchanged": true
+      },
+      "current_correspondence": [
+        {
+          "old_path": "native/src/models/qwen3vl/f32.cpp",
+          "path": "native/src/models/qwen3vl/f32.cpp",
+          "old_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+          "normalized_old_sha256": "2e889fd531824e20406c466b6ea29c70cf17d557ed231c09a8490677b784da0a",
+          "candidate_sha256": "2e889fd531824e20406c466b6ea29c70cf17d557ed231c09a8490677b784da0a",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/qwen3vl/f32.h",
+          "path": "native/src/models/qwen3vl/f32.h",
+          "old_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+          "normalized_old_sha256": "437eecfb8c051b8e4d93ef4c1b271b549b009d2afd92041198ee1d20ac992715",
+          "candidate_sha256": "437eecfb8c051b8e4d93ef4c1b271b549b009d2afd92041198ee1d20ac992715",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+          "path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+          "old_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+          "normalized_old_sha256": "5905e57b3332da5a8bd56a6f25fc1a1276e7c803ddbd21c1ed6964f01ce94a9a",
+          "candidate_sha256": "5905e57b3332da5a8bd56a6f25fc1a1276e7c803ddbd21c1ed6964f01ce94a9a",
+          "classification": "mechanical-rename"
+        },
+        {
+          "path": "native/src/models/qwen3vl/qwen3vl_tokens.cpp",
+          "historical_correspondence": {
+            "path": "native/src/models/qwen3vl/qwen3vl_tokens.cpp",
+            "old_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+            "new_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+            "unchanged": true
+          },
+          "treatment": "upstream shared owner; see current source manifest/classification"
+        },
+        {
+          "old_path": "native/tests/volta/text.cpp",
+          "path": "native/tests/volta/text.cpp",
+          "old_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+          "normalized_old_sha256": "b2a9324b7d1a89ebc955f6eca48a631d0cde499b601a1b1e47586f4445195269",
+          "candidate_sha256": "b2a9324b7d1a89ebc955f6eca48a631d0cde499b601a1b1e47586f4445195269",
+          "classification": "mechanical-rename"
+        }
+      ],
+      "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+    },
+    "native_video_audio": {
+      "historical_group": {
+        "files": [
+          {
+            "path": "native/src/models/h3/video_vae_fp16.cpp",
+            "old_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+            "new_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/video_vae_fp16.h",
+            "old_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+            "new_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/video_vae_plan.h",
+            "old_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+            "new_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/video_vae_blend.cpp",
+            "old_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+            "new_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/audio_vae.cpp",
+            "old_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+            "new_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/audio_vae_weights.cpp",
+            "old_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+            "new_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+            "unchanged": true
+          },
+          {
+            "path": "native/src/models/h3/kernels/video_vae_patch.cu",
+            "old_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+            "new_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+            "unchanged": true
+          },
+          {
+            "path": "native/tests/volta/video_ops.cpp",
+            "old_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+            "new_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+            "unchanged": true
+          },
+          {
+            "path": "native/tests/volta/video_plan.cpp",
+            "old_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+            "new_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+            "unchanged": true
+          }
+        ],
+        "all_unchanged": true
+      },
+      "current_correspondence": [
+        {
+          "old_path": "native/src/models/h3/video_vae_fp16.cpp",
+          "path": "native/src/models/h3/video_vae_fp16.cpp",
+          "old_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+          "normalized_old_sha256": "e0f01682bf85c75eb370e82232ace25d9a744a6101d165574c89ddf501bef332",
+          "candidate_sha256": "e0f01682bf85c75eb370e82232ace25d9a744a6101d165574c89ddf501bef332",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/h3/video_vae_fp16.h",
+          "path": "native/src/models/h3/video_vae_fp16.h",
+          "old_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+          "normalized_old_sha256": "ae44a8c95cd2179b94516634124e9c6e6d1bbfed8f68fb6cbf69fe2a8a4c40c2",
+          "candidate_sha256": "ae44a8c95cd2179b94516634124e9c6e6d1bbfed8f68fb6cbf69fe2a8a4c40c2",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/h3/video_vae_plan.h",
+          "path": "native/src/models/h3/video_vae_plan.h",
+          "old_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+          "normalized_old_sha256": "dfc12f0329ebde7680953b952d44f3eb2bb1788f22d23fe1a13571418a6e5ed5",
+          "candidate_sha256": "dfc12f0329ebde7680953b952d44f3eb2bb1788f22d23fe1a13571418a6e5ed5",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/h3/video_vae_blend.cpp",
+          "path": "native/src/models/h3/video_vae_blend.cpp",
+          "old_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+          "normalized_old_sha256": "27f3013d9154a3f1ff08093e2b01c4486e11d193d01d5b4e986582892f982119",
+          "candidate_sha256": "27f3013d9154a3f1ff08093e2b01c4486e11d193d01d5b4e986582892f982119",
+          "classification": "mechanical-rename"
+        },
+        {
+          "path": "native/src/models/h3/audio_vae.cpp",
+          "historical_correspondence": {
+            "path": "native/src/models/h3/audio_vae.cpp",
+            "old_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+            "new_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+            "unchanged": true
+          },
+          "treatment": "upstream shared owner; see current source manifest/classification"
+        },
+        {
+          "old_path": "native/src/models/h3/audio_vae_weights.cpp",
+          "path": "native/src/models/h3/audio_vae_weights.cpp",
+          "old_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+          "normalized_old_sha256": "bc28515b7c8c4069889ca63501bb72ffa62fd24f97009223ea72525436fc9c87",
+          "candidate_sha256": "bc28515b7c8c4069889ca63501bb72ffa62fd24f97009223ea72525436fc9c87",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/src/models/h3/kernels/video_vae_patch.cu",
+          "path": "native/src/models/h3/kernels/video_vae_patch.cu",
+          "old_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+          "normalized_old_sha256": "a1d4d477269d07cdad3bebc2ac36096e2b1ff046c546186257aaef17d25723bf",
+          "candidate_sha256": "a1d4d477269d07cdad3bebc2ac36096e2b1ff046c546186257aaef17d25723bf",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/tests/volta/video_ops.cpp",
+          "path": "native/tests/volta/video_ops.cpp",
+          "old_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+          "normalized_old_sha256": "71fd9419d9894a709b9309887fde73f9bc5170af39d4656507374fdb5f6824e0",
+          "candidate_sha256": "71fd9419d9894a709b9309887fde73f9bc5170af39d4656507374fdb5f6824e0",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/tests/volta/video_plan.cpp",
+          "path": "native/tests/volta/video_plan.cpp",
+          "old_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+          "normalized_old_sha256": "cc53db59bd7414d8976c8a03f530580433bf6684622c79e87f11352f3833c782",
+          "candidate_sha256": "cc53db59bd7414d8976c8a03f530580433bf6684622c79e87f11352f3833c782",
+          "classification": "mechanical-rename"
+        }
+      ],
+      "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+    },
+    "build_and_dependencies": {
+      "historical_group": {
+        "files": [
+          {
+            "path": "native/cmake/Volta.cmake",
+            "old_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+            "new_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+            "unchanged": true
+          },
+          {
+            "path": "native/cmake/VoltaDense.cmake",
+            "old_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+            "new_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+            "unchanged": true
+          },
+          {
+            "path": "native/cmake/VoltaPipeline.cmake",
+            "old_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+            "new_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+            "unchanged": true
+          },
+          {
+            "path": "THIRD_PARTY_NOTICES.txt",
+            "old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+            "new_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+            "unchanged": true
+          }
+        ],
+        "all_unchanged": true
+      },
+      "current_correspondence": [
+        {
+          "old_path": "native/cmake/Volta.cmake",
+          "path": "native/cmake/Volta.cmake",
+          "old_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+          "normalized_old_sha256": "6b9213fd43d8368d4841491208b1a292961954623b0795c41503c7ed374bf594",
+          "candidate_sha256": "6b9213fd43d8368d4841491208b1a292961954623b0795c41503c7ed374bf594",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/cmake/VoltaDense.cmake",
+          "path": "native/cmake/VoltaDense.cmake",
+          "old_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+          "normalized_old_sha256": "712072d3cbd997f8660a4cb97666f1e1c12f070ffe00f3d4e249be7472f3d440",
+          "candidate_sha256": "712072d3cbd997f8660a4cb97666f1e1c12f070ffe00f3d4e249be7472f3d440",
+          "classification": "mechanical-rename"
+        },
+        {
+          "old_path": "native/cmake/VoltaPipeline.cmake",
+          "path": "native/cmake/VoltaPipeline.cmake",
+          "old_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+          "normalized_old_sha256": "57e196666cf6c95a92c0d978bcbf0c96f9d6ef29f4172046faaa371e3bf48de5",
+          "candidate_sha256": "6fc27cdd4b30bc924d8cc4031f7963c605af8080f25b8ccf98f79e2874cd75df",
+          "classification": "build-ownership"
+        },
+        {
+          "old_path": "THIRD_PARTY_NOTICES.txt",
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+          "normalized_old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+          "candidate_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+          "classification": "mechanical-rename"
+        }
+      ],
+      "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+    }
+  },
+  "scope_limits": [
+    "Old h3_* ABI/export results do not establish the Tela API; new exports and all struct offsets are measured afresh.",
+    "Old 452.809s render and repeat2 memory results are not new measurements.",
+    "Old full-request racecheck ended exit9 and remains NOT COMPLETED.",
+    "Old official oracle/Block49 and modern GPU gates remain pending.",
+    "Fresh targeted host sanitizer suites are not full current sanitizer matrix passes.",
+    "Fresh MP4 PCM-f32 is decoded AAC including padding, distinct from historical raw C API PCM oracle.",
+    "WSL historical driver-signature failures remain recorded; no fresh Windows/MSVC or full WSL proof."
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "sm70-racecheck": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "race_summary_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "skipped": false
+  },
+  "sm70-memcheck-a16": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-initcheck-a16": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-memcheck-component": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-initcheck-component": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-memcheck-integration": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-initcheck-integration": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-memcheck-trajectory": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-initcheck-trajectory": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-memcheck-text": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-initcheck-text": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-memcheck-video_ops": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-initcheck-video_ops": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "api-memcheck": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "api-initcheck": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "api-racecheck": {
+    "exit_code": 0,
+    "error_summary_counts": [],
+    "race_summary_counts": [
+      0
+    ],
+    "skipped": false
+  },
+  "api-synccheck": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-memcheck-request": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-initcheck-request": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  },
+  "sm70-synccheck-request": {
+    "exit_code": 0,
+    "error_summary_counts": [
+      0
+    ],
+    "race_summary_counts": [],
+    "skipped": false
+  }
+}

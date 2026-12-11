@@ -1,0 +1,146 @@
+{
+  "abi_version": 5,
+  "assets": {
+    "default_preset": "/home/mune/tela-pr1-api-migration/candidate/install-sm70/presets/default.txt",
+    "presets": [
+      "anyflow2-ref2va.txt",
+      "anyflow2-t2va.txt",
+      "default.txt",
+      "viggle-remake.txt"
+    ]
+  },
+  "build": {
+    "cuda_toolkit": "12.9",
+    "l2_hints": false,
+    "l2_hints_reason": "built with CUDA 12.9, needs 13.4+"
+  },
+  "cache": {
+    "dir": "/home/mune/.cache/tela/w4a4",
+    "free_bytes": 392920567808,
+    "keys": [],
+    "subdirs": [],
+    "writable": true
+  },
+  "gpu": {
+    "cc": 70,
+    "device": 0,
+    "driver_version": 13000,
+    "name": "Tesla V100-PCIE-32GB",
+    "ok": true,
+    "runtime_version": 12090,
+    "support": "untested",
+    "unified": false,
+    "vram_free_mb": 31528,
+    "vram_total_mb": 32494
+  },
+  "host": {
+    "allow_pin": true,
+    "effective_available_bytes": 127262158848,
+    "env": {},
+    "os": "linux",
+    "pin_free_bytes": 99363790848,
+    "ram_avail_mb": 121366,
+    "ram_budget_bytes": 0,
+    "ram_total_mb": 126347,
+    "unified": false
+  },
+  "media": {
+    "codec_gazer": false,
+    "ffmpeg": true,
+    "ffprobe": true,
+    "version": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers"
+  },
+  "models": {
+    "checkpoints": [
+      {
+        "bytes": 20197375632,
+        "capabilities": {
+          "audio": true,
+          "image": false,
+          "video": true
+        },
+        "family": "h3",
+        "format": "INT8",
+        "name": "10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "source": "explicit",
+        "upscaler": false
+      },
+      {
+        "bytes": 20970379616,
+        "capabilities": {
+          "audio": true,
+          "image": false,
+          "video": true
+        },
+        "family": "h3",
+        "format": "INT8",
+        "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "source": "explicit",
+        "upscaler": false
+      }
+    ],
+    "dir": "/home/mune/ComfyUI/models",
+    "free_bytes": 392920567808,
+    "loras": [
+      "H3_Mis_Insrt_v07.safetensors",
+      "HMInnie_v1_e50.safetensors",
+      "HMNSFW-AIO-V2.5.safetensors",
+      "HMNSFW_AIO_V2.safetensors",
+      "KNP_000003000.safetensors",
+      "Krea2 NSFW+.safetensors",
+      "MM-H3 - Blowjob v3.safetensors",
+      "MM-H3-FlatChested.safetensors",
+      "MinimaxH3-Blowjob-512_000000510.safetensors",
+      "MinimaxH3-Fingering_000002000.safetensors",
+      "MysticXXX_MMH3-V3.safetensors",
+      "MysticXXX_MMH3-V4.safetensors",
+      "PenisV2M3_000002750.safetensors",
+      "PenisV2_minimax-h3_epoch60.safetensors",
+      "Vagina_minimax-h3_epoch20.safetensors",
+      "bfs_body_swap_v1.0_qwen_2.1.safetensors",
+      "bfs_head_v1.1_qwen_2.1.safetensors",
+      "g3dx_h3_base_cunn_v1.2_5500.safetensors",
+      "h3_base_fingering_v1.1-6000.safetensors",
+      "h3_image_character_swap_v1.safetensors",
+      "hmpussy_v6_epoch30.safetensors",
+      "krea2_better_pussy_poses_v4.1.safetensors",
+      "minimax-jav-voice.safetensors",
+      "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "minimax_vag_000002500.safetensors",
+      "p_qwen_image_2.1_8step_v0.1-comfyui-T8.safetensors",
+      "vagassist_e40.safetensors"
+    ],
+    "missing_components": [],
+    "roots": [
+      {
+        "exists": true,
+        "path": "/home/mune/ComfyUI/models",
+        "source": "explicit"
+      }
+    ],
+    "text_encoders": [
+      "qwen3.5_9b_w4a8_gptq.safetensors",
+      "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "qwen3vl_4b_fp8_scaled.safetensors",
+      "qwen3vl_8b_int8_convrot.safetensors"
+    ],
+    "vaes": [
+      "drama3_codec.safetensors",
+      "flux2-vae_small.safetensors",
+      "minimax_h3_audio_vae_fp32.safetensors",
+      "minimax_h3_image_vae_fp16.safetensors",
+      "minimax_h3_video_vae_fp16.safetensors",
+      "qwen_image_2.1_vae_bf16.safetensors",
+      "qwen_image_vae.safetensors"
+    ],
+    "write_dir": "/home/mune/ComfyUI/models"
+  },
+  "ok": true,
+  "spill": {
+    "dir": "/home/mune/.cache/tela/spill",
+    "free_bytes": 392920567808,
+    "writable": true
+  },
+  "version": "0.5.19"
+}

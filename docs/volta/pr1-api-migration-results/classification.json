@@ -1,0 +1,855 @@
+{
+  "old": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+  "fixed_base": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+  "candidate": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+  "files": [
+    {
+      "old_path": "README.md",
+      "path": "README.md",
+      "old_sha256": "70d80f1367728e071c279521ba0e4f545cc0250b4d682aa3fe6837a006587b40",
+      "normalized_old_sha256": "70d80f1367728e071c279521ba0e4f545cc0250b4d682aa3fe6837a006587b40",
+      "candidate_sha256": "37834b35deb14a2769590750f968613587664a7e79e45542ea213b9ef0e5788c",
+      "classification": "documentation"
+    },
+    {
+      "old_path": "THIRD_PARTY_NOTICES.txt",
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+      "normalized_old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+      "candidate_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "docs/SM70.md",
+      "path": "docs/SM70.md",
+      "old_sha256": "ca1d1b9017fb5bd8fa82901a7b6c40f04569b194c8a0f1c38a11ef16417cbe0b",
+      "normalized_old_sha256": "13a8a63ecdf094d7c9fd55e177b47a18716de3ed21fe0bc6c44251b5c096f472",
+      "candidate_sha256": "a70bf2cda6ea0273e51d474f86bd3f2cb024b07565b51b9d85c544c6fb89d74c",
+      "classification": "documentation"
+    },
+    {
+      "old_path": "native/CMakeLists.txt",
+      "path": "native/CMakeLists.txt",
+      "old_sha256": "ddd2e0aeac6a4cefe96deda11c8bf305f215e855a3d84e49922cec0e91f4d59d",
+      "normalized_old_sha256": "d78fccf33bc06309219c8c449a3288799fd74a4abc700425a16ce39da7af685a",
+      "candidate_sha256": "a67ae62049722dacd8fb84daf237692d1c4e8abcdef850314d6bd232f213f88f",
+      "classification": "build-ownership"
+    },
+    {
+      "old_path": "native/apps/tela/doctor.h",
+      "path": "native/apps/tela/doctor.h",
+      "old_sha256": "2b153a0b6f3060c91dbf057d1517541db06461af53b280d32d6b21fb4819ccf9",
+      "normalized_old_sha256": "4da822ed6481cc46bd22d2c8fabe21e0e33a81d0198dce5bb4400b369e9ac431",
+      "candidate_sha256": "4da822ed6481cc46bd22d2c8fabe21e0e33a81d0198dce5bb4400b369e9ac431",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/apps/volta/codecs.cpp",
+      "path": "native/apps/volta/codecs.cpp",
+      "old_sha256": "1815c9dcd13f114225718c95f593401f89b96f77981975519b964c3b59316c09",
+      "normalized_old_sha256": "7b4bb3bf63cfc7b8b7233e44f887630d04919d29e573f3fc7bc89bea8c8b84a1",
+      "candidate_sha256": "7b4bb3bf63cfc7b8b7233e44f887630d04919d29e573f3fc7bc89bea8c8b84a1",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/apps/volta/text.cpp",
+      "path": "native/apps/volta/text.cpp",
+      "old_sha256": "32e6b62b64f2c454ac76aed4507de91f5fc0305896ca29f026557dfb3d2e7a1f",
+      "normalized_old_sha256": "4a2ebba1139cae872a4960c64097a19ec80628c6480ed2ad44897019e8bb0824",
+      "candidate_sha256": "4a2ebba1139cae872a4960c64097a19ec80628c6480ed2ad44897019e8bb0824",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/apps/volta/trajectory.cpp",
+      "path": "native/apps/volta/trajectory.cpp",
+      "old_sha256": "090642585b3f2d35d1473166b35e29c13c3547a138cf44c945055ba0dd8f4ef7",
+      "normalized_old_sha256": "4cc61e95c2c1928e8fc67d7b5474cf86a0289f2461919abc355eebccb3b598f6",
+      "candidate_sha256": "4cc61e95c2c1928e8fc67d7b5474cf86a0289f2461919abc355eebccb3b598f6",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/cmake/Volta.cmake",
+      "path": "native/cmake/Volta.cmake",
+      "old_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+      "normalized_old_sha256": "6b9213fd43d8368d4841491208b1a292961954623b0795c41503c7ed374bf594",
+      "candidate_sha256": "6b9213fd43d8368d4841491208b1a292961954623b0795c41503c7ed374bf594",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/cmake/VoltaDense.cmake",
+      "path": "native/cmake/VoltaDense.cmake",
+      "old_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+      "normalized_old_sha256": "712072d3cbd997f8660a4cb97666f1e1c12f070ffe00f3d4e249be7472f3d440",
+      "candidate_sha256": "712072d3cbd997f8660a4cb97666f1e1c12f070ffe00f3d4e249be7472f3d440",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/cmake/VoltaPipeline.cmake",
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "old_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+      "normalized_old_sha256": "57e196666cf6c95a92c0d978bcbf0c96f9d6ef29f4172046faaa371e3bf48de5",
+      "candidate_sha256": "6fc27cdd4b30bc924d8cc4031f7963c605af8080f25b8ccf98f79e2874cd75df",
+      "classification": "build-ownership"
+    },
+    {
+      "old_path": "native/include/h3/engine.h",
+      "path": "native/include/tela/engine.h",
+      "old_sha256": "565d5d7df7b5c99729218d7eb38544d1782f6b1c2c78f09f870f1a4e937d0517",
+      "normalized_old_sha256": "8aa388d33a24a0a03d32e6b12676bd6cfa3ceb6997ee8501a0af9fcbac9c9b66",
+      "candidate_sha256": "0766630491b95dd2131bc863dd69a73691c0e6f1c6f5e8585b910b399f250957",
+      "classification": "upstream-context"
+    },
+    {
+      "old_path": "native/src/core/arena.h",
+      "path": "native/src/core/arena.h",
+      "old_sha256": "975a122383fa8b96398e6c32729f79578e32a3d00d3e565895696e2c2e031184",
+      "normalized_old_sha256": "1967df53bba04bd5602896a2d0a13ded8d964ea33804c9e4cc3762f97a936e0a",
+      "candidate_sha256": "1967df53bba04bd5602896a2d0a13ded8d964ea33804c9e4cc3762f97a936e0a",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/core/check.h",
+      "path": "native/src/core/check.h",
+      "old_sha256": "611066f0a3af8314537f651435d07c0c4214ef4991484391cf9edb1c281adb76",
+      "normalized_old_sha256": "9873e570dfd9860fd732949e733f4d3ae3b7f68df06bb09d5f4ea67c3c35f509",
+      "candidate_sha256": "9873e570dfd9860fd732949e733f4d3ae3b7f68df06bb09d5f4ea67c3c35f509",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/core/ring.cpp",
+      "path": "native/src/core/ring.cpp",
+      "old_sha256": "e0b6213e0abc4411bc067a2fddf6410bb70ec473ed46710aa3ca50b0c4a51920",
+      "normalized_old_sha256": "c156c8957507c91c8339d3fb4dc0da162c4ce4308a82c92bebb217eddcf6e270",
+      "candidate_sha256": "c156c8957507c91c8339d3fb4dc0da162c4ce4308a82c92bebb217eddcf6e270",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/core/ring.h",
+      "path": "native/src/core/ring.h",
+      "old_sha256": "3c961dd4149287f725d78f4a1bef0dc0af962800104282a4bddf5e59b0d99552",
+      "normalized_old_sha256": "000be470be0b47762700a8f5a0d7aced9fbfa35c0e9e1f8c3c36b830b36c9001",
+      "candidate_sha256": "000be470be0b47762700a8f5a0d7aced9fbfa35c0e9e1f8c3c36b830b36c9001",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/engine/banner.cpp",
+      "path": "native/src/engine/banner.cpp",
+      "old_sha256": "560eaafa7a8072078c7277f496216264c235872e6e7e99dae1027cd14dec8885",
+      "normalized_old_sha256": "2689b850aef2ed5ff1ad85fc8dbdb2b8aacbfc602d435668c25f5efbadf92dd9",
+      "candidate_sha256": "2689b850aef2ed5ff1ad85fc8dbdb2b8aacbfc602d435668c25f5efbadf92dd9",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/engine/engine.cpp",
+      "path": "native/src/engine/engine.cpp",
+      "old_sha256": "f16f299858e01693919856b658357b0a9a5ad89669cedc0127b31c4a09002e35",
+      "normalized_old_sha256": "600ed82f1a1e84439cdd0e81295ab9db682c6c641a105db40a5536d937beac78",
+      "candidate_sha256": "545417d38f4e8b35b2003830a01b7cff438c9cb49e33778f63639cfa0cd20f44",
+      "classification": "upstream-context"
+    },
+    {
+      "old_path": "native/src/engine/registry_dense.cpp",
+      "path": "native/src/engine/registry_dense.cpp",
+      "old_sha256": "001e7ef453fb8b00197ae598667ad758b07ca9b331605d9c7891e7429dcb1d1e",
+      "normalized_old_sha256": "e1cc0844df5a59ff54ebac0183d8b12a1e8a7eebb0f2c06219945938c7d39e17",
+      "candidate_sha256": "e1cc0844df5a59ff54ebac0183d8b12a1e8a7eebb0f2c06219945938c7d39e17",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/gpu/capability.cpp",
+      "path": "native/src/gpu/capability.cpp",
+      "old_sha256": "d590f6c9cc89c022f22d0545ad1c0ded58ae2307e121bc92c5becbc3c18279a2",
+      "normalized_old_sha256": "7671a3f5658bf746faaf69d4bf473131cd0b6281e97aa471d62513f32feac715",
+      "candidate_sha256": "7671a3f5658bf746faaf69d4bf473131cd0b6281e97aa471d62513f32feac715",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/gpu/capability.h",
+      "path": "native/src/gpu/capability.h",
+      "old_sha256": "ea355d2ee078b25f9d5c9eeb1a43c18e88539dc20295a9382cc52c9ac922155d",
+      "normalized_old_sha256": "959235f1f2a3e019e2862b83a8cd63a2313b2de7432981ba9a686b09a92d721f",
+      "candidate_sha256": "959235f1f2a3e019e2862b83a8cd63a2313b2de7432981ba9a686b09a92d721f",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/gpu/profile.cpp",
+      "path": "native/src/gpu/profile.cpp",
+      "old_sha256": "2dc87aada6818f47b1216bb5ed892921ece2ff429a2fbc58085e57ae0746e37f",
+      "normalized_old_sha256": "7d8c1921f69499ecfff4d8e6fbc8396d46dac1ff7e22cf76bdbccd80cf67111a",
+      "candidate_sha256": "7d8c1921f69499ecfff4d8e6fbc8396d46dac1ff7e22cf76bdbccd80cf67111a",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/gpu/profile.h",
+      "path": "native/src/gpu/profile.h",
+      "old_sha256": "c4d2ff083831c912030b93c01c5f95e2a455532a96f82109f1a9882ed8e25dfe",
+      "normalized_old_sha256": "deb536334b01e5cda1a143be397b2138ec2a9e7a3d2b6719caaf5ba1d4dfcea7",
+      "candidate_sha256": "deb536334b01e5cda1a143be397b2138ec2a9e7a3d2b6719caaf5ba1d4dfcea7",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/attn/compat.h",
+      "path": "native/src/kernels/attn/compat.h",
+      "old_sha256": "979c6aadc7934d898f5b053082fb69933ec801bf85a326cea1973ac7f0bfce6c",
+      "normalized_old_sha256": "d6f937c8bc83868ba60fb6fde41abe7820b36b8e7250f8ea12d786dd402a2ec8",
+      "candidate_sha256": "d6f937c8bc83868ba60fb6fde41abe7820b36b8e7250f8ea12d786dd402a2ec8",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/attn/compat/component.cpp",
+      "path": "native/src/kernels/attn/compat/component.cpp",
+      "old_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+      "normalized_old_sha256": "5a5601c75a8e111399929f9b1b18c192742fd9cfebfec5f1003e3dc89fce14b9",
+      "candidate_sha256": "5a5601c75a8e111399929f9b1b18c192742fd9cfebfec5f1003e3dc89fce14b9",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/attn/compat/component.h",
+      "path": "native/src/kernels/attn/compat/component.h",
+      "old_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+      "normalized_old_sha256": "45b21565b7c33e0af5767620bd7c55dbae3e5b5c6d8692c00a6a89a399530160",
+      "candidate_sha256": "45b21565b7c33e0af5767620bd7c55dbae3e5b5c6d8692c00a6a89a399530160",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/attn/compat/kernel.cuh",
+      "path": "native/src/kernels/attn/compat/kernel.cuh",
+      "old_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+      "normalized_old_sha256": "1de063351d72c39e09eb6696b1d1625694b826b9835c09d6be5c3dc2fecc1790",
+      "candidate_sha256": "1de063351d72c39e09eb6696b1d1625694b826b9835c09d6be5c3dc2fecc1790",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/attn/compat/layout.h",
+      "path": "native/src/kernels/attn/compat/layout.h",
+      "old_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+      "normalized_old_sha256": "8c13505e11c9e953587d857acec2e03c0527acc06f6c93e99c7cd1201b7eafe2",
+      "candidate_sha256": "8c13505e11c9e953587d857acec2e03c0527acc06f6c93e99c7cd1201b7eafe2",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/attn/compat/leaf.cu",
+      "path": "native/src/kernels/attn/compat/leaf.cu",
+      "old_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+      "normalized_old_sha256": "788895e5a996c16616ae21d97ee6b9c56b33d5806fb3dc9768dc1c163fef0310",
+      "candidate_sha256": "788895e5a996c16616ae21d97ee6b9c56b33d5806fb3dc9768dc1c163fef0310",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/attn/compat/numeric.cuh",
+      "path": "native/src/kernels/attn/compat/numeric.cuh",
+      "old_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+      "normalized_old_sha256": "e703b9041fab835a4fdc6f9d617a093d7e58cd4b1dca8d9e9454d2d948644e07",
+      "candidate_sha256": "e703b9041fab835a4fdc6f9d617a093d7e58cd4b1dca8d9e9454d2d948644e07",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/attn/compat/prepare.cu",
+      "path": "native/src/kernels/attn/compat/prepare.cu",
+      "old_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+      "normalized_old_sha256": "51822f07816d752dec3f267c13a53ec955a55de42c0f6aea4a07781fdd088edf",
+      "candidate_sha256": "51822f07816d752dec3f267c13a53ec955a55de42c0f6aea4a07781fdd088edf",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/common/numeric.h",
+      "path": "native/src/kernels/common/numeric.h",
+      "old_sha256": "3fbdcad0c591fc2e77cd45fa88f0c6880eb989d5d02c647db56f6d5cb47ecc79",
+      "normalized_old_sha256": "67cb30c558b74298509d7ba7e8a2dd9af18b342cd6bfe69527befbe87209c800",
+      "candidate_sha256": "67cb30c558b74298509d7ba7e8a2dd9af18b342cd6bfe69527befbe87209c800",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/common/regions.h",
+      "path": "native/src/kernels/common/regions.h",
+      "old_sha256": "abf7612a3cb8d33d56fc8500ebe7f98b0aac3656930131c285ce70a74b08e002",
+      "normalized_old_sha256": "ad28dd30fb97e1781ff05b7563a9d0d134fe5e44b5ec80a4fe2e7d3992232812",
+      "candidate_sha256": "ad28dd30fb97e1781ff05b7563a9d0d134fe5e44b5ec80a4fe2e7d3992232812",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/linear/compat.h",
+      "path": "native/src/kernels/linear/compat.h",
+      "old_sha256": "5819d6118f59c66f0a867245910928e5d0ae683255ef3556df065255769effa7",
+      "normalized_old_sha256": "a4b12101f91bd67ff64da072c204f5ee177668fd979e570b479f119218d08b79",
+      "candidate_sha256": "a4b12101f91bd67ff64da072c204f5ee177668fd979e570b479f119218d08b79",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/linear/compat/a16.cu",
+      "path": "native/src/kernels/linear/compat/a16.cu",
+      "old_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+      "normalized_old_sha256": "1ad636e8831d465cab764afbc3421dec05577a795503cb9886e51bfaeeda3f82",
+      "candidate_sha256": "1ad636e8831d465cab764afbc3421dec05577a795503cb9886e51bfaeeda3f82",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/linear/compat/a16.h",
+      "path": "native/src/kernels/linear/compat/a16.h",
+      "old_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+      "normalized_old_sha256": "34385d145d99aeab89032d7f9e0f134687e457702f190867212555701da2c427",
+      "candidate_sha256": "34385d145d99aeab89032d7f9e0f134687e457702f190867212555701da2c427",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/linear/compat/layout.h",
+      "path": "native/src/kernels/linear/compat/layout.h",
+      "old_sha256": "8f89706c3d95beaaac2565540240347a0518afbf80a7d7d4e06ffe3f3c852c87",
+      "normalized_old_sha256": "21b1438303aeaf5b7889b91921983be59ae5b44fdf183a23b90cdbd664bb9f92",
+      "candidate_sha256": "21b1438303aeaf5b7889b91921983be59ae5b44fdf183a23b90cdbd664bb9f92",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/norm/f32.cu",
+      "path": "native/src/kernels/norm/f32.cu",
+      "old_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+      "normalized_old_sha256": "7b0fdfa77f86bc1c6afe445760087fe45449dd012d8ec77925455591f73e4846",
+      "candidate_sha256": "7b0fdfa77f86bc1c6afe445760087fe45449dd012d8ec77925455591f73e4846",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/norm/f32.h",
+      "path": "native/src/kernels/norm/f32.h",
+      "old_sha256": "50a85d40b86c02e41c2c88351a6d8ccd313b156b655cd914aae66e31ce81dd71",
+      "normalized_old_sha256": "a46c88e0dec69c08d6e53d8d1546cb494b0aa058d79485198f1738d9551ecda9",
+      "candidate_sha256": "a46c88e0dec69c08d6e53d8d1546cb494b0aa058d79485198f1738d9551ecda9",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/kernels/norm/norm.cu",
+      "path": "native/src/kernels/norm/norm.cu",
+      "old_sha256": "4f30f5287deddb9f78b314a3738efb686b2ae9e9c25019be3f23fc2c95cdfbb2",
+      "normalized_old_sha256": "77203db34375e6f7daab011b360a22d14fdbc6362cde02822098e5cfbaccbdeb",
+      "candidate_sha256": "77203db34375e6f7daab011b360a22d14fdbc6362cde02822098e5cfbaccbdeb",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/common/checkpoint.cpp",
+      "path": "native/src/models/common/checkpoint.cpp",
+      "old_sha256": "b028fea3e96e733370711a043979be7737139623c56555391e1f725d7d385330",
+      "normalized_old_sha256": "7ce035b1264c3a4dabd2cfaeb6bab0b53ffd2219a06d2b002164f209fa629b6e",
+      "candidate_sha256": "7ce035b1264c3a4dabd2cfaeb6bab0b53ffd2219a06d2b002164f209fa629b6e",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/common/checkpoint.h",
+      "path": "native/src/models/common/checkpoint.h",
+      "old_sha256": "8185d1ad02f633a3a5c912a8c301c72bf3d7e39bbac65626a48738bc6ab72959",
+      "normalized_old_sha256": "8266aef36d6785241be28393b245d8e9275bd1e91e4a0c9401ac771d45f2095f",
+      "candidate_sha256": "8266aef36d6785241be28393b245d8e9275bd1e91e4a0c9401ac771d45f2095f",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/audio_vae.h",
+      "path": "native/src/models/h3/audio_vae.h",
+      "old_sha256": "8d5a74bb6266748f552953a7b6b04906852486fa695b793d5f15d67876dfef73",
+      "normalized_old_sha256": "4648b37a971f8c5d626ed8d31cb8696969c638fc5046d4fcb04ff0d9fe7cb863",
+      "candidate_sha256": "4648b37a971f8c5d626ed8d31cb8696969c638fc5046d4fcb04ff0d9fe7cb863",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/audio_vae_weights.cpp",
+      "path": "native/src/models/h3/audio_vae_weights.cpp",
+      "old_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+      "normalized_old_sha256": "bc28515b7c8c4069889ca63501bb72ffa62fd24f97009223ea72525436fc9c87",
+      "candidate_sha256": "bc28515b7c8c4069889ca63501bb72ffa62fd24f97009223ea72525436fc9c87",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/checkpoint.cpp",
+      "path": "native/src/models/h3/checkpoint.cpp",
+      "old_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+      "normalized_old_sha256": "5f2d4034190ede56e650107b506729fcfc31c9e1efd5d329b11fbd34e9218798",
+      "candidate_sha256": "5f2d4034190ede56e650107b506729fcfc31c9e1efd5d329b11fbd34e9218798",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/checkpoint.h",
+      "path": "native/src/models/h3/checkpoint.h",
+      "old_sha256": "ff096e7b8237dd5c042b4fc823677e3681d52beadb5f2e82110222d1c83daef4",
+      "normalized_old_sha256": "5f278700ba4147bcf4e3f3f0b241164bca584dc6067b9791fe7998f2c6ec2b1a",
+      "candidate_sha256": "5f278700ba4147bcf4e3f3f0b241164bca584dc6067b9791fe7998f2c6ec2b1a",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/codecs.cpp",
+      "path": "native/src/models/h3/codecs.cpp",
+      "old_sha256": "ceb3b1ea8e1849660ca79cff8c990873dc706111057fd0b7084470f7a142d181",
+      "normalized_old_sha256": "9a64a66df6e5a5fd888fa0c45915e791edfe18d397cacb0edf1316e8347d3caa",
+      "candidate_sha256": "9a64a66df6e5a5fd888fa0c45915e791edfe18d397cacb0edf1316e8347d3caa",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/dense.cpp",
+      "path": "native/src/models/h3/dense.cpp",
+      "old_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+      "normalized_old_sha256": "d2b523629c14a56f239af19d353ef82ae763e23a67f22489484d05dacdfb719d",
+      "candidate_sha256": "d2b523629c14a56f239af19d353ef82ae763e23a67f22489484d05dacdfb719d",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/dense.h",
+      "path": "native/src/models/h3/dense.h",
+      "old_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+      "normalized_old_sha256": "d6d7faf2e44e27c8a0d001e0d67b8a4ddb84cd9caba9760d5d9a9c1edf89665b",
+      "candidate_sha256": "d6d7faf2e44e27c8a0d001e0d67b8a4ddb84cd9caba9760d5d9a9c1edf89665b",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/dit_sampler.cpp",
+      "path": "native/src/models/h3/dit_sampler.cpp",
+      "old_sha256": "0b640844ec448bc260e42a4c6545f55a31195ad48b4df61b772c980a12847bd9",
+      "normalized_old_sha256": "3412daba4b4385fd04180218714b92e6a8fcce00b691d5fffc67458265381301",
+      "candidate_sha256": "8941bda57cc1b24577b5a220c3d36a36f55d66067e55c1fb0fc9851de982cf09",
+      "classification": "upstream-context"
+    },
+    {
+      "old_path": "native/src/models/h3/kernels/dit_embed.cu",
+      "path": "native/src/models/h3/kernels/dit_embed.cu",
+      "old_sha256": "32c2094f772eac02230d049ff19d38828637057b42a14c2faf090bccf23e49b3",
+      "normalized_old_sha256": "0f1ab9864536e311cda10dd24c4d2578b125d505f54199289e42fb5cbdb1fdaa",
+      "candidate_sha256": "3166d16c0b079fc57fbc34f1d5fccf25114a39b4b82a7d14270a3e47570f4259",
+      "classification": "upstream-context"
+    },
+    {
+      "old_path": "native/src/models/h3/kernels/dit_embed.h",
+      "path": "native/src/models/h3/kernels/dit_embed.h",
+      "old_sha256": "38e56c14ed257dd8e540160c2faf847cb8e172802406827f9dd3603b525fc15c",
+      "normalized_old_sha256": "c1cc0e6977410e903a8129037e8f7e2de4ea8748a3627d7c5203b96b240024d1",
+      "candidate_sha256": "83661ff4754763a80b0a55390527d73f02325951ff0f36860ff1f818cc27bb6c",
+      "classification": "upstream-context"
+    },
+    {
+      "old_path": "native/src/models/h3/kernels/video_vae_kernels.h",
+      "path": "native/src/models/h3/kernels/video_vae_kernels.h",
+      "old_sha256": "653f6995a5c889ddcd78b6d9c5ee5a3065fa4bdbbefe308431ef679b4bcb6bb1",
+      "normalized_old_sha256": "906c3ac728ae5fee0d3c745a47caea68ae9b79e898b0323e2e336d145b1a81c8",
+      "candidate_sha256": "906c3ac728ae5fee0d3c745a47caea68ae9b79e898b0323e2e336d145b1a81c8",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/kernels/video_vae_patch.cu",
+      "path": "native/src/models/h3/kernels/video_vae_patch.cu",
+      "old_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+      "normalized_old_sha256": "a1d4d477269d07cdad3bebc2ac36096e2b1ff046c546186257aaef17d25723bf",
+      "candidate_sha256": "a1d4d477269d07cdad3bebc2ac36096e2b1ff046c546186257aaef17d25723bf",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/options.cpp",
+      "path": "native/src/models/h3/options.cpp",
+      "old_sha256": "a3fdeaea0b04bd161d6a692c9324114d72433d2a0a1e9fc9d4b8c9d0cb9caeaf",
+      "normalized_old_sha256": "fc9b4fe5a6b44092ef57b3c2a5ff4457e3d873fc7438a592fc2467072613ccc3",
+      "candidate_sha256": "fc9b4fe5a6b44092ef57b3c2a5ff4457e3d873fc7438a592fc2467072613ccc3",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/options.h",
+      "path": "native/src/models/h3/options.h",
+      "old_sha256": "caf86fed1a1c71a9aac8883b38b617cdd4297f47b67fa258be472c31f80a2955",
+      "normalized_old_sha256": "c6ba44db724c46805c017e5e91cf5c4ac713c6e9d79c5cd16d15892cd6d1045d",
+      "candidate_sha256": "c6ba44db724c46805c017e5e91cf5c4ac713c6e9d79c5cd16d15892cd6d1045d",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/options_precision.cpp",
+      "path": "native/src/models/h3/options_precision.cpp",
+      "old_sha256": "00cdc270081cf37d0e9e2a5056b242b782b14975a4599df35413d20a53e7dac4",
+      "normalized_old_sha256": "b47f3aaf3871f940795c57092e8c50cb18e746baede99af1d40f8f7d01843d57",
+      "candidate_sha256": "b47f3aaf3871f940795c57092e8c50cb18e746baede99af1d40f8f7d01843d57",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/pipeline.cpp",
+      "path": "native/src/models/h3/pipeline.cpp",
+      "old_sha256": "dda0dde5c0836483591a8efedb094a6782bbcce52e9cda44d7a29e9d67045238",
+      "normalized_old_sha256": "647d89bc7a40e54944d4e7a05f9baf340e3e4d515607e2f78f51f7d797a99f84",
+      "candidate_sha256": "c0917d2e3dfcdf23280c6eded92ac29f62883eb585c509018fc9b96718e7299d",
+      "classification": "upstream-context"
+    },
+    {
+      "old_path": "native/src/models/h3/pipeline_dense.cpp",
+      "path": "native/src/models/h3/pipeline_dense.cpp",
+      "old_sha256": "2c31bd9f27f08fc80b6b6d178653e53d3925f59cdcd7a1d6ab8f95be10b2e31d",
+      "normalized_old_sha256": "8e6577bc6294f060f33513bb2e2693b56bfb1920c5acf216b5e20e1c923f8725",
+      "candidate_sha256": "33ec126ba01844e0aa2870ab5635eb6c5d329dcbe6ae421739e1da4b518f78a7",
+      "classification": "admission-only"
+    },
+    {
+      "old_path": "native/src/models/h3/prompt_encode.cpp",
+      "path": "native/src/models/h3/prompt_encode.cpp",
+      "old_sha256": "2d75ea87424261bfa8098d433fdf658fa3f434f45a9b8be205df13f99645d8ff",
+      "normalized_old_sha256": "c4fc4644475545f166d64ec23c911785012648b7655fe8bb065a467be23936c3",
+      "candidate_sha256": "c4fc4644475545f166d64ec23c911785012648b7655fe8bb065a467be23936c3",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/prompt_format.cpp",
+      "path": "native/src/models/h3/prompt_format.cpp",
+      "old_sha256": "a3aab190f63cf9b29d46af2943d9fdd4eaa9da4e7ebeed8a1d85ee4ba5c03e12",
+      "normalized_old_sha256": "d5a393b15b6de984a8f3be913b14d0d44de0b1cf32928f4bb2e9fab37861731a",
+      "candidate_sha256": "d5a393b15b6de984a8f3be913b14d0d44de0b1cf32928f4bb2e9fab37861731a",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/stages.h",
+      "path": "native/src/models/h3/stages.h",
+      "old_sha256": "ba2b9d8516e40f60bdb105fc092d9c7cbe09e9ab1ab08fe2f92c583194bdd450",
+      "normalized_old_sha256": "ef0f89e082c16c141de1899e49feae11d041433bc68d424f5fcf1c1c361a60a8",
+      "candidate_sha256": "ef0f89e082c16c141de1899e49feae11d041433bc68d424f5fcf1c1c361a60a8",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/tokenizer_path.cpp",
+      "path": "native/src/models/h3/tokenizer_path.cpp",
+      "old_sha256": "4fac2006cd26f81861753e29f42b253428a5faa35a37fb8897044ef083df22d6",
+      "normalized_old_sha256": "0dce11eb16ae9d8c3820a277eb71adfaae86e9649957b79d0be7c49c9df92af7",
+      "candidate_sha256": "0dce11eb16ae9d8c3820a277eb71adfaae86e9649957b79d0be7c49c9df92af7",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/trajectory.cpp",
+      "path": "native/src/models/h3/trajectory.cpp",
+      "old_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+      "normalized_old_sha256": "83065165d52db98cd61c5286d8d1e051ad60f9ee42d1e17c2daa7e8c33d0ee70",
+      "candidate_sha256": "83065165d52db98cd61c5286d8d1e051ad60f9ee42d1e17c2daa7e8c33d0ee70",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/trajectory.h",
+      "path": "native/src/models/h3/trajectory.h",
+      "old_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+      "normalized_old_sha256": "74fa30b6d6fd7bd179596d5e548a2c77c3c405f143bb1ce56e9e70aae56bf97b",
+      "candidate_sha256": "74fa30b6d6fd7bd179596d5e548a2c77c3c405f143bb1ce56e9e70aae56bf97b",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/video_vae.cpp",
+      "path": "native/src/models/h3/video_vae.cpp",
+      "old_sha256": "fe153afe8fda272d8967fda748688eecab24626f97f0303c67f65b3a5567a81e",
+      "normalized_old_sha256": "76e25aab8462f8ae2184a0aa9e75e77e43189be1f859f792c1add946193dfbee",
+      "candidate_sha256": "76e25aab8462f8ae2184a0aa9e75e77e43189be1f859f792c1add946193dfbee",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/video_vae.h",
+      "path": "native/src/models/h3/video_vae.h",
+      "old_sha256": "f623f927f0205b344281a254b6c6aa9c721e64030ff9c8fda423d0c1fa1eda85",
+      "normalized_old_sha256": "c02df8aafc2a252905ccf46d4804978304e8ac051567c1e9ed3ed59c6cbb1532",
+      "candidate_sha256": "c02df8aafc2a252905ccf46d4804978304e8ac051567c1e9ed3ed59c6cbb1532",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/video_vae_blend.cpp",
+      "path": "native/src/models/h3/video_vae_blend.cpp",
+      "old_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+      "normalized_old_sha256": "27f3013d9154a3f1ff08093e2b01c4486e11d193d01d5b4e986582892f982119",
+      "candidate_sha256": "27f3013d9154a3f1ff08093e2b01c4486e11d193d01d5b4e986582892f982119",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/video_vae_fp16.cpp",
+      "path": "native/src/models/h3/video_vae_fp16.cpp",
+      "old_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+      "normalized_old_sha256": "e0f01682bf85c75eb370e82232ace25d9a744a6101d165574c89ddf501bef332",
+      "candidate_sha256": "e0f01682bf85c75eb370e82232ace25d9a744a6101d165574c89ddf501bef332",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/video_vae_fp16.h",
+      "path": "native/src/models/h3/video_vae_fp16.h",
+      "old_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+      "normalized_old_sha256": "ae44a8c95cd2179b94516634124e9c6e6d1bbfed8f68fb6cbf69fe2a8a4c40c2",
+      "candidate_sha256": "ae44a8c95cd2179b94516634124e9c6e6d1bbfed8f68fb6cbf69fe2a8a4c40c2",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/h3/video_vae_plan.h",
+      "path": "native/src/models/h3/video_vae_plan.h",
+      "old_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+      "normalized_old_sha256": "dfc12f0329ebde7680953b952d44f3eb2bb1788f22d23fe1a13571418a6e5ed5",
+      "candidate_sha256": "dfc12f0329ebde7680953b952d44f3eb2bb1788f22d23fe1a13571418a6e5ed5",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/qwen3vl/f32.cpp",
+      "path": "native/src/models/qwen3vl/f32.cpp",
+      "old_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+      "normalized_old_sha256": "2e889fd531824e20406c466b6ea29c70cf17d557ed231c09a8490677b784da0a",
+      "candidate_sha256": "2e889fd531824e20406c466b6ea29c70cf17d557ed231c09a8490677b784da0a",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/qwen3vl/f32.h",
+      "path": "native/src/models/qwen3vl/f32.h",
+      "old_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+      "normalized_old_sha256": "437eecfb8c051b8e4d93ef4c1b271b549b009d2afd92041198ee1d20ac992715",
+      "candidate_sha256": "437eecfb8c051b8e4d93ef4c1b271b549b009d2afd92041198ee1d20ac992715",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/qwen3vl/qwen3vl.h",
+      "path": "native/src/models/qwen3vl/qwen3vl.h",
+      "old_sha256": "79a8f74acad425183424ea9fd4abfcede379fde83e12fc439142fbe9d649cf4d",
+      "normalized_old_sha256": "9c46346a326865b6e0d7f8253378143793b2c32878aa59803af123e381670c43",
+      "candidate_sha256": "9c46346a326865b6e0d7f8253378143793b2c32878aa59803af123e381670c43",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+      "path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+      "old_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+      "normalized_old_sha256": "5905e57b3332da5a8bd56a6f25fc1a1276e7c803ddbd21c1ed6964f01ce94a9a",
+      "candidate_sha256": "5905e57b3332da5a8bd56a6f25fc1a1276e7c803ddbd21c1ed6964f01ce94a9a",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/models/qwen3vl/qwen3vl_weights.cpp",
+      "path": "native/src/models/qwen3vl/qwen3vl_weights.cpp",
+      "old_sha256": "4a83017a8f615577ab81c8689ff7f79912f428f50dff389c8a41ba053d34453d",
+      "normalized_old_sha256": "66cb60ecb8ab01e3ebc03102374d8d64d28fc8bf5ffe8b1ccc3a39ba342efb0e",
+      "candidate_sha256": "66cb60ecb8ab01e3ebc03102374d8d64d28fc8bf5ffe8b1ccc3a39ba342efb0e",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/nn/bounds.cpp",
+      "path": "native/src/nn/bounds.cpp",
+      "old_sha256": "48e990183f24ddd2b84033647fe4a6d63de6dc316feb84b5dbaefa36e76cc934",
+      "normalized_old_sha256": "a21c572797e955a08bbedf7daa976cba8ef58207aa2be60c020c97d06cf4a8d6",
+      "candidate_sha256": "a21c572797e955a08bbedf7daa976cba8ef58207aa2be60c020c97d06cf4a8d6",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/nn/f32/linear.cpp",
+      "path": "native/src/nn/f32/linear.cpp",
+      "old_sha256": "2c4815c7f315c8cabf1684fac02eca10c3b33d87efdf9ace6563802c9fec9066",
+      "normalized_old_sha256": "90979512dbb6365c8beca85242950c83aa1c44742a2f80687e4a96cbb1dd2abf",
+      "candidate_sha256": "90979512dbb6365c8beca85242950c83aa1c44742a2f80687e4a96cbb1dd2abf",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/nn/f32/linear.h",
+      "path": "native/src/nn/f32/linear.h",
+      "old_sha256": "c66a553a55748b5436cc813f21176663667345452c9a13c22a451b75cfb87235",
+      "normalized_old_sha256": "69a191e47bd2333f9b6b4595c287849a461f3c6d7ce44de7da24a5f021e701d9",
+      "candidate_sha256": "69a191e47bd2333f9b6b4595c287849a461f3c6d7ce44de7da24a5f021e701d9",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/nn/f32/mlp.cpp",
+      "path": "native/src/nn/f32/mlp.cpp",
+      "old_sha256": "dcb0e60894f4f589aa113a2d58ee82c43c44cd3b904a9d61b15e88cb5c0978b7",
+      "normalized_old_sha256": "063c2169b9f9b6280087145be54250bb09e902e7bdfd627ee040b3f97851bdca",
+      "candidate_sha256": "063c2169b9f9b6280087145be54250bb09e902e7bdfd627ee040b3f97851bdca",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/nn/f32/mlp.h",
+      "path": "native/src/nn/f32/mlp.h",
+      "old_sha256": "04a3389173b1fd40366042730745eb584ac430a44dbfb53a6fe82ba4ea17d633",
+      "normalized_old_sha256": "dd075bb9f28ea12de2b9c8a70915da890cc61e63f9a86fa66ede277715dfe8a5",
+      "candidate_sha256": "dd075bb9f28ea12de2b9c8a70915da890cc61e63f9a86fa66ede277715dfe8a5",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/nn/f32/norm.cpp",
+      "path": "native/src/nn/f32/norm.cpp",
+      "old_sha256": "95179a99c794d15dc6f087586c7e211d5e36a4ca867cf0544f0df7ed98b99b6c",
+      "normalized_old_sha256": "a60f31802a142189264fef0b7c9d281f997fac9d6db7bd2c4312b150267dedda",
+      "candidate_sha256": "a60f31802a142189264fef0b7c9d281f997fac9d6db7bd2c4312b150267dedda",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/nn/f32/norm.h",
+      "path": "native/src/nn/f32/norm.h",
+      "old_sha256": "0a06d5600419851e330a999ca6334a762b38dce567c4ba4dae0ca68a2bb474c2",
+      "normalized_old_sha256": "e6a258bdf202c308e509746696886af23f2f5bc3ac93d4643fa8c229a3793397",
+      "candidate_sha256": "e6a258bdf202c308e509746696886af23f2f5bc3ac93d4643fa8c229a3793397",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/nn/norm.cpp",
+      "path": "native/src/nn/norm.cpp",
+      "old_sha256": "608edc4b6e7fc5d76c5970f1f2ed97b28ba61b2766824d23a3a2f20189420010",
+      "normalized_old_sha256": "dee6928cecb39186d44b63f7609199e45ea61a6cfc1ed8f061d20ee8b5c70f46",
+      "candidate_sha256": "dee6928cecb39186d44b63f7609199e45ea61a6cfc1ed8f061d20ee8b5c70f46",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/nn/norm_layer.cpp",
+      "path": "native/src/nn/norm_layer.cpp",
+      "old_sha256": "af80b3a2b81f04f0b5ec62324099ba9546c22373d0a2fea5433bc0b142bb2006",
+      "normalized_old_sha256": "fdc7ea786dd12a89ed92fbaf0cbce7eae249301c65a6fdcde4b095de217b4d0f",
+      "candidate_sha256": "fdc7ea786dd12a89ed92fbaf0cbce7eae249301c65a6fdcde4b095de217b4d0f",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/plan/make.cpp",
+      "path": "native/src/plan/make.cpp",
+      "old_sha256": "50bf2cbc8abe8afcabcb1507e323959110e01791d212c8ae2ce990b6d374d0a4",
+      "normalized_old_sha256": "01e156f42a27463025704d46b028ce37b31b002ece3e5a5e16151c846cd1c62e",
+      "candidate_sha256": "01e156f42a27463025704d46b028ce37b31b002ece3e5a5e16151c846cd1c62e",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/src/plan/options.cpp",
+      "path": "native/src/plan/options.cpp",
+      "old_sha256": "4e3b1241b764b5cfe445f6899d2ed71e16b53ec1d4028fe3108221f9377ece6f",
+      "normalized_old_sha256": "3931443319043d920302e85d2ad11985347d5be06d1394d00f352aa1dec98672",
+      "candidate_sha256": "3931443319043d920302e85d2ad11985347d5be06d1394d00f352aa1dec98672",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/cpu/core_arena.cpp",
+      "path": "native/tests/cpu/core_arena.cpp",
+      "old_sha256": "7c531f5af912eceeac9c1f1c0f3ccadeaae1d379bba8baf0318edcc5c1b69049",
+      "normalized_old_sha256": "a3a8ef1ae21c172b2361e6c4ec3183e48457e4969fe0499a16934889f46a12c9",
+      "candidate_sha256": "a3a8ef1ae21c172b2361e6c4ec3183e48457e4969fe0499a16934889f46a12c9",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/cpu/engine_options.cpp",
+      "path": "native/tests/cpu/engine_options.cpp",
+      "old_sha256": "732d34e2f45c30e5358359352816b77ead0b09d26fe581f26529156ca54204d2",
+      "normalized_old_sha256": "a77b61ff225d8212571842cb52433b5e4e50b196e566de18651788fb40452aad",
+      "candidate_sha256": "aff852ea139d4b4dfe565824a7df8b7cc6989fc5c97a0ec0693cfb52c80ca0c8",
+      "classification": "upstream-context"
+    },
+    {
+      "old_path": "native/tests/cpu/gpu_pick.cpp",
+      "path": "native/tests/cpu/gpu_pick.cpp",
+      "old_sha256": "b7fcfe30084522a5b816f52baba24b50a6184adc7fc9e24a8a5c0afc5a33b43f",
+      "normalized_old_sha256": "77ae02f6f76ffd7e624b5888e0c5964256fd41f181190aa38eae41802576a997",
+      "candidate_sha256": "77ae02f6f76ffd7e624b5888e0c5964256fd41f181190aa38eae41802576a997",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/fixtures/volta_t2va.txt",
+      "path": "native/tests/fixtures/volta_t2va.txt",
+      "old_sha256": "c199f6442aec8387cd62021c5f047a191a933d00e3eb61637c7417a781aef1b5",
+      "normalized_old_sha256": "c199f6442aec8387cd62021c5f047a191a933d00e3eb61637c7417a781aef1b5",
+      "candidate_sha256": "c199f6442aec8387cd62021c5f047a191a933d00e3eb61637c7417a781aef1b5",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/a16.cpp",
+      "path": "native/tests/volta/a16.cpp",
+      "old_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+      "normalized_old_sha256": "a6d508ea5ccd2d02fd8238a109c37fed0344ca75a3641776eca9d1a69ecbe4f4",
+      "candidate_sha256": "a6d508ea5ccd2d02fd8238a109c37fed0344ca75a3641776eca9d1a69ecbe4f4",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/component.cpp",
+      "path": "native/tests/volta/component.cpp",
+      "old_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+      "normalized_old_sha256": "d9dfd48f9e0d57fd817c9c26d0276aed4c4e525a086812d5c5b4ebdee40d0518",
+      "candidate_sha256": "d9dfd48f9e0d57fd817c9c26d0276aed4c4e525a086812d5c5b4ebdee40d0518",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/component_oracle.h",
+      "path": "native/tests/volta/component_oracle.h",
+      "old_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+      "normalized_old_sha256": "8479bcd606424688bfaf1b70b12be362dd553e5c6e636ba36b2e6e9c2716d659",
+      "candidate_sha256": "8479bcd606424688bfaf1b70b12be362dd553e5c6e636ba36b2e6e9c2716d659",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/contract.cpp",
+      "path": "native/tests/volta/contract.cpp",
+      "old_sha256": "818701e4317a7427abfe361cd23a87da6d5d3a4c63bcb90245c33fbbe6eaf5bf",
+      "normalized_old_sha256": "fb0e926783ab1af5e7e66dbe8423f374d2996a55682c2a17b8b0e16c289098b5",
+      "candidate_sha256": "fb0e926783ab1af5e7e66dbe8423f374d2996a55682c2a17b8b0e16c289098b5",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/integration.cpp",
+      "path": "native/tests/volta/integration.cpp",
+      "old_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+      "normalized_old_sha256": "03e512d0d187bf9323b963d1483ed8ae731f037f107e7fab57a706b29dd4ad01",
+      "candidate_sha256": "03e512d0d187bf9323b963d1483ed8ae731f037f107e7fab57a706b29dd4ad01",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/integration_oracle.h",
+      "path": "native/tests/volta/integration_oracle.h",
+      "old_sha256": "1fbf54a2b818b09da4ff04b951ba77450d8c56d5472b534c7875f8249e7468b1",
+      "normalized_old_sha256": "1fbf54a2b818b09da4ff04b951ba77450d8c56d5472b534c7875f8249e7468b1",
+      "candidate_sha256": "1fbf54a2b818b09da4ff04b951ba77450d8c56d5472b534c7875f8249e7468b1",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/pipeline.cpp",
+      "path": "native/tests/volta/pipeline.cpp",
+      "old_sha256": "d18afc15ade616ce9a61d86c24e0a3aa63005efb1ae904911be9079df0919141",
+      "normalized_old_sha256": "6af6cf885fd6e8da391600a2d368d47b6bd959bf3d1cd9cef507388da5f8b1c6",
+      "candidate_sha256": "10cd22edddc597ed3309a7ec8c4cb53446c87cd511d6ff06abde7df94fdfd50a",
+      "classification": "regression"
+    },
+    {
+      "old_path": "native/tests/volta/text.cpp",
+      "path": "native/tests/volta/text.cpp",
+      "old_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+      "normalized_old_sha256": "b2a9324b7d1a89ebc955f6eca48a631d0cde499b601a1b1e47586f4445195269",
+      "candidate_sha256": "b2a9324b7d1a89ebc955f6eca48a631d0cde499b601a1b1e47586f4445195269",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/trajectory.cpp",
+      "path": "native/tests/volta/trajectory.cpp",
+      "old_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+      "normalized_old_sha256": "32b409b459f2d1238a00bf9a94011b4dbbf69798dac14486daeedbcd308a4f14",
+      "candidate_sha256": "32b409b459f2d1238a00bf9a94011b4dbbf69798dac14486daeedbcd308a4f14",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/trajectory_api.cpp",
+      "path": "native/tests/volta/trajectory_api.cpp",
+      "old_sha256": "0da6c62c8ff833b9009eabdfd6b05df3fc793280ea5292fa5860df5ccb4769fe",
+      "normalized_old_sha256": "1df44fbf8accf746272d2bc268221437b18970d2262e4807ee921a8349a9cb19",
+      "candidate_sha256": "1df44fbf8accf746272d2bc268221437b18970d2262e4807ee921a8349a9cb19",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/trajectory_repeat.cpp",
+      "path": "native/tests/volta/trajectory_repeat.cpp",
+      "old_sha256": "5c02f3fe8a125c97190f85535782a9976a063d7b0f7045c1d86b0848e82da1e6",
+      "normalized_old_sha256": "0f60214acddebead6052411d902765a66a040a261e4d447ea8fa34b9ff821391",
+      "candidate_sha256": "0f60214acddebead6052411d902765a66a040a261e4d447ea8fa34b9ff821391",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/video_ops.cpp",
+      "path": "native/tests/volta/video_ops.cpp",
+      "old_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+      "normalized_old_sha256": "71fd9419d9894a709b9309887fde73f9bc5170af39d4656507374fdb5f6824e0",
+      "candidate_sha256": "71fd9419d9894a709b9309887fde73f9bc5170af39d4656507374fdb5f6824e0",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "native/tests/volta/video_plan.cpp",
+      "path": "native/tests/volta/video_plan.cpp",
+      "old_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+      "normalized_old_sha256": "cc53db59bd7414d8976c8a03f530580433bf6684622c79e87f11352f3833c782",
+      "candidate_sha256": "cc53db59bd7414d8976c8a03f530580433bf6684622c79e87f11352f3833c782",
+      "classification": "mechanical-rename"
+    },
+    {
+      "old_path": "scripts/racecheck.sh",
+      "path": "scripts/racecheck.sh",
+      "old_sha256": "9497e51d83e53fb5ee58fa4fe40bfa1ada14226c483f30bbce867b7837ac4a62",
+      "normalized_old_sha256": "9497e51d83e53fb5ee58fa4fe40bfa1ada14226c483f30bbce867b7837ac4a62",
+      "candidate_sha256": "9e2d6cd6025e8e2c0bc97c8ee0774b42e77b81d3a73030bae8f7c0f83dfb0e29",
+      "classification": "upstream-context"
+    },
+    {
+      "old_path": "scripts/test_racecheck.py",
+      "path": "scripts/test_racecheck.py",
+      "old_sha256": "20f7c7d99fdca2e007ad26283b0eaf0c91e59909a40a5c165b32a389826a097d",
+      "normalized_old_sha256": "20f7c7d99fdca2e007ad26283b0eaf0c91e59909a40a5c165b32a389826a097d",
+      "candidate_sha256": "20f7c7d99fdca2e007ad26283b0eaf0c91e59909a40a5c165b32a389826a097d",
+      "classification": "mechanical-rename"
+    }
+  ]
+}

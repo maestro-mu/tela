@@ -1,0 +1,105 @@
+{
+  "candidate": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+  "old": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+  "files": [
+    {
+      "path": "native/src/core/arena.h",
+      "old_sha256": "975a122383fa8b96398e6c32729f79578e32a3d00d3e565895696e2c2e031184",
+      "old_normalized_sha256": "1967df53bba04bd5602896a2d0a13ded8d964ea33804c9e4cc3762f97a936e0a",
+      "new_sha256": "1967df53bba04bd5602896a2d0a13ded8d964ea33804c9e4cc3762f97a936e0a",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/core/ring.cpp",
+      "old_sha256": "e0b6213e0abc4411bc067a2fddf6410bb70ec473ed46710aa3ca50b0c4a51920",
+      "old_normalized_sha256": "c156c8957507c91c8339d3fb4dc0da162c4ce4308a82c92bebb217eddcf6e270",
+      "new_sha256": "c156c8957507c91c8339d3fb4dc0da162c4ce4308a82c92bebb217eddcf6e270",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/core/ring.h",
+      "old_sha256": "3c961dd4149287f725d78f4a1bef0dc0af962800104282a4bddf5e59b0d99552",
+      "old_normalized_sha256": "000be470be0b47762700a8f5a0d7aced9fbfa35c0e9e1f8c3c36b830b36c9001",
+      "new_sha256": "000be470be0b47762700a8f5a0d7aced9fbfa35c0e9e1f8c3c36b830b36c9001",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/core/check.h",
+      "old_sha256": "611066f0a3af8314537f651435d07c0c4214ef4991484391cf9edb1c281adb76",
+      "old_normalized_sha256": "9873e570dfd9860fd732949e733f4d3ae3b7f68df06bb09d5f4ea67c3c35f509",
+      "new_sha256": "9873e570dfd9860fd732949e733f4d3ae3b7f68df06bb09d5f4ea67c3c35f509",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/core/cuda_raii.h",
+      "old_sha256": "e3f17fda63c1f67824a46b994b4f96480e0e02186e339a224a35a0bc0ca353c1",
+      "old_normalized_sha256": "fa9819e82cbbe7bf85dd3e29f866def0d810d243340f42df6c30727fcadaf328",
+      "new_sha256": "fa9819e82cbbe7bf85dd3e29f866def0d810d243340f42df6c30727fcadaf328",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/models/h3/pipeline_dense.cpp",
+      "old_sha256": "2c31bd9f27f08fc80b6b6d178653e53d3925f59cdcd7a1d6ab8f95be10b2e31d",
+      "old_normalized_sha256": "8e6577bc6294f060f33513bb2e2693b56bfb1920c5acf216b5e20e1c923f8725",
+      "new_sha256": "33ec126ba01844e0aa2870ab5635eb6c5d329dcbe6ae421739e1da4b518f78a7",
+      "normalized_equal": false,
+      "pipeline_class_and_family_normalized_equal": true
+    },
+    {
+      "path": "native/src/models/h3/trajectory.cpp",
+      "old_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+      "old_normalized_sha256": "83065165d52db98cd61c5286d8d1e051ad60f9ee42d1e17c2daa7e8c33d0ee70",
+      "new_sha256": "83065165d52db98cd61c5286d8d1e051ad60f9ee42d1e17c2daa7e8c33d0ee70",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/models/h3/dense.cpp",
+      "old_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+      "old_normalized_sha256": "d2b523629c14a56f239af19d353ef82ae763e23a67f22489484d05dacdfb719d",
+      "new_sha256": "d2b523629c14a56f239af19d353ef82ae763e23a67f22489484d05dacdfb719d",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/models/h3/video_vae_fp16.cpp",
+      "old_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+      "old_normalized_sha256": "e0f01682bf85c75eb370e82232ace25d9a744a6101d165574c89ddf501bef332",
+      "new_sha256": "e0f01682bf85c75eb370e82232ace25d9a744a6101d165574c89ddf501bef332",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/models/qwen3vl/f32.cpp",
+      "old_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+      "old_normalized_sha256": "2e889fd531824e20406c466b6ea29c70cf17d557ed231c09a8490677b784da0a",
+      "new_sha256": "2e889fd531824e20406c466b6ea29c70cf17d557ed231c09a8490677b784da0a",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/models/h3/tokenizer_path.cpp",
+      "old_sha256": "4fac2006cd26f81861753e29f42b253428a5faa35a37fb8897044ef083df22d6",
+      "old_normalized_sha256": "0dce11eb16ae9d8c3820a277eb71adfaae86e9649957b79d0be7c49c9df92af7",
+      "new_sha256": "0dce11eb16ae9d8c3820a277eb71adfaae86e9649957b79d0be7c49c9df92af7",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/engine/c_api.cpp",
+      "old_sha256": "3ef5a21e2d1eaf76734aa015dbb73b6e5b3061091f24c508030a2fb8346e4042",
+      "old_normalized_sha256": "82848824cac8d7350752e7be891ae61a321e6f25970772c5404107e3893cf272",
+      "new_sha256": "82848824cac8d7350752e7be891ae61a321e6f25970772c5404107e3893cf272",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/engine/engine_internal.h",
+      "old_sha256": "ff7d86ee4d1febc9cd660cb4e81b98c88a5ea2318c37062bd2510c21e940df26",
+      "old_normalized_sha256": "e423804f0192b6ade3137010170957a818e2da6fecf5baac430b2fe430d0a779",
+      "new_sha256": "e423804f0192b6ade3137010170957a818e2da6fecf5baac430b2fe430d0a779",
+      "normalized_equal": true
+    },
+    {
+      "path": "native/src/engine/engine.cpp",
+      "old_sha256": "f16f299858e01693919856b658357b0a9a5ad89669cedc0127b31c4a09002e35",
+      "old_normalized_sha256": "600ed82f1a1e84439cdd0e81295ab9db682c6c641a105db40a5536d937beac78",
+      "new_sha256": "545417d38f4e8b35b2003830a01b7cff438c9cb49e33778f63639cfa0cd20f44",
+      "normalized_equal": false
+    }
+  ]
+}

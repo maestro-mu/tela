@@ -1,0 +1,2080 @@
+{
+  "host": "sweet",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "runs": [
+    {
+      "label": "environment",
+      "command": [
+        "sh",
+        "-c",
+        "hostname; uname -a; /usr/local/cuda-12.9/bin/nvcc --version; /usr/bin/g++-14 --version; nvidia-smi"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:04:31.477723+00:00",
+      "exit_code": 0,
+      "wall_s": 0.04817111702868715,
+      "log_sha256": "6f75cb64ef11076f68597e54e55255341352765bfa69ee625f68b0b6751ba105"
+    },
+    {
+      "label": "base-modern-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/mune/tela-pr1-api-migration/base/native",
+        "-B",
+        "/home/mune/tela-pr1-api-migration/base/build-modern",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DTELA_TESTS=ON",
+        "-DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CXX_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_ARCHITECTURES=86;89;120"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:04:31.528145+00:00",
+      "exit_code": 0,
+      "wall_s": 3.96200623101322,
+      "log_sha256": "8ff29909fef3587dae31ddc7e5847ec64c298fd764dfb5cc8792080f80c94ed7"
+    },
+    {
+      "label": "candidate-sm70-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/mune/tela-pr1-api-migration/candidate/native",
+        "-B",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DTELA_TESTS=ON",
+        "-DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CXX_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_ARCHITECTURES=70",
+        "-DTELA_VOLTA_FMHA_ROOT=/home/mune/tela-phase2c-1cat",
+        "-DTELA_VOLTA_CUTLASS_ROOT=/home/mune/tela-phase2c-cutlass"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:04:31.529123+00:00",
+      "exit_code": 0,
+      "wall_s": 2.9896631249575876,
+      "log_sha256": "71a37fc4b501ae33c09df0b071caf88bd1fb602fc6398c9f841735d7aa43bcc4"
+    },
+    {
+      "label": "candidate-modern-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/mune/tela-pr1-api-migration/candidate/native",
+        "-B",
+        "/home/mune/tela-pr1-api-migration/candidate/build-modern",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DTELA_TESTS=ON",
+        "-DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CXX_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_ARCHITECTURES=86;89;120"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:04:31.528703+00:00",
+      "exit_code": 0,
+      "wall_s": 3.954105789947789,
+      "log_sha256": "d28fe09969e3f36b07763c541ddf904068d1819cdc2d52323e23c0544cddf5d0"
+    },
+    {
+      "label": "candidate-sm70-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70",
+        "--parallel",
+        "4"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:04:34.519863+00:00",
+      "exit_code": 0,
+      "wall_s": 110.8526554069831,
+      "log_sha256": "33ac7658a303d2f2e8b454cb3043957beda35e02bf9958df15a7e5e26144aac6"
+    },
+    {
+      "label": "candidate-modern-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/mune/tela-pr1-api-migration/candidate/build-modern",
+        "--parallel",
+        "4"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:04:35.485361+00:00",
+      "exit_code": 0,
+      "wall_s": 725.3966313140118,
+      "log_sha256": "885fb41f0560330f06e340e56d48f96eda7ba28e9cbe9521c07d63be9db447dc"
+    },
+    {
+      "label": "base-modern-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/mune/tela-pr1-api-migration/base/build-modern",
+        "--parallel",
+        "4"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:04:35.491925+00:00",
+      "exit_code": 0,
+      "wall_s": 764.6427753239986,
+      "log_sha256": "762e4c4f688d627e06a8d515cfa822674882bd1a8c1ed98967ad5d199874946d"
+    },
+    {
+      "label": "base-modern-install",
+      "command": [
+        "cmake",
+        "--install",
+        "/home/mune/tela-pr1-api-migration/base/build-modern",
+        "--prefix",
+        "/home/mune/tela-pr1-api-migration/base/install-modern"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:17:20.136437+00:00",
+      "exit_code": 0,
+      "wall_s": 0.35484035196714103,
+      "log_sha256": "caa2590024de4ec0b2e2d5667527b7d73c78a28f75fd8a846f91432d866129f7"
+    },
+    {
+      "label": "base-modern-ctest",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "ctest",
+        "--test-dir",
+        "/home/mune/tela-pr1-api-migration/base/build-modern",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-L",
+        "cpu",
+        "--output-junit",
+        "/home/mune/tela-pr1-api-migration/logs/base-modern-ctest.xml"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:17:20.504185+00:00",
+      "exit_code": 0,
+      "wall_s": 36.407460943970364,
+      "log_sha256": "7a16f37cd03241144b4939281b232ff1c7c1706164abd531aa48da7c1cc6dfd3"
+    },
+    {
+      "label": "base-modern-spills",
+      "command": [
+        "python3",
+        "/home/mune/tela-pr1-api-migration/base/scripts/check_spills.py",
+        "/home/mune/tela-pr1-api-migration/base/build-modern",
+        "--strict-hot",
+        "--jobs",
+        "4",
+        "--json",
+        "/home/mune/tela-pr1-api-migration/logs/base-modern-spills.json"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:17:56.913596+00:00",
+      "exit_code": 1,
+      "wall_s": 89.79204835096607,
+      "log_sha256": "c282b8c0956c860520ae1cf5354700f696e6d5216e6f7db5bd9aafd454e52bd7"
+    },
+    {
+      "label": "base-modern-exports",
+      "command": [
+        "nm",
+        "-D",
+        "--defined-only",
+        "/home/mune/tela-pr1-api-migration/base/install-modern/lib/libtela.so"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:19:26.707660+00:00",
+      "exit_code": 0,
+      "wall_s": 0.003281499957665801,
+      "log_sha256": "ce73de179ead0c40f56d4ca8efa2a4172ba6671bf00029f7ac13903081f20bad"
+    },
+    {
+      "label": "base-style",
+      "command": [
+        "python3",
+        "scripts/style_scan.py",
+        ".",
+        "--include-tests",
+        "--strict"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/base",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:19:26.712339+00:00",
+      "exit_code": 0,
+      "wall_s": 3.613030611013528,
+      "log_sha256": "dfaeb423bf412333805474485713ff5f0fab01b402fee0ecdde94c960bdd0888"
+    },
+    {
+      "label": "base-perf",
+      "command": [
+        "python3",
+        "scripts/perf_lint.py",
+        "--strict"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/base",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:19:30.326290+00:00",
+      "exit_code": 0,
+      "wall_s": 1.507192260993179,
+      "log_sha256": "d5a974bc409eeccd0eff4684bc09b2089a87bd37523f17edc8400fd8153f0911"
+    },
+    {
+      "label": "candidate-modern-install",
+      "command": [
+        "cmake",
+        "--install",
+        "/home/mune/tela-pr1-api-migration/candidate/build-modern",
+        "--prefix",
+        "/home/mune/tela-pr1-api-migration/candidate/install-modern"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:19:31.834370+00:00",
+      "exit_code": 0,
+      "wall_s": 0.3700051619671285,
+      "log_sha256": "2daa139afe578888e23905aa5989d86e322f949eef0cd3fda5a099a271ddaa49"
+    },
+    {
+      "label": "candidate-modern-ctest",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "ctest",
+        "--test-dir",
+        "/home/mune/tela-pr1-api-migration/candidate/build-modern",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-L",
+        "cpu",
+        "--output-junit",
+        "/home/mune/tela-pr1-api-migration/logs/candidate-modern-ctest.xml"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:19:32.205544+00:00",
+      "exit_code": 0,
+      "wall_s": 36.690704061998986,
+      "log_sha256": "62ba0ee50eae4e834629309bd9218244fa3ea8694ae59aec4b820026aec0037a"
+    },
+    {
+      "label": "candidate-modern-spills",
+      "command": [
+        "python3",
+        "/home/mune/tela-pr1-api-migration/candidate/scripts/check_spills.py",
+        "/home/mune/tela-pr1-api-migration/candidate/build-modern",
+        "--strict-hot",
+        "--jobs",
+        "4",
+        "--json",
+        "/home/mune/tela-pr1-api-migration/logs/candidate-modern-spills.json"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:20:08.898074+00:00",
+      "exit_code": 1,
+      "wall_s": 90.47850024397485,
+      "log_sha256": "e394a7c2127a184aa087ec38045e9f2e6a0d8be1d1c65f216ed1f8305a1b1191"
+    },
+    {
+      "label": "candidate-modern-exports",
+      "command": [
+        "nm",
+        "-D",
+        "--defined-only",
+        "/home/mune/tela-pr1-api-migration/candidate/install-modern/lib/libtela.so"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:39.378137+00:00",
+      "exit_code": 0,
+      "wall_s": 0.0036673229769803584,
+      "log_sha256": "edd9919ea7e174e434656d5837545afb4c58d50ca2c5dba4ceafe12bd13a9515"
+    },
+    {
+      "label": "candidate-style",
+      "command": [
+        "python3",
+        "scripts/style_scan.py",
+        ".",
+        "--include-tests",
+        "--strict"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:39.401401+00:00",
+      "exit_code": 0,
+      "wall_s": 3.78560991800623,
+      "log_sha256": "9848fd0bee95d608fc8fba19afc81c4e12aec5e111bcda53b952b3eae025221b"
+    },
+    {
+      "label": "candidate-perf",
+      "command": [
+        "python3",
+        "scripts/perf_lint.py",
+        "--strict"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:43.187840+00:00",
+      "exit_code": 0,
+      "wall_s": 1.578235663997475,
+      "log_sha256": "9e54e060863568cd8b8ade984d2deea43106a473b663b0bc6408eca49c58e4c8"
+    },
+    {
+      "label": "candidate-sm70-install",
+      "command": [
+        "cmake",
+        "--install",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70",
+        "--prefix",
+        "/home/mune/tela-pr1-api-migration/candidate/install-sm70"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:44.786114+00:00",
+      "exit_code": 0,
+      "wall_s": 0.0441110180108808,
+      "log_sha256": "9daa09a4c87e61b1bbe3aebfc70936e88929a3f6a596a8a3add5acd1f6d71c31"
+    },
+    {
+      "label": "candidate-sm70-ctest",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "ctest",
+        "--test-dir",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70",
+        "--no-tests=error",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/mune/tela-pr1-api-migration/logs/candidate-sm70-ctest.xml"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:44.831419+00:00",
+      "exit_code": 0,
+      "wall_s": 6.0435328900348395,
+      "log_sha256": "8832339b97b862a5dee6fead229279bbd10038407f7f9119b7d7067e01149625"
+    },
+    {
+      "label": "candidate-sm70-spills",
+      "command": [
+        "python3",
+        "/home/mune/tela-pr1-api-migration/candidate/scripts/check_spills.py",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70",
+        "--strict-hot",
+        "--jobs",
+        "4",
+        "--json",
+        "/home/mune/tela-pr1-api-migration/logs/candidate-sm70-spills.json"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:50.876179+00:00",
+      "exit_code": 0,
+      "wall_s": 1.8059398040059023,
+      "log_sha256": "48925a51cbb4285dfb9fe61ee6fb959725a563f92ab8911db9acc00b3bcf7e33"
+    },
+    {
+      "label": "candidate-sm70-exports",
+      "command": [
+        "nm",
+        "-D",
+        "--defined-only",
+        "/home/mune/tela-pr1-api-migration/candidate/install-sm70/lib/libtela.so"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:52.683985+00:00",
+      "exit_code": 0,
+      "wall_s": 0.004011225013528019,
+      "log_sha256": "93ca44f1d3f2cb64dc3aa13eb5779bb0205df73f779dbd74887592a4b0352a7b"
+    },
+    {
+      "label": "candidate-style",
+      "command": [
+        "python3",
+        "scripts/style_scan.py",
+        ".",
+        "--include-tests",
+        "--strict"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:52.689756+00:00",
+      "exit_code": 0,
+      "wall_s": 3.782441658026073,
+      "log_sha256": "9848fd0bee95d608fc8fba19afc81c4e12aec5e111bcda53b952b3eae025221b"
+    },
+    {
+      "label": "candidate-perf",
+      "command": [
+        "python3",
+        "scripts/perf_lint.py",
+        "--strict"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:56.473382+00:00",
+      "exit_code": 0,
+      "wall_s": 1.583916179020889,
+      "log_sha256": "9e54e060863568cd8b8ade984d2deea43106a473b663b0bc6408eca49c58e4c8"
+    },
+    {
+      "label": "api-build",
+      "command": [
+        "/usr/bin/g++-14",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "/home/mune/tela-pr1-api-migration/api_admission.cpp",
+        "-I",
+        "/home/mune/tela-pr1-api-migration/candidate/install-sm70/include",
+        "-L",
+        "/home/mune/tela-pr1-api-migration/candidate/install-sm70/lib",
+        "-Wl,-rpath,/home/mune/tela-pr1-api-migration/candidate/install-sm70/lib",
+        "-ltela",
+        "-o",
+        "/home/mune/tela-pr1-api-migration/api-admission"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:58.058687+00:00",
+      "exit_code": 0,
+      "wall_s": 0.722145075968001,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "sm70-cli",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "python3",
+        "/home/mune/tela-pr1-api-migration/candidate/scripts/profile_mem.py",
+        "--repeat",
+        "1",
+        "--max-vram-leak-mb",
+        "0",
+        "--max-swap-mb",
+        "0",
+        "--forbid-nonzero",
+        "--forbid-oom",
+        "--forbid-orphans",
+        "--json",
+        "/home/mune/tela-pr1-api-migration/logs/cli-memory.json",
+        "--",
+        "/home/mune/tela-pr1-api-migration/candidate/install-sm70/bin/tela",
+        "render",
+        "--checkpoint",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--prompt",
+        "@/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "--seed",
+        "702026",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "off",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=int8",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "-o",
+        "/home/mune/tela-pr1-api-migration/candidate/outputs/native-cli.mp4"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:21:58.782085+00:00",
+      "exit_code": 0,
+      "wall_s": 463.7650857959525,
+      "log_sha256": "f7df61c55231740de3c24c224faf6acabee1168dcc214c9b721e3bde9ca48c1d"
+    },
+    {
+      "label": "sm70-request",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_pipeline",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt",
+        "/home/mune/tela-pr1-api-migration/candidate/outputs/request",
+        "/home/mune/tela-phase3a/build-phase3a/reference/tensors/inputs.safetensors",
+        "--request-only"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:29:42.548721+00:00",
+      "exit_code": 0,
+      "wall_s": 9.476333472004626,
+      "log_sha256": "9ccbb05d79c1bb91685685a5fb6dc0d28f7b010b9868d39d7b53c37771a881e4"
+    },
+    {
+      "label": "sm70-racecheck",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "bash",
+        "/home/mune/tela-pr1-api-migration/candidate/scripts/racecheck.sh",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:29:52.026761+00:00",
+      "exit_code": 0,
+      "wall_s": 1744.8007683460019,
+      "log_sha256": "c50ed3961560f6a23312688a85a0912304d170e5b0bab85b09061831f5aba991"
+    },
+    {
+      "label": "sm70-memcheck-a16",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "--leak-check",
+        "full",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_a16"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:58:56.829596+00:00",
+      "exit_code": 0,
+      "wall_s": 0.9424427810008638,
+      "log_sha256": "dfef8145ab7bf82a41fc0c70a0f59860837719efca858743618f2e4824f0d3e0"
+    },
+    {
+      "label": "sm70-initcheck-a16",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_a16"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:58:57.773335+00:00",
+      "exit_code": 0,
+      "wall_s": 0.83671043504728,
+      "log_sha256": "2f788edf647b5d5a2bf0d7d05be90d5239e60215429ec911af847705397c82d4"
+    },
+    {
+      "label": "sm70-memcheck-component",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "--leak-check",
+        "full",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_component"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:58:58.611714+00:00",
+      "exit_code": 0,
+      "wall_s": 5.10486264701467,
+      "log_sha256": "0430609c72eb040a506134b906e3bb4347693403244b37771d8e1499dbf935b4"
+    },
+    {
+      "label": "sm70-initcheck-component",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_component"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:03.718849+00:00",
+      "exit_code": 0,
+      "wall_s": 4.996211810968816,
+      "log_sha256": "6adbcc7cf0071ee468b9cc3ff512922ac28df33dfe8317712b596479989060f0"
+    },
+    {
+      "label": "sm70-memcheck-integration",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "--leak-check",
+        "full",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_integration"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:08.735539+00:00",
+      "exit_code": 0,
+      "wall_s": 5.360248598037288,
+      "log_sha256": "d844b75db68a4fcede5b179b6c34517252d0b9f5334d218e767352871fc36b80"
+    },
+    {
+      "label": "sm70-initcheck-integration",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_integration"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:14.116216+00:00",
+      "exit_code": 0,
+      "wall_s": 3.6618461160105653,
+      "log_sha256": "106720bf071721d268d96cd02d9868c2253c2fdfa16890e7f61d2fa45d8c768c"
+    },
+    {
+      "label": "sm70-memcheck-trajectory",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "--leak-check",
+        "full",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_trajectory"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:17.798160+00:00",
+      "exit_code": 0,
+      "wall_s": 0.6313345059752464,
+      "log_sha256": "52673f2950db2b146350bb1b6b46f0af8a69dcfbc4ccade3e3678f3dc2847119"
+    },
+    {
+      "label": "sm70-initcheck-trajectory",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_trajectory"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:18.449644+00:00",
+      "exit_code": 0,
+      "wall_s": 0.4507092109997757,
+      "log_sha256": "99214a457237fa98547f17ecdae7761feec650b09f0d9e220028d14f20de7e58"
+    },
+    {
+      "label": "sm70-memcheck-text",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "--leak-check",
+        "full",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_text"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:18.902097+00:00",
+      "exit_code": 0,
+      "wall_s": 0.766448381007649,
+      "log_sha256": "65fb66ea74584fc9e2527744bdc68862a4d7e7d629ad183c3a65c1d790116423"
+    },
+    {
+      "label": "sm70-initcheck-text",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_text"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:19.670224+00:00",
+      "exit_code": 0,
+      "wall_s": 0.7874119380139746,
+      "log_sha256": "56f2dfae7671327f4e9e5ad475594cddd7940e91e4164a7579aef3994cfb4c2e"
+    },
+    {
+      "label": "sm70-memcheck-video_ops",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "--leak-check",
+        "full",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_video_ops"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:20.459780+00:00",
+      "exit_code": 0,
+      "wall_s": 0.3835754640167579,
+      "log_sha256": "254269db3a947531db07d7388624ed25f87d0e41199d2e3b95f8f97c5ee29a5a"
+    },
+    {
+      "label": "sm70-initcheck-video_ops",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_video_ops"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:20.845297+00:00",
+      "exit_code": 0,
+      "wall_s": 0.4116144730360247,
+      "log_sha256": "775abb611d471a8286d5c0d59af05eebc64260751c0c950aa2545b674f890b77"
+    },
+    {
+      "label": "api-memcheck",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/api-admission",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:21.258718+00:00",
+      "exit_code": 0,
+      "wall_s": 1.5466183289536275,
+      "log_sha256": "50c7737bd4a43fcb977ecbf340d1696bac25ac2e227defbb8567aaf26b45434e"
+    },
+    {
+      "label": "api-initcheck",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/api-admission",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:22.807246+00:00",
+      "exit_code": 0,
+      "wall_s": 1.4446854999987409,
+      "log_sha256": "50c7737bd4a43fcb977ecbf340d1696bac25ac2e227defbb8567aaf26b45434e"
+    },
+    {
+      "label": "api-racecheck",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/api-admission",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:24.253651+00:00",
+      "exit_code": 0,
+      "wall_s": 2.0903521410073154,
+      "log_sha256": "060b721b6f8a17ddc308ea44d7a81652d74ca8c15cf3ea1067bd547cb6e6d094"
+    },
+    {
+      "label": "api-synccheck",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/api-admission",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:26.346108+00:00",
+      "exit_code": 0,
+      "wall_s": 1.4241467189858668,
+      "log_sha256": "50c7737bd4a43fcb977ecbf340d1696bac25ac2e227defbb8567aaf26b45434e"
+    },
+    {
+      "label": "sm70-memcheck-request",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_pipeline",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt",
+        "/home/mune/tela-pr1-api-migration/candidate/outputs/request",
+        "/home/mune/tela-phase3a/build-phase3a/reference/tensors/inputs.safetensors",
+        "--request-only"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T03:59:27.772177+00:00",
+      "exit_code": 0,
+      "wall_s": 106.39920723304385,
+      "log_sha256": "5f32374f3794b3bb3a8c1c3fba705d3865432ca2fa32e6944ce2e0b3d0b01a1b"
+    },
+    {
+      "label": "sm70-initcheck-request",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_pipeline",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt",
+        "/home/mune/tela-pr1-api-migration/candidate/outputs/request",
+        "/home/mune/tela-phase3a/build-phase3a/reference/tensors/inputs.safetensors",
+        "--request-only"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:01:14.173633+00:00",
+      "exit_code": 0,
+      "wall_s": 108.13175342296017,
+      "log_sha256": "5f32374f3794b3bb3a8c1c3fba705d3865432ca2fa32e6944ce2e0b3d0b01a1b"
+    },
+    {
+      "label": "sm70-synccheck-request",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--error-exitcode",
+        "99",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70/test_volta_pipeline",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt",
+        "/home/mune/tela-pr1-api-migration/candidate/outputs/request",
+        "/home/mune/tela-phase3a/build-phase3a/reference/tensors/inputs.safetensors",
+        "--request-only"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:03:02.307643+00:00",
+      "exit_code": 0,
+      "wall_s": 41.513418999966234,
+      "log_sha256": "5f32374f3794b3bb3a8c1c3fba705d3865432ca2fa32e6944ce2e0b3d0b01a1b"
+    },
+    {
+      "label": "sm70-doctor",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/install-sm70/bin/tela",
+        "doctor",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--json"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:03:43.841209+00:00",
+      "exit_code": 0,
+      "wall_s": 0.429969300981611,
+      "log_sha256": "088557f1acef8415f0285994ca4fb5c7dad17dd3f52958438c7e1cdf38a38dca"
+    },
+    {
+      "label": "racecheck-harness",
+      "command": [
+        "python3",
+        "/home/mune/tela-pr1-api-migration/candidate/scripts/test_racecheck.py"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration/candidate",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:03:44.272684+00:00",
+      "exit_code": 0,
+      "wall_s": 1.1276910830056295,
+      "log_sha256": "6b819a2f831e59a08b04143d6460bdf3764fbef7ece5bf2709b748ba10e8669f"
+    },
+    {
+      "label": "base-asan-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/mune/tela-pr1-api-migration/base/native",
+        "-B",
+        "/home/mune/tela-pr1-api-migration/base/build-asan",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DTELA_TESTS=ON",
+        "-DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CXX_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_ARCHITECTURES=86",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined",
+        "-DCMAKE_SHARED_LINKER_FLAGS=-fsanitize=address,undefined"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:03:45.402635+00:00",
+      "exit_code": 0,
+      "wall_s": 0.5702116140164435,
+      "log_sha256": "41ad7dceea9b2bf9a5e42ebba402480d2261fca9bfb9983716526e4b9260ddd3"
+    },
+    {
+      "label": "candidate-asan-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/mune/tela-pr1-api-migration/candidate/native",
+        "-B",
+        "/home/mune/tela-pr1-api-migration/candidate/build-asan",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DTELA_TESTS=ON",
+        "-DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CXX_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_ARCHITECTURES=86",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined",
+        "-DCMAKE_SHARED_LINKER_FLAGS=-fsanitize=address,undefined"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:03:45.403434+00:00",
+      "exit_code": 0,
+      "wall_s": 0.5716135569964536,
+      "log_sha256": "1faddbc7bde08ec0cfd5d8a3971f869b33bdb265fea80d5a145511dd6bd6c323"
+    },
+    {
+      "label": "base-asan-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/mune/tela-pr1-api-migration/base/build-asan",
+        "--parallel",
+        "4",
+        "--target",
+        "test_core_arena",
+        "test_engine_options",
+        "test_engine_request",
+        "test_model_controlnet",
+        "test_concurrency",
+        "test_engine_serve",
+        "test_engine_output_name",
+        "test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:03:45.974840+00:00",
+      "exit_code": 0,
+      "wall_s": 0.07364418701035902,
+      "log_sha256": "c2ed93ffd93c840755c0e91392ae593b1b52de9b7aaf6c208123feaceb1dde2e"
+    },
+    {
+      "label": "candidate-asan-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/mune/tela-pr1-api-migration/candidate/build-asan",
+        "--parallel",
+        "4",
+        "--target",
+        "test_core_arena",
+        "test_engine_options",
+        "test_engine_request",
+        "test_model_controlnet",
+        "test_concurrency",
+        "test_engine_serve",
+        "test_engine_output_name",
+        "test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:03:45.976833+00:00",
+      "exit_code": 0,
+      "wall_s": 0.07713218801654875,
+      "log_sha256": "c2ed93ffd93c840755c0e91392ae593b1b52de9b7aaf6c208123feaceb1dde2e"
+    },
+    {
+      "label": "base-asan-ctest",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "ctest",
+        "--test-dir",
+        "/home/mune/tela-pr1-api-migration/base/build-asan",
+        "-R",
+        "^(core_arena|engine_options|engine_request|model_controlnet|concurrency|engine_serve|engine_output_name|model_nvfp4_cache)$",
+        "--no-tests=error",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/mune/tela-pr1-api-migration/logs/base-asan-ctest.xml"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      },
+      "start_utc": "2026-12-11T04:03:46.049769+00:00",
+      "exit_code": 0,
+      "wall_s": 34.848398124973755,
+      "log_sha256": "456d3c5a101ba28ee17f875be376bc9c2419b3cb78ceb25b22e27ac60fcd2b01"
+    },
+    {
+      "label": "candidate-asan-ctest",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "ctest",
+        "--test-dir",
+        "/home/mune/tela-pr1-api-migration/candidate/build-asan",
+        "-R",
+        "^(core_arena|engine_options|engine_request|model_controlnet|concurrency|engine_serve|engine_output_name|model_nvfp4_cache)$",
+        "--no-tests=error",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/mune/tela-pr1-api-migration/logs/candidate-asan-ctest.xml"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      },
+      "start_utc": "2026-12-11T04:03:46.055415+00:00",
+      "exit_code": 0,
+      "wall_s": 69.76541891100351,
+      "log_sha256": "7fee86d33633a7606056eb462ec1098cd0aae9ae569aa7aed21c3994cb29804e"
+    },
+    {
+      "label": "base-tsan-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/mune/tela-pr1-api-migration/base/native",
+        "-B",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DTELA_TESTS=ON",
+        "-DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CXX_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_ARCHITECTURES=86",
+        "-DCMAKE_CXX_FLAGS=-fsanitize=thread -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=thread",
+        "-DCMAKE_SHARED_LINKER_FLAGS=-fsanitize=thread"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:04:55.823166+00:00",
+      "exit_code": 0,
+      "wall_s": 0.5582554989960045,
+      "log_sha256": "46c8654cad0656456b8fd91d107b50571a74a8386e2c645b7288fe59c0059245"
+    },
+    {
+      "label": "candidate-tsan-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/mune/tela-pr1-api-migration/candidate/native",
+        "-B",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DTELA_TESTS=ON",
+        "-DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CXX_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_ARCHITECTURES=86",
+        "-DCMAKE_CXX_FLAGS=-fsanitize=thread -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=thread",
+        "-DCMAKE_SHARED_LINKER_FLAGS=-fsanitize=thread"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:04:55.824244+00:00",
+      "exit_code": 0,
+      "wall_s": 0.5650326180038974,
+      "log_sha256": "5d00495cf64b3d557c8cefdd1144219a54fdfd7c56370910a1a5df6977f5ebe1"
+    },
+    {
+      "label": "base-tsan-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan",
+        "--parallel",
+        "4",
+        "--target",
+        "test_core_arena",
+        "test_engine_options",
+        "test_engine_request",
+        "test_model_controlnet",
+        "test_concurrency",
+        "test_engine_serve",
+        "test_engine_output_name",
+        "test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:04:56.383807+00:00",
+      "exit_code": 0,
+      "wall_s": 0.07907487399643287,
+      "log_sha256": "c2ed93ffd93c840755c0e91392ae593b1b52de9b7aaf6c208123feaceb1dde2e"
+    },
+    {
+      "label": "candidate-tsan-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan",
+        "--parallel",
+        "4",
+        "--target",
+        "test_core_arena",
+        "test_engine_options",
+        "test_engine_request",
+        "test_model_controlnet",
+        "test_concurrency",
+        "test_engine_serve",
+        "test_engine_output_name",
+        "test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:04:56.391105+00:00",
+      "exit_code": 0,
+      "wall_s": 0.07401905301958323,
+      "log_sha256": "c2ed93ffd93c840755c0e91392ae593b1b52de9b7aaf6c208123feaceb1dde2e"
+    },
+    {
+      "label": "base-tsan-ctest",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "ctest",
+        "--test-dir",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan",
+        "-R",
+        "^(core_arena|engine_options|engine_request|model_controlnet|concurrency|engine_serve|engine_output_name|model_nvfp4_cache)$",
+        "--no-tests=error",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/mune/tela-pr1-api-migration/logs/base-tsan-ctest.xml"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:04:56.464012+00:00",
+      "exit_code": 0,
+      "wall_s": 31.79745869996259,
+      "log_sha256": "62ba6059d2257af0499c0c70054f19d8cc037ba5bd4349ea075d7003bef57438"
+    },
+    {
+      "label": "candidate-tsan-ctest",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "ctest",
+        "--test-dir",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan",
+        "-R",
+        "^(core_arena|engine_options|engine_request|model_controlnet|concurrency|engine_serve|engine_output_name|model_nvfp4_cache)$",
+        "--no-tests=error",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/mune/tela-pr1-api-migration/logs/candidate-tsan-ctest.xml"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:04:56.466055+00:00",
+      "exit_code": 0,
+      "wall_s": 63.55511780799134,
+      "log_sha256": "a7abdae9168051ffe1df6b6882a4898fcacbb1fc3922059ee5b7ad2aaf4b9a3c"
+    },
+    {
+      "label": "base-tsan-1-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:05:28.262584+00:00",
+      "exit_code": 0,
+      "wall_s": 34.13931598199997,
+      "log_sha256": "7b5d58e771a31a260160561a4becce7cf37bcff1008e8db2c1346ec4a4a99975"
+    },
+    {
+      "label": "candidate-tsan-1-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:00.022781+00:00",
+      "exit_code": 0,
+      "wall_s": 4.772882295015734,
+      "log_sha256": "f5fe43b731395f6975db7e236f68d846bba3ef1c29ac23cb8e5ae30205e947eb"
+    },
+    {
+      "label": "base-tsan-1-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:02.405144+00:00",
+      "exit_code": 0,
+      "wall_s": 3.1951536100241356,
+      "log_sha256": "ed46defbd0ce44dfcede08d206d9c699281e4f5341179cfbb3edb0523d4548ed"
+    },
+    {
+      "label": "candidate-tsan-1-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:04.816136+00:00",
+      "exit_code": 0,
+      "wall_s": 1.5742446910007857,
+      "log_sha256": "6de733ce34ab0b99033241e4b67b0366e4bb38893e4fd1cc54be85969ef41890"
+    },
+    {
+      "label": "base-tsan-1-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:05.602095+00:00",
+      "exit_code": 0,
+      "wall_s": 1.0239433289971203,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "candidate-tsan-1-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:06.392766+00:00",
+      "exit_code": 0,
+      "wall_s": 0.4698634200030938,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "base-tsan-1-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:06.628087+00:00",
+      "exit_code": 0,
+      "wall_s": 0.7188474889844656,
+      "log_sha256": "bfe9f97e3434aa6c9ff2c467c27751c1b285602b12732aa7bb2c687fa2d0a118"
+    },
+    {
+      "label": "candidate-tsan-1-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:06.864834+00:00",
+      "exit_code": 0,
+      "wall_s": 0.9596676200162619,
+      "log_sha256": "55a4bb2b86765acd483f1b2a9d4daabb80a8922d129ed63bc6507beced708a3b"
+    },
+    {
+      "label": "base-tsan-2-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:07.348803+00:00",
+      "exit_code": 0,
+      "wall_s": 2.8206760180182755,
+      "log_sha256": "ffe8ca42dbcbaa0b5cfba256f7c42aa94d2132f84d52661abb49b74fb6d9d806"
+    },
+    {
+      "label": "candidate-tsan-2-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:07.826377+00:00",
+      "exit_code": 0,
+      "wall_s": 4.751093539991416,
+      "log_sha256": "b0aadda987f4aa30c0a3108f8758316745c01d1882796be35ad3df79ae5db10a"
+    },
+    {
+      "label": "base-tsan-2-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:10.172070+00:00",
+      "exit_code": 0,
+      "wall_s": 3.144695769995451,
+      "log_sha256": "c7acab487a403c01dc5b7366c9c17ee73d50123aa4be7eb0b0e9964fa51073f7"
+    },
+    {
+      "label": "candidate-tsan-2-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:12.579978+00:00",
+      "exit_code": 0,
+      "wall_s": 1.5013847660156898,
+      "log_sha256": "9a5816e0b4b980530e8ccc25c37212ff79268b121087d30136f8c39e8437124e"
+    },
+    {
+      "label": "base-tsan-2-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:13.319283+00:00",
+      "exit_code": 0,
+      "wall_s": 0.9568181840004399,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "candidate-tsan-2-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:14.083272+00:00",
+      "exit_code": 0,
+      "wall_s": 0.420150127960369,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "base-tsan-2-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:14.278001+00:00",
+      "exit_code": 0,
+      "wall_s": 0.6955021569738165,
+      "log_sha256": "0d495237908d8893b1eaa839ac51bb6c67d9f30511cee5be1888b4372b6b478a"
+    },
+    {
+      "label": "candidate-tsan-2-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:14.505323+00:00",
+      "exit_code": 0,
+      "wall_s": 0.9304986799834296,
+      "log_sha256": "94c403da75d65c05cdc744b2a352e3c27fcf4fd652e176c1db6e079d3ca117b3"
+    },
+    {
+      "label": "base-tsan-3-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:14.975953+00:00",
+      "exit_code": 0,
+      "wall_s": 2.8289744470384903,
+      "log_sha256": "43f32678373ea749e09ecbbde325897504442a1921a488fec2767566cdbe3d40"
+    },
+    {
+      "label": "candidate-tsan-3-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:15.437723+00:00",
+      "exit_code": 0,
+      "wall_s": 4.729037312034052,
+      "log_sha256": "719888dbeb7e4d4c35533a23b80d26b3bf9ef0bad1d162662ddf9e8f1a56cfa2"
+    },
+    {
+      "label": "base-tsan-3-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:17.807501+00:00",
+      "exit_code": 0,
+      "wall_s": 3.089100319019053,
+      "log_sha256": "3c62a4a9d88916db2aec390a7f2190ea303ea0537f9a56d2cf257de6e60f3319"
+    },
+    {
+      "label": "candidate-tsan-3-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:20.169336+00:00",
+      "exit_code": 0,
+      "wall_s": 1.4847846280317754,
+      "log_sha256": "345f648cf2cdfc7b256e0004cb86d3608d0db87ab3370c74ad10f3694d4ffe13"
+    },
+    {
+      "label": "base-tsan-3-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:20.899140+00:00",
+      "exit_code": 0,
+      "wall_s": 0.9520735469995998,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "candidate-tsan-3-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:21.656501+00:00",
+      "exit_code": 0,
+      "wall_s": 0.4246866089524701,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "base-tsan-3-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:21.853172+00:00",
+      "exit_code": 0,
+      "wall_s": 0.6961698649683967,
+      "log_sha256": "403a5beb648be9c71a84f08637c243afff148be69a0df50823ecc44ce7d94ccf"
+    },
+    {
+      "label": "candidate-tsan-3-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:22.083518+00:00",
+      "exit_code": 0,
+      "wall_s": 0.9403053920250386,
+      "log_sha256": "cc3de8682ed1492ea7c2658ebd8cbc596286b898ba0791d5a2973b2aa48a9e24"
+    },
+    {
+      "label": "base-tsan-4-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:22.551820+00:00",
+      "exit_code": 0,
+      "wall_s": 2.8854703470133245,
+      "log_sha256": "c3414b3d339f5e4730becc3f4fbdf0e8167957832e4a5a9c7cf190591ffedabb"
+    },
+    {
+      "label": "candidate-tsan-4-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:23.026391+00:00",
+      "exit_code": 0,
+      "wall_s": 4.811919735046104,
+      "log_sha256": "d72965f5316b6e7f546eca8e32fc9f32aeaa078f799951bac466051bb30becd1"
+    },
+    {
+      "label": "base-tsan-4-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:25.440000+00:00",
+      "exit_code": 0,
+      "wall_s": 3.166973998013418,
+      "log_sha256": "d25ac5c950cfc04525f196065f58d33796db336dd16ae9f94154d33c05d9b680"
+    },
+    {
+      "label": "candidate-tsan-4-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:27.841013+00:00",
+      "exit_code": 0,
+      "wall_s": 1.5043928290251642,
+      "log_sha256": "202ffd8bff6f904d82e26e1d45ad3b2b218bb8c62871a3c6ba113cd9bdae8280"
+    },
+    {
+      "label": "base-tsan-4-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:28.609733+00:00",
+      "exit_code": 0,
+      "wall_s": 0.931268343992997,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "candidate-tsan-4-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:29.347705+00:00",
+      "exit_code": 0,
+      "wall_s": 0.4266538679949008,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "base-tsan-4-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:29.543220+00:00",
+      "exit_code": 0,
+      "wall_s": 0.7095041780266911,
+      "log_sha256": "f54fc6f351817e88b2521ff75cc5bd5f3e9c74e80f83bf82b0f2f0751e44c096"
+    },
+    {
+      "label": "candidate-tsan-4-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:29.776586+00:00",
+      "exit_code": 0,
+      "wall_s": 0.9459317100117914,
+      "log_sha256": "7b839edaa48554a78c48e45de602c3bb54422c262c200f3996556adcfb85b429"
+    },
+    {
+      "label": "base-tsan-5-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:30.255294+00:00",
+      "exit_code": 0,
+      "wall_s": 2.8158606949727982,
+      "log_sha256": "8b8ccb21a2f6e76a3a3bc9ac5334480b72497ccd432967fcf500da247ecdbe01"
+    },
+    {
+      "label": "candidate-tsan-5-concurrency",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_concurrency"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:30.725098+00:00",
+      "exit_code": 0,
+      "wall_s": 4.737418172007892,
+      "log_sha256": "2da7c4a961d9f1698ab1a3878eefb7fc2fe0211394baf31164bad1e62fb16ad6"
+    },
+    {
+      "label": "base-tsan-5-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:33.073669+00:00",
+      "exit_code": 0,
+      "wall_s": 3.146458523988258,
+      "log_sha256": "fd74096846229feec3cbc1a368f4d2dba26b45d3d333a15a56900413004f2da6"
+    },
+    {
+      "label": "candidate-tsan-5-engine_serve",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_serve"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:35.465253+00:00",
+      "exit_code": 0,
+      "wall_s": 1.5239190180436708,
+      "log_sha256": "035173846ae1df4c45b96d6c91abacebc2878c4bfbae57e39b06588f248c2135"
+    },
+    {
+      "label": "base-tsan-5-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:36.222316+00:00",
+      "exit_code": 0,
+      "wall_s": 0.9633162139798515,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "candidate-tsan-5-engine_output_name",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_engine_output_name"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:36.991375+00:00",
+      "exit_code": 0,
+      "wall_s": 0.4314435789710842,
+      "log_sha256": "e59679da877d96dd41a1360cc0ee54f7d62332ac12ef79d1bb64c4eb387a9e4b"
+    },
+    {
+      "label": "base-tsan-5-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/base/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:37.187684+00:00",
+      "exit_code": 0,
+      "wall_s": 0.7268828140222467,
+      "log_sha256": "d129fed4a0e98b179a0f099a152b558c377235b03e82ace9e8d706e76abaa900"
+    },
+    {
+      "label": "candidate-tsan-5-model_nvfp4_cache",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-tsan/test_model_nvfp4_cache"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      },
+      "start_utc": "2026-12-11T04:06:37.425283+00:00",
+      "exit_code": 0,
+      "wall_s": 0.972385945962742,
+      "log_sha256": "98f8aafd1835b881c7c9375c349143f3183ff49afc8767c1089528c7c5018520"
+    },
+    {
+      "label": "candidate-sm70-asan-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/mune/tela-pr1-api-migration/candidate/native",
+        "-B",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70-asan",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DTELA_TESTS=ON",
+        "-DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-14",
+        "-DCMAKE_CXX_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_COMPILER_LAUNCHER=/usr/bin/ccache",
+        "-DCMAKE_CUDA_ARCHITECTURES=70",
+        "-DTELA_VOLTA_FMHA_ROOT=/home/mune/tela-phase2c-1cat",
+        "-DTELA_VOLTA_CUTLASS_ROOT=/home/mune/tela-phase2c-cutlass",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined",
+        "-DCMAKE_SHARED_LINKER_FLAGS=-fsanitize=address,undefined"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:06:38.400768+00:00",
+      "exit_code": 0,
+      "wall_s": 0.3437015700037591,
+      "log_sha256": "aaf2b2ef0b6bb5ededeefb1f40b9141fa39b8df7b8e468a179e826647293c82d"
+    },
+    {
+      "label": "candidate-sm70-asan-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70-asan",
+        "--parallel",
+        "4"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {},
+      "start_utc": "2026-12-11T04:06:38.747474+00:00",
+      "exit_code": 0,
+      "wall_s": 1.6390615599812008,
+      "log_sha256": "650548195b951fd10e5b7f4f9aff176a8296e19816785b995ffe738d0e710ec3"
+    },
+    {
+      "label": "sm70-asan-ctest",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "ctest",
+        "--test-dir",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70-asan",
+        "--no-tests=error",
+        "--output-on-failure"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "protect_shadow_gap=0:detect_leaks=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "start_utc": "2026-12-11T04:06:40.389219+00:00",
+      "exit_code": 0,
+      "wall_s": 21.324020721018314,
+      "log_sha256": "f467d504c133ac2e07c5b4b2912752e01439f48ea51dc05232047699e31e11a7"
+    },
+    {
+      "label": "sm70-asan-request",
+      "command": [
+        "flock",
+        "/tmp/tela-volta-phase2a.lock",
+        "/home/mune/tela-pr1-api-migration/candidate/build-sm70-asan/test_volta_pipeline",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "/home/mune/ComfyUI/models",
+        "/home/mune/tela-pr1-api-migration/candidate/native/tests/fixtures/volta_t2va.txt",
+        "/home/mune/tela-pr1-api-migration/candidate/outputs/request",
+        "/home/mune/tela-phase3a/build-phase3a/reference/tensors/inputs.safetensors",
+        "--request-only"
+      ],
+      "cwd": "/home/mune/tela-pr1-api-migration",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "protect_shadow_gap=0:detect_leaks=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "start_utc": "2026-12-11T04:07:01.715961+00:00",
+      "exit_code": 0,
+      "wall_s": 28.983045828004833,
+      "log_sha256": "9ccbb05d79c1bb91685685a5fb6dc0d28f7b010b9868d39d7b53c37771a881e4"
+    }
+  ],
+  "status": "complete",
+  "source_identity": {
+    "base": {
+      "sha": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "verified_files": 1029,
+      "mismatches": 0
+    },
+    "candidate": {
+      "sha": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "verified_files": 1098,
+      "mismatches": 0
+    }
+  },
+  "prebuild_manifest": "prebuild-commands.json",
+  "matched_latency_manifest": "matched-pair.json"
+}

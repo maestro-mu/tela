@@ -1,105 +1,94 @@
-# PR1 final-sync evidence — new measurements and inherited proof
+# SM70 T2VA — frozen Tela API migration evidence
 
-2026-12-11 JST. Fixed base `78240f65a14f3ca046b8333a3e483870b4f462c7`;
-candidate `1c02110bad18a7e6bd49c61b697b4c7642a7779b`, `pr/volta-sm70-t2va`.
-This attachment supersedes the preparation attachment for the current candidate.
-The unchanged [preparation report](pr1-preparation-report.md), [old verification manifest](pr1-results/verification.json), and [original preparation attachment](https://github.com/maestro-mu/tela/blob/ebe5b62197195bb515ab1bc11ac23b594f56c2f4/docs/volta/pr1-evidence-en.md) retain historical results and limitations. No old measured SHA or binary hash has been rewritten.
+2026-12-11 JST. Fixed base `857a995cb65c48ee4844c1ce7ee79fb9facc63ad`; measured candidate `6b3d9166bce353e1746ba210826c9a701accc5b6`, branch `pr/volta-sm70-t2va`. This document supersedes current-state claims from the previous preparation documents, whose historical manifests remain intact.
 
-The source/packaging is ready for a Draft decision; merge readiness and complete pre-PR compliance remain open. CONTRIBUTING requires all applicable pre-PR gates even for Drafts. No PR, comment, signature or public media upload has been made.
+## Identities and scope
 
-## Frozen integration and identities
+The previous accepted candidate is `1c02110bad18a7e6bd49c61b697b4c7642a7779b`, based on `78240f6`. A normal merge preserves both it and the frozen new upstream as ancestors. No rebase, force push or replacement candidate was used. The submitted difference is 106 files, +8,987/-816, seven PR-side commits. Protected SM70/Ref2VA refs stay at `38a2566ca4577f383fe3019eaaa85592d1e5df2f`.
 
-The task-start upstream was fetched once. Its five-commit update touches 71 paths.
-The old four-commit candidate is retained in history; a normal merge and a test-only follow-up preserve published ancestry. No rebase or force push was used.
+The actual submission excludes internal preparation documents, historical experiments, credentials, private paths, media, tensors, weights and binaries. All 106 paths were inventoried and added lines scanned; no prohibited artifact or secret/private-path match was found. BSD-3-Clause dependencies stay at their explicit pinned SHAs, clean tracked trees and complete installed license notices. Main CI/release/presets and the standalone W4A4 interface match the frozen base.
 
-| Review item | Result |
-|---|---|
-| Conflicts | `models/h3/options.h` and `pipeline.cpp`; both option declarations and one canonical schedule owner retained; upstream log suppression and upscaler admission retained alongside FP16 guard |
-| Auto-merged overlaps | All eleven owners traced, including CMake, doctor, public API, engine, sampler, options, stages, CPU tests and racecheck |
-| Unchanged prior contribution | 92/106 submitted files exactly match old candidate blobs; eleven retain exactly the prior PR patch over new upstream context |
-| New contribution in sync | 35 added lines: two early refusal lines, 27 net real-API regression lines, six support-document lines |
-| Preserved upstream-only changes | All 60 files byte-identical to frozen base, including upscaler/SelfLift, pack/geometry, CLI/preview/serve/output, convolution/norm, Windows LoRA tests and seppia pin |
-| Final diff | 106 files, +8,978/-816; six PR-side commits including the merge |
-| Source review | Refreshed Simplicity/Maintainability/Extensibility and Unslop; 106/106 file identities, no source blocker |
-| Protected refs | Saved SM70 and Ref2VA remain `38a2566ca4577f383fe3019eaaa85592d1e5df2f`; main refs untouched |
+Root namespace `tela`, public `include/tela/engine.h`, `tela_*`, `TELA_*`, `tela-cli`, shared `tela` and static `tela_engine` follow actual upstream definitions. `h3` model names, checkpoint keys, `H3_DATA`/upstream environment aliases and the external `kernel/h3` directory keep their meanings. No h3 API/library alias or ABI bump was invented. Static engine consumers link the build-tree archive; the installed shared-library import archive is not a separate static SDK.
 
-The new unsupported SM70 modes are latent upscale/SelfLift, positive stop/resume and decode suppression. They fail before codec/model loading; disabled/default settings still work. No inference/math feature was added. The frozen-base ABI remains v5 and has **21 exports**, including `h3_get_audio_latent`. SM70 returns its documented empty optional latent; generated PCM remains in `h3_outputs`.
+## Source equivalence and changed behavior
 
-Final upstream observation: At 2026-12-11T11:35:30.958620+09:00, read-only main HEAD was `857a995cb65c48ee4844c1ce7ee79fb9facc63ad`, 3 commits / 515 changed paths after the frozen base. The update includes namespace/public-header migration; merge-tree reports six conflicts (CMake, doctor, codecs, dit_embed.cu/.h and core_arena test). This revision is unvalidated and was not integrated. **HOLD Draft posting** for these major new conflicts. All current measurements remain bound to `78240f6`/`1c02110`; this task does not chase the moving upstream. See the [final observation manifest](pr1-final-sync-results/upstream-final.json). Its source header now uses `include/tela/engine.h` and `tela_*` declarations (`TELA_ABI_VERSION 5`); none of that later binary/API compatibility has been tested here. The frozen-base `h3_*` 21-export evidence applies only to the frozen base and this candidate.
+Six original merge conflicts were resolved across CMake, doctor, codecs, embed CUDA/header and Arena test owners. All old contribution paths were compared after an explicit upstream-derived rename map, rather than trusting automatic merge results.
 
-## Fresh build, API and verification results
+- 92/106 whole files match the old candidate after explicit normalization. This is not raw source-hash equality.
+- Nine further normalized contribution patches match; five remaining owners were manually reviewed. Category lists, hashes and concrete explanations are in the machine-readable classification and audits.
+- DensePipeline's class and family definitions match after normalization. FP32 state/A16 GEMM/head-specific Dense/TE/video/audio codecs/sampler math, tensor layouts, launch shapes and memory policy remain unchanged.
+- Upstream ControlNet additions remain in modern owners exactly as supplied by the frozen base. Existing FP32 embed overloads and canonical tokenizer/schedule owners remain intact.
+- The only new SM70 behavior refuses a nonempty serialized `control_latent` at the existing packed-request admission boundary. Common ControlNet options already use upstream capability validation. Tests exercise both paths and failed-set preservation of engine-owned output.
+
+See [classification](pr1-api-migration-results/classification.json), [rename map](pr1-api-migration-results/rename-map.json), [carryforward](pr1-api-migration-results/carryforward.json) and [source/binary identities](pr1-api-migration-results/final-source-identity.json).
+
+## Fresh build and API checks
 
 | Gate | Current result |
 |---|---|
-| Same-configuration modern Release build | Base/head PASS; CUDA12.9/GCC14, default86/89/120 plus compiler-selected120f specialization |
-| Release CPU CTest | Base 67/67, candidate 68/68, skips 0 |
-| SM70 fresh build / install / CTest | PASS, 8/8 (2 CPU, 6 L0), skips 0 |
-| C ABI / CLI / shared / alias / static | Frozen-base `h3_*` ABI v5; all 21 exports and seven struct sizes match; nine C11 shared/alias/static consumers PASS; installed CLI/doctor/licenses verified; doctor keeps the existing support=untested tier |
-| Strict style / perf / diff | PASS, no violations; all 106 submitted paths and source identities audited |
-| SM70 spills | PASS: hot 0, existing allowlisted cold 1, 198 kernel-arch entries |
-| Modern strict spills | FAIL on both: hot 17/cold 18; all 35 complete spilling records identical, newly spilling records 0 |
-| Modern Release host warnings | Both 2; normalized warning records identical; zero-warning gate not passed |
-| SM70 GPU sanitizers | 6/6 suites under memcheck/initcheck plus 12/12 racecheck/synccheck PASS; full real request normal/memcheck/initcheck/synccheck PASS; errors/hazards/skips 0 in completed runs |
-| Changed API boundary | Real-engine admission/getter/failed-geometry/free harness passes all 4 tools; it executes no model kernels and is not queued cancellation/retry proof |
-| Extended full-request racecheck | NOT COMPLETED, intentionally stopped after an oversized unchanged-compute run; exit 9 and tool termination error retained, never Pass despite zero displayed hazards. Kernel proof comes from exact-source/fresh six-suite evidence; changed boundary and actual cancel/retry receive separate completed checks |
-| SM70 host ASan/UBSan/LSan | Fresh default 8/8 plus changed request caller PASS, leak detection enabled, no suppressions |
-| Linux CPU ASan/UBSan/LSan | Base 67/67, candidate 68/68 PASS, skips/runtime reports 0 |
-| Linux CPU TSan | Base 67/67, candidate 68/68 plus 4 stress targets  × 5 runs per revision PASS, diagnostics/skips 0 |
-| WSL ASan/UBSan/LSan | WSL bounded 4-test subset: each revision 1 Pass/3 LSan Fail/0 skips; all failures (including new upstream latent_upscaler_cpu) match the fresh driver-only 49,785-byte/4-allocation signature, candidate-specific delta 0. This is not a current full WSL suite count. |
-| Fresh mutation proof | 5/5 detected: each new refusal term and empty getter; original90 retained with original identities |
-| Full native CLI / decoded preservation | 452.809s; MP4 container and every decoded RGB24/PCM sample bit-exact to old candidate; finite/nonblank/moving checks PASS |
-| Same-input TE/VAE oracles / repeat2 | Inherited with source/test/binary hashes and scope rationale; no relabeling as new measurements |
-| House review | Refreshed Simplicity/Maintainability/Extensibility and Unslop106/106; source APPROVE; merge gate gaps remain |
-| Modern GPU / official golden / full-model graph / canonical A/B / native Windows / Nsight | NOT RUN: required hardware/assets/toolchain unavailable; no waiver |
-| Full-native owner audiovisual acceptance / CLA | PENDING owner; no posting, signature or public media upload |
+| Modern Release / full CPU | Base 68/68; candidate 69/69; skips0; CUDA12.9/GCC14,86/89/120(+120f) |
+| SM70 fresh Release / install / default tests | 8/8; skips0; ordinary installed CLI/doctor |
+| C11 ABI / exports / layouts | 6shared/static consumers PASS; ABI5;21exports;7struct sizes/alignments;104field offsets equal |
+| Strict style / perf / Git diff | PASS;0dirty files,0perf violations; informational duplicate groups are not claimed absent |
+| SM70 strict spills | 0hot / 1allowlisted cold; 200kernel-arch entries |
+| Modern strict spills | FAIL both: hot17,cold18; full spilling records equal; no new records |
+| Focused GPU tools | 6suites × memcheck/initcheck/racecheck/synccheck complete;0errors/hazards/skips |
+| Actual request boundary | normal/memcheck/initcheck/synccheck/host-ASan PASS; packed-control refusal,cancel,retry,failed-set ownership,getter/free |
+| Admission-only API harness | 4tools PASS; no model kernels; not full-model race proof |
+| Linux host ASan/UBSan/LSan subset | Base 8/8; candidate 8/8; selected8tests/revision; no suppressions |
+| Linux TSan subset / stress | Base 8/8; candidate 8/8; selected8tests/revision;4stress targets ×5 ×2revisions=40PASS |
+| SM70 host ASan/UBSan/LSan | 8default tests + actual request PASS; leak detection on |
+| Fresh mutations | 2/2detected at expected real API assertions; compile/link success; baseline preserved |
+| Full installed native media | Container/RGB24/decodedPCM all bit-exact; finite/nonblank/moving; cleanup0leak/swap/orphans |
+| House source audit | 3Code Auditors + Unslop106/106 APPROVE; test-rigor design reviewed; merge approval separate |
+| Modern hardware / official goldens / full-model graph / native Windows / Nsight | NOT RUN; applicable gates remain open |
+| Owner full native audiovisual review / CLA / external posting | PENDING; no PR/comment/signature/public-media upload |
 
+Release base/head use identical CUDA12.9/GCC14 configurations and modern arches 86/89/120 plus selected120f specialization. Fresh SM70 is isolated, installed and run on V100. CPU tests have zero skips. Complete commands, exit statuses and log hashes are recorded; compile warnings and spills are compared with this new base, not with old h3 symbol counts.
 
-Fresh Release compiler warnings are 2/2, ASan/UBSan build warnings 203/203 and TSan build warnings 3/3; each configuration has identical normalized base/head records. Modern strict-hot fails with the same 17 hot/18 cold complete spilling records, newly spilling entries 0. WSL results remain unsuppressed failures as measured above; the previous 10-case total is historical, not the new baseline. The deliberately stopped extended full-request racecheck is NOT COMPLETED (exit 9), even though its partial log displays 0 hazards. Full request memcheck covers memory accesses with the actual recorded flags (no --leak-check full); leak/cleanup evidence comes from fresh CLI, the complete six-suite device leak checks, host LSan and source-bound old repeat2. The refined real API admission boundary passes all 4 tools but executes no model kernels; it supplies no queued-cancel/retry or full-model race proof. Normal/full request memcheck/initcheck/synccheck and host ASan cover the actual cancel/retry path separately. SM70 Release has 0 host warnings; its fresh host sanitizer build has 19. No zero-warning claim is made.
+C11 consumers use the new installed header and `-ltela` (shared) or `TELA_STATIC` plus build archives. Six consumers cover base-modern, candidate-modern and candidate-SM70. All 21 engine exports, ABI5, seven struct sizes/alignments and all104 member offsets match. Exact declarations/enums/callback/export macros are also source-compared. `tela_get_audio_latent` remains optional/empty on SM70; decoded stereo PCM is still produced by normal rendering. Native Windows/MSVC execution is not claimed.
 
-Binary/test hashes, exact commands, log hashes and exit status are retained in the [new verification manifest](pr1-final-sync-results/verification.json). The source map identifies all submitted blobs against both bases/candidates; the carryforward manifest maps unchanged numerical owners and tests explicitly. The prior 90 detected mutations stay historical. Five new isolated mutants individually remove each new refusal or empty getter write and are all killed by the real API test. Production sources/binaries are never overwritten with mutants.
+Fresh host sanitizer suites are the selected8 CPU tests per revision, not a new full sanitizer matrix. Four concurrency/cache/server targets run five times per revision under TSan,40 stress executions. No leak suppression is set. Fresh SM70 host-ASan default8 tests and the real request test are separate from GPU sanitizers.
 
-## Fresh full CLI preservation
+The six numerical suites complete memcheck/initcheck and racecheck/synccheck. The actual request test includes new control refusal, real sampling cancellation/retry, failed-set ownership, optional getter and free/cleanup. It runs normal/memcheck/initcheck/synccheck. The admission-only real API harness runs all four tools but invokes no model kernels; its racecheck result is not full-model race proof. Historical full-request racecheck exit9 remains interrupted. Full device leak checking is enabled for focused memcheck suites; request memcheck scope is memory access, with cleanup supported separately by fresh CLI and host LSan plus the historical repeat2 evidence.
 
-Configuration remains the exact approved public CC0 toy-boat fixture: Eros INT8, Qwen3-VL 32B INT8 ConvRot, video FP16/audio FP32, 640×1152, 141 frames, 24 fps, seed 702026, Dense CFG1/LCM, eight steps, shift 12/3 and the nine unchanged explicit knots. Spark/reuse/graph are off, audio generated, no references or LoRA. The PR body contains the exact installed CLI reproduction command. This is a disclosed smoke, not an official canonical gate.
+Fresh2 mutations remove (1) packed-control refusal and (2) generator-path canonical control validation. Both compile/link successfully in isolated alternate libraries and fail the expected unchanged real API assertion. Runtime library resolution, source/test/binary hashes and baseline preservation are recorded. Original90+5 mutations retain their original revision identities.
 
-All four existing model files were freshly SHA256-checked against the previous manifest; all match. The prompt SHA256 is `c199f6442aec8387cd62021c5f047a191a933d00e3eb61637c7417a781aef1b5`. Pinned 1Cat/CUTLASS revisions, tracked clean state and BSD licenses remain unchanged; no model or dependency download was performed.
+Host warning comparison: modern: base2,candidate2,normalized records equal; asan: base61,candidate61,normalized records equal; tsan: base3,candidate3,normalized records equal. Modern strict spills remain failed even when every normalized full signature/resource record matches. Zero-warning and universal-zero-spill gates are not claimed. SM70 warning counts are preserved in warning-records.json.
 
-| Metric | Old candidate (historical) | Updated candidate (fresh) |
+## Installed CLI media and performance
+
+Exact public CC0 toy boat, Eros INT8,640x1152,141frames,24fps,LCM8,CFG1,shift12/3,seed702026,exact knots,Dense,generated audio,no refs/LoRA. Both `--quant dit=int8` and `--quant text=int8` are explicit. Four existing model hashes were freshly verified against the old manifest. No validation build overlaps a timed render; a dedicated GPU lock serializes runs. The initial cache state was uncontrolled; the one matched recheck uses the explicit procedure below. Whole-host noise is not isolated.
+
+| Metric | Fresh matched `1c02110` | Fresh matched `6b3d916` |
 |---|---:|---:|
-| Full process | 452.096 s | 452.809 s |
-| CLI render/output interval | 451.539 s | 452.190 s |
-| Text encode | 2.907 s | 4.929 s |
-| DiT | 414.064 s | 413.267 s |
-| Video + audio decode | 32.337 s | 32.302 s |
-| Peak PID VRAM | 27,454.000 MiB | 27,454.000 MiB |
-| Peak RSS | 19,991.980 MiB | 19,992.010 MiB |
-| Measured reads | 1,120.030 MiB | 5,260.350 MiB |
-| Swap / VRAM leak / orphan processes | 0 / 0 / 0 | 0 / 0 / 0 |
+| Full process (s) | 451.494 | 451.267 |
+| CLI render/output interval (s) | 450.877 | 450.637 |
+| Text encode (s) | 2.691 | 2.683 |
+| DiT (s) | 414.615 | 414.307 |
+| Video + audio decode (s) | 31.965 | 31.985 |
+| Peak process VRAM (MiB) | 27,454.000 | 27,454.000 |
+| Peak host RSS (MiB) | 19,988.210 | 19,988.080 |
+| Read I/O (MiB) | 0.000 | 0.000 |
+| Write I/O (MiB) | 4.720 | 7.980 |
+| Swap / VRAM leak / orphan processes | 0 / 0 / 0 | 0.0 / 0 / 0 |
 
+The first required fresh render remains recorded separately: 463.621 s versus historical1c02110 452.809 s (+2.388%), with read I/O 28,114.18 versus 5,260.35 MiB. Its cache state was uncontrolled, so it did not establish a latency regression or a causal I/O explanation. One predeclared old-to-new pair was then run after all builds and sanitizers, with identical profiler/inputs/settings and an exclusive GPU lock covering prewarm+run. The same four model files and known binaries/libraries/tokenizers were prewarmed before EACH case; existing fincore measured all model pages resident immediately before both runs. That pair differs by -0.227 s (-0.050%). No end-to-end slowdown was observed in this pair. All stages/I/O are shown. Whole-host noise is not isolated, and one pair is not a statistical guarantee about small differences. All three newly generated containers match the historical media exactly. No further performance experiment, optimization or acceptance-threshold change was made.
 
-All 141 decoded RGB24 frames and all 376,832 PCM-f32 values match exactly. Both MP4 containers also have SHA256 `616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92`. Decoded RGB24 SHA256 `6605f4ba14a5463067799ce5a15946313f9a63b8de012512dff7adc6af52ed28` and PCM SHA256 `258c6fec92a6c0176e14aab7288fff63f6c4d3549e2b9393e8c4a2d386124b30` match the historical receipts. Every frame is nonblank and the clip moves; PCM is finite (peak 0.0060316757299, RMS 0.00109509095537). No new numerical repair was necessary. Static strip/crop inspection passed; owner full-native audiovisual approval remains Pending.
+The entire MP4 container,141 RGB24 decoded frames and all decoded PCM-f32 samples are bit-exact to `1c02110`. Every frame is nonblank, motion exists and decoded audio is finite. MP4 SHA256 `616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92`; RGB24 SHA256 `6605f4ba14a5463067799ce5a15946313f9a63b8de012512dff7adc6af52ed28`; PCM-f32 SHA256 `258c6fec92a6c0176e14aab7288fff63f6c4d3549e2b9393e8c4a2d386124b30`. FFmpeg-decoded AAC padding and the historical raw C API PCM boundary are kept distinct.
 
-The process was measured after the fresh Release builds completed, with no validation build launched concurrently. All GPU execution uses `/tmp/tela-volta-phase2a.lock`. The host is shared, OS page cache warm, and no cold-disk or complete host-noise isolation is claimed. Previous Comfy timings use different arithmetic/RNG/boundaries and are not an equivalent speedup baseline. Upstream V100 remains unsupported; no infinite or modern GPU speedup is claimed.
+Private review entry: mandarin `work/volta/pr1-api-migration/review/index.html`, containing full native MP4, previous/new pair,5-frame strips,native crops and decoded WAV. Static strips/crops were inspected. Full native owner audiovisual acceptance remains Pending, independently of older stock-VAE approval. Nothing has been publicly uploaded.
 
-## Evidence retained with original identity
+## Historical evidence retained
 
-| Prior measurement | Original result | Why retained / fresh bridge |
-|---|---:|---|
-| Text, identical positive conditioning | relL2 0.00012548343594, cosine 0.99999999257 | Native text/config/tokenizer computation unchanged; fresh text CTest and full-output comparison |
-| Video, identical native latent vs stock | PSNR 74.13001647 dB, mean SSIM 0.99998751176, min-frame PSNR 73.0242 dB | Decoder and relevant tests unchanged; fresh component/full CLI checks |
-| Audio, identical native latent vs stock | relL2 1.1310e-6 before output-node gain | Shared FP32 decoder unchanged; fresh component/decoded-PCM comparison |
-| Wide-range/partial-warp/row/LSE and graph component tests | Recorded in old manifest | Numerical owners and test blobs unchanged; do not upgrade old exploratory raw/row/LSE limits into a full oracle pass |
-| Existing 90 semantic mutations | 90/90 detected on old identities | Guarded numerical/span implementations unchanged; new guards/getter receive five fresh independent mutants |
-| Full native repeat2, four complete C API renders | 64 GiB host cap, warm writes 12.68/12.71 MiB, zero VRAM leak | DensePipeline class/normal lifetime policy unchanged; independent Maintainability audit, fresh CLI cleanup and request cancel/retry/free bridge new engine/pack/types |
+Historical manifests bind the original source, binary, test and host identities; current explicit rename normalization plus fresh affected tests bridge their applicability. TE relL2 .00012548343594/cosine .99999999257; same-input video74.13001647dB/SSIM .99998751176; audio relL2 1.1310e-6. Repeat2 covers four prior full renders,64GiB cap,12.68/12.71MiB warm writes and zero VRAM leak. These are not fresh `6b3d9166bce353e1746ba210826c9a701accc5b6` measurements. Historical old45x-second samples and the90+5 mutation proofs are likewise unchanged records.
 
-These are the old `55bb9b5` candidate's preparation measurements, whose measured full-inference revision was `f0a96dd0db002b396234f011c3c82c7bb6d3484a` with independently documented content equivalence. They are not new timings of `1c02110`. Source equality does not imply binary equality, and all new binaries have separate hashes.
+The old WSL four-test probe had1Pass/3LSanFail per revision, the same driver-only49,785bytes/4allocations signature. It remains historical and unresolved; it is neither a current full WSL count nor Windows/MSVC proof. Official oracle/Block49 and other explicitly deferred explorations remain pending.
 
-## Local review media and unresolved gates
+## Open gates and submission boundary
 
-Media are only in the ignored mandarin directory `work/volta/pr1-final-sync/review/`: new playable MP4/WAV, old/new side-by-side, five-frame strips at 0/35/70/105/140 and a native 1:1 crop. Exact paths/hashes are in the media manifest. Static plates were inspected; owner full-native video/audio acceptance remains Pending. Bit-exact decoded equality permits retaining prior same-input comparison media, but it does not replace that pending acceptance. The older Phase3B.1 approval covered native DiT with stock VAE only.
+Final read-only upstream observation at 2026-12-11T13:26:12.716102+09:00: main `857a995cb65c48ee4844c1ce7ee79fb9facc63ad`, 0 commits / 0 changed paths after frozen `857a995`. Virtual merge is clean. Main still matches the already integrated and validated frozen base. No additional automatic pre-submission follow-up is started; future follow-up is ordinarily during PR review. Latest-HEAD equality itself is not a posting condition.
 
-Modern sm_86/sm_89/sm_120 runtime, full-model CFG1/CFG2 bit-exact graphs, official H3_DATA/Sage/flash/TE/VAE goldens, both modern-GPU canonical A/B, native Windows/MSVC and Nsight/SOL evidence remain unrun here. Only SM61 and SM70 hardware is available; required canonical LoRAs/assets and native Windows toolchains remain unavailable. No paid compute, toolchain installation or large model download was used. Imported modern kernels are byte-identical to frozen upstream; compilation is not runtime proof. Modern strict spills, warnings and WSL LSan failures remain disclosed failures, not waivers.
+Modern SM86/SM89/SM120 hardware execution, required same-input canonical A/B, full-model CFG1/CFG2 graph parity, official numerical goldens/locked assets, native Windows/MSVC and Nsight/SOL remain unrun. Existing strict-spill/warning failures and historical WSL LSan failures are not waived. Source approval from Unslop and the three auditors is distinct from merge approval.
 
-See [gate commands and acceptance bars](pr1-gates.md) and [final sync report](pr1-final-sync-report.md). The contributor must review and personally decide/sign the CLA later; the agent neither posts nor signs. Additional Ref2VA/LoRA/W4/Spark/upscale development is not a prerequisite for judging this bounded submission.
-
-The recorded doctor result is [doctor.json](pr1-final-sync-results/doctor.json). Its exit is successful and SM70 model capability is available, while the existing profile policy still labels the GPU `untested`; this task does not promote that support tier.
+The PR draft requests SM86/SM89 assistance with a link to the actual [PR235 verification precedent](https://github.com/sfumato-ai/tela/pull/235#issuecomment-7583435443). No agreement or successful modern result is implied. The user must separately decide on posting and confirm CLA rights/terms; no upstream PR, comment, signature or public-media upload has occurred. No paid GPU or new toolchain/model installation was used. This is the final pre-submission compatibility task; later follow-up is intended for PR review.

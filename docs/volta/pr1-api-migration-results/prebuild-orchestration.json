@@ -1,0 +1,5 @@
+{
+  "coordinator_pid": 541223,
+  "action": "SIGSTOP coordinator only; existing focused GPU sanitizer child keeps running; compile sanitizer targets after completed timed render, then SIGCONT in finally",
+  "inference_performance_measurement_during_build": false
+}

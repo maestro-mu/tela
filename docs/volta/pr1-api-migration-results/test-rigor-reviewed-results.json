@@ -1,0 +1,472 @@
+{
+  "candidate": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+  "fixed_base": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+  "summary_sha256_at_review": "087d7cd3d3dfe5320bb3c22cac27554546fc8966260e4d554993265a8038ed13",
+  "main_run_status": "complete",
+  "main_command_count": 106,
+  "prebuild_status": "complete",
+  "prebuild_commands": 10,
+  "prebuild_all_exit_zero": true,
+  "source_identity": {
+    "base": {
+      "sha": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+      "verified_files": 1029,
+      "mismatches": 0
+    },
+    "candidate": {
+      "sha": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "verified_files": 1098,
+      "mismatches": 0
+    }
+  },
+  "log_files_checked": 125,
+  "log_mismatches": [],
+  "ctest": {
+    "base-asan-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "base-modern-ctest": {
+      "total": 68,
+      "failed": 0,
+      "skipped": 0
+    },
+    "base-tsan-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidate-asan-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidate-modern-ctest": {
+      "total": 69,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidate-sm70-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidate-tsan-ctest": {
+      "total": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tsan_stress_count": 40,
+  "tsan_stress_all_exit_zero": true,
+  "gpu_tools": {
+    "sm70-racecheck": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "race_summary_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "skipped": false
+    },
+    "sm70-memcheck-a16": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-initcheck-a16": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-memcheck-component": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-initcheck-component": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-memcheck-integration": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-initcheck-integration": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-memcheck-trajectory": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-initcheck-trajectory": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-memcheck-text": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-initcheck-text": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-memcheck-video_ops": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-initcheck-video_ops": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "api-memcheck": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "api-initcheck": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "api-racecheck": {
+      "exit_code": 0,
+      "error_summary_counts": [],
+      "race_summary_counts": [
+        0
+      ],
+      "skipped": false
+    },
+    "api-synccheck": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-memcheck-request": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-initcheck-request": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    },
+    "sm70-synccheck-request": {
+      "exit_code": 0,
+      "error_summary_counts": [
+        0
+      ],
+      "race_summary_counts": [],
+      "skipped": false
+    }
+  },
+  "sm70_host_asan": {
+    "sm70-asan-ctest": {
+      "exit_code": 0,
+      "log_sha256": "f467d504c133ac2e07c5b4b2912752e01439f48ea51dc05232047699e31e11a7",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "protect_shadow_gap=0:detect_leaks=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      }
+    },
+    "sm70-asan-request": {
+      "exit_code": 0,
+      "log_sha256": "9ccbb05d79c1bb91685685a5fb6dc0d28f7b010b9868d39d7b53c37771a881e4",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "protect_shadow_gap=0:detect_leaks=1:halt_on_error=1",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      }
+    }
+  },
+  "mutations": [
+    {
+      "id": "packed-control",
+      "compile_exit": 0,
+      "link_exit": 0,
+      "exit_code": 1,
+      "expected_assertion": "packed ControlNet is refused before sampling or publication",
+      "detected": true,
+      "runtime_library_verified": true,
+      "test_log_sha256": "30e037b5263362eb18a123bf8d7162b19756f0f0fbbd4930e9991d4368f39d25"
+    },
+    {
+      "id": "control-capability",
+      "compile_exit": 0,
+      "link_exit": 0,
+      "exit_code": 1,
+      "expected_assertion": "ControlNet is not supported by SM70",
+      "detected": true,
+      "runtime_library_verified": true,
+      "test_log_sha256": "aaa3f560fe651ba4bda23657964c862682c2599fabcf184fb4ab1234520a3d97"
+    }
+  ],
+  "abi": [
+    {
+      "name": "base",
+      "kind": "modern",
+      "exports": 21,
+      "exports_match_header": true,
+      "consumers": {
+        "shared": {
+          "abi": 5,
+          "structs": 7,
+          "member_offsets": 104,
+          "equals_fixed_base": true
+        },
+        "static": {
+          "abi": 5,
+          "structs": 7,
+          "member_offsets": 104,
+          "equals_fixed_base": true
+        }
+      }
+    },
+    {
+      "name": "candidate",
+      "kind": "modern",
+      "exports": 21,
+      "exports_match_header": true,
+      "consumers": {
+        "shared": {
+          "abi": 5,
+          "structs": 7,
+          "member_offsets": 104,
+          "equals_fixed_base": true
+        },
+        "static": {
+          "abi": 5,
+          "structs": 7,
+          "member_offsets": 104,
+          "equals_fixed_base": true
+        }
+      }
+    },
+    {
+      "name": "candidate",
+      "kind": "sm70",
+      "exports": 21,
+      "exports_match_header": true,
+      "consumers": {
+        "shared": {
+          "abi": 5,
+          "structs": 7,
+          "member_offsets": 104,
+          "equals_fixed_base": true
+        },
+        "static": {
+          "abi": 5,
+          "structs": 7,
+          "member_offsets": 104,
+          "equals_fixed_base": true
+        }
+      }
+    }
+  ],
+  "spills": {
+    "base-modern-spills": {
+      "arches": [
+        "sm_120",
+        "sm_120f",
+        "sm_86",
+        "sm_89"
+      ],
+      "total_entries": 4207,
+      "hot_spill_count": 17,
+      "cold_spill_count": 18
+    },
+    "candidate-modern-spills": {
+      "arches": [
+        "sm_120",
+        "sm_120f",
+        "sm_86",
+        "sm_89"
+      ],
+      "total_entries": 4294,
+      "hot_spill_count": 17,
+      "cold_spill_count": 18
+    },
+    "candidate-sm70-spills": {
+      "arches": [
+        "sm_70"
+      ],
+      "total_entries": 200,
+      "hot_spill_count": 0,
+      "cold_spill_count": 1
+    }
+  },
+  "spill_comparison": {
+    "all_spilling_records_equal": true,
+    "new_records": [],
+    "removed_records": []
+  },
+  "warning_comparison": {
+    "modern": {
+      "base": 2,
+      "candidate": 2,
+      "same_records": true
+    },
+    "asan": {
+      "base": 61,
+      "candidate": 61,
+      "same_records": true
+    },
+    "tsan": {
+      "base": 3,
+      "candidate": 3,
+      "same_records": true
+    }
+  },
+  "sm70_release_warning_count": 0,
+  "sm70_asan_build_warning_count": 19,
+  "unexpected_failed_commands": [],
+  "latency_pair_status_at_first_runtime_review": "PENDING; no inference from initial unmatched sample",
+  "matched_pair_review": {
+    "status": "complete",
+    "receipt_sha256": "95a05a9c6feb3a491b7928d7234f5a7c33543ed5d3e954b5540b4b46092d10cd",
+    "old_sha": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+    "new_sha": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+    "order": [
+      "old",
+      "new"
+    ],
+    "additional_pairs_allowed": 0,
+    "common_profile_sha256": "7527c377001eba69198c10b96e6094c570a7924fdf6af31564749e0f79d2b187",
+    "models_same_hashes": true,
+    "same_render_arguments_except_executable_output": true,
+    "runs": [
+      {
+        "name": "old",
+        "exit_code": 0,
+        "all_model_pages_resident": true,
+        "fincore_all_four_fully_resident": true,
+        "log_sha256": "988684a63f85c01e2be5a75fba41c25f8dfc80a4452dc5bbefd86b631d585924",
+        "log_hash_verified": true,
+        "stages_s": {
+          "encode": 2.690981298,
+          "dit": 414.614831007,
+          "decode": 31.96487468,
+          "cli_interval": 450.876937
+        },
+        "memory": {
+          "wall_s": 451.4941,
+          "peak_rss_mb": 19988.21,
+          "peak_vram_mb": 27454.0,
+          "vram_leak_mb": 0,
+          "peak_swap_mb": 0.0,
+          "orphan_count": 0,
+          "read_mb": 0.0,
+          "write_mb": 4.72,
+          "major_faults": 0,
+          "failures": []
+        },
+        "media_sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92"
+      },
+      {
+        "name": "new",
+        "exit_code": 0,
+        "all_model_pages_resident": true,
+        "fincore_all_four_fully_resident": true,
+        "log_sha256": "78f0db56c4d8968d604eba6999eb1932b9ddd5bbbfe911b02922c76a13901c91",
+        "log_hash_verified": true,
+        "stages_s": {
+          "encode": 2.682610513,
+          "dit": 414.307326043,
+          "decode": 31.984818316000002,
+          "cli_interval": 450.637071
+        },
+        "memory": {
+          "wall_s": 451.2675,
+          "peak_rss_mb": 19988.08,
+          "peak_vram_mb": 27454.0,
+          "vram_leak_mb": 0,
+          "peak_swap_mb": 0.0,
+          "orphan_count": 0,
+          "read_mb": 0.0,
+          "write_mb": 7.98,
+          "major_faults": 0,
+          "failures": []
+        },
+        "media_sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92"
+      }
+    ],
+    "wall_delta_s": -0.226600000000019,
+    "wall_delta_percent": -0.050188917197369065,
+    "conclusion": "No end-to-end slowdown observed in one matched pair; no statistical, causal or universal small-regression claim."
+  }
+}
