@@ -190,4 +190,3 @@ SM86/SM89/SM120 execution, official golden/locked canonical assets, full-model C
 | `native/tests/volta/video_plan.cpp` | CLEAN | mechanical-rename | `cc53db59bd7414d8976c8a03f530580433bf6684622c79e87f11352f3833c782` | Real schema/temporal/tiling plan; native limits do not change modern still plan. |
 | `scripts/racecheck.sh` | CLEAN | upstream-context | `9e2d6cd6025e8e2c0bc97c8ee0774b42e77b81d3a73030bae8f7c0f83dfb0e29` | Frozen modern ControlNet target retained; explicit six-binary SM70 suite and missing-binary failure preserved; TELA_TESTS diagnostic. |
 | `scripts/test_racecheck.py` | CLEAN | mechanical-rename | `20f7c7d99fdca2e007ad26283b0eaf0c91e59909a40a5c165b32a389826a097d` | Actual shell completeness regression remains normalized-old identical; no GPU sanitizer or fresh runtime pass is impersonated. |
-
