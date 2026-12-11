@@ -4,7 +4,7 @@
 
 #include <iostream>
 
-using namespace h3;
+using namespace tela;
 namespace dense = model::dense;
 
 int main(int argc, char** argv) {

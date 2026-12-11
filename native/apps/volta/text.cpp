@@ -9,7 +9,7 @@
 #include <iterator>
 
 int main(int argc,char** argv) {
-  using namespace h3;
+  using namespace tela;
   try {
     if (argc!=5 && !(argc==6 && std::string_view(argv[5])=="--tokens-only"))
       throw std::runtime_error("usage: tela-volta-text checkpoint tokenizer prompt-file output [--tokens-only]");

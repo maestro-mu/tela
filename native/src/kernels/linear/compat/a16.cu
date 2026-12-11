@@ -10,7 +10,7 @@
 #include <math_constants.h>
 #include <cmath>
 
-namespace h3::linear::compat::a16 {
+namespace tela::linear::compat::a16 {
 using kernels::Region;
 using kernels::aligned;
 using kernels::disjoint;

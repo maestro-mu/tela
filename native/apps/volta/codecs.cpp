@@ -11,7 +11,7 @@
 #include <cstdio>
 
 int main(int argc, char** argv) {
-  using namespace h3;
+  using namespace tela;
   try {
     if (argc != 6) throw std::runtime_error("usage: tela-volta-codecs video|audio checkpoint latent key output");
     gpu::DeviceGuard device(0);

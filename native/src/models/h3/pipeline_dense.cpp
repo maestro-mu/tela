@@ -18,7 +18,7 @@
 #include <chrono>
 #include <numeric>
 
-namespace h3::models::h3 {
+namespace tela::models::h3 {
 namespace {
 
 using Clock = std::chrono::steady_clock;
@@ -84,7 +84,7 @@ model::Options checked(const engine::Options& common) {
   return o;
 }
 
-void check_input(const h3_inputs& in) {
+void check_input(const tela_inputs& in) {
   if (!in.prompt && !(in.request && *in.request)) throw std::runtime_error("Volta native: prompt is required");
   if (in.sheet || in.sheet_count || in.sheet_width || in.sheet_height || in.guide || in.guide_count ||
       in.guide_frames || in.guide_width || in.guide_height || in.audio_ref_count || in.audio || in.audio_samples || in.frames==1 || !std::isfinite(in.cfg_scale) || in.cfg_scale>1.f)
@@ -92,7 +92,7 @@ void check_input(const h3_inputs& in) {
 }
 
 void check_request(const model::Request& request) {
-  if (!request.cond_video.empty() || !request.cond_audio.empty() || !request.mask_video.empty() ||
+  if (!request.control_latent.empty() || !request.cond_video.empty() || !request.cond_audio.empty() || !request.mask_video.empty() ||
     !request.mask_audio.empty() || !std::isfinite(request.cfg_scale) || request.cfg_scale>1.f || request.sampler!=model::Sampler::lcm ||
     request.shift_video!=model::shift_video || request.shift_audio!=model::shift_audio ||
     request.audio_scale!=model::shift_video/model::shift_audio || !request.text_uncond.empty() ||
@@ -133,7 +133,7 @@ class DensePipeline final : public engine::Pipeline {
   engine::RenderMeta meta() const override { return {"h3",options_.checkpoint.filename().string(),quant()}; }
   void set_cancel_flag(const std::atomic<bool>* flag) noexcept override { cancel_=flag; }
   void configure(const engine::Options& common,const gpu::Profile&,cudaStream_t,
-                  h3_progress_fn,void*) override {
+                  tela_progress_fn,void*) override {
     auto next=checked(common);
     auto encoder=std::make_unique<text_encoder::Fp32Encoder>(next.text_encoder,next.device,next.vram_budget_bytes);
     auto tokenizer=std::make_unique<text_encoder::Tokenizer>(next.tokenizer,model::prompt_format::added_tokens());
@@ -145,7 +145,7 @@ class DensePipeline final : public engine::Pipeline {
     cache_={};
   }
   void free_vram(cudaStream_t) override { if (encoder_) encoder_->release_gpu(); }
-  engine::RenderResult render(const h3_inputs& in,cudaStream_t stream,h3_progress_fn fn,void* ctx) override {
+  engine::RenderResult render(const tela_inputs& in,cudaStream_t stream,tela_progress_fn fn,void* ctx) override {
     check_input(in);
     gpu::DeviceGuard guard(options_.device);
     engine::RenderResult out;
@@ -176,9 +176,9 @@ class DensePipeline final : public engine::Pipeline {
       CUDA_CHECK(cudaMemGetInfo(&free,&total));
       out.peak_bytes=std::max(out.peak_bytes,total-free);
     };
-    auto emit=[&](h3_stage stage,double ms=0,int step=0,int block=0,const float* denoised=nullptr) {
+    auto emit=[&](tela_stage stage,double ms=0,int step=0,int block=0,const float* denoised=nullptr) {
       if (!fn) return;
-      const h3_progress_event event{.stage=stage,.step=step,.steps=progress_steps,
+      const tela_progress_event event{.stage=stage,.step=step,.steps=progress_steps,
           .block=block,.blocks=model::block_count,.frames=geometry.frames,.width=geometry.width,.height=geometry.height,
           .video_t=geometry.video_t,.video_h=geometry.height/16,.video_w=geometry.width/16,
           .packed_rows=packed_rows,.resident_blocks=model::block_count,.total_blocks=model::block_count,.cc=70,
@@ -187,7 +187,7 @@ class DensePipeline final : public engine::Pipeline {
           .denoised=denoised,.is_device=denoised ? 1 : 0,.cuda_stream=stream,.latent_channels=model::latent_channels};
       fn(ctx,&event);
     };
-    if (!captured) emit(H3_STAGE_ENCODE_START);
+    if (!captured) emit(TELA_STAGE_ENCODE_START);
     text_encoder::Tokens tokens;
     if (!captured) tokens=model::prompt_format::format_clip(*tokenizer_,{.prompt=in.prompt},encoder_->config(),0,0);
     std::vector<float> states;
@@ -206,7 +206,7 @@ class DensePipeline final : public engine::Pipeline {
       }
       capture_peak();
       out.encode_ms=elapsed(start);
-      emit(H3_STAGE_ENCODE_DONE,out.encode_ms);
+      emit(TELA_STAGE_ENCODE_DONE,out.encode_ms);
       encoder_->release_gpu();
       start=Clock::now();
       engine::Encoded encoded;
@@ -242,16 +242,16 @@ class DensePipeline final : public engine::Pipeline {
     run.on_block=[&](int,int) {
       if (cancel_ && cancel_->load(std::memory_order_acquire)) throw std::runtime_error("render cancelled");
     };
-    run.on_block_done=[&](int step,int block) { emit(H3_STAGE_BLOCK,0,step,block+1); };
-    run.on_step_x0=[&](int step,const float* values,double ms) { emit(H3_STAGE_STEP_X0,ms,step,0,values); };
-    emit(H3_STAGE_SAMPLE_START);
+    run.on_block_done=[&](int step,int block) { emit(TELA_STAGE_BLOCK,0,step,block+1); };
+    run.on_step_x0=[&](int step,const float* values,double ms) { emit(TELA_STAGE_STEP_X0,ms,step,0,values); };
+    emit(TELA_STAGE_SAMPLE_START);
     start=Clock::now();
     auto latent=model::dense::denoise(options_.checkpoint,input,options_.device,stream,run);
     out.sample_ms=elapsed(start);
     out.peak_bytes=std::max(out.peak_bytes,latent.total_bytes-latent.free_peak);
     for (const auto& step:latent.steps) out.step_ms.push_back(step.wall_ms);
     if (!captured) {
-      emit(H3_STAGE_DECODE_START);
+      emit(TELA_STAGE_DECODE_START);
       start=Clock::now();
       {
         vae::Fp16Decoder decoder(options_.video_vae,options_.device,options_.vram_budget_bytes);
@@ -273,7 +273,7 @@ class DensePipeline final : public engine::Pipeline {
       }
       if (cancel_ && cancel_->load(std::memory_order_acquire)) throw std::runtime_error("render cancelled");
       out.decode_ms=elapsed(start);
-      emit(H3_STAGE_DECODE_DONE,out.decode_ms);
+      emit(TELA_STAGE_DECODE_DONE,out.decode_ms);
       out.frame_count=geometry.frames; out.width=geometry.width; out.height=geometry.height; out.fps=24.f;
       out.audio_rate=audio_vae::k_sample_rate;
     }
@@ -283,7 +283,7 @@ class DensePipeline final : public engine::Pipeline {
         (options_.text_precision==text_encoder::WeightPrecision::int8 ? "W8A16" : "W16A16")+
         " state=fp32 video_vae=fp16 audio_vae=fp32");
     if (cancel_ && cancel_->load(std::memory_order_acquire)) throw std::runtime_error("render cancelled");
-    emit(H3_STAGE_DONE,elapsed(render_start));
+    emit(TELA_STAGE_DONE,elapsed(render_start));
     return out;
   }
  private:
@@ -311,7 +311,7 @@ const engine::Family& family() {
       .validate=[](const engine::Options& o) { (void)checked(o); },
       .find_default_ckpt=&model::find_default_checkpoint,
       .create=[]()->std::unique_ptr<engine::Pipeline> { return std::make_unique<DensePipeline>(); },
-      .quantize=[](const engine::Options&,const std::filesystem::path&,cudaStream_t,h3_progress_fn,void*) {
+      .quantize=[](const engine::Options&,const std::filesystem::path&,cudaStream_t,tela_progress_fn,void*) {
         throw std::runtime_error("Volta native: quantization export unavailable in this build");
       }};
   return family;

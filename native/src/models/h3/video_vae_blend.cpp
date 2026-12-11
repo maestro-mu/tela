@@ -2,7 +2,7 @@
 
 #include <utility>
 
-namespace h3::vae {
+namespace tela::vae {
 
 void blend_tiles_2d(const Tiles& ty, const Tiles& tx, int th, int tw, int H, int W, int fc,
                     __half* canvas, __half* left, __half*& strip, __half*& new_strip,

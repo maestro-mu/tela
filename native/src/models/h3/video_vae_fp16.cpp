@@ -19,7 +19,7 @@
 #include <cstring>
 #include <string>
 
-namespace h3::vae {
+namespace tela::vae {
 namespace {
 
 struct Projection {

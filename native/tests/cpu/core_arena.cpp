@@ -26,7 +26,7 @@ void operator delete(void* pointer, std::size_t) noexcept { std::free(pointer); 
 namespace {
 
 using check::require;
-using h3::Slot;
+using tela::Slot;
 
 std::size_t most_alive(const std::vector<Slot>& slots) {
   std::size_t most = 0;
@@ -39,7 +39,7 @@ std::size_t most_alive(const std::vector<Slot>& slots) {
   return most;
 }
 
-void check_placement(const std::vector<Slot>& slots, const h3::Placement& placement, int set) {
+void check_placement(const std::vector<Slot>& slots, const tela::Placement& placement, int set) {
   const std::string where = " in set " + std::to_string(set);
   require(placement.offsets.size() == slots.size(), "one offset per slot" + where);
   std::size_t end = 0;
@@ -70,7 +70,7 @@ int main() {
         slot.first = draw(0, 20);
         slot.last = draw(slot.first, 20);
       }
-      check_placement(slots, h3::arena::pack_slots(slots), set);
+      check_placement(slots, tela::arena::pack_slots(slots), set);
     }
     for (int set = 0; set < 1000; ++set) {
       const std::size_t bytes = 256 * draw(1, 40);
@@ -80,23 +80,23 @@ int main() {
         slot.first = draw(0, 20);
         slot.last = draw(slot.first, 20);
       }
-      const h3::Placement placement = h3::arena::pack_slots(slots);
+      const tela::Placement placement = tela::arena::pack_slots(slots);
       check_placement(slots, placement, set);
       require(placement.peak == most_alive(slots), "equal sizes: peak is not the most bytes alive, set " + std::to_string(set));
     }
 
-    h3::Bump m = h3::Bump::measure();
+    tela::Bump m = tela::Bump::measure();
     require(m.alloc<float>(3) == nullptr && m.offset == 12, "measure returns null and advances offset");
-    h3::Bump ma = m.fork(), mb = m.fork();
+    tela::Bump ma = m.fork(), mb = m.fork();
     ma.alloc<double>(10);
     mb.alloc<float>(40);
     m.take_max(ma);
     m.take_max(mb);
     require(m.offset == 256 + 160, "take_max keeps larger forked branch");
     alignas(256) std::byte backing[512];
-    h3::Bump b = h3::Bump::over(backing, m.offset);
+    tela::Bump b = tela::Bump::over(backing, m.offset);
     float* p0 = b.alloc<float>(3);
-    h3::Bump ba = b.fork(), bb = b.fork();
+    tela::Bump ba = b.fork(), bb = b.fork();
     double* pa = ba.alloc<double>(10);
     float* pb = bb.alloc<float>(40);
     b.take_max(ba);
@@ -105,12 +105,12 @@ int main() {
     require(reinterpret_cast<std::byte*>(pa) == backing + 256 && reinterpret_cast<std::byte*>(pb) == backing + 256,
             "forked branches alias at aligned offset");
     require(b.offset == m.offset, "over matches measure size");
-    require(!check::error_of([&] { h3::Bump::over(backing, m.offset - 1).alloc<std::byte>(m.offset); }).empty(),
+    require(!check::error_of([&] { tela::Bump::over(backing, m.offset - 1).alloc<std::byte>(m.offset); }).empty(),
             "overflow throws");
-    require(!check::error_of([&] { (void)h3::Bump::over(nullptr, 16); }).empty(), "null base throws");
+    require(!check::error_of([&] { (void)tela::Bump::over(nullptr, 16); }).empty(), "null base throws");
 
     for (int failure = 0; failure < 2; ++failure) {
-      h3::Slots transactional;
+      tela::Slots transactional;
       float* pointer = nullptr;
       allocation_fault::remaining = failure;
       bool rejected = false;
@@ -120,7 +120,7 @@ int main() {
       transactional.add(pointer, 64, 0, 1);
       require(transactional.peak() == 256, "typed slots recover after allocation failure");
     }
-    h3::Slots typed;
+    tela::Slots typed;
     float* typed_pointer = nullptr;
     require(!check::error_of([&] { typed.add(typed_pointer, std::numeric_limits<std::size_t>::max(), 0, 1); }).empty(),
             "typed slots reject element-byte multiplication overflow");
@@ -130,18 +130,18 @@ int main() {
     require(typed_pointer == nullptr && typed.peak() == 0, "zero typed slot has no placement");
     typed.add(typed_pointer, 64, 0, 1);
     require(typed.peak() == 64 * sizeof(float), "typed slot measures actual bytes");
-    const h3::Placement empty_p = h3::arena::pack_slots({});
+    const tela::Placement empty_p = tela::arena::pack_slots({});
     require(empty_p.offsets.empty() && empty_p.peak == 0, "empty slots pack to empty placement with peak=0");
     const std::vector<Slot> one_slot = {{64, 0, 1}};
-    require(!check::error_of([&] { (void)h3::arena::pack_slots(one_slot, 0); }).empty(),
+    require(!check::error_of([&] { (void)tela::arena::pack_slots(one_slot, 0); }).empty(),
             "align_bytes=0 must throw");
-    require(!check::error_of([&] { (void)h3::arena::pack_slots(one_slot, 3); }).empty(),
+    require(!check::error_of([&] { (void)tela::arena::pack_slots(one_slot, 3); }).empty(),
             "non-power-of-two align_bytes must throw");
     const std::vector<Slot> bad_range = {{64, 2, 1}};
-    require(!check::error_of([&] { (void)h3::arena::pack_slots(bad_range); }).empty(),
+    require(!check::error_of([&] { (void)tela::arena::pack_slots(bad_range); }).empty(),
             "inverted slot lifetime must throw");
     const std::vector<Slot> huge = {{std::numeric_limits<std::size_t>::max(), 0, 0}, {256, 0, 0}};
-    require(!check::error_of([&] { (void)h3::arena::pack_slots(huge); }).empty(),
+    require(!check::error_of([&] { (void)tela::arena::pack_slots(huge); }).empty(),
             "SIZE_MAX slot overflow must throw");
   });
 }

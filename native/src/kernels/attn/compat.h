@@ -11,7 +11,7 @@
 #include <span>
 #include <variant>
 
-namespace h3::attn::compat {
+namespace tela::attn::compat {
 
 template<class T> struct View {
   T* data = nullptr;

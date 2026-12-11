@@ -4,7 +4,7 @@
 
 #include <span>
 
-namespace h3::gpu {
+namespace tela::gpu {
 
 struct Build {
   bool modern = false;

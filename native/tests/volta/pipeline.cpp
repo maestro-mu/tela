@@ -1,7 +1,7 @@
 #include "check.h"
 #include "core/check.h"
 #include "engine/media.h"
-#include "h3/engine.h"
+#include "tela/engine.h"
 #include "models/h3/request.h"
 #include "models/h3/prompt_format.h"
 #include "models/h3/stages.h"
@@ -17,60 +17,60 @@
 
 namespace {
 struct Progress {
-  h3_engine* engine=nullptr;
+  tela_engine* engine=nullptr;
   bool cancel=false, valid=true;
   int blocks=0, done=0, previews=0;
-  std::vector<h3_stage> stages;
+  std::vector<tela_stage> stages;
 };
-void progress(void* ctx,const h3_progress_event* event) {
+void progress(void* ctx,const tela_progress_event* event) {
   auto& p=*static_cast<Progress*>(ctx);
   p.valid &= event->cuda_stream && event->gpu_name && event->quant && std::string_view(event->quant)=="W8A16" &&
       event->frames==141 && event->width==640 && event->height==1152 && event->video_t==42 &&
       event->video_h==72 && event->video_w==40 && event->is_spark==0;
-  if (event->stage==H3_STAGE_BLOCK) {
+  if (event->stage==TELA_STAGE_BLOCK) {
     p.valid &= event->block==(p.blocks%50)+1 && event->step==p.blocks/50;
     ++p.blocks;
-    if (p.cancel && event->step==0 && event->block==3) h3_cancel(p.engine);
-  } else if (event->stage==H3_STAGE_STEP_X0) {
+    if (p.cancel && event->step==0 && event->block==3) tela_cancel(p.engine);
+  } else if (event->stage==TELA_STAGE_STEP_X0) {
     p.valid &= event->denoised && event->is_device==1 && event->stage_ms>0;
     ++p.previews;
   } else {
     p.stages.push_back(event->stage);
-    if (event->stage==H3_STAGE_DONE) ++p.done;
+    if (event->stage==TELA_STAGE_DONE) ++p.done;
   }
 }
 struct RequestProgress {
-  h3_engine* engine;
+  tela_engine* engine;
   bool cancel=false, valid=true;
   int previews=0,done=0,blocks=0,codec_stages=0;
 };
-void request_progress(void* ctx,const h3_progress_event* event) {
+void request_progress(void* ctx,const tela_progress_event* event) {
   auto& p=*static_cast<RequestProgress*>(ctx);
   p.valid &= event->steps==2 && event->video_t==1 && event->video_h==2 && event->video_w==2 && event->cuda_stream;
-  if (event->stage==H3_STAGE_STEP_X0) {
+  if (event->stage==TELA_STAGE_STEP_X0) {
     p.valid &= event->stage_ms>0;
     ++p.previews;
-    if (p.cancel && event->step==1) h3_cancel(p.engine);
+    if (p.cancel && event->step==1) tela_cancel(p.engine);
   }
-  if (event->stage==H3_STAGE_BLOCK) ++p.blocks;
-  if (event->stage==H3_STAGE_DONE) ++p.done;
-  if (event->stage==H3_STAGE_ENCODE_START || event->stage==H3_STAGE_ENCODE_DONE ||
-      event->stage==H3_STAGE_DECODE_START || event->stage==H3_STAGE_DECODE_DONE) ++p.codec_stages;
+  if (event->stage==TELA_STAGE_BLOCK) ++p.blocks;
+  if (event->stage==TELA_STAGE_DONE) ++p.done;
+  if (event->stage==TELA_STAGE_ENCODE_START || event->stage==TELA_STAGE_ENCODE_DONE ||
+      event->stage==TELA_STAGE_DECODE_START || event->stage==TELA_STAGE_DECODE_DONE) ++p.codec_stages;
 }
-void no_audio_latent(h3_engine* engine) {
+void no_audio_latent(tela_engine* engine) {
   float sentinel=0;
   const float* data=&sentinel;
   std::size_t count=1;
   int shape[4]={1,1,1,1},ndim=1;
-  check::require(h3_get_audio_latent(engine,&data,&count,shape,&ndim)==0 && !data && !count && !ndim &&
+  check::require(tela_get_audio_latent(engine,&data,&count,shape,&ndim)==0 && !data && !count && !ndim &&
       std::all_of(std::begin(shape),std::end(shape),[](int n) { return n==0; }),
       "SM70 does not publish an unsupported audio latent");
-  check::require(h3_get_audio_latent(engine,&data,nullptr,nullptr,nullptr)==0 && !data,
+  check::require(tela_get_audio_latent(engine,&data,nullptr,nullptr,nullptr)==0 && !data,
       "audio latent optional output pointers may be null");
 }
 // Derived small safety fixture from the approved tensors; no rendered-quality/timing claim.
-void diagnostic(h3_engine* engine,const h3::Safetensors& source,const std::filesystem::path& directory) {
-  using namespace h3;
+void diagnostic(tela_engine* engine,const tela::Safetensors& source,const std::filesystem::path& directory) {
+  using namespace tela;
   model::Request r;
   r.video_t=1;r.video_h=2;r.video_w=2;r.audio_t=5;
   const auto crop_video=[&](const std::vector<float>& values) {
@@ -110,18 +110,32 @@ void diagnostic(h3_engine* engine,const h3::Safetensors& source,const std::files
   r.step_noise_audio.push_back(crop_audio(std::vector<float>(noise.begin()+nv,noise.begin()+nv+64*old_audio)));
   std::filesystem::create_directories(directory);
   const auto path=directory/"diagnostic-request.safetensors";
-  h3::engine::request::write(r,path);
   const auto name=path.string();
-  h3_inputs input{};input.request=name.c_str();input.frames=141;input.cfg_scale=1;
-  RequestProgress monitor{engine,true};h3_set_progress(engine,request_progress,&monitor);
-  h3_outputs out{};
-  check::require(h3_render(engine,&input,&out)!=0 && !out.latent && !out.frames && monitor.previews==2 && monitor.done==0,
+  tela_inputs input{};input.request=name.c_str();input.frames=141;input.cfg_scale=1;
+  RequestProgress monitor{engine};tela_set_progress(engine,request_progress,&monitor);
+  tela_outputs out{};
+  r.control_latent=r.video;
+  tela::engine::request::write(r,path);
+  check::require(tela_render(engine,&input,&out)!=0 && !out.latent && !out.frames &&
+      monitor.blocks==0 && monitor.previews==0 && monitor.done==0 &&
+      std::string_view(tela_error(engine)).find("unsupported packed request features")!=std::string_view::npos,
+      "packed ControlNet is refused before sampling or publication");
+  r.control_latent.clear();
+  tela::engine::request::write(r,path);
+  monitor=RequestProgress{engine,true};
+  check::require(tela_render(engine,&input,&out)!=0 && !out.latent && !out.frames && monitor.previews==2 && monitor.done==0,
                  "final diagnostic X0 cancellation prevents latent publication");
   no_audio_latent(engine);
   monitor=RequestProgress{engine};
-  check::require(h3_render(engine,&input,&out)==0 && monitor.valid && monitor.previews==2 && monitor.blocks==100 &&
+  check::require(tela_render(engine,&input,&out)==0 && monitor.valid && monitor.previews==2 && monitor.blocks==100 &&
       monitor.done==1 && monitor.codec_stages==0 && !out.frames && !out.audio && out.latent_floats==96,
       "captured request retry is latent-only with actual steps/geometry and no codec events");
+  const std::vector<float> saved(out.latent,out.latent+out.latent_floats);
+  const char* unsupported="controlnet=missing.safetensors";
+  check::require(tela_set(engine,&unsupported,1)!=0 &&
+      std::string_view(tela_error(engine)).find("does not support --controlnet / --control")!=std::string_view::npos &&
+      std::equal(saved.begin(),saved.end(),out.latent),
+      "failed control configuration preserves engine-owned output until render or close");
 }
 std::string prompt_file(const std::filesystem::path& path) {
   std::ifstream file(path,std::ios::binary);
@@ -131,7 +145,7 @@ std::string prompt_file(const std::filesystem::path& path) {
 }
 
 int main(int argc,char** argv) {
-  using namespace h3;
+  using namespace tela;
   if (argc!=6 && !(argc==7 && std::string_view(argv[6])=="--request-only")) return 2;
   return check::run("volta_pipeline",[&] {
     const Safetensors fixture(argv[5]);
@@ -146,48 +160,53 @@ int main(int argc,char** argv) {
     std::vector<const char*> pointers;
     for (const auto& option:options) pointers.push_back(option.c_str());
     const auto start=std::chrono::steady_clock::now();
-    std::unique_ptr<h3_engine,decltype(&h3_close)> engine(h3_open(pointers.data(),int(pointers.size())),h3_close);
-    check::require(bool(engine),std::string("open: ")+h3_error(nullptr));
-    check::require(h3_abi_version()==5 && h3_inputs_bytes()==sizeof(h3_inputs),"ABI v5 layout preserved");
+    std::unique_ptr<tela_engine,decltype(&tela_close)> engine(tela_open(pointers.data(),int(pointers.size())),tela_close);
+    check::require(bool(engine),std::string("open: ")+tela_error(nullptr));
+    check::require(tela_abi_version()==5 && tela_inputs_bytes()==sizeof(tela_inputs),"ABI v5 layout preserved");
     Progress monitor{engine.get()};
     no_audio_latent(engine.get());
-    check::require(h3_get_audio_latent(nullptr,nullptr,nullptr,nullptr,nullptr)!=0 &&
-        std::string_view(h3_error(nullptr)).find("must not be NULL")!=std::string_view::npos &&
-        h3_get_audio_latent(engine.get(),nullptr,nullptr,nullptr,nullptr)!=0,
+    check::require(tela_get_audio_latent(nullptr,nullptr,nullptr,nullptr,nullptr)!=0 &&
+        std::string_view(tela_error(nullptr)).find("must not be NULL")!=std::string_view::npos &&
+        tela_get_audio_latent(engine.get(),nullptr,nullptr,nullptr,nullptr)!=0,
         "audio latent getter rejects invalid required pointers");
-    h3_set_progress(engine.get(),progress,&monitor);
+    tela_set_progress(engine.get(),progress,&monitor);
     const auto prompt=prompt_file(argv[3]);
-    h3_inputs input{};
+    tela_inputs input{};
     input.prompt=prompt.c_str(); input.width=640; input.height=1152; input.frames=141; input.seed=702026; input.cfg_scale=1;
-    h3_outputs out{};
+    tela_outputs out{};
     auto bad=input;
     bad.width=31;
-    check::require(h3_render(engine.get(),&bad,&out)!=0 && !out.frames && monitor.stages.empty(),
+    check::require(tela_render(engine.get(),&bad,&out)!=0 && !out.frames && monitor.stages.empty(),
                    "bad geometry fails before encode or partial publication");
     for (const int side : {8192,16384}) {
       bad=input; bad.frames=5; bad.width=side; bad.height=side;
-      check::require(h3_render(engine.get(),&bad,&out)!=0 && !out.frames && monitor.stages.empty() &&
-          std::string_view(h3_error(engine.get())).find("bounded indexing")!=std::string_view::npos,
+      check::require(tela_render(engine.get(),&bad,&out)!=0 && !out.frames && monitor.stages.empty() &&
+          std::string_view(tela_error(engine.get())).find("bounded indexing")!=std::string_view::npos,
           "decoder indexing bounds fail before text encoding and DiT allocation");
     }
-    for (const char* option:{"latent-upscaler=missing.safetensors","latent-upscaler=missing.safetensors:2+1",
+    for (const char* option:{"controlnet=missing.safetensors","control=missing.png",
+                            "latent-upscaler=missing.safetensors","latent-upscaler=missing.safetensors:2+1",
                             "latent-upscaler=missing.safetensors:denoise=0.5","stop-after-step=1","resume-step=1","decode=off",
                             "qkv-chunk=64","swiglu-quant=off","spark=on","quant=dit=bf16","quant=text=bf16","quant=vae-video-dec=int4",
                             "quant=vae-video-dec=int8:bf16","window-frames=22","sampler=euler","cfg=2","preload-codecs=on","residency=park"})
-      check::require(h3_set(engine.get(),&option,1)!=0,std::string("unsupported setting refused: ")+option);
-    for (const char* option:{"latent-upscaler=off","stop-after-step=off","resume-step=0","decode=on"})
-      check::require(h3_set(engine.get(),&option,1)==0,std::string("supported default retained: ")+option);
+      check::require(tela_set(engine.get(),&option,1)!=0,std::string("unsupported setting refused: ")+option);
+    const char* controls[]={"controlnet=missing.safetensors","control=missing.png"};
+    check::require(tela_set(engine.get(),controls,2)!=0 &&
+        std::string_view(tela_error(engine.get())).find("does not support --controlnet / --control")!=std::string_view::npos,
+        "common ControlNet capability gate refuses combined options");
+    for (const char* option:{"controlnet=off","control=none","latent-upscaler=off","stop-after-step=off","resume-step=0","decode=on"})
+      check::require(tela_set(engine.get(),&option,1)==0,std::string("supported default retained: ")+option);
     for (const char* cap:{"vram-budget=1gb","vram-budget=24gb"}) {
-      check::require(h3_set(engine.get(),&cap,1)==0,"bounded cap configuration");
-      check::require(h3_render(engine.get(),&input,&out)!=0 && !out.frames &&
-          std::string_view(h3_error(engine.get())).find("full resident TE exceeds VRAM plan")!=std::string_view::npos,
+      check::require(tela_set(engine.get(),&cap,1)==0,"bounded cap configuration");
+      check::require(tela_render(engine.get(),&input,&out)!=0 && !out.frames &&
+          std::string_view(tela_error(engine.get())).find("full resident TE exceeds VRAM plan")!=std::string_view::npos,
           "TE cap refused before large allocation");
     }
     const char* automatic="vram-budget=auto";
-    check::require(h3_set(engine.get(),&automatic,1)==0,"failed cap can return to automatic plan");
+    check::require(tela_set(engine.get(),&automatic,1)==0,"failed cap can return to automatic plan");
     for (const char* part:{"video-vae","audio-vae"}) {
       const auto value=std::string(part)+"="+argv[1];const char* option=value.c_str();
-      check::require(h3_set(engine.get(),&option,1)!=0,"wrong codec schema refused at configure before TE/DiT");
+      check::require(tela_set(engine.get(),&option,1)!=0,"wrong codec schema refused at configure before TE/DiT");
     }
     if (argc==7) {
       const auto tokenizer=engine::find_tokenizer({.models=argv[2],.has_explicit_models=true});
@@ -202,10 +221,10 @@ int main(int argc,char** argv) {
           "audio-vae="+(models/"vae"/model::Options{}.audio_vae).string(),"tokenizer=local-tokenizer"}};
       std::array<const char*,5> data;
       for (int i=0;i<5;++i) data[i]=changed[i].c_str();
-      check::require(h3_set(engine.get(),data.data(),int(data.size()))==0,"bare tokenizer name resolves under explicit model root");
+      check::require(tela_set(engine.get(),data.data(),int(data.size()))==0,"bare tokenizer name resolves under explicit model root");
       diagnostic(engine.get(),fixture,argv[4]);
       no_audio_latent(engine.get());
-      check::require(h3_free_vram(engine.get())==0,"request result can release VRAM");
+      check::require(tela_free_vram(engine.get())==0,"request result can release VRAM");
       no_audio_latent(engine.get());return;
     }
     std::vector<std::uint8_t> expected_frames;
@@ -214,13 +233,13 @@ int main(int argc,char** argv) {
     for (int repeat=0;repeat<2;++repeat) {
       monitor=Progress{engine.get()};
       const auto render_start=std::chrono::steady_clock::now();
-      check::require(h3_render(engine.get(),&input,&out)==0,std::string("render: ")+h3_error(engine.get()));
+      check::require(tela_render(engine.get(),&input,&out)==0,std::string("render: ")+tela_error(engine.get()));
       no_audio_latent(engine.get());
       const auto render_end=std::chrono::steady_clock::now();
       check::require(monitor.valid && monitor.blocks==400 && monitor.previews==8 && monitor.done==1,
                      "full block/preview/metadata progress contract");
-      check::require(monitor.stages==std::vector<h3_stage>{H3_STAGE_ENCODE_START,H3_STAGE_ENCODE_DONE,
-          H3_STAGE_SAMPLE_START,H3_STAGE_DECODE_START,H3_STAGE_DECODE_DONE,H3_STAGE_DONE},"stage order");
+      check::require(monitor.stages==std::vector<tela_stage>{TELA_STAGE_ENCODE_START,TELA_STAGE_ENCODE_DONE,
+          TELA_STAGE_SAMPLE_START,TELA_STAGE_DECODE_START,TELA_STAGE_DECODE_DONE,TELA_STAGE_DONE},"stage order");
       check::require(out.frame_count==141 && out.width==640 && out.height==1152 && out.audio_rate==32000 &&
           out.audio_samples==188000 && out.steps==8 && out.frames && out.audio && out.latent && out.latent_floats==std::size_t(24)*42*72*40,"C output layout");
       check::require(out.is_cache_hit==repeat,"same-engine warm conditioning cache");
@@ -239,12 +258,12 @@ int main(int argc,char** argv) {
       check::require(moving,"video not frozen");
       for (std::size_t i=0;i<out.latent_floats;++i) check::require(std::isfinite(out.latent[i]),"finite latent");
       for (int i=0;i<out.steps;++i) check::require(std::isfinite(out.step_ms[i]) && out.step_ms[i]>0,"actual step time");
-      h3_output_spec spec{};
-      check::require(h3_get_output_spec(engine.get(),&spec)==0 && spec.fps==24.f && spec.latent_c==24 &&
+      tela_output_spec spec{};
+      check::require(tela_get_output_spec(engine.get(),&spec)==0 && spec.fps==24.f && spec.latent_c==24 &&
           spec.latent_t==42 && spec.latent_h==72 && spec.latent_w==40 && std::string_view(spec.family)=="h3","output spec");
       std::filesystem::create_directories(argv[4]);
       const auto mux_start=std::chrono::steady_clock::now();
-      h3::engine::write_clip(out,std::filesystem::path(argv[4])/("native-c-api-"+std::to_string(repeat)+".mp4"));
+      tela::engine::write_clip(out,std::filesystem::path(argv[4])/("native-c-api-"+std::to_string(repeat)+".mp4"));
       std::cout<<"repeat="<<repeat<<" wall_ms="<<std::chrono::duration<double,std::milli>(render_end-render_start).count()
                <<" mux_ms="<<std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-mux_start).count()<<" encode_ms="<<out.encode_ms<<" pack_ms="<<out.pack_ms<<" sample_ms="<<out.sample_ms
                <<" decode_ms="<<out.decode_ms<<" peak_bytes="<<out.peak_bytes<<std::endl;
@@ -254,10 +273,10 @@ int main(int argc,char** argv) {
         expected_latent.assign(out.latent,out.latent+out.latent_floats);
         const auto missing="tokenizer="+(std::filesystem::path(argv[4])/"missing-tokenizer").string();
         const char* bad_set=missing.c_str();
-        check::require(h3_set(engine.get(),&bad_set,1)!=0,"failed staged configure");
+        check::require(tela_set(engine.get(),&bad_set,1)!=0,"failed staged configure");
         check::require(std::equal(expected_frames.begin(),expected_frames.end(),out.frames),"failed set preserves prior output ownership");
         monitor=Progress{engine.get(),true};
-        check::require(h3_render(engine.get(),&input,&out)!=0 && !out.frames && !out.audio && monitor.done==0,
+        check::require(tela_render(engine.get(),&input,&out)!=0 && !out.frames && !out.audio && monitor.done==0,
                        "queued-work cancellation has no published result");
         no_audio_latent(engine.get());
       } else {
@@ -265,7 +284,7 @@ int main(int argc,char** argv) {
             std::equal(expected_audio.begin(),expected_audio.end(),out.audio) &&
             std::equal(expected_latent.begin(),expected_latent.end(),out.latent),"same-engine warm retry bit exact");
       }
-      check::require(h3_free_vram(engine.get())==0,"free_vram succeeds after render/cancel");
+      check::require(tela_free_vram(engine.get())==0,"free_vram succeeds after render/cancel");
       no_audio_latent(engine.get());
       std::size_t free=0;
       CUDA_CHECK(cudaMemGetInfo(&free,&total));

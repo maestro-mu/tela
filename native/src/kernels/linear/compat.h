@@ -5,7 +5,7 @@
 #include <cstddef>
 #include <span>
 
-namespace h3::linear::compat {
+namespace tela::linear::compat {
 
 inline constexpr std::size_t workspace_bytes = 32 * 1024 * 1024;
 

@@ -8,7 +8,7 @@
 
 namespace component_test {
 
-namespace dense = h3::attn::compat;
+namespace dense = tela::attn::compat;
 
 struct Metrics {
   double absolute = 0, near_zero = 0, squared = 0, reference = 0, lse = 0;

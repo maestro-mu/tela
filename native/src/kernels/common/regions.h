@@ -8,7 +8,7 @@
 #include <limits>
 #include <stdexcept>
 
-namespace h3::kernels {
+namespace tela::kernels {
 
 struct Region {
   const void* pointer;

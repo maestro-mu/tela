@@ -3,7 +3,7 @@
 #include "nn/f32/linear.h"
 #include "nn/f32/norm.h"
 
-namespace h3::nn::f32 {
+namespace tela::nn::f32 {
 
 struct Mlp {
   Linear fc1, fc2;

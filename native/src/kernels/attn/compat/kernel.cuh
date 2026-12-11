@@ -4,7 +4,7 @@
 #include <cutlass/gemm/kernel/default_gemm.h>
 #include "default_fmha.h"
 
-namespace h3::attn::compat {
+namespace tela::attn::compat {
 
 using Base = cutlass::gemm::kernel::H3FMHA<cutlass::half_t, cutlass::arch::Sm70, true, 64, 128, 128>;
 static_assert(sizeof(cutlass::half_t) == sizeof(__half) && alignof(cutlass::half_t) == alignof(__half));

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace h3::kernels::numeric {
+namespace tela::kernels::numeric {
 
 enum class Policy { normal, strict, diagnostic };
 

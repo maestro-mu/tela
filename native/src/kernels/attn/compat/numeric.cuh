@@ -2,7 +2,7 @@
 
 #include "kernels/attn/compat/component.h"
 
-namespace h3::attn::compat {
+namespace tela::attn::compat {
 
 __device__ inline unsigned* scale_summary(Execution e) {
   return e.memory.scaled + e.shape.batches * (e.shape.heads + e.shape.kv_heads);

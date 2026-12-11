@@ -3,7 +3,7 @@
 #include "kernels/norm/f32.h"
 #include "nn/ctx.h"
 
-namespace h3::nn::f32 {
+namespace tela::nn::f32 {
 
 struct AdaNorm {
   const __nv_bfloat16* weight = nullptr;

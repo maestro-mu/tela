@@ -4,7 +4,7 @@
 
 #include <filesystem>
 
-namespace h3::model::dense {
+namespace tela::model::dense {
 
 enum class WeightSource { pageable, pinned, staged };
 

@@ -38,7 +38,7 @@
 #include <utility>
 #include <vector>
 
-namespace h3::vae {
+namespace tela::vae {
 namespace {
 
 constexpr int k_w4_group = 128, k_w4_out_group = 64;

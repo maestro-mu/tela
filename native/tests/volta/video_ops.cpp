@@ -2,7 +2,7 @@
 #include "int8_oracle.h"
 #include "models/h3/kernels/video_vae_kernels.h"
 
-using namespace h3;
+using namespace tela;
 
 namespace {
 void embedding() {

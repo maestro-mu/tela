@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace h3::nn::detail {
+namespace tela::nn::detail {
 
 [[noreturn]] void throw_oob(const char* op, std::int64_t r0, std::int64_t n, int rows) {
   throw std::out_of_range(std::string(op) + ": [" + std::to_string(r0) + ", " +

@@ -2,7 +2,7 @@
 
 #include "models/h3/video_vae.h"
 
-namespace h3::vae {
+namespace tela::vae {
 
 class Fp16Decoder {
  public:

@@ -6,7 +6,7 @@
 #include <fstream>
 #include <stdexcept>
 
-namespace h3::text_encoder {
+namespace tela::text_encoder {
 
 std::optional<KeyPrefix> detect_key_prefix(const Safetensors& st) {
   if (st.has("model.language_model.layers.0.input_layernorm.weight")) return KeyPrefix::model_language_model;

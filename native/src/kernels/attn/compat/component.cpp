@@ -7,7 +7,7 @@
 #include <cmath>
 #include <type_traits>
 
-namespace h3::attn::compat {
+namespace tela::attn::compat {
 namespace {
 
 void shape(Shape s) {

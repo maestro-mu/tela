@@ -10,7 +10,7 @@
 #include <stdexcept>
 #include <type_traits>
 
-namespace h3::linear::compat {
+namespace tela::linear::compat {
 
 inline void validate(Shape s) {
   if (s.m <= 0 || s.n <= 0 || s.k <= 0 || s.chunk_rows <= 0)

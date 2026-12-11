@@ -9,15 +9,15 @@
 #include <array>
 
 int main() {
-  using namespace h3::vae;
+  using namespace tela::vae;
   return check::run("volta_video_plan",[] {
-    const auto path=std::filesystem::temp_directory_path()/("tela-codec-schema-"+std::to_string(h3::os::process_id())+".safetensors");
+    const auto path=std::filesystem::temp_directory_path()/("tela-codec-schema-"+std::to_string(tela::os::process_id())+".safetensors");
     struct Cleanup { std::filesystem::path path; ~Cleanup() { std::error_code ec;std::filesystem::remove(path,ec); } } cleanup{path};
     const std::vector<std::int8_t> codes(k_latent_channels,1);
-    const std::pair<std::string,h3::TensorView> tensor{"latents_mean",{h3::Dtype::i8,{k_latent_channels},reinterpret_cast<const std::byte*>(codes.data()),codes.size()}};
-    h3::write_safetensors(path,{&tensor,1});
+    const std::pair<std::string,tela::TensorView> tensor{"latents_mean",{tela::Dtype::i8,{k_latent_channels},reinterpret_cast<const std::byte*>(codes.data()),codes.size()}};
+    tela::write_safetensors(path,{&tensor,1});
     check::require(!check::error_of([&]{Fp16Decoder::validate_checkpoint(path);}).empty(),"nonfloating video schema rejected without GPU load");
-    check::require(!check::error_of([&]{h3::audio_vae::validate_decoder_checkpoint(path);}).empty(),"wrong audio schema rejected without GPU load");
+    check::require(!check::error_of([&]{tela::audio_vae::validate_decoder_checkpoint(path);}).empty(),"wrong audio schema rejected without GPU load");
     for (const auto& [latent,frames]:std::array<std::pair<int,int>,5>{{{1,1},{7,22},{22,73},{37,124},{42,141}}})
       check::require(decode_frame_count(latent)==frames,"stock temporal padding/frame count");
     const auto modern=make_decode_plan(42,72,40);

@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <stdexcept>
 
-namespace h3::nn::f32 {
+namespace tela::nn::f32 {
 
 void Mlp::add_to(Ctx& c, const AdaNorm& norm, const Gate& gate, Tensor<float> h,
                  Execution execution, unsigned* status) const {

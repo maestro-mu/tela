@@ -13,7 +13,7 @@
 #include <cmath>
 #include <numeric>
 
-namespace h3::text_encoder {
+namespace tela::text_encoder {
 namespace {
 
 using bf16 = __nv_bfloat16;

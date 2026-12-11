@@ -2,7 +2,7 @@
 
 #include "kernels/norm/norm.h"
 
-namespace h3::norm::f32 {
+namespace tela::norm::f32 {
 
 struct Rows {
   const Range* ranges = nullptr;

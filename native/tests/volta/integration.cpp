@@ -8,7 +8,7 @@
 #include <bit>
 #include <limits>
 
-using namespace h3;
+using namespace tela;
 namespace dense = model::dense;
 
 namespace {

@@ -10,7 +10,7 @@
 #include <memory>
 #include <semaphore>
 
-using namespace h3;
+using namespace tela;
 namespace a16 = linear::compat::a16;
 
 namespace {

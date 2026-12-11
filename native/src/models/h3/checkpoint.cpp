@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-namespace h3::model::checkpoint {
+namespace tela::model::checkpoint {
 
 
 std::vector<float> adaln_bias(const Safetensors& file, const std::string& key, std::int64_t count) {

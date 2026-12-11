@@ -5,7 +5,7 @@
 
 #include <math_constants.h>
 
-namespace h3::attn::compat {
+namespace tela::attn::compat {
 namespace {
 
 using General = cutlass::gemm::kernel::H3FMHA<cutlass::half_t, cutlass::arch::Sm70, true, 64, 64, 128>;

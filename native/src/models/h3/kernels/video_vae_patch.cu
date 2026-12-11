@@ -7,7 +7,7 @@
 
 #include <cstddef>
 
-namespace h3::vae {
+namespace tela::vae {
 namespace {
 
 __global__ void check_fp16_kernel(const __half* __restrict__ values, std::size_t count, unsigned* status) {

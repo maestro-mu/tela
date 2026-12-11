@@ -3,7 +3,7 @@
 
 #include <stdexcept>
 
-namespace h3::nn::f32 {
+namespace tela::nn::f32 {
 
 void AdaNorm::forward(Ctx& c, Tensor<const float> x, Tensor<float> y, int begin, unsigned* status) const {
   if (x.rows <= 0 || x.cols <= 0 || y.rows != x.rows || y.cols != x.cols)

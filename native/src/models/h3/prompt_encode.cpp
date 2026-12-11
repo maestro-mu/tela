@@ -1,6 +1,6 @@
 #include "models/h3/prompt_format.h"
 
-namespace h3::model::prompt_format {
+namespace tela::model::prompt_format {
 
 text_encoder::Batch encode(text_encoder::Encoder& encoder, std::span<const text_encoder::Picture> sheets,
                            std::span<const text_encoder::Clip> clips, std::optional<text_encoder::Prefix> cached,

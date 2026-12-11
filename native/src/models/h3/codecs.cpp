@@ -30,7 +30,7 @@
 #include <string>
 #include <vector>
 
-namespace h3::engine {
+namespace tela::engine {
 namespace {
 
 namespace fs = std::filesystem;
@@ -50,29 +50,29 @@ std::vector<std::string> remake_prefix_segments(int frames, std::span<const int>
   return segs;
 }
 
-std::vector<std::uint8_t> fit_guide_rgb(const h3_video& v, const GuideGeometry& gg, bool is_remake) {
+std::vector<std::uint8_t> fit_guide_rgb(const tela_video& v, const GuideGeometry& gg, bool is_remake) {
   if (is_remake) return vae::fit_cover(v.rgb, gg.frames, v.width, v.height, gg.width, gg.height);
   return vae::fit_guide(v.rgb, gg.frames, v.width, v.height, gg.feed_width, gg.feed_height, gg.width, gg.height);
 }
 
-std::vector<h3_picture> checked_sheets(const h3_inputs& in, const Geometry& g, const char* stage) {
-  std::vector<h3_picture> pics = input_sheets(in);
+std::vector<tela_picture> checked_sheets(const tela_inputs& in, const Geometry& g, const char* stage) {
+  std::vector<tela_picture> pics = input_sheets(in);
   if (pics.size() != g.sheets.size())
     throw std::runtime_error(std::string(stage) + ": sheet count does not match geometry");
   return pics;
 }
 
-std::vector<h3_video> checked_guides(const h3_inputs& in, const Geometry& g, const char* stage) {
+std::vector<tela_video> checked_guides(const tela_inputs& in, const Geometry& g, const char* stage) {
   if (g.guides.empty()) return {};
-  std::vector<h3_video> guides = input_guides(in, g.audio_mode);
+  std::vector<tela_video> guides = input_guides(in, g.audio_mode);
   if (guides.size() != g.guides.size())
     throw std::runtime_error(std::string(stage) + ": guide count does not match geometry");
   return guides;
 }
 
-std::vector<h3_audio_ref> checked_standalone_audios(const h3_inputs& in, const Geometry& g, const char* stage) {
+std::vector<tela_audio_ref> checked_standalone_audios(const tela_inputs& in, const Geometry& g, const char* stage) {
   if (g.standalone_audios.empty()) return {};
-  std::vector<h3_audio_ref> audios = standalone_audios(in, g.audio_mode);
+  std::vector<tela_audio_ref> audios = standalone_audios(in, g.audio_mode);
   if (audios.size() != g.standalone_audios.size())
     throw std::runtime_error(std::string(stage) + ": standalone audio count does not match geometry");
   return audios;
@@ -83,8 +83,8 @@ struct SoundWaves {
   std::vector<audio_vae::Wave> standalone;
 };
 
-SoundWaves resample_sound_waves(std::span<const h3_video> guides, std::span<const GuideGeometry> g_guides,
-                                std::span<const h3_audio_ref> sa_in, std::span<const AudioGeometry> g_sa) {
+SoundWaves resample_sound_waves(std::span<const tela_video> guides, std::span<const GuideGeometry> g_guides,
+                                std::span<const tela_audio_ref> sa_in, std::span<const AudioGeometry> g_sa) {
   SoundWaves waves;
   waves.guides.resize(guides.size());
   for (std::size_t i = 0; i < guides.size(); ++i) {
@@ -543,10 +543,10 @@ void Codecs::check_required(bool need_video_enc, bool need_video_dec, bool need_
   if (need_audio) check_file(impl_->paths.audio_vae, "audio VAE");
 }
 
-void Codecs::start_prep(const h3_inputs& in, const Geometry& g, bool need_guide, bool need_sound) {
+void Codecs::start_prep(const tela_inputs& in, const Geometry& g, bool need_guide, bool need_sound) {
   clear_prep();
-  const std::vector<h3_video> guides = checked_guides(in, g, "start_prep");
-  const std::vector<h3_audio_ref> sa_in = checked_standalone_audios(in, g, "start_prep");
+  const std::vector<tela_video> guides = checked_guides(in, g, "start_prep");
+  const std::vector<tela_audio_ref> sa_in = checked_standalone_audios(in, g, "start_prep");
   if (need_guide && !guides.empty()) {
     impl_->prep_guides_rgb = std::async(std::launch::async, [guides, g_guides = g.guides, is_remake = g.is_remake] {
       std::vector<std::vector<std::uint8_t>> out;
@@ -601,13 +601,13 @@ void Codecs::finish_decode() {
   }
 }
 
-GazeSet Codecs::gaze(const h3_inputs& in, const Geometry& g, const CodecOpsdSettings& settings) const {
-  const std::vector<h3_picture> pics = checked_sheets(in, g, "gaze");
-  const std::vector<h3_video> guides = checked_guides(in, g, "gaze");
+GazeSet Codecs::gaze(const tela_inputs& in, const Geometry& g, const CodecOpsdSettings& settings) const {
+  const std::vector<tela_picture> pics = checked_sheets(in, g, "gaze");
+  const std::vector<tela_video> guides = checked_guides(in, g, "gaze");
   std::vector<std::future<Gaze>> guide_futs;
   guide_futs.reserve(guides.size());
   for (std::size_t i = 0; i < guides.size(); ++i) {
-    const h3_video& v = guides[i];
+    const tela_video& v = guides[i];
     const GuideGeometry& gg = g.guides[i];
     guide_futs.push_back(std::async(std::launch::async, [v, gg, settings] {
       const std::vector<std::uint8_t> rgb =
@@ -627,12 +627,12 @@ GazeSet Codecs::gaze(const h3_inputs& in, const Geometry& g, const CodecOpsdSett
   return out;
 }
 
-Prompt Codecs::encode_prompt(const h3_inputs& in, const Geometry& g, Arena& arena, cudaStream_t stream,
+Prompt Codecs::encode_prompt(const tela_inputs& in, const Geometry& g, Arena& arena, cudaStream_t stream,
                              bool use_prefix_cache, const GazeSet* gazes, bool capture_saliency,
                              std::string_view picture_label, const KeyframeInputs* keyframes, int window_index) {
 
-  const std::vector<h3_picture> pics = checked_sheets(in, g, "encode_prompt");
-  const std::vector<h3_video> guides = checked_guides(in, g, "encode_prompt");
+  const std::vector<tela_picture> pics = checked_sheets(in, g, "encode_prompt");
+  const std::vector<tela_video> guides = checked_guides(in, g, "encode_prompt");
   auto acquire_run_stream = [&] {
     const bool overlapped = impl_->encode_overlap_count.load(std::memory_order_acquire) > 0;
     if (!overlapped) arena.release();
@@ -679,7 +679,7 @@ Prompt Codecs::encode_prompt(const h3_inputs& in, const Geometry& g, Arena& aren
                       vae::fit_cover(keyframes->last.rgb, keyframes->last.width, keyframes->last.height, g.width, g.height)});
   }
 
-  const std::vector<h3_audio_ref> sa_in = checked_standalone_audios(in, g, "encode_prompt");
+  const std::vector<tela_audio_ref> sa_in = checked_standalone_audios(in, g, "encode_prompt");
   std::vector<std::vector<std::uint8_t>> guide_rgbs(guides.size());
   text_encoder::Clip clip;
   clip.prompt = in.prompt;
@@ -690,7 +690,7 @@ Prompt Codecs::encode_prompt(const h3_inputs& in, const Geometry& g, Arena& aren
 
   int global_audio_idx = 0;
   for (std::size_t gi = 0; gi < guides.size(); ++gi) {
-    const h3_video& v = guides[gi];
+    const tela_video& v = guides[gi];
     const GuideGeometry& gg = g.guides[gi];
     const bool has_soundtrack = (v.audio != nullptr && gg.audio.cut > 0);
     const int guide_audio_idx = has_soundtrack ? ++global_audio_idx : 0;
@@ -778,8 +778,8 @@ Prompt Codecs::encode_prompt(const h3_inputs& in, const Geometry& g, Arena& aren
   });
 }
 
-std::vector<Sheet> Codecs::encode_sheets(const h3_inputs& in, const Geometry& g, Arena& arena, cudaStream_t stream) {
-  const std::vector<h3_picture> pics = checked_sheets(in, g, "encode_sheets");
+std::vector<Sheet> Codecs::encode_sheets(const tela_inputs& in, const Geometry& g, Arena& arena, cudaStream_t stream) {
+  const std::vector<tela_picture> pics = checked_sheets(in, g, "encode_sheets");
   if (pics.empty()) return {};
   impl_->release_text_scratch();
   vae::Encoder& enc = impl_->ensure_video_enc();
@@ -806,7 +806,7 @@ std::vector<Keyframe> Codecs::encode_keyframes(const KeyframeInputs& keyframes, 
   std::vector<Keyframe> out;
   out.reserve(g.pins.size() + (g.has_first_frame ? 1 : 0) + (g.has_last_frame ? 1 : 0));
   for (std::size_t i = 0; i < g.pins.size(); ++i) {
-    const h3_picture& pic = keyframes.pinned[i];
+    const tela_picture& pic = keyframes.pinned[i];
     if (!pic.rgb) throw std::runtime_error("encode_keyframes: pinned sheet pixels missing");
     const bool same_size = pic.width == g.width && pic.height == g.height;
     const std::vector<std::uint8_t> rgb =
@@ -837,8 +837,8 @@ std::vector<Keyframe> Codecs::encode_keyframes(const KeyframeInputs& keyframes, 
   return out;
 }
 
-std::vector<Guide> Codecs::encode_guides(const h3_inputs& in, const Geometry& g, Arena& arena, cudaStream_t stream) {
-  const std::vector<h3_video> guides = checked_guides(in, g, "encode_guides");
+std::vector<Guide> Codecs::encode_guides(const tela_inputs& in, const Geometry& g, Arena& arena, cudaStream_t stream) {
+  const std::vector<tela_video> guides = checked_guides(in, g, "encode_guides");
   if (guides.empty()) {
     impl_->prep_guides_rgb.reset();
     return {};
@@ -882,9 +882,9 @@ std::vector<float> Codecs::encode_canvas(const std::uint8_t* rgb, int frames, in
   return latent;
 }
 
-Sound Codecs::encode_sound(const h3_inputs& in, const Geometry& g, Arena& arena, cudaStream_t stream) {
-  const std::vector<h3_video> guides = checked_guides(in, g, "encode_sound");
-  const std::vector<h3_audio_ref> sa_in = checked_standalone_audios(in, g, "encode_sound");
+Sound Codecs::encode_sound(const tela_inputs& in, const Geometry& g, Arena& arena, cudaStream_t stream) {
+  const std::vector<tela_video> guides = checked_guides(in, g, "encode_sound");
+  const std::vector<tela_audio_ref> sa_in = checked_standalone_audios(in, g, "encode_sound");
   const bool need_remake_sound = g.is_remake && g.audio_t > 0 && g.target_audio_samples > 0;
   if (!g.has_any_audio() && !need_remake_sound) {
     impl_->prep_sound_waves.reset();
@@ -1088,7 +1088,7 @@ Codecs::PrefetchGuard Codecs::prefetch(std::span<const Stage> stages, int thread
   return PrefetchGuard(this);
 }
 
-void splice_audio_window(std::vector<float>& decoded_stereo, int decoded_rate, const h3_audio_ref& src,
+void splice_audio_window(std::vector<float>& decoded_stereo, int decoded_rate, const tela_audio_ref& src,
                          int src_cut_samples, AudioWindow window) {
   if (!window.active()) return;
   if (!src.pcm || src.samples <= 0 || src_cut_samples <= 0 || src_cut_samples > src.samples)
@@ -1146,7 +1146,7 @@ std::size_t Codecs::decode_scratch_bytes(int t, int h, int w, int audio_t, Audio
   return need;
 }
 
-Decoded Codecs::decode(const model::Result& result, const model::Request& request, const h3_inputs& in,
+Decoded Codecs::decode(const model::Result& result, const model::Request& request, const tela_inputs& in,
                        const Geometry& g, Arena& arena, cudaStream_t stream, AudioMode audio_mode,
                        AudioWindow audio_window) const {
   impl_->release_text_scratch();
@@ -1201,7 +1201,7 @@ Decoded Codecs::decode(const model::Result& result, const model::Request& reques
                           audio_window);
     return out;
   }
-  const h3_audio_ref src = forced_audio_source(in, g.audio_mode);
+  const tela_audio_ref src = forced_audio_source(in, g.audio_mode);
   const int cut = g.forced_audio().cut;
   if (src.pcm && cut > 0) {
     out.audio_rate = src.rate;

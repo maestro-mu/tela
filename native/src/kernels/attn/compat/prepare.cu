@@ -9,7 +9,7 @@
 #include <cfloat>
 #include <type_traits>
 
-namespace h3::attn::compat {
+namespace tela::attn::compat {
 namespace {
 
 template<class T>

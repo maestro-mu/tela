@@ -3,7 +3,7 @@
 #include "kernels/linear/compat.h"
 #include "kernels/common/numeric.h"
 
-namespace h3::linear::compat::a16 {
+namespace tela::linear::compat::a16 {
 
 enum Status : unsigned { nonfinite = 1, range_loss = 2, invalid_scale = 4, overflow = 8 };
 using NumericPolicy = kernels::numeric::Policy;

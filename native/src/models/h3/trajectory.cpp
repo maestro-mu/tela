@@ -19,7 +19,7 @@
 #include <optional>
 #include <unordered_map>
 
-namespace h3::model::dense {
+namespace tela::model::dense {
 namespace {
 
 using Clock = std::chrono::steady_clock;
@@ -108,7 +108,7 @@ class Upload {
     return reinterpret_cast<const T*>(target + offsets_.at(key));
   }
   WeightOffset linear(const std::string& key, int rows, int cols) {
-    const auto format = h3::checkpoint::linear_format(file_, key, rows, cols);
+    const auto format = tela::checkpoint::linear_format(file_, key, rows, cols);
     const auto codes = format == Format::int8 ? raw(key + ".weight", Dtype::i8, {rows, cols}) : add<bf16>(key + ".weight", {rows, cols});
     const auto scale = format == Format::int8 ? raw(key + ".weight_scale", Dtype::f32, {rows, 1}) : 0;
     const auto bias = file_.has(key + ".bias") ? add<bf16>(key + ".bias", {rows}) : 0;
@@ -128,11 +128,11 @@ struct BlockData {
   std::array<std::size_t, 4> norms{};
   Format storage;
   BlockData(const Safetensors& file, const std::string& prefix) : upload(file) {
-    storage = h3::checkpoint::linear_format(file, prefix + "attn.qkv_proj", 3 * heads * head_dim, hidden);
+    storage = tela::checkpoint::linear_format(file, prefix + "attn.qkv_proj", 3 * heads * head_dim, hidden);
     const std::array<std::string, 4> stems{"attn.qkv_proj", "attn.out_proj", "mlp.fc1", "mlp.fc2"};
     const std::array<int, 4> n{3 * heads * head_dim, hidden, 2 * ffn, hidden}, k{hidden, heads * head_dim, hidden, ffn};
     for (int i = 0; i < 4; ++i) {
-      if (h3::checkpoint::linear_format(file, prefix + stems[i], n[i], k[i]) != storage)
+      if (tela::checkpoint::linear_format(file, prefix + stems[i], n[i], k[i]) != storage)
         throw std::runtime_error("mixed block projection formats unavailable");
       linears[i] = upload.linear(prefix + stems[i], n[i], k[i]);
     }
@@ -266,7 +266,7 @@ TrajectoryResult denoise(const std::filesystem::path& checkpoint_path, const Tra
   std::vector<BlockData> refiners;
   for (int i = 0; i < refiner_block_count; ++i) refiners.emplace_back(file, "token_refiner.blocks." + std::to_string(i) + ".");
   Upload fixed(file);
-  const auto condition_format = h3::checkpoint::linear_format(file, "condition_proj", hidden, text_dim);
+  const auto condition_format = tela::checkpoint::linear_format(file, "condition_proj", hidden, text_dim);
   auto condition = fixed.linear("condition_proj", hidden, text_dim);
   fixed.add<bf16>("token_refiner.final_norm.weight", {hidden});
   fixed.add<bf16>("video_patch_proj.weight", {hidden, video_in});

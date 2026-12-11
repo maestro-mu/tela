@@ -6,7 +6,7 @@
 
 #include <cmath>
 
-namespace h3::norm::f32 {
+namespace tela::norm::f32 {
 namespace {
 
 constexpr int k_threads = 256;

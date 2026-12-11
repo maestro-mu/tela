@@ -3,7 +3,7 @@
 
 #include <limits>
 
-namespace h3::plan {
+namespace tela::plan {
 namespace {
 using parse::fail;
 using parse::number;

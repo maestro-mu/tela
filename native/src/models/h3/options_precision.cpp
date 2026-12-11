@@ -1,6 +1,6 @@
 #include "models/h3/options.h"
 
-namespace h3::model {
+namespace tela::model {
 text_encoder::WeightPrecision resolve_text_precision(const Options& options, bool has_fp4) {
   if (options.has_explicit_text_precision) return options.text_precision;
   std::error_code ec;

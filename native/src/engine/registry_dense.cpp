@@ -2,7 +2,7 @@
 #include "models/h3/pipeline.h"
 #include "models/h3/refmod.h"
 
-namespace h3::engine {
+namespace tela::engine {
 
 bool codec_gazer_available() { return false; }
 std::optional<float> parse_refmod_retention(std::string_view text) { return refmod::parse_retention_preset(text); }
@@ -15,7 +15,7 @@ std::span<const Family> builtin_families() {
   static const Family families[]{models::h3::family()};
   return families;
 }
-bool try_quantize_encoder(const Options&,const std::filesystem::path&,cudaStream_t,h3_progress_fn,void*) {
+bool try_quantize_encoder(const Options&,const std::filesystem::path&,cudaStream_t,tela_progress_fn,void*) {
   throw std::runtime_error("Volta native: quantization export is not supported");
 }
 }

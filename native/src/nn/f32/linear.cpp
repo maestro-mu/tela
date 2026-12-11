@@ -3,7 +3,7 @@
 
 #include <stdexcept>
 
-namespace h3::nn::f32 {
+namespace tela::nn::f32 {
 namespace {
 
 template<class T>

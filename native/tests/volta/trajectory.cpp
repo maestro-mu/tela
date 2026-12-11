@@ -7,7 +7,7 @@
 
 #include <limits>
 
-using namespace h3;
+using namespace tela;
 namespace {
 
 void fixed_projections() {

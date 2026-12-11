@@ -5,7 +5,7 @@
 
 #include <vector>
 
-namespace h3::attn::compat {
+namespace tela::attn::compat {
 
 inline constexpr int k_operand_exponent = 5;
 inline constexpr float k_operand_peak = float(1 << k_operand_exponent);

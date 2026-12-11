@@ -2,7 +2,7 @@
 #include "core/os.h"
 #include "core/parse.h"
 
-namespace h3::engine {
+namespace tela::engine {
 namespace fs = std::filesystem;
 namespace {
 bool is_tokenizer_dir(const fs::path& dir) {
@@ -30,8 +30,8 @@ fs::path find_tokenizer(const CodecPaths& paths) {
     candidates.push_back(rt.dir / "text_encoders" / "qwen2-tokenizer");
   if (!paths.has_explicit_models && !paths.models.empty())
     candidates.push_back(paths.models / "text_encoders" / "qwen2-tokenizer");
-#ifdef H3_ASSETS_DIR
-  candidates.push_back(parse::path_from_utf8(H3_ASSETS_DIR) / "qwen2-tokenizer");
+#ifdef TELA_ASSETS_DIR
+  candidates.push_back(parse::path_from_utf8(TELA_ASSETS_DIR) / "qwen2-tokenizer");
 #endif
   for (const fs::path& candidate : candidates)
     if (is_tokenizer_dir(candidate)) return candidate;

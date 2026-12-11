@@ -1,9 +1,9 @@
-if(NOT H3_VOLTA_FMHA_ROOT OR NOT H3_VOLTA_CUTLASS_ROOT)
+if(NOT TELA_VOLTA_FMHA_ROOT OR NOT TELA_VOLTA_CUTLASS_ROOT)
   message(FATAL_ERROR "Volta Dense requires both pinned source roots; no automatic downloads")
 endif()
 foreach(_spec IN ITEMS
-    "${H3_VOLTA_FMHA_ROOT}|d02a050666497ba88c9c048f656f46ae544fc170"
-    "${H3_VOLTA_CUTLASS_ROOT}|da5e086dab31d63815acafdac9a9c5893b1c69e2")
+    "${TELA_VOLTA_FMHA_ROOT}|d02a050666497ba88c9c048f656f46ae544fc170"
+    "${TELA_VOLTA_CUTLASS_ROOT}|da5e086dab31d63815acafdac9a9c5893b1c69e2")
   string(REPLACE "|" ";" _parts "${_spec}")
   list(GET _parts 0 _root)
   list(GET _parts 1 _expected)
@@ -16,13 +16,13 @@ foreach(_spec IN ITEMS
     message(FATAL_ERROR "Volta Dense source tree modified: ${_root}")
   endif()
 endforeach()
-target_sources(h3_volta PRIVATE src/kernels/attn/compat/component.cpp src/kernels/attn/compat/prepare.cu src/kernels/attn/compat/leaf.cu)
-target_include_directories(h3_volta SYSTEM PRIVATE
-  "${H3_VOLTA_FMHA_ROOT}/flash-attention-v100/kernel/h3"
-  "${H3_VOLTA_CUTLASS_ROOT}/include"
-  "${H3_VOLTA_CUTLASS_ROOT}/examples/41_fused_multi_head_attention")
-target_compile_options(h3_volta PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:--expt-relaxed-constexpr;--expt-extended-lambda>")
-target_compile_definitions(h3_volta PUBLIC H3_VOLTA_DENSE=1)
+target_sources(tela_volta PRIVATE src/kernels/attn/compat/component.cpp src/kernels/attn/compat/prepare.cu src/kernels/attn/compat/leaf.cu)
+target_include_directories(tela_volta SYSTEM PRIVATE
+  "${TELA_VOLTA_FMHA_ROOT}/flash-attention-v100/kernel/h3"
+  "${TELA_VOLTA_CUTLASS_ROOT}/include"
+  "${TELA_VOLTA_CUTLASS_ROOT}/examples/41_fused_multi_head_attention")
+target_compile_options(tela_volta PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:--expt-relaxed-constexpr;--expt-extended-lambda>")
+target_compile_definitions(tela_volta PUBLIC TELA_VOLTA_DENSE=1)
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/notices")
-configure_file("${H3_VOLTA_FMHA_ROOT}/flash-attention-v100/LICENSE" "${CMAKE_BINARY_DIR}/notices/1Cat-FlashAttention-BSD3.txt" COPYONLY)
-configure_file("${H3_VOLTA_CUTLASS_ROOT}/LICENSE.txt" "${CMAKE_BINARY_DIR}/notices/CUTLASS-BSD3.txt" COPYONLY)
+configure_file("${TELA_VOLTA_FMHA_ROOT}/flash-attention-v100/LICENSE" "${CMAKE_BINARY_DIR}/notices/1Cat-FlashAttention-BSD3.txt" COPYONLY)
+configure_file("${TELA_VOLTA_CUTLASS_ROOT}/LICENSE.txt" "${CMAKE_BINARY_DIR}/notices/CUTLASS-BSD3.txt" COPYONLY)

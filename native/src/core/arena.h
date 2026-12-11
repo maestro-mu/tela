@@ -10,7 +10,7 @@
 #include <utility>
 #include <vector>
 
-namespace h3 {
+namespace tela {
 
 struct Slot {
   std::size_t bytes = 0;

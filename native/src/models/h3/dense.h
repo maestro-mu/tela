@@ -6,7 +6,7 @@
 #include "nn/f32/linear.h"
 #include "kernels/norm/f32.h"
 
-namespace h3::model::dense {
+namespace tela::model::dense {
 
 struct Shape {
   int rows = 0, hidden = model::hidden, heads = model::heads, ffn = model::ffn;

@@ -6,7 +6,7 @@
 #include <chrono>
 #include <cstdlib>
 
-using namespace h3;
+using namespace tela;
 using namespace component_test;
 
 namespace {

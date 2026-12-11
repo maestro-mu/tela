@@ -6,7 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace h3::embed {
+namespace tela::embed {
 
 void patchify(const float* latent, int t, int h, int w, float* rows, cudaStream_t stream, bool rounded = true);
 
@@ -18,6 +18,11 @@ void project(const float* rows, int n, int k, const __nv_bfloat16* w, const floa
 void project(const float* rows, int n, int k, const __nv_bfloat16* w, const float* b, float* y, cudaStream_t stream);
 void run_head(const float* x, int n, const __nv_bfloat16* norm_weight, float eps, const float* shift,
               const float* scale, const __nv_bfloat16* w, const float* b, int outputs, float* y, cudaStream_t stream);
+
+void broadcast(const float* bias, int rows, __nv_bfloat16* out, cudaStream_t stream);
+
+void add_control_skip(const __nv_bfloat16* skip, const float* bias, float scale, const __nv_bfloat16* base, int rows,
+                      __nv_bfloat16* out, cudaStream_t stream);
 
 void build_rope(const double* positions, int rows, const float* inv_freq, __nv_bfloat16* out, cudaStream_t stream);
 

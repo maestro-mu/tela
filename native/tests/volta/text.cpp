@@ -7,7 +7,7 @@
 #include <map>
 #include <bit>
 
-using namespace h3;
+using namespace tela;
 namespace {
 constexpr int hidden=256, dim=128, vocab=8, length=5;
 using Matrix=std::vector<double>;

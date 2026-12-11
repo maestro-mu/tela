@@ -5,7 +5,7 @@
 
 #include <limits>
 
-namespace h3::attn::compat {
+namespace tela::attn::compat {
 
 template<class T>
 std::size_t span(View<T> view, int rows, Shape s) {

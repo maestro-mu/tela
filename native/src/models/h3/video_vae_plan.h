@@ -8,7 +8,7 @@
 #include <limits>
 #include <utility>
 
-namespace h3::vae {
+namespace tela::vae {
 
 inline constexpr int k_tile_overlap = 32;
 inline constexpr int k_frame_pre_padding = 3;

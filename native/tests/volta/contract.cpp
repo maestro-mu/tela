@@ -5,7 +5,7 @@
 #include <limits>
 #include <array>
 
-using namespace h3;
+using namespace tela;
 
 int main() {
   return check::run("volta_contract", [] {

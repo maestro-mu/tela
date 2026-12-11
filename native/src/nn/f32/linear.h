@@ -3,7 +3,7 @@
 #include "kernels/linear/compat/a16.h"
 #include "nn/ctx.h"
 
-namespace h3::nn::f32 {
+namespace tela::nn::f32 {
 
 struct Execution {
   linear::compat::a16::Binding binding;

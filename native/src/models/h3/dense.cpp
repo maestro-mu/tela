@@ -12,7 +12,7 @@
 #include <optional>
 #include <stdexcept>
 
-namespace h3::model::dense {
+namespace tela::model::dense {
 namespace {
 
 namespace attention = attn::compat;

@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-namespace h3::nn {
+namespace tela::nn {
 
 template <class ActT, class WeightT>
 void RmsNorm<ActT, WeightT>::forward(Ctx& c, Tensor<const ActT> x, Tensor<ActT> out) const {
