@@ -1,0 +1,32 @@
+# Tela Volta
+
+**NVIDIA Tesla V100（Volta / SM70）で MiniMax H3 の映像と音声を生成するための、[sfumato-ai/tela](https://github.com/sfumato-ai/tela) の独立フォークです。**
+
+[English](README.md) · [V100 ビルド手順](docs/SM70.md) · [本家の README](README.upstream.md)
+
+テキストからステレオ音声付きの MP4 を生成できます。テキストエンコーダー、DiT、映像・音声のデコーダーはすべて C++20 と CUDA で動作し、推論時に Python や PyTorch は不要です。
+
+## 最初の動画を生成する
+
+1. 動作確認環境は V100 32 GB、Linux、CUDA 12.9、GCC 14、CMake 3.28 以上、Ninja です。動画の出力には FFmpeg と ffprobe を使います。
+2. [ビルド手順](docs/SM70.md#build)に従い、1Cat-vLLM と CUTLASS を指定コミットで用意します。各ディレクトリの絶対パスを `FMHA_ROOT` と `CUTLASS_ROOT` に設定し、`CMAKE_CUDA_ARCHITECTURES=70` を指定して専用ディレクトリでビルドします。CUDA 13 では SM70 向けにコンパイルできません。
+3. [生成例](docs/SM70.md#reproducible-smoke-render)に記載の Eros INT8、Qwen3-VL、映像・音声 VAE を用意します。リポジトリ直下で例のコマンドを実行すると、おもちゃの船の動画が `native-t2va.mp4` に出力されます。
+
+## V100 での対応範囲
+
+| 機能 | 状況 |
+| --- | --- |
+| T2VA（テキストから映像・音声を生成） | Eros INT8、Dense Attention、LCM、CFG 1 で動作確認済み |
+| CLI と C API | `tela render`、`libtela`、`tela_*` を継続使用 |
+| Ref2VA（参照入力を使った生成） | 次の開発対象。作業ブランチは `feature/volta-ref2va` |
+| I2V、FL2VA、LoRA、Spark、INT4、モデルの部分常駐 | SM70 版では未対応 |
+
+`--spark off --reuse off` を指定してください。デノイズ中は DiT の全 50 ブロックが GPU に常駐します。本家の実行例を試す前に [SM70 版の制約](docs/SM70.md#supported-operation)を確認してください。
+
+## 性能の基準値
+
+旧開発版（Phase 3B.2、`38a2566`）の V100 32 GB での実測値です。640 × 1152、141 フレーム、8 ステップ、OS キャッシュが温まった状態で、プロセス全体が **450.66 秒**、うち DiT が 413.82 秒、テキストエンコードが 2.70 秒、映像・音声デコードが 31.97 秒でした。現行の T2VA 開発基点は `6b3d916` です。
+
+## ライセンス
+
+原著作物 Tela © 2026 ScrapeGraphAI Inc. (Sfumato AI)。[Business Source License 1.1](LICENSE) と[第三者の権利表示](THIRD_PARTY_NOTICES.txt)を参照してください。モデルの重みには個別のライセンスが適用されます。
