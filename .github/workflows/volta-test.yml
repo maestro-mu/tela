@@ -1,0 +1,32 @@
+name: V100 GPU tests
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: sweet-v100
+
+jobs:
+  gpu:
+    if: >-
+      github.repository == 'maestro-mu/tela-volta' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      vars.SWEET_V100_ENABLED == 'true'
+    runs-on: [self-hosted, linux, x64, sweet-v100]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify V100
+        run: nvidia-smi --query-gpu=name --format=csv,noheader -i 0 | grep V100
+      - uses: ./.github/actions/volta-build
+      - name: Run Volta GPU tests
+        env:
+          CUDA_VISIBLE_DEVICES: '0'
+        shell: bash
+        run: |
+          ctest --test-dir build-sm70 -L '^volta$' --no-tests=error --output-on-failure | tee gpu.log
+          ! grep -E 'Skipped|Not Run|did not run' gpu.log

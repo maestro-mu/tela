@@ -1,0 +1,33 @@
+name: Build Tela Volta
+description: Build the SM70 binaries and tests with pinned attention sources
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: 1CatAI/1Cat-vLLM
+        ref: d02a050666497ba88c9c048f656f46ae544fc170
+        path: .deps/fmha
+        sparse-checkout: flash-attention-v100
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: NVIDIA/cutlass
+        ref: da5e086dab31d63815acafdac9a9c5893b1c69e2
+        path: .deps/cutlass
+        sparse-checkout: |
+          include
+          examples/41_fused_multi_head_attention
+        persist-credentials: false
+    - name: Configure and build SM70
+      shell: bash
+      run: |
+        set -euo pipefail
+        cmake -S native -B build-sm70 -G Ninja \
+          -DCMAKE_BUILD_TYPE=Release -DTELA_TESTS=ON \
+          -DCMAKE_CUDA_ARCHITECTURES=70 \
+          -DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc \
+          -DCMAKE_CUDA_HOST_COMPILER="$(command -v g++-14)" -DCMAKE_CXX_COMPILER=g++-14 \
+          -DTELA_VOLTA_FMHA_ROOT="$GITHUB_WORKSPACE/.deps/fmha" \
+          -DTELA_VOLTA_CUTLASS_ROOT="$GITHUB_WORKSPACE/.deps/cutlass"
+        cmake --build build-sm70 --parallel 3

@@ -1,0 +1,43 @@
+name: Volta notifications
+on:
+  push:
+    branches: ['feature/**']
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main, 'feature/**']
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.repository == 'maestro-mu/tela-volta' &&
+      ((github.event_name == 'push' && !github.event.deleted) ||
+       (github.event_name == 'workflow_run' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Notify via ntfy
+        shell: bash
+        env:
+          TOPIC: ${{ secrets.NTFY_VOLTA_SM70_TOPIC }}
+          BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          RESULT: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$TOPIC" ]]; then
+            echo "::warning::NTFY_VOLTA_SM70_TOPIC is unset"
+            exit 0
+          fi
+          title=push
+          if [[ -n "$RESULT" ]]; then title="CI $RESULT"; fi
+          curl -fsS --retry 2 --max-time 15 \
+            -H "Title: tela-volta $title" -H "Tags: github" \
+            -H "Click: ${RUN_URL:-$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$SHA}" \
+            --data-binary "$GITHUB_REPOSITORY / $BRANCH @ ${SHA:0:12}" \
+            "https://ntfy.sh/$TOPIC" >/dev/null
